@@ -1,0 +1,93 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{flowbook}[2026/12/08 Unified engineering fluid mechanics question book]
+
+\RequirePackage[a4paper,margin=20mm,headheight=15pt]{geometry}
+\RequirePackage{amsmath,amssymb,graphicx,xcolor,fancyhdr}
+
+\definecolor{flowink}{HTML}{17324D}
+\definecolor{flowteal}{HTML}{267C78}
+\definecolor{flowamber}{HTML}{B36F1F}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{flowink}工程流体力学复习题}
+\fancyhead[R]{\small\color{flowink}\ReviewRoundName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newcommand{\ReviewRoundName}{分轮题册}
+\newcommand{\SetReviewRound}[1]{\renewcommand{\ReviewRoundName}{#1}}
+
+\newcommand{\FlowTitle}[3]{%
+  \thispagestyle{plain}%
+  \begin{center}
+    {\color{flowink}\rule{\linewidth}{0.8pt}}\\[12pt]
+    {\Huge\bfseries\color{flowink}#1\par}
+    \vspace{7pt}
+    {\Large\color{flowamber}#2\par}
+    \vspace{9pt}
+    {\normalsize #3\par}
+    \vspace{12pt}
+    {\color{flowink}\rule{\linewidth}{0.3pt}}
+  \end{center}
+  \vspace{8pt}
+}
+
+\newcommand{\FlowChapter}[2]{%
+  \clearpage
+  \thispagestyle{fancy}%
+  {\LARGE\bfseries\color{flowink}#1\quad #2\par}
+  \vspace{4pt}
+  {\color{flowteal}\rule{\linewidth}{0.7pt}}
+  \vspace{8pt}
+}
+
+\newcounter{flowquestion}
+\newenvironment{flowquestion}[1]{%
+  \refstepcounter{flowquestion}%
+  \par\noindent
+  \begin{minipage}{\linewidth}
+    \setlength{\parskip}{3pt}%
+    \textbf{\color{flowink}题 \theflowquestion\quad #1}\enspace\ignorespaces
+}{%
+  \par\end{minipage}\par\vspace{10pt}%
+}
+
+\newcommand{\FlowNote}[1]{%
+  \par\vspace{-4pt}
+  {\small\color{black!68}#1\par}
+  \vspace{7pt}
+}
+
+\newcommand{\fig}[2]{%
+  \par\vspace{5pt}
+  \begin{center}
+    \includegraphics[width=#2\linewidth,height=62mm,keepaspectratio]{#1.png}\par
+    \vspace{3pt}
+    {\small\color{black!68}题图}
+  \end{center}
+}
+
+\newcommand{\flowfigmm}[2]{%
+  \par\vspace{5pt}
+  \begin{center}
+    \includegraphics[width=#2mm,height=68mm,keepaspectratio]{#1}\par
+    \vspace{3pt}
+    {\small\color{black!68}题图}
+  \end{center}
+}
+
+\newcommand{\FlowIndexList}[1]{%
+  \begingroup
+  \setlength{\fboxsep}{8pt}%
+  \noindent\fcolorbox{flowamber}{white}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+      \textbf{\color{flowamber}题号索引}\par
+      #1
+    \end{minipage}}
+  \par
+  \endgroup
+  \vspace{9pt}
+}

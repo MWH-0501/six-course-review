@@ -1,0 +1,197 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{thermo-questionbook}[2026/12/08 v1.0 Engineering Thermodynamics question book]
+
+\RequirePackage[a4paper,top=18mm,bottom=18mm,left=20mm,right=20mm,headheight=24pt]{geometry}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{graphicx}
+\RequirePackage{enumitem}
+\RequirePackage{xcolor}
+\RequirePackage{fancyhdr}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{needspace}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{ThermoBlue}{HTML}{173D63}
+\definecolor{ThermoMist}{HTML}{EEF4F8}
+\definecolor{ThermoAmber}{HTML}{C97716}
+\definecolor{ThermoSlate}{HTML}{596975}
+\definecolor{ThermoLine}{HTML}{AAB6BF}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2.5em}
+\linespread{1.18}
+\setlist[enumerate,1]{label=\textbf{（\arabic*）},leftmargin=2.8em,itemsep=.35em,topsep=.25em,parsep=0pt}
+\setlist[enumerate,2]{label=\Alph*.,leftmargin=2.2em,itemsep=.15em,topsep=.15em,parsep=0pt}
+
+\newcommand{\ThermoCourse}{工程热力学}
+\newcommand{\ThermoBookTitle}{工程热力学期末复习题库}
+\newcommand{\ThermoSubtitle}{期末复习统一题册}
+\newcommand{\ThermoChapterTitle}{未命名章节}
+\newcommand{\ThermoShortTitle}{未命名章节}
+\newcommand{\ThermoVersion}{2026-12-08}
+
+\newcommand{\ThermoSetup}[5]{%
+  \renewcommand{\ThermoCourse}{#1}%
+  \renewcommand{\ThermoBookTitle}{#2}%
+  \renewcommand{\ThermoSubtitle}{#3}%
+  \renewcommand{\ThermoChapterTitle}{#4}%
+  \renewcommand{\ThermoShortTitle}{#5}%
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{ThermoSlate}\ThermoCourse}
+\chead{\small\color{ThermoSlate}\ThermoShortTitle}
+\rhead{\small\color{ThermoSlate}\ThermoVersion}
+\cfoot{\small\color{ThermoSlate}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{%
+  \hbox to\headwidth{\color{ThermoLine}\leaders\hrule height \headrulewidth\hfill}%
+}
+
+\newcommand{\ThermoCover}{%
+  \thispagestyle{empty}%
+  \begin{center}
+    \vspace*{30mm}
+    {\color{ThermoBlue}\rule{\linewidth}{1.2pt}}\par
+    \vspace{8mm}
+    {\zihao{1}\bfseries\color{ThermoBlue}\ThermoBookTitle\par}
+    \vspace{5mm}
+    {\zihao{3}\color{ThermoSlate}\ThermoSubtitle\par}
+    \vspace{8mm}
+    {\color{ThermoBlue}\rule{\linewidth}{.5pt}}\par
+    \vfill
+    \begin{minipage}{.82\linewidth}
+      \centering
+      \begin{tcolorbox}[
+        enhanced,
+        colback=ThermoMist,
+        colframe=ThermoBlue!45,
+        boxrule=.45pt,
+        arc=1.5mm,
+        left=5mm,
+        right=5mm,
+        top=4mm,
+        bottom=4mm
+      ]
+        {\large\bfseries 统一题卡规范\par}
+        \vspace{1.5mm}
+        {\small 连续题号\quad·\quad 题目与必要图形\par}
+      \end{tcolorbox}
+    \end{minipage}
+    \vspace{10mm}
+    {\small\color{ThermoSlate}版本：\ThermoVersion\par}
+  \end{center}
+  \newpage
+}
+
+\newcommand{\ThermoChapter}[2]{%
+  \renewcommand{\ThermoChapterTitle}{#1}%
+  \renewcommand{\ThermoShortTitle}{#2}%
+  \setcounter{thermoq}{0}%
+  \clearpage
+  \begin{center}
+    {\zihao{2}\bfseries\color{ThermoBlue}#1\par}
+    \vspace{2mm}
+    {\small\color{ThermoSlate}本章题号自动连续编号\par}
+  \end{center}
+  \vspace{1mm}
+  {\color{ThermoLine}\hrule height .5pt}
+  \vspace{4mm}
+}
+
+\newcommand{\ThermoPart}[1]{%
+  \Needspace{5\baselineskip}%
+  \par\vspace{2mm}%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=ThermoBlue,
+    colframe=ThermoBlue,
+    coltext=white,
+    boxrule=0pt,
+    arc=1.2mm,
+    left=4mm,
+    right=4mm,
+    top=2mm,
+    bottom=2mm
+  ]
+    \bfseries #1
+  \end{tcolorbox}
+  \vspace{1mm}%
+}
+
+\newcounter{thermoq}
+\newenvironment{thermoquestion}[2]{%
+  \Needspace{8\baselineskip}%
+  \refstepcounter{thermoq}%
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=ThermoBlue!45,
+    colbacktitle=ThermoMist,
+    coltitle=ThermoBlue,
+    boxrule=.5pt,
+    arc=1.4mm,
+    left=4mm,
+    right=4mm,
+    top=3mm,
+    bottom=3mm,
+    title={\bfseries 题 \arabic{thermoq}\quad #1},
+    attach boxed title to top left={xshift=3mm,yshift=-2.5mm},
+    boxed title style={
+      colback=ThermoMist,
+      colframe=ThermoBlue!45,
+      boxrule=.4pt,
+      arc=.8mm,
+      left=2.5mm,
+      right=2.5mm,
+      top=.8mm,
+      bottom=.8mm
+    }
+  ]
+  \raggedright
+  \normalsize\color{black}%
+}{%
+  \end{tcolorbox}%
+  \vspace{1.2mm}%
+}
+
+\newcommand{\ThermoHint}[2]{%
+  \Needspace{4\baselineskip}%
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=ThermoMist!65,
+    colframe=ThermoBlue!35,
+    boxrule=.45pt,
+    arc=1.2mm,
+    left=4mm,
+    right=4mm,
+    top=2.5mm,
+    bottom=2.5mm,
+    title={\bfseries #1},
+    colbacktitle=ThermoAmber!12,
+    coltitle=ThermoBlue
+  ]
+    #2
+  \end{tcolorbox}
+}
+
+\newcommand{\ThermoFigure}[3]{%
+  \par\smallskip
+  \begin{center}
+    \includegraphics[width=#3\linewidth]{#1}\par
+    \vspace{.8mm}
+    {\small\color{ThermoSlate}#2}
+  \end{center}
+  \smallskip
+}
+
+\newcommand{\N}[2]{\ensuremath{#1\,\mathrm{#2}}}
+\newcommand{\C}[1]{\ensuremath{#1\,{}^\circ\mathrm C}}
+\newcommand{\unit}[2]{\N{#1}{#2}}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+

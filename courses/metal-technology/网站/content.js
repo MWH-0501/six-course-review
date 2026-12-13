@@ -1,0 +1,187 @@
+window.METAL_REVIEW_CONTENT = {
+  version: "2026-12-12.4",
+  course: "金属工艺学",
+  semester: "2026 秋季学期",
+  examDate: "2027-01-08",
+  round2Types: [
+    { id: "choice", label: "选择题", shortLabel: "选择", color: "#356b82" },
+    { id: "judgment", label: "判断题", shortLabel: "判断", color: "#4e8470" },
+    { id: "short", label: "简答题", shortLabel: "简答", color: "#b86d33" }
+  ],
+  round2Scoring: {
+    choice: 1,
+    judgment: 1,
+    short: null
+  },
+  chapters: [
+    {
+      id: "ch01",
+      number: "01",
+      name: "工程材料",
+      kicker: "材料性能 · 组织 · 热处理",
+      guide: "围绕材料性能、铁碳合金组织与常用热处理建立材料选择的基础框架。",
+      focus: ["材料性能", "铁碳合金", "钢的热处理", "材料选用"],
+      r1: { noteFile: null, noteLabel: null },
+      r2: {
+        choice: { total: 0, texFile: null, pdfFile: null },
+        judgment: { total: 0, texFile: null, pdfFile: null },
+        short: { total: 0, texFile: null, pdfFile: null }
+      }
+    },
+    {
+      id: "ch02",
+      number: "02",
+      name: "铸造",
+      kicker: "液态成形 · 砂型 · 铸造工艺",
+      guide: "重点梳理铸造性能、砂型铸造、常用特种铸造方法与铸件结构工艺性。",
+      focus: ["铸造性能", "砂型铸造", "特种铸造", "铸件结构"],
+      r1: { noteFile: null, noteLabel: null },
+      r2: {
+        choice: { total: 0, texFile: null, pdfFile: null },
+        judgment: { total: 0, texFile: null, pdfFile: null },
+        short: { total: 0, texFile: null, pdfFile: null }
+      }
+    },
+    {
+      id: "ch03",
+      number: "03",
+      name: "压力加工",
+      kicker: "塑性变形 · 锻造 · 板料成形",
+      guide: "围绕塑性变形规律、锻造和常用压力加工方法的工艺特点进行整理。",
+      focus: ["塑性变形", "锻造", "冲压", "工艺选择"],
+      r1: { noteFile: null, noteLabel: null },
+      r2: {
+        choice: { total: 0, texFile: null, pdfFile: null },
+        judgment: { total: 0, texFile: null, pdfFile: null },
+        short: { total: 0, texFile: null, pdfFile: null }
+      }
+    },
+    {
+      id: "ch04",
+      number: "04",
+      name: "焊接",
+      kicker: "连接成形 · 热过程 · 焊接缺陷",
+      guide: "整理常用焊接方法、焊接热过程、焊接缺陷及焊接结构工艺性。",
+      focus: ["焊接方法", "焊接热过程", "焊接缺陷", "结构工艺性"],
+      r1: { noteFile: null, noteLabel: null },
+      r2: {
+        choice: { total: 0, texFile: null, pdfFile: null },
+        judgment: { total: 0, texFile: null, pdfFile: null },
+        short: { total: 0, texFile: null, pdfFile: null }
+      }
+    },
+    {
+      id: "ch05",
+      number: "05",
+      name: "切削加工基础",
+      kicker: "切削运动 · 刀具 · 切削规律",
+      guide: "掌握切削运动、刀具几何角度、切削力与切削热、刀具磨损和刀具材料。",
+      focus: ["切削运动", "刀具角度", "切削力与热", "刀具磨损", "刀具材料"],
+      r1: {
+        noteFile: "../资料/一轮笔记/第05章_切削加工基础/金属工艺学切削加工基础笔记_第05章_一轮复习.pdf",
+        noteLabel: "打开第五章手写笔记",
+        completed: true
+      },
+      r2: {
+        choice: {
+          total: 1,
+          texFile: "../资料/二轮重点题/第05章_切削加工基础/选择题/选择题.tex",
+          pdfFile: "../资料/二轮重点题/第05章_切削加工基础/选择题/选择题.pdf"
+        },
+        judgment: {
+          total: 1,
+          texFile: "../资料/二轮重点题/第05章_切削加工基础/判断题/判断题.tex",
+          pdfFile: "../资料/二轮重点题/第05章_切削加工基础/判断题/判断题.pdf"
+        },
+        short: {
+          total: 1,
+          pointsEach: 3,
+          texFile: "../资料/二轮重点题/第05章_切削加工基础/简答题/简答题.tex",
+          pdfFile: "../资料/二轮重点题/第05章_切削加工基础/简答题/简答题.pdf"
+        }
+      }
+    },
+    {
+      id: "ch06",
+      number: "06",
+      name: "常见表面的切削加工",
+      kicker: "车 · 铣 · 刨 · 磨 · 孔加工",
+      guide: "按典型表面与加工方法建立对应关系，比较各方法的运动、设备和适用范围。",
+      focus: ["车削", "铣削", "刨削", "磨削", "孔加工"],
+      r1: { noteFile: null, noteLabel: null },
+      r2: {
+        choice: { total: 0, texFile: null, pdfFile: null },
+        judgment: { total: 0, texFile: null, pdfFile: null },
+        short: { total: 0, texFile: null, pdfFile: null }
+      }
+    },
+    {
+      id: "ch07",
+      number: "07",
+      name: "数控加工",
+      kicker: "数控原理 · 程序 · 加工中心",
+      guide: "梳理数控加工原理、坐标与编程基础、加工中心特点及数控工艺安排。",
+      focus: ["数控原理", "数控编程", "加工中心", "工艺安排"],
+      r1: { noteFile: null, noteLabel: null },
+      r2: {
+        choice: { total: 0, texFile: null, pdfFile: null },
+        judgment: { total: 0, texFile: null, pdfFile: null },
+        short: { total: 0, texFile: null, pdfFile: null }
+      }
+    },
+    {
+      id: "ch08",
+      number: "08",
+      name: "特种加工",
+      kicker: "电火花 · 线切割 · 激光 · 超声",
+      guide: "比较常用特种加工方法的能量形式、加工原理、特点与适用材料。",
+      focus: ["电火花加工", "线切割", "激光加工", "超声加工"],
+      r1: { noteFile: null, noteLabel: null },
+      r2: {
+        choice: { total: 0, texFile: null, pdfFile: null },
+        judgment: { total: 0, texFile: null, pdfFile: null },
+        short: { total: 0, texFile: null, pdfFile: null }
+      }
+    },
+    {
+      id: "ch09",
+      number: "09",
+      name: "机械加工工艺设计",
+      kicker: "基准 · 工艺路线 · 工序设计",
+      guide: "围绕定位基准、工艺路线拟定、工序尺寸与工艺方案评价形成完整设计流程。",
+      focus: ["定位基准", "工艺路线", "工序设计", "工艺方案评价"],
+      r1: { noteFile: null, noteLabel: null },
+      r2: {
+        choice: { total: 0, texFile: null, pdfFile: null },
+        judgment: { total: 0, texFile: null, pdfFile: null },
+        short: { total: 0, texFile: null, pdfFile: null }
+      }
+    }
+  ],
+  exams: [
+    {
+      id: "exam01",
+      number: "01",
+      title: "真题练习一",
+      subtitle: "待录入完整试卷与参考答案",
+      file: null,
+      answerFile: null
+    },
+    {
+      id: "exam02",
+      number: "02",
+      title: "真题练习二",
+      subtitle: "待录入完整试卷与参考答案",
+      file: null,
+      answerFile: null
+    },
+    {
+      id: "exam03",
+      number: "03",
+      title: "真题练习三",
+      subtitle: "待录入完整试卷与参考答案",
+      file: null,
+      answerFile: null
+    }
+  ]
+};

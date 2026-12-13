@@ -1,0 +1,1627 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d63">
+  <title>工程热力学 · 期末复习进度</title>
+  <style>
+    :root {
+      --ink: #14202b;
+      --muted: #66737f;
+      --paper: #f6f3ec;
+      --card: #fffdf8;
+      --navy: #173d63;
+      --navy-2: #245b8d;
+      --mist: #eaf2f7;
+      --line: #d8ddd9;
+      --amber: #c97716;
+      --green: #2f7a5b;
+      --red: #a94a3f;
+      --shadow: 0 18px 50px rgba(32, 48, 61, .10);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(36, 91, 141, .11), transparent 30rem),
+        radial-gradient(circle at 90% 22%, rgba(201, 119, 22, .08), transparent 26rem),
+        linear-gradient(180deg, #fbfaf6 0%, var(--paper) 52%, #efeae0 100%);
+      font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.62;
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--navy); text-underline-offset: 3px; }
+    .shell { width: min(1240px, calc(100% - 32px)); margin: 0 auto; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin-top: 22px;
+      padding: 30px;
+      border-radius: 30px;
+      color: #fff;
+      background:
+        linear-gradient(120deg, rgba(23, 61, 99, .98), rgba(23, 61, 99, .88)),
+        repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,255,255,.04) 18px 19px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      right: -60px;
+      top: -100px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.20);
+      box-shadow: 0 0 0 34px rgba(255,255,255,.035), 0 0 0 70px rgba(255,255,255,.025);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(230px, .6fr);
+      gap: 24px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #bfd8ea;
+      font-size: 13px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 10px;
+      font-size: clamp(30px, 5vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      margin: 0;
+      color: #dceaf4;
+      font-size: 15px;
+    }
+
+    .countdown {
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 20px;
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .countdown small { display: block; color: #cfe0ec; }
+    .countdown strong {
+      display: block;
+      margin: 2px 0 0;
+      font-size: clamp(42px, 8vw, 68px);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown span { display: block; margin-top: 8px; color: #dceaf4; font-size: 13px; }
+
+    .tabs {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      gap: 4px;
+      margin: 18px 0 22px;
+      padding: 7px;
+      overflow-x: auto;
+      border: 1px solid rgba(216,221,217,.92);
+      border-radius: 18px;
+      background: rgba(255,253,248,.90);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 26px rgba(32,48,61,.06);
+    }
+
+    .tab {
+      flex: 0 0 auto;
+      border: 0;
+      border-radius: 12px;
+      padding: 9px 14px;
+      color: var(--muted);
+      background: transparent;
+      font-weight: 650;
+    }
+
+    .tab[aria-selected="true"] {
+      color: #fff;
+      background: var(--navy);
+    }
+
+    .panel[hidden] { display: none; }
+    .section-head { display: flex; justify-content: space-between; gap: 16px; align-items: end; margin: 26px 0 14px; }
+    .section-head h2 { margin: 0; font-size: clamp(23px, 3vw, 32px); letter-spacing: -.025em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, .85fr) minmax(0, 1.15fr);
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid rgba(216,221,217,.94);
+      border-radius: var(--radius);
+      background: rgba(255,253,248,.94);
+      box-shadow: 0 12px 32px rgba(32,48,61,.06);
+    }
+
+    .overall-card {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .dial {
+      --p: 0;
+      position: relative;
+      width: 180px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: conic-gradient(var(--navy) calc(var(--p) * 1%), #e3e7e4 0);
+    }
+
+    .dial::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: var(--card);
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+
+    .dial-copy { position: relative; text-align: center; }
+    .dial-copy strong { display: block; font-size: 42px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .dial-copy span { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
+
+    .overall-copy h2 { margin-bottom: 6px; font-size: 24px; }
+    .overall-copy p { margin-bottom: 12px; color: var(--muted); font-size: 13px; }
+    .mini-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: var(--navy);
+      background: var(--mist);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .round-card { padding: 20px; }
+    .round-list { display: grid; gap: 14px; }
+    .round-row { display: grid; grid-template-columns: 116px minmax(0, 1fr) 54px; gap: 12px; align-items: center; }
+    .round-label strong { display: block; font-size: 14px; }
+    .round-label span { color: var(--muted); font-size: 12px; }
+    .track { height: 12px; overflow: hidden; border-radius: 999px; background: #e7e9e5; }
+    .fill { height: 100%; width: 0; border-radius: inherit; transition: width .35s ease; }
+    .fill.r1 { background: #4b7da7; }
+    .fill.r2 { background: #4f8c7b; }
+    .fill.r3 { background: #c97716; }
+    .fill.r4 { background: #8c6587; }
+    .round-value { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .matrix-card { margin-top: 18px; padding: 6px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    th, td { padding: 13px 14px; border-bottom: 1px solid #e6e8e3; text-align: left; vertical-align: middle; }
+    th { color: var(--muted); font-size: 12px; font-weight: 700; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .chapter-name { font-weight: 750; }
+    .bar-cell { min-width: 150px; }
+    .thin-track { height: 7px; overflow: hidden; border-radius: 999px; background: #e9ebe7; }
+    .thin-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--navy-2), #6da3bf); }
+    .num { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .chapter-grid { display: grid; gap: 14px; }
+    .chapter-card { overflow: hidden; }
+    .chapter-summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px 36px;
+      gap: 16px;
+      align-items: center;
+      width: 100%;
+      padding: 20px 22px;
+      border: 0;
+      color: inherit;
+      text-align: left;
+      background: transparent;
+    }
+    .chapter-summary:hover { background: rgba(234,242,247,.52); }
+    .chapter-kicker { color: var(--amber); font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+    .chapter-summary h3 { margin: 1px 0 4px; font-size: 20px; }
+    .chapter-meta { color: var(--muted); font-size: 12px; }
+    .chapter-percent { text-align: right; font-size: 23px; font-weight: 850; font-variant-numeric: tabular-nums; }
+    .chevron { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; color: var(--navy); background: var(--mist); font-weight: 800; transition: transform .2s ease; }
+    .chapter-card[open] .chevron { transform: rotate(45deg); }
+    .chapter-body { padding: 0 22px 22px; }
+
+    .round-block { margin-top: 12px; padding: 15px; border-radius: 16px; background: #faf9f5; border: 1px solid #e5e6e1; }
+    .round-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 10px; }
+    .round-head h4 { margin: 0; font-size: 15px; }
+    .round-head span { color: var(--muted); font-size: 12px; }
+    .task-list { display: grid; gap: 9px; }
+    .task {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(210px, .75fr);
+      gap: 14px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #e5e6e1;
+    }
+    .task-title { font-size: 13px; font-weight: 700; }
+    .task-note { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 500; }
+    .task-controls { display: flex; gap: 8px; align-items: center; }
+    .task-controls input[type="range"] { width: 100%; accent-color: var(--navy); }
+    .check-control { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--navy); font-size: 12px; font-weight: 750; cursor: pointer; }
+    .check-control input { width: 18px; height: 18px; accent-color: var(--navy); }
+    .task-resource { display: inline-flex; margin-top: 5px; color: var(--navy); font-size: 11px; font-weight: 750; text-decoration: underline; text-underline-offset: 2px; }
+    .stepper { display: grid; grid-template-columns: 34px minmax(52px, 1fr) 34px; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+    .stepper button { min-height: 36px; border: 0; color: var(--navy); background: var(--mist); font-weight: 900; }
+    .stepper input { width: 100%; min-width: 0; height: 36px; border: 0; text-align: center; color: var(--ink); background: transparent; font-variant-numeric: tabular-nums; }
+    .task-value { min-width: 68px; text-align: right; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+    .cohort-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .cohort-card { padding: 20px; }
+    .cohort-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; margin-bottom: 14px; }
+    .cohort-head h3 { margin: 0; font-size: 23px; }
+    .cohort-head p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+    .weight-pill { padding: 5px 9px; border-radius: 999px; color: #fff; background: var(--navy); font-size: 12px; font-weight: 800; }
+    .cohort-card.secondary .weight-pill { background: #7a6a56; }
+    .set-list { display: grid; gap: 10px; }
+    .set-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) 62px; gap: 10px; align-items: center; }
+    .set-row label { font-weight: 700; font-size: 13px; }
+    .set-row input { width: 100%; accent-color: var(--navy); }
+    .set-row b { text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
+
+    .formula-note {
+      margin-top: 16px;
+      padding: 18px 20px;
+      border-left: 4px solid var(--amber);
+      border-radius: 0 16px 16px 0;
+      background: #fff9ed;
+      color: #5b4b34;
+      font-size: 13px;
+    }
+
+    .bank-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .bank-card { padding: 20px; }
+    .bank-card h3 { margin-bottom: 4px; font-size: 20px; }
+    .bank-card > p { color: var(--muted); font-size: 12px; }
+    .link-list { display: grid; gap: 8px; margin-top: 14px; }
+    .file-link {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-decoration: none;
+      background: #fff;
+    }
+    .file-link:hover { border-color: #9ab4c6; background: var(--mist); }
+    .file-link span { font-size: 13px; font-weight: 700; }
+    .file-link small { color: var(--muted); }
+    .pending { color: var(--amber); font-size: 12px; font-weight: 750; }
+
+    .settings-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+    .settings-card { padding: 22px; }
+    .settings-card h3 { margin-bottom: 8px; }
+    .settings-card p, .settings-card li { color: var(--muted); font-size: 13px; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+    .btn { border: 1px solid var(--line); border-radius: 11px; padding: 9px 13px; color: var(--navy); background: #fff; font-weight: 750; }
+    .btn.primary { border-color: var(--navy); color: #fff; background: var(--navy); }
+    .btn.danger { color: var(--red); }
+    .save-status { margin-top: 12px; color: var(--green); font-size: 12px; }
+    input[type="file"] { max-width: 100%; }
+
+    footer { padding: 34px 0 44px; color: var(--muted); text-align: center; font-size: 12px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    .app-shell[hidden],
+    .account-gate[hidden] { display: none; }
+
+    .account-gate {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 0;
+    }
+
+    .account-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+      overflow: hidden;
+      border: 1px solid rgba(216,221,217,.95);
+      border-radius: 30px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .account-intro {
+      position: relative;
+      overflow: hidden;
+      padding: 44px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 82% 16%, rgba(255,255,255,.13), transparent 14rem),
+        linear-gradient(140deg, var(--navy), #245b7c);
+    }
+
+    .account-intro::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -120px;
+      bottom: -150px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+      box-shadow: 0 0 0 36px rgba(255,255,255,.035), 0 0 0 72px rgba(255,255,255,.025);
+    }
+
+    .account-intro h1 {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 14px;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+
+    .account-intro p {
+      position: relative;
+      z-index: 1;
+      max-width: 36ch;
+      color: #dceaf4;
+      font-size: 14px;
+    }
+
+    .account-features {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 9px;
+      margin-top: 24px;
+    }
+
+    .account-feature {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: #edf7fb;
+      font-size: 13px;
+    }
+
+    .account-feature::before {
+      content: "✓";
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      color: #173d63;
+      background: #cfe6f1;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .account-form-wrap { padding: 42px; }
+    .account-form-wrap h2 { margin-bottom: 7px; font-size: 25px; }
+    .account-form-wrap > p { margin-bottom: 22px; color: var(--muted); font-size: 13px; }
+
+    .account-field label {
+      display: block;
+      margin-bottom: 7px;
+      color: #394854;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .account-field input,
+    .nickname-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 13px;
+      border: 1px solid #cfd6d5;
+      border-radius: 12px;
+      color: var(--ink);
+      background: #fffefa;
+      outline: none;
+    }
+
+    .account-field input:focus,
+    .nickname-input:focus {
+      border-color: var(--navy-2);
+      box-shadow: 0 0 0 3px rgba(36,91,141,.12);
+    }
+
+    .account-error {
+      min-height: 20px;
+      margin: 7px 0 0;
+      color: var(--red);
+      font-size: 12px;
+    }
+
+    .account-submit {
+      width: 100%;
+      min-height: 46px;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 12px;
+      color: #fff;
+      background: var(--navy);
+      font-weight: 800;
+    }
+
+    .account-submit:hover { background: #245b7c; }
+    .account-device-note { margin: 13px 0 0; color: var(--muted); font-size: 11px; }
+
+    .saved-accounts {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .saved-accounts h3 { margin-bottom: 8px; font-size: 13px; }
+    .saved-account-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .saved-account {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--navy);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .account-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 15px;
+      background: rgba(255,255,255,.08);
+    }
+
+    .account-identity { display: flex; gap: 10px; align-items: center; min-width: 0; }
+    .account-avatar {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      color: var(--navy);
+      background: #d5e9f2;
+      font-weight: 900;
+    }
+    .account-identity strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .account-identity small { display: block; color: #cce2ee; font-size: 11px; }
+    .account-actions { display: flex; gap: 7px; }
+
+    .account-action {
+      min-height: 32px;
+      padding: 6px 10px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 9px;
+      color: #fff;
+      background: rgba(255,255,255,.08);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .account-action:hover { background: rgba(255,255,255,.16); }
+
+    .modal-backdrop {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(12,31,45,.58);
+      backdrop-filter: blur(5px);
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .nickname-dialog {
+      width: min(440px, 100%);
+      padding: 25px;
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .nickname-dialog h2 { margin-bottom: 6px; font-size: 23px; }
+    .nickname-dialog p { margin-bottom: 15px; color: var(--muted); font-size: 12px; }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 15px; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .overview-grid, .cohort-grid, .bank-grid, .settings-grid { grid-template-columns: 1fr; }
+      .countdown { max-width: 320px; }
+      .overall-card { grid-template-columns: 150px 1fr; }
+      .dial { width: 145px; }
+      .task { grid-template-columns: 1fr; }
+      .account-card { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .shell { width: min(100% - 20px, 1240px); }
+      .account-gate { padding: 10px 0; place-items: start center; }
+      .account-intro, .account-form-wrap { padding: 26px 20px; }
+      .account-card { border-radius: 22px; }
+      .account-actions { width: 100%; }
+      .account-action { flex: 1; }
+      .hero { margin-top: 10px; padding: 23px 19px; border-radius: 22px; }
+      .tabs { margin-top: 10px; }
+      .overall-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .overall-copy p { max-width: 34ch; }
+      .mini-stats { justify-content: center; }
+      .round-row { grid-template-columns: 1fr 46px; }
+      .round-row .track { grid-column: 1 / -1; grid-row: 2; }
+      .chapter-summary { grid-template-columns: minmax(0, 1fr) 62px 32px; padding: 17px 15px; }
+      .chapter-body { padding: 0 12px 14px; }
+      .set-row { grid-template-columns: 72px minmax(0, 1fr) 50px; }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <section class="account-gate" id="accountGate" aria-labelledby="accountGateTitle">
+    <div class="account-card shell">
+      <div class="account-intro">
+        <p class="eyebrow">Engineering Thermodynamics · Personal Space</p>
+        <h1 id="accountGateTitle">你的工热<br>专属复习空间</h1>
+        <p>输入学号即可创建独立空间。昵称、章节进度、三轮题组和备份都只属于这个学号。</p>
+        <div class="account-features">
+          <div class="account-feature">每个学号独立保存复习进度</div>
+          <div class="account-feature">可随时修改自己的昵称</div>
+          <div class="account-feature">切换学号不会覆盖其他人的数据</div>
+        </div>
+      </div>
+
+      <div class="account-form-wrap">
+        <h2>进入复习空间</h2>
+        <p>如果学号还没有空间，系统会立即为你创建。</p>
+        <form id="accountForm" novalidate>
+          <div class="account-field">
+            <label for="studentIdInput">学号</label>
+            <input id="studentIdInput" name="studentId" inputmode="text" autocomplete="username"
+              maxlength="24" placeholder="请输入你的学号" aria-describedby="accountError">
+          </div>
+          <p class="account-error" id="accountError" aria-live="polite"></p>
+          <button class="account-submit" type="submit">进入 / 创建我的空间</button>
+        </form>
+        <p class="account-device-note">当前为本地离线账户，数据保存在这台电脑的浏览器中。</p>
+        <div class="saved-accounts" id="savedAccountsWrap" hidden>
+          <h3>本机已有空间</h3>
+          <div class="saved-account-list" id="savedAccountList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="shell app-shell" id="appShell" hidden>
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Engineering Thermodynamics · Final Review</p>
+          <h1>工程热力学<br>期末复习进度</h1>
+          <p class="hero-copy">按四轮复习强度累计总进度。每次调整会自动保存在当前浏览器，也可以随时导出备份。</p>
+          <div class="account-bar">
+            <div class="account-identity">
+              <span class="account-avatar" id="accountAvatar" aria-hidden="true">工</span>
+              <div>
+                <strong id="accountNickname">工热同学</strong>
+                <small>学号 <span id="accountStudentId">—</span></small>
+              </div>
+            </div>
+            <div class="account-actions">
+              <button class="account-action" id="editNicknameBtn" type="button">修改昵称</button>
+              <button class="account-action" id="logoutBtn" type="button">切换学号</button>
+            </div>
+          </div>
+        </div>
+        <div class="countdown" aria-live="polite">
+          <small>距离期末考试</small>
+          <strong id="countdownDays">—</strong>
+          <span>2027 年 1 月 13 日</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="复习进度页面">
+      <button class="tab" id="tab-overview" role="tab" aria-controls="panel-overview" aria-selected="true">总览</button>
+      <button class="tab" id="tab-chapters" role="tab" aria-controls="panel-chapters" aria-selected="false">章节进度</button>
+      <button class="tab" id="tab-round3" role="tab" aria-controls="panel-round3" aria-selected="false">三轮执行台</button>
+      <button class="tab" id="tab-bank" role="tab" aria-controls="panel-bank" aria-selected="false">LaTeX 题库</button>
+      <button class="tab" id="tab-settings" role="tab" aria-controls="panel-settings" aria-selected="false">数据与规则</button>
+    </nav>
+
+    <section class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="section-head">
+        <div>
+          <h2>四轮加权进度</h2>
+          <p>轮次权重固定为 20% / 20% / 30% / 30%</p>
+        </div>
+      </div>
+
+      <div class="overview-grid">
+        <article class="card overall-card">
+          <div class="dial" id="overallDial" style="--p:0" role="img" aria-label="总进度 0%">
+            <div class="dial-copy">
+              <strong id="overallPercent">0%</strong>
+              <span>总复习进度</span>
+            </div>
+          </div>
+          <div class="overall-copy">
+            <h2 id="overallMessage">从第一章笔记开始</h2>
+            <p id="overallDetail">所有调整都会即时折算到四轮总进度。</p>
+            <div class="mini-stats">
+              <span class="chip">自 12-08 起新录 21 题</span>
+              <span class="chip">旧题已归档</span>
+              <span class="chip">更新于 <span id="lastUpdated">尚未记录</span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card round-card">
+          <div class="round-list">
+            <div class="round-row">
+              <div class="round-label"><strong>一轮 · 笔记</strong><span>20%</span></div>
+              <div class="track"><div class="fill r1" id="round1Fill"></div></div>
+              <div class="round-value" id="round1Value">0%</div>
+            </div>
+            <div class="round-row">
+              <div class="round-label"><strong>二轮 · 作业</strong><span>20%</span></div>
+              <div class="track"><div class="fill r2" id="round2Fill"></div></div>
+              <div class="round-value" id="round2Value">0%</div>
+            </div>
+            <div class="round-row">
+              <div class="round-label"><strong>三轮 · 考前题</strong><span>30%</span></div>
+              <div class="track"><div class="fill r3" id="round3Fill"></div></div>
+              <div class="round-value" id="round3Value">0%</div>
+            </div>
+            <div class="round-row">
+              <div class="round-label"><strong>四轮 · PPT题</strong><span>30%</span></div>
+              <div class="track"><div class="fill r4" id="round4Fill"></div></div>
+              <div class="round-value" id="round4Value">0%</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>章节雷达</h2>
+          <p>先看最低完成度，决定下一次复习入口</p>
+        </div>
+      </div>
+      <div class="card matrix-card">
+        <table>
+          <thead>
+            <tr>
+              <th>章节</th>
+              <th>一轮</th>
+              <th>二轮</th>
+              <th>三轮</th>
+              <th>四轮</th>
+              <th class="bar-cell">综合进度</th>
+              <th style="text-align:right">当前</th>
+            </tr>
+          </thead>
+          <tbody id="chapterMatrix"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-chapters" role="tabpanel" aria-labelledby="tab-chapters" hidden>
+      <div class="section-head">
+        <div>
+          <h2>逐章执行</h2>
+          <p>百分比项用于笔记和重点标注；计数项按实际完成题数累计</p>
+        </div>
+      </div>
+      <div class="chapter-grid" id="chapterGrid"></div>
+    </section>
+
+    <section class="panel" id="panel-round3" role="tabpanel" aria-labelledby="tab-round3" hidden>
+      <div class="section-head">
+        <div>
+          <h2>三轮考前题组</h2>
+          <p>26 届当前题组占主要权重，24 届历史题组用于交叉排查</p>
+        </div>
+      </div>
+      <div class="cohort-grid">
+        <article class="card cohort-card">
+          <div class="cohort-head">
+            <div>
+              <h3>26 届题组</h3>
+              <p>当前课程材料 · 默认内部权重 70%</p>
+            </div>
+            <span class="weight-pill">70%</span>
+          </div>
+          <div class="set-list">
+            <div class="set-row"><label for="j26">判断题</label><input id="j26" data-test-id="j26" type="range" min="0" max="20" step="1" value="0"><b id="j26Value">0/20</b></div>
+            <div class="set-row"><label for="c26">选择题</label><input id="c26" data-test-id="c26" type="range" min="0" max="20" step="1" value="0"><b id="c26Value">0/20</b></div>
+            <div class="set-row"><label for="s26">简答题</label><input id="s26" data-test-id="s26" type="range" min="0" max="20" step="1" value="0"><b id="s26Value">0/20</b></div>
+          </div>
+        </article>
+
+        <article class="card cohort-card secondary">
+          <div class="cohort-head">
+            <div>
+              <h3>24 届题组</h3>
+              <p>历史备考材料 · 默认内部权重 30%</p>
+            </div>
+            <span class="weight-pill">30%</span>
+          </div>
+          <div class="set-list">
+            <div class="set-row"><label for="j24">判断题</label><input id="j24" data-test-id="j24" type="range" min="0" max="20" step="1" value="0"><b id="j24Value">0/20</b></div>
+            <div class="set-row"><label for="c24">选择题</label><input id="c24" data-test-id="c24" type="range" min="0" max="20" step="1" value="0"><b id="c24Value">0/20</b></div>
+            <div class="set-row"><label for="s24">简答题</label><input id="s24" data-test-id="s24" type="range" min="0" max="20" step="1" value="0"><b id="s24Value">0/20</b></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="formula-note">
+        三轮计算：章节“考前重点留心题”合计占 40%；20 判断 + 20 选择 + 20 简答合计占 60%。题组部分再按 26 届 70%、24 届 30% 折算。26 届与 24 届已完全拆开记录，不会因为一套没做而把另一套误算成已完成。
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>本章重点留心题</h2>
+          <p>这部分在“章节进度”的三轮任务中逐章记录</p>
+        </div>
+      </div>
+      <div class="card settings-card">
+        <p>第六章已补入 8 道 PPT 课堂重点题。其余章节的“考前重点留心题”保留百分比入口，收到老师题源后可直接开始记录，不需要改网站。</p>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-bank" role="tabpanel" aria-labelledby="tab-bank" hidden>
+      <div class="section-head">
+        <div>
+          <h2>LaTeX 题库</h2>
+          <p>点击可直接打开当前已编译的题册</p>
+        </div>
+      </div>
+      <div class="bank-grid">
+        <article class="card bank-card">
+          <h3>第 5 章 · 基本热力过程</h3>
+          <p>2026-12-08 新录 PPT 课堂重点题 2 题。</p>
+          <div class="link-list">
+            <a class="file-link" href="../题库/05_基本热力过程/05_基本热力过程_PPT重点题.pdf"><span>PPT 课堂重点题</span><small>2 题</small></a>
+            <a class="file-link" href="../题库/05_基本热力过程/05_基本热力过程_PPT重点题.tex"><span>LaTeX 源文件</span><small>TeX</small></a>
+          </div>
+        </article>
+
+        <article class="card bank-card">
+          <h3>第 6 章 · 热力学第二定律</h3>
+          <p>2026-12-08 新录 PPT 课堂重点题 8 题。</p>
+          <div class="link-list">
+            <a class="file-link" href="../题库/06_热力学第二定律/06_热力学第二定律_PPT重点题.pdf"><span>PPT 课堂重点题</span><small>8 题</small></a>
+            <a class="file-link" href="../题库/06_热力学第二定律/06_热力学第二定律_PPT重点题.tex"><span>LaTeX 源文件</span><small>TeX</small></a>
+          </div>
+        </article>
+
+        <article class="card bank-card">
+          <h3>第 8 章 · 压气机</h3>
+          <p>2026-12-11 累计新录 PPT 课堂重点题 11 题。</p>
+          <div class="link-list">
+            <a class="file-link" href="../题库/08_压气机/一轮复习/工热第八章压气机核心笔记.pdf"><span>一轮 · 压气机核心笔记</span><small>PDF</small></a>
+            <a class="file-link" href="../题库/08_压气机/08_压气机_PPT重点题.pdf"><span>PPT 课堂重点题</span><small>11 题</small></a>
+            <a class="file-link" href="../题库/08_压气机/08_压气机_PPT重点题.tex"><span>LaTeX 源文件</span><small>TeX</small></a>
+          </div>
+        </article>
+
+        <article class="card bank-card">
+          <h3>统一题目格式</h3>
+          <p>2026-12-08 之后新增的工热题目统一使用这套题卡。</p>
+          <div class="link-list">
+            <a class="file-link" href="../题库/00_统一模板/README_统一格式.md"><span>格式说明</span><small>Markdown</small></a>
+            <a class="file-link" href="../题库/00_统一模板/模板_整章.tex"><span>整章模板</span><small>TeX</small></a>
+          </div>
+        </article>
+
+        <article class="card bank-card">
+          <h3>重新统计前的旧题</h3>
+          <p>旧题库未删除，已整体移入归档；旧题不再计入今日后的活动题数和进度。</p>
+          <div class="link-list">
+            <div class="file-link"><span>归档位置</span><small>_归档/20261208_重新统计前</small></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+      <div class="section-head">
+        <div>
+          <h2>数据与计算规则</h2>
+          <p>进度只保存在本机浏览器；建议每周导出一次备份</p>
+        </div>
+      </div>
+      <div class="settings-grid">
+        <article class="card settings-card">
+          <h3>进度规则</h3>
+          <ul>
+            <li>一轮占 20%：各章手写笔记与老师强调重点的完整度。</li>
+            <li>二轮占 20%：老师留的作业和思考题完成题数。</li>
+            <li>三轮占 30%：重点留心题 40%，判断/选择/简答题组 60%。</li>
+            <li>三轮题组内部：26 届占 70%，24 届占 30%。</li>
+            <li>四轮占 30%：各章 PPT 重点题完成题数。</li>
+          </ul>
+          <p>章节综合进度使用同一组 20/20/30/30 权重。总进度先汇总七章的轮次完成度，再按轮次权重折算。</p>
+        </article>
+
+        <article class="card settings-card">
+          <h3>备份与恢复</h3>
+          <p>每个学号使用独立空间。导出的 JSON 只包含当前学号的百分比、题数和 26/24 届题组计数。</p>
+          <div class="button-row">
+            <button class="btn primary" id="exportBtn" type="button">导出进度备份</button>
+            <label class="btn" for="importFile">导入备份</label>
+            <input class="sr-only" id="importFile" type="file" accept="application/json,.json">
+            <button class="btn danger" id="resetBtn" type="button">清空全部进度</button>
+          </div>
+          <p class="save-status" id="saveStatus" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+
+    <footer>工程热力学 · 按学号隔离的本地复习空间 · 不上传数据</footer>
+  </main>
+
+  <div class="modal-backdrop" id="nicknameModal" hidden>
+    <div class="nickname-dialog" role="dialog" aria-modal="true" aria-labelledby="nicknameDialogTitle">
+      <h2 id="nicknameDialogTitle">修改昵称</h2>
+      <p>昵称只显示在你的个人复习空间中，可以随时再次修改。</p>
+      <form id="nicknameForm">
+        <label class="account-field" for="nicknameInput">
+          <span style="display:block;margin-bottom:7px;font-size:12px;font-weight:800;color:#394854">新昵称</span>
+          <input class="nickname-input" id="nicknameInput" maxlength="20" autocomplete="nickname" placeholder="输入 1—20 个字符">
+        </label>
+        <p class="account-error" id="nicknameError" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button class="btn" id="cancelNicknameBtn" type="button">取消</button>
+          <button class="btn primary" type="submit">保存昵称</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/hub-bridge.js" data-course="thermodynamics"></script>
+  <script>
+    const LEGACY_STORAGE_KEY = "thermo-review-progress-v2-20261208-reset";
+    const ACCOUNTS_KEY = "thermo-review-accounts-v1";
+    const ACTIVE_STUDENT_KEY = "thermo-review-active-student-v1";
+    const EXAM_DATE = new Date("2027-01-13T00:00:00+08:00");
+
+    const chapters = [
+      {
+        id: "ch1", number: "第 1 章", name: "基本概念及定义", available: 0,
+        tasks: {
+          r1: [
+            { id: "ch1-r1-notes", label: "手写章节笔记", note: "系统、状态、功热、循环", type: "check" },
+            { id: "ch1-r1-key", label: "老师强调重点标注", note: "本章重点考点整理", type: "check" }
+          ],
+          r2: [
+            { id: "ch1-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" },
+            { id: "ch1-thinking", label: "思考题", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+          ],
+          r3: [
+            { id: "ch1-watch", label: "本章考前重点留心题", note: "待老师题源细分为 0/20", type: "percent" }
+          ],
+          r4: [
+            { id: "ch1-ppt", label: "PPT 重点题", note: "当前材料未单列", type: "percent" }
+          ]
+        }
+      },
+      {
+        id: "ch2", number: "第 2 章", name: "热力学第一定律", available: 0,
+        tasks: {
+          r1: [
+            { id: "ch2-r1-notes", label: "手写章节笔记", note: "闭口、开口、稳定流动、充气", type: "check" },
+            { id: "ch2-r1-key", label: "老师强调重点标注", note: "符号、控制体、三套能量方程", type: "check" }
+          ],
+          r2: [
+            { id: "ch2-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" },
+            { id: "ch2-thinking", label: "思考题", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+          ],
+          r3: [
+            { id: "ch2-watch", label: "本章考前重点留心题", note: "待老师题源细分为 0/20", type: "percent" }
+          ],
+          r4: [
+            { id: "ch2-ppt", label: "PPT 课堂重点题", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+          ]
+        }
+      },
+      {
+        id: "ch3", number: "第 3 章", name: "气体和蒸汽的性质", available: 0,
+        tasks: {
+          r1: [
+            { id: "ch3-r1-notes", label: "手写章节笔记", note: "理想气体、比热、水蒸气性质", type: "check" },
+            { id: "ch3-r1-key", label: "老师强调重点标注", note: "状态方程、性质表、干度", type: "check" }
+          ],
+          r2: [
+            { id: "ch3-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" },
+            { id: "ch3-thinking", label: "思考题", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+          ],
+          r3: [
+            { id: "ch3-watch", label: "本章考前重点留心题", note: "待老师题源细分为 0/20", type: "percent" }
+          ],
+          r4: [
+            { id: "ch3-ppt", label: "PPT 重点题", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+          ]
+        }
+      },
+      {
+        id: "ch5", number: "第 5 章", name: "气体与蒸汽基本热力过程", available: 2,
+        tasks: {
+          r1: [
+            { id: "ch5-r1-notes", label: "手写章节笔记", note: "基本过程、多变过程、T-s 图", type: "check" },
+            { id: "ch5-r1-key", label: "老师强调重点标注", note: "过程线、面积、功热判断", type: "check" }
+          ],
+          r2: [
+            { id: "ch5-homework", label: "作业与思考题", note: "当前未找到此章独立作业题源", type: "percent" }
+          ],
+          r3: [
+            { id: "ch5-watch", label: "本章考前重点留心题", note: "待老师题源细分为 0/20", type: "percent" }
+          ],
+          r4: [
+            { id: "ch5-ppt", label: "PPT 课堂重点题", note: "2026-12-08 新录基本概念理解题 2 题", total: 2 }
+          ]
+        }
+      },
+      {
+        id: "ch6", number: "第 6 章", name: "热力学第二定律", available: 8,
+        tasks: {
+          r1: [
+            { id: "ch6-r1-notes", label: "手写章节笔记", note: "卡诺、克劳修斯、熵流与熵产", type: "check" },
+            { id: "ch6-r1-key", label: "老师强调重点标注", note: "方向判据、作功能力损失", type: "check" }
+          ],
+          r2: [
+            { id: "ch6-homework", label: "作业与思考题", note: "当前未找到此章独立作业题源", type: "percent" }
+          ],
+          r3: [
+            { id: "ch6-watch", label: "本章考前重点留心题", note: "待老师题源细分为 0/20", type: "percent" },
+            { id: "ch6-daily1", label: "每日一练（课外练习 1）", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+          ],
+          r4: [
+            { id: "ch6-ppt", label: "PPT 课堂重点题", note: "2026-12-08 新录 8 题", total: 8 }
+          ]
+        }
+      },
+      {
+        id: "ch7", number: "第 7 章", name: "气体与蒸汽的流动", available: 0,
+        tasks: {
+          r1: [
+            { id: "ch7-r1-notes", label: "手写章节笔记", note: "喷管、扩压管、节流、湿空气", type: "check" },
+            { id: "ch7-r1-key", label: "老师强调重点标注", note: "临界压力比、喷管选型与湿空气", type: "check" }
+          ],
+          r2: [
+            { id: "ch7-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" },
+            { id: "ch7-thinking", label: "思考题", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+          ],
+          r3: [
+            { id: "ch7-watch", label: "本章考前重点留心题", note: "待老师题源细分为 0/20", type: "percent" }
+          ],
+          r4: [
+            { id: "ch7-ppt", label: "PPT 课堂重点题", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+          ]
+        }
+      },
+      {
+        id: "ch8", number: "第 8 章", name: "压气机", available: 11,
+        tasks: {
+          r1: [
+            { id: "ch8-r1-notes", label: "一轮核心笔记", note: "单级与多级活塞式压气机、叶轮式压气机", type: "check", href: "../题库/08_压气机/一轮复习/工热第八章压气机核心笔记.pdf", resourceLabel: "打开核心笔记 PDF" },
+            { id: "ch8-r1-key", label: "老师强调重点标注", note: "余隙影响、级间冷却与最佳中间压力", type: "check" }
+          ],
+          r2: [
+            { id: "ch8-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" },
+            { id: "ch8-thinking", label: "思考题", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+          ],
+          r3: [
+            { id: "ch8-watch", label: "本章考前重点留心题", note: "待老师题源细分为 0/20", type: "percent" }
+          ],
+          r4: [
+            { id: "ch8-ppt", label: "PPT 课堂重点题", note: "2026-12-11 累计新录 11 题", total: 11 }
+          ]
+        }
+      }
+    ];
+
+    const roundInfo = {
+      r1: { label: "一轮 · 笔记", weight: 0.2 },
+      r2: { label: "二轮 · 作业", weight: 0.2 },
+      r3: { label: "三轮 · 考前题", weight: 0.3 },
+      r4: { label: "四轮 · PPT题", weight: 0.3 }
+    };
+
+    const testDefs = [
+      { id: "j26", label: "判断题" },
+      { id: "c26", label: "选择题" },
+      { id: "s26", label: "简答题" },
+      { id: "j24", label: "判断题" },
+      { id: "c24", label: "选择题" },
+      { id: "s24", label: "简答题" }
+    ];
+
+    let accounts = loadAccounts();
+    let activeStudentId = "";
+    let state = null;
+    let saveTimer = null;
+
+    function progressStorageKey(studentId) {
+      return `thermo-review-progress-v3-${studentId}`;
+    }
+
+    function loadAccounts() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "{}");
+        return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+      } catch (error) {
+        return {};
+      }
+    }
+
+    function saveAccounts() {
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+    }
+
+    function maskedStudentId(studentId) {
+      if (studentId.length <= 6) return studentId;
+      return studentId.slice(0, 3) + "*".repeat(Math.min(4, studentId.length - 6)) + studentId.slice(-3);
+    }
+
+    function renderSavedAccounts() {
+      const wrap = document.getElementById("savedAccountsWrap");
+      const list = document.getElementById("savedAccountList");
+      const saved = Object.values(accounts).sort((a, b) => {
+        return String(b.lastSeenAt || b.createdAt || "").localeCompare(String(a.lastSeenAt || a.createdAt || ""));
+      });
+      list.replaceChildren();
+      wrap.hidden = saved.length === 0;
+      saved.forEach(account => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "saved-account";
+        button.textContent = `${account.nickname} · ${maskedStudentId(account.studentId)}`;
+        button.title = `学号 ${account.studentId}`;
+        button.addEventListener("click", () => enterAccount(account.studentId));
+        list.appendChild(button);
+      });
+    }
+
+    function renderActiveAccount() {
+      const account = accounts[activeStudentId];
+      if (!account) return;
+      document.getElementById("accountNickname").textContent = account.nickname;
+      document.getElementById("accountStudentId").textContent = account.studentId;
+      document.getElementById("accountAvatar").textContent = Array.from(account.nickname)[0] || "工";
+    }
+
+    function showAccountGate(message = "") {
+      clearTimeout(saveTimer);
+      activeStudentId = "";
+      state = null;
+      localStorage.removeItem(ACTIVE_STUDENT_KEY);
+      document.getElementById("appShell").hidden = true;
+      document.getElementById("accountGate").hidden = false;
+      document.getElementById("accountError").textContent = message;
+      renderSavedAccounts();
+      requestAnimationFrame(() => document.getElementById("studentIdInput").focus());
+    }
+
+    function enterAccount(studentId) {
+      const account = accounts[studentId];
+      if (!account) return;
+      clearTimeout(saveTimer);
+      activeStudentId = studentId;
+      account.lastSeenAt = new Date().toISOString();
+      saveAccounts();
+      localStorage.setItem(ACTIVE_STUDENT_KEY, studentId);
+      state = loadState();
+      document.getElementById("accountGate").hidden = true;
+      document.getElementById("appShell").hidden = false;
+      document.getElementById("accountError").textContent = "";
+      document.getElementById("studentIdInput").value = "";
+      renderActiveAccount();
+      render();
+    }
+
+    function createOrOpenAccount(rawStudentId) {
+      const studentId = normalizeStudentId(rawStudentId);
+      if (!/^[0-9A-Za-z_-]{4,24}$/.test(studentId)) {
+        document.getElementById("accountError").textContent = "学号需为 4—24 位数字或字母，可包含下划线和短横线。";
+        return;
+      }
+
+      if (!accounts[studentId]) {
+        const firstAccount = Object.keys(accounts).length === 0;
+        accounts[studentId] = {
+          studentId,
+          nickname: defaultNickname(studentId),
+          createdAt: new Date().toISOString(),
+          lastSeenAt: new Date().toISOString()
+        };
+        saveAccounts();
+
+        if (firstAccount) {
+          const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+          const targetKey = progressStorageKey(studentId);
+          if (legacy && !localStorage.getItem(targetKey)) {
+            localStorage.setItem(targetKey, legacy);
+          }
+        }
+      }
+
+      enterAccount(studentId);
+    }
+
+    function bootAccountSystem() {
+      const savedSession = localStorage.getItem(ACTIVE_STUDENT_KEY);
+      if (savedSession && accounts[savedSession]) {
+        enterAccount(savedSession);
+      } else {
+        showAccountGate();
+      }
+    }
+
+    function normalizeStudentId(value) {
+      return String(value || "").trim();
+    }
+
+    function defaultNickname(studentId) {
+      return `工热同学 ${studentId.slice(-4)}`;
+    }
+
+    function defaultState() {
+      const values = {};
+      chapters.forEach(chapter => {
+        Object.values(chapter.tasks).flat().forEach(task => {
+          values[task.id] = 0;
+        });
+      });
+      return {
+        version: 2,
+        values,
+        tests: { j26: 0, c26: 0, s26: 0, j24: 0, c24: 0, s24: 0 },
+        updatedAt: ""
+      };
+    }
+
+    function loadState() {
+      const fallback = defaultState();
+      if (!activeStudentId) return fallback;
+      try {
+        const raw = localStorage.getItem(progressStorageKey(activeStudentId));
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        const sourceVersion = Number(parsed.version) || 1;
+        const values = { ...fallback.values, ...(parsed.values || {}) };
+        if (sourceVersion < 2) {
+          values["ch8-r1-notes"] = 1;
+          values["ch8-r1-key"] = 1;
+        }
+        return {
+          version: Math.max(2, sourceVersion),
+          values,
+          tests: { ...fallback.tests, ...(parsed.tests || {}) },
+          updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : ""
+        };
+      } catch (error) {
+        return fallback;
+      }
+    }
+
+    function clamp(value, min, max) {
+      const number = Number(value);
+      if (!Number.isFinite(number)) return min;
+      return Math.min(max, Math.max(min, number));
+    }
+
+    function taskPercent(task) {
+      if (task.type === "check") return state.values[task.id] ? 100 : 0;
+      const value = clamp(state.values[task.id] || 0, 0, task.total || 100);
+      return task.total ? (value / task.total) * 100 : value;
+    }
+
+    function average(values) {
+      if (!values.length) return 0;
+      return values.reduce((sum, value) => sum + value, 0) / values.length;
+    }
+
+    function chapterTasks(chapter, round) {
+      return chapter.tasks[round] || [];
+    }
+
+    function chapterRound(chapter, round) {
+      return average(chapterTasks(chapter, round).map(taskPercent));
+    }
+
+    function chapterProgress(chapter) {
+      return Object.entries(roundInfo).reduce((sum, [round, info]) => {
+        return sum + chapterRound(chapter, round) * info.weight;
+      }, 0);
+    }
+
+    function globalRound(round) {
+      const allTasks = chapters.flatMap(chapter => chapterTasks(chapter, round));
+      return average(allTasks.map(taskPercent));
+    }
+
+    function testsProgress(prefix) {
+      return average([
+        state.tests[`j${prefix}`],
+        state.tests[`c${prefix}`],
+        state.tests[`s${prefix}`]
+      ].map(value => (clamp(value, 0, 20) / 20) * 100));
+    }
+
+    function roundProgress(round) {
+      if (round !== "r3") return globalRound(round);
+      const watchTasks = chapters.flatMap(chapter => chapterTasks(chapter, "r3"));
+      const watch = average(watchTasks.map(taskPercent));
+      const cohortMix = testsProgress("26") * 0.70 + testsProgress("24") * 0.30;
+      return watch * 0.40 + cohortMix * 0.60;
+    }
+
+    function overallProgress() {
+      return Object.entries(roundInfo).reduce((sum, [round, info]) => {
+        return sum + roundProgress(round) * info.weight;
+      }, 0);
+    }
+
+    function formatPercent(value) {
+      return Math.round(value) + "%";
+    }
+
+    function saveState(immediate = false) {
+      clearTimeout(saveTimer);
+      const commit = () => {
+        if (!activeStudentId || !state) return;
+        state.updatedAt = new Date().toISOString();
+        localStorage.setItem(progressStorageKey(activeStudentId), JSON.stringify(state));
+        const status = document.getElementById("saveStatus");
+        if (status) {
+          status.textContent = "已保存到当前浏览器 · " + new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
+        }
+        render();
+      };
+      if (immediate) commit();
+      else saveTimer = setTimeout(commit, 120);
+    }
+
+    function renderCountdown() {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const exam = new Date(EXAM_DATE.getFullYear(), EXAM_DATE.getMonth(), EXAM_DATE.getDate());
+      const days = Math.ceil((exam - today) / 86400000);
+      document.getElementById("countdownDays").textContent = days > 0 ? days + " 天" : "考试日";
+    }
+
+    function renderOverall() {
+      const total = overallProgress();
+      const rounded = Math.round(total);
+      document.documentElement.dataset.hubProgress = total.toFixed(2);
+      const dial = document.getElementById("overallDial");
+      dial.style.setProperty("--p", rounded);
+      dial.setAttribute("aria-label", "总进度 " + rounded + "%");
+      document.getElementById("overallPercent").textContent = rounded + "%";
+
+      let message = "从第一章笔记开始";
+      let detail = "所有调整都会即时折算到四轮总进度。";
+      if (rounded >= 85) {
+        message = "进入查漏补缺阶段";
+        detail = "优先处理未满的章节和三轮题组，保持公式与题型手感。";
+      } else if (rounded >= 60) {
+        message = "主体框架已经成形";
+        detail = "下一轮优先补齐最低完成度章节，再做整章限时回看。";
+      } else if (rounded >= 30) {
+        message = "复习重心正在转入刷题";
+        detail = "确保每章都没有完全空的轮次，再集中推三轮与四轮。";
+      } else if (rounded > 0) {
+        message = "已经起步，继续消除零进度章节";
+        detail = "先完成一章的笔记和重点标注，再滚动到下一章。";
+      }
+      document.getElementById("overallMessage").textContent = message;
+      document.getElementById("overallDetail").textContent = detail;
+
+      Object.keys(roundInfo).forEach(round => {
+        const value = roundProgress(round);
+        const elementPrefix = "round" + round.slice(1);
+        document.getElementById(elementPrefix + "Fill").style.width = value + "%";
+        document.getElementById(elementPrefix + "Value").textContent = formatPercent(value);
+      });
+
+      const updated = state.updatedAt ? new Date(state.updatedAt).toLocaleDateString("zh-CN") : "尚未记录";
+      document.getElementById("lastUpdated").textContent = updated;
+    }
+
+    function renderMatrix() {
+      const body = document.getElementById("chapterMatrix");
+      body.innerHTML = chapters.map(chapter => {
+        const value = chapterProgress(chapter);
+        const cells = Object.keys(roundInfo).map(round => chapterTasks(chapter, round).length ? formatPercent(chapterRound(chapter, round)) : "—");
+        return `
+          <tr>
+            <td><span class="chapter-name">${chapter.number}</span> ${chapter.name}</td>
+            <td>${cells[0]}</td>
+            <td>${cells[1]}</td>
+            <td>${cells[2]}</td>
+            <td>${cells[3]}</td>
+            <td class="bar-cell"><div class="thin-track"><div class="thin-fill" style="width:${value}%"></div></div></td>
+            <td class="num">${formatPercent(value)}</td>
+          </tr>`;
+      }).join("");
+    }
+
+    function renderTask(task) {
+      const isCheck = task.type === "check";
+      const raw = clamp(state.values[task.id] || 0, 0, isCheck ? 1 : (task.total || 100));
+      const valueText = task.total ? `${raw} / ${task.total}` : `${Math.round(raw)}%`;
+      const controls = isCheck
+        ? `<label class="check-control">
+            <input type="checkbox" data-task-id="${task.id}" ${raw >= 1 ? "checked" : ""} aria-label="${task.label} 完成打卡">
+            <span>${raw >= 1 ? "已完成" : "打卡完成"}</span>
+          </label>`
+        : task.total
+        ? `<div class="task-controls">
+            <div class="stepper">
+              <button type="button" data-step="-1" data-task-id="${task.id}" aria-label="减少 ${task.label}">−</button>
+              <input type="number" min="0" max="${task.total}" step="1" value="${raw}" data-task-id="${task.id}" aria-label="${task.label} 已完成题数">
+              <button type="button" data-step="1" data-task-id="${task.id}" aria-label="增加 ${task.label}">+</button>
+            </div>
+            <span class="task-value">${valueText}</span>
+          </div>`
+        : `<div class="task-controls">
+            <input type="range" min="0" max="100" step="5" value="${raw}" data-task-id="${task.id}" aria-label="${task.label} 完成百分比">
+            <span class="task-value">${valueText}</span>
+          </div>`;
+      const resource = task.href
+        ? `<a class="task-resource" href="${task.href}" target="_blank" rel="noopener">${task.resourceLabel || "打开资料"}</a>`
+        : "";
+      return `
+        <div class="task">
+          <div>
+            <div class="task-title">${task.label}</div>
+            <span class="task-note">${task.note}</span>
+            ${resource}
+          </div>
+          ${controls}
+        </div>`;
+    }
+
+    function renderChapters() {
+      const grid = document.getElementById("chapterGrid");
+      grid.innerHTML = chapters.map((chapter, index) => {
+        const percent = chapterProgress(chapter);
+        const roundBlocks = Object.entries(roundInfo).map(([round, info]) => {
+          const tasks = chapterTasks(chapter, round);
+          if (!tasks.length) return "";
+          return `
+            <section class="round-block">
+              <div class="round-head">
+                <h4>${info.label}</h4>
+                <span>${formatPercent(chapterRound(chapter, round))}</span>
+              </div>
+              <div class="task-list">${tasks.map(renderTask).join("")}</div>
+            </section>`;
+        }).join("");
+        return `
+          <details class="card chapter-card" ${index === 0 ? "open" : ""}>
+            <summary class="chapter-summary">
+              <div>
+                <div class="chapter-kicker">${chapter.number} · 已录 ${chapter.available} 题</div>
+                <h3>${chapter.name}</h3>
+                <div class="chapter-meta">手写笔记 → 作业思考 → 考前留心 → PPT重点</div>
+              </div>
+              <div class="chapter-percent">${formatPercent(percent)}</div>
+              <div class="chevron" aria-hidden="true">+</div>
+            </summary>
+            <div class="chapter-body">${roundBlocks}</div>
+          </details>`;
+      }).join("");
+    }
+
+    function renderTests() {
+      Object.entries(state.tests).forEach(([id, value]) => {
+        const input = document.querySelector(`[data-test-id="${id}"]`);
+        const label = document.getElementById(id + "Value");
+        if (input) input.value = clamp(value, 0, 20);
+        if (label) label.textContent = `${clamp(value, 0, 20)}/20`;
+      });
+    }
+
+    function render() {
+      renderCountdown();
+      renderOverall();
+      renderMatrix();
+      renderChapters();
+      renderTests();
+    }
+
+    function setTaskValue(id, value) {
+      const task = chapters.flatMap(chapter => Object.values(chapter.tasks).flat()).find(item => item.id === id);
+      if (!task) return;
+      const maximum = task.type === "check" ? 1 : (task.total || 100);
+      state.values[id] = clamp(value, 0, maximum);
+      saveState();
+    }
+
+    document.addEventListener("input", event => {
+      const testId = event.target.dataset.testId;
+      if (testId) {
+        state.tests[testId] = clamp(event.target.value, 0, 20);
+        const label = document.getElementById(testId + "Value");
+        if (label) label.textContent = `${state.tests[testId]}/20`;
+        saveState();
+        return;
+      }
+
+      const taskId = event.target.dataset.taskId;
+      if (taskId) {
+        const value = event.target.type === "checkbox"
+          ? (event.target.checked ? 1 : 0)
+          : event.target.value;
+        setTaskValue(taskId, value);
+      }
+    });
+
+    document.addEventListener("click", event => {
+      const stepButton = event.target.closest("[data-step]");
+      if (stepButton) {
+        const taskId = stepButton.dataset.taskId;
+        const step = Number(stepButton.dataset.step);
+        const task = chapters.flatMap(chapter => Object.values(chapter.tasks).flat()).find(item => item.id === taskId);
+        if (task) setTaskValue(taskId, (state.values[taskId] || 0) + step);
+      }
+
+      const tab = event.target.closest('[role="tab"]');
+      if (tab) {
+        document.querySelectorAll('[role="tab"]').forEach(button => {
+          button.setAttribute("aria-selected", String(button === tab));
+        });
+        document.querySelectorAll('[role="tabpanel"]').forEach(panel => {
+          panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+        });
+      }
+    });
+
+    document.getElementById("accountForm").addEventListener("submit", event => {
+      event.preventDefault();
+      createOrOpenAccount(document.getElementById("studentIdInput").value);
+    });
+
+    function openNicknameDialog() {
+      if (!activeStudentId || !accounts[activeStudentId]) return;
+      const input = document.getElementById("nicknameInput");
+      input.value = accounts[activeStudentId].nickname;
+      document.getElementById("nicknameError").textContent = "";
+      document.getElementById("nicknameModal").hidden = false;
+      requestAnimationFrame(() => {
+        input.focus();
+        input.select();
+      });
+    }
+
+    function closeNicknameDialog() {
+      document.getElementById("nicknameModal").hidden = true;
+      document.getElementById("nicknameError").textContent = "";
+    }
+
+    document.getElementById("editNicknameBtn").addEventListener("click", openNicknameDialog);
+    document.getElementById("cancelNicknameBtn").addEventListener("click", closeNicknameDialog);
+
+    document.getElementById("nicknameForm").addEventListener("submit", event => {
+      event.preventDefault();
+      if (!activeStudentId || !accounts[activeStudentId]) return;
+      const nickname = document.getElementById("nicknameInput").value.trim();
+      if (!nickname) {
+        document.getElementById("nicknameError").textContent = "昵称不能为空。";
+        return;
+      }
+      if (Array.from(nickname).length > 20) {
+        document.getElementById("nicknameError").textContent = "昵称不能超过 20 个字符。";
+        return;
+      }
+      accounts[activeStudentId].nickname = nickname;
+      accounts[activeStudentId].updatedAt = new Date().toISOString();
+      saveAccounts();
+      renderActiveAccount();
+      closeNicknameDialog();
+    });
+
+    document.getElementById("nicknameModal").addEventListener("click", event => {
+      if (event.target === event.currentTarget) closeNicknameDialog();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !document.getElementById("nicknameModal").hidden) {
+        closeNicknameDialog();
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      showAccountGate();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const date = new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.download = `工程热力学复习进度_${activeStudentId}_${date}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importFile").addEventListener("change", async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const fallback = defaultState();
+        const sourceVersion = Number(parsed.version) || 1;
+        const values = { ...fallback.values, ...(parsed.values || {}) };
+        if (sourceVersion < 2) {
+          values["ch8-r1-notes"] = 1;
+          values["ch8-r1-key"] = 1;
+        }
+        state = {
+          version: Math.max(2, sourceVersion),
+          values,
+          tests: { ...fallback.tests, ...(parsed.tests || {}) },
+          updatedAt: new Date().toISOString()
+        };
+        saveState(true);
+        document.getElementById("saveStatus").textContent = "备份已导入";
+      } catch (error) {
+        document.getElementById("saveStatus").textContent = "导入失败：文件不是有效的进度备份";
+      } finally {
+        event.target.value = "";
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      const nickname = accounts[activeStudentId]?.nickname || "当前账户";
+      if (!confirm(`确定清空“${nickname}”的全部复习进度吗？建议先导出备份。`)) return;
+      state = defaultState();
+      saveState(true);
+    });
+
+    bootAccountSystem();
+  </script>
+</body>
+</html>

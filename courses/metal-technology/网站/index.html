@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#12252d">
+  <title>金属工艺学 · 期末复习工作台</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <section class="account-gate" id="accountGate" aria-labelledby="accountGateTitle">
+    <div class="gate-shell">
+      <div class="gate-intro">
+        <a class="gate-brand" href="#" aria-label="金属工艺学期末复习工作台">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span>
+            <b>金属工艺学</b>
+            <small>METALWORKING REVIEW</small>
+          </span>
+        </a>
+
+        <div class="gate-copy">
+          <p class="eyebrow">期末复习 · 四轮推进</p>
+          <h1 id="accountGateTitle">把零散笔记，<br>锻造成完整知识链。</h1>
+          <p>九章重点、分类题库、三套真题与每日背诵进度，统一收进你的专属复习工作台。</p>
+        </div>
+
+        <div class="gate-metrics" aria-label="复习结构">
+          <div><strong>40%</strong><span>一轮 · 重点知识</span></div>
+          <div><strong>30%</strong><span>二轮 · 分类题</span></div>
+          <div><strong>10%</strong><span>三轮 · 真题</span></div>
+          <div><strong>20%</strong><span>四轮 · 背诵</span></div>
+        </div>
+
+        <div class="gate-note">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          本地离线账户：进度仅保存在当前电脑的浏览器中，可导出备份。
+        </div>
+      </div>
+
+      <div class="gate-form-wrap">
+        <div class="gate-form-card">
+          <p class="form-step">01 / 进入复习空间</p>
+          <h2>输入你的学号</h2>
+          <p class="form-lead">首次输入会自动创建账户，之后可用同一学号继续复习。</p>
+
+          <form id="accountForm" novalidate>
+            <label for="studentIdInput">学号</label>
+            <div class="field-with-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+                <path d="M7.8 18c.8-2.4 2.2-3.6 4.2-3.6s3.4 1.2 4.2 3.6"></path>
+              </svg>
+              <input id="studentIdInput" name="studentId" type="text" inputmode="text"
+                autocomplete="username" maxlength="24" placeholder="例如：20261234"
+                aria-describedby="accountHint accountError">
+            </div>
+            <p class="field-hint" id="accountHint">4—24 位数字或字母，可使用下划线和短横线。</p>
+            <p class="form-error" id="accountError" role="alert" aria-live="polite"></p>
+            <button class="primary-button gate-submit" type="submit">
+              <span id="accountSubmitText">进入 / 创建我的空间</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <div class="saved-accounts" id="savedAccountsWrap" hidden>
+            <div class="saved-accounts-head">
+              <span>这台设备上的账户</span>
+              <small>点击直接进入</small>
+            </div>
+            <div class="saved-account-list" id="savedAccountList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell" hidden>
+    <header class="topbar">
+      <a class="app-brand" href="#dashboard" data-nav-target="dashboard">
+        <span class="brand-mark compact" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>
+          <b>金属工艺学</b>
+          <small>期末复习工作台</small>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <div class="account-identity">
+          <span class="account-avatar" id="accountAvatar" aria-hidden="true">金</span>
+          <span class="account-copy">
+            <strong id="accountNickname">金属工艺同学</strong>
+            <small>学号 <span id="accountStudentId">—</span></small>
+          </span>
+        </div>
+        <button class="icon-text-button" id="exportButton" type="button" title="导出当前账户进度">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 18v2h14v-2"></path></svg>
+          <span>导出</span>
+        </button>
+        <button class="icon-text-button" id="importButton" type="button" title="导入进度备份">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0 4 4m-4-4L8 7M5 18v2h14v-2"></path></svg>
+          <span>导入</span>
+        </button>
+        <button class="account-menu-button" id="accountMenuButton" type="button" aria-expanded="false" aria-controls="accountMenu">
+          账户
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"></path></svg>
+        </button>
+        <div class="account-menu" id="accountMenu" hidden>
+          <button type="button" id="editNicknameButton">修改昵称</button>
+          <button type="button" id="logoutButton">切换学号</button>
+        </div>
+        <input id="importInput" type="file" accept="application/json,.json" hidden>
+      </div>
+    </header>
+
+    <div class="workspace-shell">
+      <aside class="sidebar" aria-label="复习导航">
+        <div class="sidebar-label">复习阶段</div>
+        <nav class="side-nav">
+          <button class="nav-item is-active" type="button" data-panel="dashboard">
+            <span class="nav-index">00</span>
+            <span><b>总览</b><small>今日看板</small></span>
+          </button>
+          <button class="nav-item" type="button" data-panel="chapters">
+            <span class="nav-index">01</span>
+            <span><b>一轮 · 重点知识</b><small>九章笔记</small></span>
+            <em>40%</em>
+          </button>
+          <button class="nav-item" type="button" data-panel="questions">
+            <span class="nav-index">02</span>
+            <span><b>二轮 · 分类题</b><small>选择 / 判断 / 简答</small></span>
+            <em>30%</em>
+          </button>
+          <button class="nav-item" type="button" data-panel="exams">
+            <span class="nav-index">03</span>
+            <span><b>三轮 · 真题</b><small>三套练习</small></span>
+            <em>10%</em>
+          </button>
+          <button class="nav-item" type="button" data-panel="recite">
+            <span class="nav-index">04</span>
+            <span><b>四轮 · 背诵</b><small>每日打卡</small></span>
+            <em>20%</em>
+          </button>
+        </nav>
+
+        <div class="sidebar-rule">
+          <span>PROGRESS MODEL</span>
+          <p>总进度 = 一轮 40% + 二轮 30% + 三轮 10% + 四轮 20%</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="panel is-visible" id="panel-dashboard" data-panel-view="dashboard">
+          <div class="panel-heading dashboard-heading">
+            <div>
+              <p class="eyebrow">REVIEW OVERVIEW</p>
+              <h1>复习总览</h1>
+              <p id="todayHeadline">从九章知识链开始推进今天的复习。</p>
+            </div>
+            <div class="exam-countdown" id="examCountdown">
+              <span class="countdown-kicker" id="examCountdownKicker">FINAL EXAM · 2027.01.08</span>
+              <strong id="examCountdownValue">—</strong>
+              <span id="todayDate">—</span>
+              <small id="examCountdownLabel">距离期末考试</small>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="hero-card">
+              <div class="hero-copy">
+                <span class="status-chip"><i></i> 当前总进度</span>
+                <h2 id="progressHeadline">建立你的第一章知识骨架</h2>
+                <p id="progressDetail">完成每章重点笔记与题目后，系统会按四轮权重自动计算。</p>
+                <div class="hero-actions">
+                  <button class="primary-button" type="button" data-go-panel="chapters">进入分章复习 <span>→</span></button>
+                  <button class="ghost-button" type="button" data-go-panel="recite">今日背诵打卡</button>
+                </div>
+              </div>
+              <div class="progress-dial" id="overallDial" style="--progress:0" aria-label="总进度 0%">
+                <div class="progress-dial-inner">
+                  <strong id="overallPercent">0%</strong>
+                  <span>总进度</span>
+                </div>
+              </div>
+              <div class="hero-texture" aria-hidden="true"></div>
+            </article>
+
+            <article class="card round-overview">
+              <div class="card-heading">
+                <div><span class="section-kicker">WEIGHTED ROUNDS</span><h2>四轮推进</h2></div>
+                <span class="micro-note">自动加权</span>
+              </div>
+              <div class="round-list" id="roundOverviewList"></div>
+            </article>
+          </div>
+
+          <div class="dashboard-lower-grid">
+            <article class="card chapter-matrix-card">
+              <div class="card-heading">
+                <div><span class="section-kicker">CHAPTER MATRIX</span><h2>九章进度</h2></div>
+                <button class="text-button" type="button" data-go-panel="chapters">查看全部 →</button>
+              </div>
+              <div class="table-wrap">
+                <table class="chapter-matrix">
+                  <thead>
+                    <tr>
+                      <th>章节</th>
+                      <th>笔记</th>
+                      <th>分类题</th>
+                      <th>真题</th>
+                      <th>背诵</th>
+                      <th>综合</th>
+                    </tr>
+                  </thead>
+                  <tbody id="chapterMatrixBody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card daily-card">
+              <div class="card-heading">
+                <div><span class="section-kicker">DAILY RHYTHM</span><h2>背诵节奏</h2></div>
+                <span class="streak-badge" id="dashboardStreak">0 天</span>
+              </div>
+              <div class="daily-stats">
+                <div><strong id="dashboardCheckinCount">0</strong><span>累计打卡</span></div>
+                <div><strong id="dashboardReciteAverage">0%</strong><span>平均背诵</span></div>
+                <div><strong id="dashboardTodayStatus">未打卡</strong><span>今日状态</span></div>
+              </div>
+              <div class="week-strip" id="dashboardWeekStrip" aria-label="最近七天打卡记录"></div>
+              <button class="wide-soft-button" type="button" data-go-panel="recite">打开背诵进度条 →</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-chapters" data-panel-view="chapters" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ROUND 01 · KNOWLEDGE NOTES</p>
+              <h1>一轮复习 · 重点知识</h1>
+              <p>九章重点总结与手写笔记集中归档。收到新笔记后，会附进对应章的资源入口。</p>
+            </div>
+            <div class="heading-stat"><strong>40%</strong><span>轮次权重</span></div>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-box" for="chapterSearch">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg>
+              <input id="chapterSearch" type="search" placeholder="搜索章节或关键词">
+            </label>
+            <div class="toolbar-note"><i></i> 笔记完成后勾选本章，一轮进度会同步更新</div>
+          </div>
+
+          <div class="chapter-grid" id="chapterGrid"></div>
+        </section>
+
+        <section class="panel" id="panel-questions" data-panel-view="questions" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ROUND 02 · QUESTION TYPE DRILL</p>
+              <h1>二轮复习 · 分类题再梳理</h1>
+              <p>每天收到老师重点题后，按章节与题型归入这里；LaTeX 与 PDF 会作为题目入口保留。</p>
+            </div>
+            <div class="heading-stat"><strong>30%</strong><span>轮次权重</span></div>
+          </div>
+
+          <div class="question-summary-bar">
+            <div><span>已录题数</span><strong id="questionTotalCount">0</strong></div>
+            <div><span>已完成</span><strong id="questionSolvedCount">0</strong></div>
+            <div><span>二轮进度</span><strong id="questionRoundPercent">0%</strong></div>
+            <div class="question-summary-copy">
+              <b>题型结构</b>
+              <span>选择题 · 判断题 · 简答题</span>
+            </div>
+          </div>
+
+          <div class="score-banner">
+            <div class="score-primary">
+              <span class="section-kicker">QUESTION BANK VALUE</span>
+              <div><strong id="questionMaxPoints">0</strong><span>分</span></div>
+              <p>当前已收录老师重点题的理论总分</p>
+            </div>
+            <div class="score-metrics">
+              <div><span>已完成分值</span><strong id="questionEarnedPoints">0 分</strong></div>
+              <div><span>未完成分值</span><strong id="questionPendingPoints">0 分</strong></div>
+              <div><span>计分状态</span><strong id="questionScoreStatus">待配置</strong></div>
+            </div>
+            <div class="score-rule">
+              <b>计分规则</b>
+              <span>选择 1 分/题</span>
+              <span>判断 1 分/题</span>
+              <span>简答按题设置</span>
+            </div>
+          </div>
+
+          <div class="toolbar question-toolbar">
+            <label class="select-box">
+              <span>章节</span>
+              <select id="questionChapterFilter"></select>
+            </label>
+            <div class="segmented-control" id="questionTypeFilter" aria-label="按题型筛选">
+              <button type="button" class="is-active" data-type-filter="all">全部</button>
+              <button type="button" data-type-filter="choice">选择</button>
+              <button type="button" data-type-filter="judgment">判断</button>
+              <button type="button" data-type-filter="short">简答</button>
+            </div>
+          </div>
+
+          <div class="question-empty-guide" id="questionEmptyGuide">
+            <span class="guide-symbol">TeX</span>
+            <div>
+              <b>题库骨架已就绪</b>
+              <p>把老师重点题发来后，我会按“章节 → 选择 / 判断 / 简答”整理成 LaTeX，并在这里生成题目入口与完成计数。</p>
+            </div>
+          </div>
+          <div class="question-grid" id="questionGrid"></div>
+        </section>
+
+        <section class="panel" id="panel-exams" data-panel-view="exams" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ROUND 03 · REAL EXAM DRILL</p>
+              <h1>三轮复习 · 真题练习</h1>
+              <p>三套真题分别记录完成状态、得分与日期；完成一套，总进度自动增加。</p>
+            </div>
+            <div class="heading-stat"><strong>10%</strong><span>轮次权重</span></div>
+          </div>
+
+          <div class="exam-progress-banner">
+            <div>
+              <span class="section-kicker">EXAM SETS</span>
+              <h2 id="examProgressTitle">三套真题等待录入</h2>
+              <p>建议按“限时完成 → 对答案 → 回到章节补缺”的顺序使用。</p>
+            </div>
+            <div class="exam-progress-number"><strong id="examProgressPercent">0%</strong><span>本轮进度</span></div>
+          </div>
+
+          <div class="exam-grid" id="examGrid"></div>
+        </section>
+
+        <section class="panel" id="panel-recite" data-panel-view="recite" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ROUND 04 · RECITATION LOG</p>
+              <h1>四轮复习 · 资料背诵</h1>
+              <p>拖动每一章的背诵进度条，再点“今日完成打卡”，留下当天复习快照。</p>
+            </div>
+            <div class="heading-stat"><strong>20%</strong><span>轮次权重</span></div>
+          </div>
+
+          <div class="checkin-panel">
+            <div class="checkin-copy">
+              <span class="section-kicker">TODAY · <span id="checkinTodayLabel">—</span></span>
+              <h2 id="checkinHeadline">今天还没有背诵打卡</h2>
+              <p>进度条会自动保存；打卡会记录当天九章的整体背诵状态。</p>
+            </div>
+            <div class="checkin-primary">
+              <div class="checkin-ring" id="todayAverageDial" style="--progress:0">
+                <div><strong id="todayAverageValue">0%</strong><span>今日平均</span></div>
+              </div>
+              <button class="primary-button" id="todayCheckinButton" type="button">今日完成打卡</button>
+            </div>
+            <div class="checkin-secondary">
+              <div><strong id="reciteStreak">0 天</strong><span>连续打卡</span></div>
+              <div><strong id="reciteDays">0</strong><span>累计天数</span></div>
+              <div><strong id="reciteRoundValue">0%</strong><span>四轮进度</span></div>
+            </div>
+          </div>
+
+          <div class="recite-section-heading">
+            <div><span class="section-kicker">NINE-CHAPTER RECITATION</span><h2>九章背诵进度</h2></div>
+            <span class="micro-note">拖动后自动保存</span>
+          </div>
+          <div class="recite-grid" id="reciteGrid"></div>
+
+          <div class="card history-card">
+            <div class="card-heading">
+              <div><span class="section-kicker">CHECK-IN HISTORY</span><h2>最近打卡</h2></div>
+              <span class="micro-note">最多显示最近 10 天</span>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <span>金属工艺学 · 期末复习工作台</span>
+      <span>账户与进度保存在本机浏览器 · 建议定期导出备份</span>
+    </footer>
+  </div>
+
+  <dialog class="nickname-dialog" id="nicknameDialog">
+    <form method="dialog" id="nicknameForm">
+      <div class="dialog-heading">
+        <span class="section-kicker">PROFILE</span>
+        <button class="dialog-close" type="button" id="closeNicknameDialog" aria-label="关闭">×</button>
+      </div>
+      <h2>修改账户昵称</h2>
+      <p>昵称只用于当前设备上的账户识别。</p>
+      <label for="nicknameInput">新昵称</label>
+      <input id="nicknameInput" type="text" maxlength="20" required>
+      <p class="form-error" id="nicknameError" role="alert" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button class="ghost-button" type="button" id="cancelNicknameButton">取消</button>
+        <button class="primary-button" type="submit">保存昵称</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="content.js"></script>
+  <script src="assets/hub-bridge.js" data-course="metal-technology"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

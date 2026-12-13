@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#243358">
+  <meta name="description" content="线性代数期末复习五轮加权进度网站">
+  <title>线性代数 · 期末复习进度</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="paper-grid" aria-hidden="true"></div>
+
+  <section class="account-gate" id="accountGate" aria-labelledby="accountGateTitle">
+    <div class="account-shell">
+      <div class="account-intro">
+        <div class="brand account-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </span>
+          <span>
+            <strong>LINEAR ALGEBRA</strong>
+            <small>个人复习空间</small>
+          </span>
+        </div>
+        <p class="eyebrow">PERSONAL REVIEW SPACE</p>
+        <h1 id="accountGateTitle">你的线代<br>专属复习空间</h1>
+        <p>输入学号即可创建独立空间。昵称、五轮进度、题库题数、笔记状态和备份都只属于这个学号。</p>
+        <div class="account-features">
+          <div class="account-feature">每个学号独立保存复习进度</div>
+          <div class="account-feature">可修改昵称并在本机切换学号</div>
+          <div class="account-feature">切换账户不会覆盖其他人的数据</div>
+        </div>
+        <div class="account-matrix" aria-hidden="true">
+          <span>1</span><span>0</span><span>λ</span>
+          <span>0</span><span>1</span><span>0</span>
+          <span>λ</span><span>0</span><span>1</span>
+        </div>
+      </div>
+
+      <div class="account-form-wrap">
+        <p class="eyebrow">LOCAL ACCOUNT</p>
+        <h2>进入复习空间</h2>
+        <p>如果学号还没有空间，系统会立即为你创建。</p>
+        <form id="accountForm" novalidate>
+          <label class="account-field" for="studentIdInput">
+            <span>学号</span>
+            <input id="studentIdInput" name="studentId" inputmode="text" autocomplete="username"
+              maxlength="24" placeholder="请输入你的学号" aria-describedby="accountError">
+          </label>
+          <p class="account-error" id="accountError" aria-live="polite"></p>
+          <button class="account-submit" type="submit">进入 / 创建我的空间</button>
+        </form>
+        <p class="account-device-note">本地离线账户：数据只保存在这台电脑的当前浏览器中，不会自动云同步。</p>
+        <div class="saved-accounts" id="savedAccountsWrap" hidden>
+          <h3>本机已有空间</h3>
+          <div class="saved-account-list" id="savedAccountList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="shell app-shell" id="appShell" hidden>
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </span>
+          <span>
+            <strong>LINEAR ALGEBRA</strong>
+            <small>期末复习控制台</small>
+          </span>
+        </div>
+        <div class="hero-actions">
+          <button class="quiet-button" type="button" id="exportBtn">导出备份</button>
+          <label class="quiet-button file-button">
+            导入备份
+            <input type="file" id="importFile" accept=".json,application/json">
+          </label>
+        </div>
+      </div>
+
+      <div class="account-bar">
+        <div class="account-identity">
+          <span class="account-avatar" id="accountAvatar" aria-hidden="true">线</span>
+          <div>
+            <strong id="accountNickname">线代同学</strong>
+            <small>学号 <span id="accountStudentId">—</span></small>
+          </div>
+        </div>
+        <div class="account-actions">
+          <button class="account-action" type="button" id="editNicknameBtn">修改昵称</button>
+          <button class="account-action" type="button" id="logoutBtn">切换学号</button>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">五轮复习 · 五章闭环 · 加权推进</p>
+          <h1>线性代数<br><span>期末复习进度</span></h1>
+          <p class="lead">
+            把每一章拆成五轮可执行的闭环。总进度严格按
+            <b>15% · 20% · 25% · 30% · 10%</b> 加权，不用“感觉差不多了”估算。
+          </p>
+        </div>
+
+        <div class="matrix-art" aria-label="矩阵装饰图">
+          <span class="matrix-bracket left"></span>
+          <div class="matrix-cells">
+            <i>a<sub>11</sub></i><i>a<sub>12</sub></i><i>a<sub>13</sub></i>
+            <i>a<sub>21</sub></i><i>a<sub>22</sub></i><i>a<sub>23</sub></i>
+            <i>a<sub>31</sub></i><i>a<sub>32</sub></i><i>a<sub>33</sub></i>
+          </div>
+          <span class="matrix-bracket right"></span>
+          <div class="matrix-caption">
+            <span>RANK</span>
+            <strong>5</strong>
+            <small>FIVE CHAPTERS</small>
+          </div>
+        </div>
+
+        <aside class="date-card">
+          <span class="date-kicker">考试日期</span>
+          <label class="date-input-wrap">
+            <input type="date" id="examDateInput" aria-label="设置期末考试日期">
+          </label>
+          <strong id="countdownValue">待设置</strong>
+          <small id="countdownHint">设置日期后自动显示倒计时</small>
+          <div class="date-line"></div>
+          <p>本地离线保存<br>可随时导出恢复</p>
+        </aside>
+      </div>
+
+      <div class="hero-metrics" aria-label="复习概览">
+        <div>
+          <span>加权完成度</span>
+          <strong id="heroOverall">0%</strong>
+        </div>
+        <div>
+          <span>已刷题目</span>
+          <strong id="heroSolved">0</strong>
+        </div>
+        <div>
+          <span>题库总数</span>
+          <strong id="heroQuestionTotal">0</strong>
+        </div>
+        <div>
+          <span>笔记完成</span>
+          <strong id="heroNotes">0 / 5</strong>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="复习页面导航" role="tablist">
+      <button class="tab" type="button" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview">
+        <span>01</span> 总览
+      </button>
+      <button class="tab" type="button" id="tab-chapters" role="tab" aria-selected="false" aria-controls="panel-chapters">
+        <span>02</span> 五章进度
+      </button>
+      <button class="tab" type="button" id="tab-bank" role="tab" aria-selected="false" aria-controls="panel-bank">
+        <span>03</span> 题库中心
+      </button>
+      <button class="tab" type="button" id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide">
+        <span>04</span> 计分规则
+      </button>
+    </nav>
+
+    <section class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">OVERVIEW</p>
+          <h2>当前复习态势</h2>
+        </div>
+        <p id="lastUpdated">尚未记录进度</p>
+      </div>
+
+      <div class="overview-grid">
+        <article class="card focus-card">
+          <div class="progress-ring" id="overallRing" style="--progress:0">
+            <div>
+              <strong id="overallPercent">0%</strong>
+              <span>加权完成</span>
+            </div>
+          </div>
+          <div class="focus-copy">
+            <span class="status-pill" id="progressStatus">准备起步</span>
+            <h2 id="overallMessage">从第一章手写笔记开始</h2>
+            <p id="overallDetail">题库尚未录入时，先完成一轮手写笔记；上传题源后再在题库中心登记实际题数。</p>
+            <div class="focus-actions">
+              <button class="button primary" type="button" data-go-tab="tab-chapters">继续复习</button>
+              <button class="button" type="button" data-go-tab="tab-bank">管理题库</button>
+            </div>
+          </div>
+        </article>
+
+        <aside class="card next-card">
+          <p class="eyebrow">NEXT MOVE</p>
+          <h3>下一步建议</h3>
+          <div class="next-chapter" id="nextChapter">第一章 · 行列式</div>
+          <p id="nextAction">先完成本章手写笔记，再进入对应题源复盘。</p>
+          <button class="text-action" type="button" data-go-tab="tab-chapters">查看分章任务 <span>→</span></button>
+        </aside>
+      </div>
+
+      <article class="card round-panel">
+        <div class="card-title-row">
+          <div>
+            <p class="eyebrow">WEIGHTED ROUNDS</p>
+            <h3>五轮权重</h3>
+          </div>
+          <span class="small-note">五章完成率等权平均后加权</span>
+        </div>
+        <div class="round-list" id="roundOverviewList"></div>
+      </article>
+
+      <article class="card matrix-panel">
+        <div class="card-title-row">
+          <div>
+            <p class="eyebrow">CHAPTER MATRIX</p>
+            <h3>章节完成矩阵</h3>
+          </div>
+          <span class="small-note">点击“五章进度”可直接更新每章数据</span>
+        </div>
+        <div class="table-scroll">
+          <table class="chapter-table">
+            <thead>
+              <tr>
+                <th>章节</th>
+                <th>一轮</th>
+                <th>二轮</th>
+                <th>三轮</th>
+                <th>四轮</th>
+                <th>五轮</th>
+                <th>章节总进度</th>
+              </tr>
+            </thead>
+            <tbody id="chapterMatrix"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel" id="panel-chapters" role="tabpanel" aria-labelledby="tab-chapters" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CHAPTER BY CHAPTER</p>
+          <h2>五章复习明细</h2>
+        </div>
+        <p>笔记按“完成 / 未完成”记录；其余四轮按已完成题数 / 题库总题数记录。</p>
+      </div>
+      <div class="chapter-grid" id="chapterGrid"></div>
+    </section>
+
+    <section class="panel" id="panel-bank" role="tabpanel" aria-labelledby="tab-bank" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">QUESTION BANK</p>
+          <h2>题库与题数登记</h2>
+        </div>
+        <p id="bankSummary">当前题库总数：0 题</p>
+      </div>
+
+      <article class="card bank-panel">
+        <div class="bank-note">
+          <strong>题数必须来自实际题库</strong>
+          <p>
+            网站默认不虚构题数。题源归档后，可在下表登记每章每轮的真实总题数；
+            已完成数应在“五章进度”中随刷题过程更新。
+          </p>
+        </div>
+        <div class="table-scroll">
+          <table class="bank-table">
+            <thead>
+              <tr>
+                <th>章节</th>
+                <th>二轮 作业题</th>
+                <th>三轮 辅导 / 网课</th>
+                <th>四轮 没咋了强化</th>
+                <th>五轮 练习册补充</th>
+              </tr>
+            </thead>
+            <tbody id="bankTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="resource-heading">
+        <div>
+          <p class="eyebrow">ARCHIVED FILES</p>
+          <h2>题册文件入口</h2>
+        </div>
+        <p>题目入库后，PDF 与 TeX 会按轮次和章节分别挂到这里。</p>
+      </div>
+      <div class="resource-grid" id="resourceGrid"></div>
+    </section>
+
+    <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RULES</p>
+          <h2>进度怎样计算</h2>
+        </div>
+        <p>七项权重之外，所有完成率都来自你实际归档的笔记和题源。</p>
+      </div>
+
+      <div class="guide-layout">
+        <div class="guide-rounds" id="roundGuide"></div>
+        <article class="card formula-card">
+          <p class="eyebrow">FORMULA</p>
+          <h3>总进度公式</h3>
+          <div class="formula">
+            <span>总进度 =</span>
+            <b>一轮 × 15%</b>
+            <b>+ 二轮 × 20%</b>
+            <b>+ 三轮 × 25%</b>
+            <b>+ 四轮 × 30%</b>
+            <b>+ 五轮 × 10%</b>
+          </div>
+          <p>
+            某一轮的整体完成率，先按“该章完成题数 ÷ 该章题库总数”计算五章完成率，
+            再对五章等权平均。一轮笔记完成记 100%，未完成记 0%。
+          </p>
+        </article>
+      </div>
+
+      <article class="card rules-card">
+        <h3>使用规则</h3>
+        <div class="rule-list">
+          <div><span>01</span><p><b>只记真实进度。</b>浏览、收藏或只对答案，不等于完成复盘。</p></div>
+          <div><span>02</span><p><b>题数以题库为准。</b>先在题库中心登记真实题数，再逐题累计完成。</p></div>
+          <div><span>03</span><p><b>各轮对应各章。</b>不把某一章的高完成度挪到另一章使用。</p></div>
+          <div><span>04</span><p><b>定期备份。</b>数据保存在当前浏览器，换设备或清理站点数据前先导出 JSON。</p></div>
+        </div>
+        <div class="danger-zone">
+          <div>
+            <strong>重置全部进度</strong>
+            <p>同时清空笔记状态、已完成题数和自定义题数。建议先导出备份。</p>
+          </div>
+          <button class="button danger" type="button" id="resetBtn">清空进度</button>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span>线性代数 · 期末复习进度</span>
+      <span>本地离线运行 · 最近整理 2026-12-12</span>
+    </footer>
+  </main>
+
+  <div class="nickname-backdrop" id="nicknameModal" hidden>
+    <section class="nickname-dialog" role="dialog" aria-modal="true" aria-labelledby="nicknameDialogTitle">
+      <p class="eyebrow">PROFILE</p>
+      <h2 id="nicknameDialogTitle">修改昵称</h2>
+      <p>昵称只会显示在当前学号的复习空间中。</p>
+      <form id="nicknameForm">
+        <label class="account-field" for="nicknameInput">
+          <span>昵称</span>
+          <input id="nicknameInput" maxlength="20" autocomplete="nickname" placeholder="输入 1—20 个字符">
+        </label>
+        <p class="account-error" id="nicknameError" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button class="button" type="button" id="cancelNicknameBtn">取消</button>
+          <button class="button primary" type="submit">保存昵称</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="content.js"></script>
+  <script src="assets/hub-bridge.js" data-course="linear-algebra"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

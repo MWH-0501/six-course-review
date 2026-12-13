@@ -1,0 +1,158 @@
+% !TeX program = xelatex
+\documentclass[UTF8,zihao=-4,a4paper,fontset=windows]{ctexart}
+\usepackage{thermo-questionbook}
+
+\ThermoSetup
+  {工程热力学}
+  {工程热力学期末复习题库}
+  {第 8 章 · 四轮复习 PPT 课堂重点题}
+  {第 8 章\quad 压气机}
+  {第 8 章 压气机}
+
+\begin{document}
+\ThermoCover
+
+\ThermoChapter{第 8 章\quad 压气机}{第 8 章}
+\ThermoPart{四轮复习 · PPT 课堂重点题}
+
+\begin{thermoquestion}{选择题}{}
+对一定大小气缸的活塞式压气机，因余隙容积的存在（\quad）。
+
+\begin{enumerate}
+  \item 生产 \N{1}{kg} 气体的理论耗功增大，压气机生产量下降；
+  \item 生产 \N{1}{kg} 气体的理论耗功增大，压气机生产量不变；
+  \item 生产 \N{1}{kg} 气体的理论耗功不变，实际耗功增大，压气机生产量下降；
+  \item 生产 \N{1}{kg} 气体的理论耗功不变，实际耗功增大，压气机生产量不变。
+\end{enumerate}
+\end{thermoquestion}
+
+\begin{thermoquestion}{选择题}{}
+活塞式压气机采用分级压缩、级间冷却且各级压比相同工艺，与分级压缩、级间冷却但各级压比不同相比较（\quad）。
+
+\begin{enumerate}
+  \item 压气机耗功增大，容积效率下降；
+  \item 压气机耗功不变，容积效率下降；
+  \item 压气机耗功下降，容积效率增大；
+  \item 压气机耗功下降，容积效率下降。
+\end{enumerate}
+\end{thermoquestion}
+
+\begin{thermoquestion}{计算题}{}
+理想的活塞式压气机吸入 $p_1=\N{0.1}{MPa}$、$t_1=\C{20}$、
+$\dot V_1=\N{1000}{m^3/h}$ 的空气，并将其压缩到 $p_2=\N{0.6}{MPa}$。
+设压缩指数分别取 $n=1$、$n=1.25$、$n=\kappa=1.4$，已知过程可逆，求压气机功耗。
+\end{thermoquestion}
+
+\begin{thermoquestion}{计算题}{}
+压气机压缩空气，初态 $p_1=\N{0.1}{MPa}$、$t_1=\C{40}$、
+$V_1=\N{0.052}{m^3}$，可逆多变压缩至 $p_2=\N{0.565}{MPa}$、
+$V_2=\N{0.013}{m^3}$，然后排出。求：多变指数、压缩终温、
+压缩过程与外界交换的热量和功量。
+\end{thermoquestion}
+
+\Needspace{10\baselineskip}
+\begin{thermoquestion}{计算题}{}
+活塞式压气机把 \N{0.1}{MPa}、\N{298}{K} 的空气加压到 \N{2.5}{MPa}。
+试分别按单级压缩和二级压缩、中间冷却计算压气机容积效率及各缸终温。
+已知
+\[
+  \sigma=\frac{V_c}{V_h}=0.04,\qquad n=1.25.
+\]
+\end{thermoquestion}
+
+\Needspace{14\baselineskip}
+\begin{thermoquestion}{计算题}{}
+某大学实验室需 \N{4.9}{MPa} 压缩空气源。据市场调查，目前市售活塞式压气机的余容比
+$\sigma=V_c/V_h=0.04$、$n=1.3$；叶轮式压气机的绝热效率
+$\eta_{c,s}=0.85$。试提出初步方案及必要的分析计算。
+已知 $T_0=\N{290}{K}$、$p_0=\N{0.1}{MPa}$。
+\end{thermoquestion}
+
+\Needspace{12\baselineskip}
+\begin{thermoquestion}{计算题}{}
+某次对轴流压气机的实测数据如下：压气机进口处空气压力
+$p_1=\N{0.1}{MPa}$、温度 $t_1=\C{17}$，出口温度 $t_2=\C{207}$、
+压力 $p_2=\N{0.4}{MPa}$，气体质量流量为 \N{60}{kg/min}，消耗功率
+\N{185}{kW}。若压缩过程绝热，分析测试的可靠性。
+\end{thermoquestion}
+
+\Needspace{14\baselineskip}
+\begin{thermoquestion}{简答题}{}
+某高校实验室需要压力为 \N{6.0}{MPa} 的压缩空气。有两人分别提出以下两个方案：
+
+\begin{enumerate}
+  \item A 方案采用绝热效率为 $0.9$ 的轴流式压气机；
+  \item B 方案采用活塞式压气机，二级压缩、中间冷却，两缸压缩多变指数均为 $1.25$。
+\end{enumerate}
+
+试述上述两个方案的优劣。设 $p_0=\N{0.1}{MPa}$、$t_0=\C{27}$。
+\end{thermoquestion}
+
+\Needspace{15\baselineskip}
+\begin{thermoquestion}{计算题}{}
+叶轮式压缩机用于压缩氮气。氮气进口参数为
+$p_1=\N{0.0972}{MPa}$、$t_1=\C{20}$，出口压力
+$p_2=\N{311.11}{kPa}$，进口处氮气流量
+$\dot V_1=\N{113.3}{m^3/min}$。压气机绝热效率
+$\eta_{c,s}=0.80$，略去进出口动能差和位能差。求：
+
+\begin{enumerate}
+  \item 压气机定熵压缩的耗功量；
+  \item 实际耗功量；
+  \item 由于不可逆而多耗的功 $\Delta w$；
+  \item 作功能力损失 $I$。
+\end{enumerate}
+
+已知 $t_0=\C{20}$；氮气的
+$c_p=\N{1.038}{kJ/(kg\cdot K)}$、$R_{\mathrm g}=\N{0.297}{kJ/(kg\cdot K)}$、
+$\kappa=1.4$。
+\end{thermoquestion}
+
+\clearpage
+\begin{thermoquestion}{计算题}{}
+\N{0.17}{MPa} 的饱和蒸汽在压缩机中绝热压缩到 \N{0.5}{MPa}。
+若蒸汽流量为 \N{10}{kg/min}，压缩机绝热效率为 $0.714$，
+试求压缩机应配置的原动机功率及压缩过程的作功能力损失。
+已知 $T_0=\N{293}{K}$，并给出下列数据：
+
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\hline
+\(p/\mathrm{MPa}\) & \(v''/(\mathrm{m^3/kg})\) &
+\(h''/(\mathrm{kJ/kg})\) & \(s''/[\mathrm{kJ/(kg\cdot K)}]\) \\
+\hline
+0.17 & 1.03139 & 2699.07 & 7.1814 \\
+\hline
+\end{tabular}
+
+\smallskip
+\begin{tabular}{cccc}
+\hline
+\(t/(^\circ\mathrm C)\) & \(p/\mathrm{MPa}\) &
+\(h/(\mathrm{kJ/kg})\) & \(s/[\mathrm{kJ/(kg\cdot K)}]\) \\
+\hline
+220 & 0.5 & 2897.3 & 7.1462 \\
+230 & 0.5 & 2918.3 & 7.1884 \\
+260 & 0.5 & 2980.8 & 7.3091 \\
+270 & 0.5 & 3001.5 & 7.3476 \\
+\hline
+\end{tabular}
+\end{center}
+\end{thermoquestion}
+
+\Needspace{16\baselineskip}
+\begin{thermoquestion}{计算题}{}
+压气机中气体压缩后的温度不宜过高，若取极限值为 \C{150}。
+某单缸压气机吸入空气的压力和温度为 $p_1=\N{0.1}{MPa}$、
+$t_1=\C{20}$，吸气量为 \N{250}{m^3/h}。若压气机中缸套流过冷却水
+\N{465}{kg/h}，温度为 \C{14}，水的比热容取
+\N{4.187}{kJ/(kg\cdot K)}。求：
+
+\begin{enumerate}
+  \item 空气可能达到的最高压力；
+  \item 压气机必需的功率。
+\end{enumerate}
+\end{thermoquestion}
+
+\end{document}
