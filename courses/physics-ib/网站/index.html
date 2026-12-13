@@ -162,8 +162,11 @@
       <button class="tab" type="button" id="tab-bank" role="tab" aria-selected="false" aria-controls="panel-bank">
         <span>03</span> 题库与资料
       </button>
+      <button class="tab" type="button" id="tab-exam" role="tab" aria-selected="false" aria-controls="panel-exam">
+        <span>04</span> 考试情报
+      </button>
       <button class="tab" type="button" id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide">
-        <span>04</span> 计分规则
+        <span>05</span> 计分规则
       </button>
     </nav>
 
@@ -203,6 +206,21 @@
           <button class="text-action" type="button" data-go-tab="tab-chapters">查看分部分任务 <span>→</span></button>
         </aside>
       </div>
+
+      <article class="card exam-teaser">
+        <div class="exam-teaser-copy">
+          <p class="eyebrow">EXAM INTEL · 100 POINTS</p>
+          <h3>15 道单选、3 道两空填空、4 道大题</h3>
+          <p>客观题共 60 分，四道大题共 40 分。静电学偏难；电磁感应贴近作业；相对论单独成题；近代物理按作业原题改数。</p>
+          <div class="exam-teaser-tags">
+            <span>单选 45 分</span>
+            <span>填空 15 分</span>
+            <span>大题 40 分</span>
+            <span>恒定磁场考小题</span>
+          </div>
+        </div>
+        <button class="button primary" type="button" data-go-tab="tab-exam">查看完整考卷情报</button>
+      </article>
 
       <article class="card round-panel">
         <div class="card-title-row">
@@ -292,6 +310,74 @@
         <p>题目入库后，PDF 与 TeX 会按轮次和部分分别挂到这里。</p>
       </div>
       <div class="resource-grid" id="resourceGrid"></div>
+    </section>
+
+    <section class="panel" id="panel-exam" role="tabpanel" aria-labelledby="tab-exam" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">EXAM INTELLIGENCE</p>
+          <h2>大学物理 IB 考卷情报</h2>
+        </div>
+        <p id="examIntelDate">按目前已知信息整理</p>
+      </div>
+
+      <article class="exam-intel-hero">
+        <div>
+          <span class="exam-intel-kicker">总分构成</span>
+          <strong>100<span>分</span></strong>
+          <p>客观题 60 分 · 计算大题 40 分</p>
+        </div>
+        <div class="exam-quick-stats">
+          <div><b>15</b><span>单选题</span></div>
+          <div><b>3</b><span>填空题</span></div>
+          <div><b>4</b><span>计算大题</span></div>
+        </div>
+      </article>
+
+      <div class="exam-score-grid" id="examScoreCards"></div>
+
+      <article class="card exam-point-panel">
+        <div class="card-title-row">
+          <div>
+            <p class="eyebrow">SCORE BLUEPRINT</p>
+            <h3>100 分怎样分布</h3>
+          </div>
+          <span class="small-note">按题量和单题分值计算</span>
+        </div>
+        <div class="exam-point-bar" id="examPointBar" aria-label="考试分值和题型占比"></div>
+      </article>
+
+      <div class="exam-intel-grid">
+        <article class="card big-question-panel">
+          <div class="card-title-row">
+            <div>
+              <p class="eyebrow">FOUR LONG QUESTIONS</p>
+              <h3>四道大题方向</h3>
+            </div>
+            <span class="small-note">每题 10 分</span>
+          </div>
+          <div class="big-question-grid" id="examBigQuestions"></div>
+        </article>
+
+        <article class="card exam-focus-panel">
+          <p class="eyebrow">SMALL QUESTION SIGNALS</p>
+          <h3>小题与复习信号</h3>
+          <div class="intel-list" id="examSmallFocus"></div>
+        </article>
+      </div>
+
+      <article class="card exam-action-panel">
+        <div class="card-title-row">
+          <div>
+            <p class="eyebrow">EXECUTION ORDER</p>
+            <h3>据此调整复习优先级</h3>
+          </div>
+          <span class="small-note">先稳客观题，再拿大题主分</span>
+        </div>
+        <div class="exam-action-grid" id="examPrepActions"></div>
+      </article>
+
+      <aside class="exam-disclaimer" id="examIntelDisclaimer"></aside>
     </section>
 
     <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>

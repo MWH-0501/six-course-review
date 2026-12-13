@@ -368,7 +368,6 @@
     const notesCompleted = chapters.filter(chapter => taskPercent(chapter, rounds[0]) === 100).length;
     const overall = overallProgress();
 
-    document.documentElement.dataset.hubProgress = overall.toFixed(2);
     document.getElementById("heroOverall").textContent = formatPercent(overall);
     document.getElementById("heroSolved").textContent = solvedQuestions;
     document.getElementById("heroQuestionTotal").textContent = totalQuestions;
@@ -701,6 +700,60 @@
       </article>`).join("");
   }
 
+  function renderExamIntel() {
+    const intel = content.examIntel;
+    if (!intel) return;
+
+    document.getElementById("examIntelDate").textContent = `情报整理：${intel.infoDate} · 以老师最终通知为准`;
+
+    document.getElementById("examScoreCards").innerHTML = intel.sections.map(section => `
+      <article class="exam-score-card exam-score-${escapeHtml(section.id)}">
+        <div class="exam-score-card-top">
+          <span>${escapeHtml(section.label)}</span>
+          <b>${section.total}<small>分</small></b>
+        </div>
+        <strong>${escapeHtml(section.detail)}</strong>
+        <p>${escapeHtml(section.note)}</p>
+      </article>`).join("");
+
+    document.getElementById("examPointBar").innerHTML = intel.sections.map(section => `
+      <div class="exam-point-segment exam-score-${escapeHtml(section.id)}" style="width:${section.total}%">
+        <strong>${section.total} 分</strong>
+        <span>${escapeHtml(section.label)}</span>
+      </div>`).join("");
+
+    document.getElementById("examBigQuestions").innerHTML = intel.bigQuestions.map(question => `
+      <article class="big-question-card">
+        <div class="big-question-top">
+          <span class="big-question-index">${escapeHtml(question.number)}</span>
+          <span class="difficulty-tag">${escapeHtml(question.difficulty)}</span>
+        </div>
+        <h4>${escapeHtml(question.topic)}</h4>
+        <p class="big-question-style">${escapeHtml(question.style)}</p>
+        <p>${escapeHtml(question.action)}</p>
+      </article>`).join("");
+
+    document.getElementById("examSmallFocus").innerHTML = intel.smallQuestionFocus.map((item, index) => `
+      <div class="intel-list-item">
+        <span>${String(index + 1).padStart(2, "0")}</span>
+        <p>${escapeHtml(item)}</p>
+      </div>`).join("");
+
+    document.getElementById("examPrepActions").innerHTML = intel.prepActions.map((item, index) => `
+      <article class="exam-action-card">
+        <span>${String(index + 1).padStart(2, "0")}</span>
+        <div>
+          <small>${escapeHtml(item.label)}</small>
+          <strong>${escapeHtml(item.value)}</strong>
+          <p>${escapeHtml(item.note)}</p>
+        </div>
+      </article>`).join("");
+
+    document.getElementById("examIntelDisclaimer").innerHTML = `
+      <strong>信息边界</strong>
+      <p>${escapeHtml(intel.disclaimer)}</p>`;
+  }
+
   function findNextTask() {
     const chapterOrder = chapters
       .map((chapter, index) => ({ chapter, index, progress: chapterProgress(chapter) }))
@@ -747,6 +800,7 @@
     renderBankTable();
     renderResources();
     renderGuide();
+    renderExamIntel();
     renderNextAction();
   }
 
