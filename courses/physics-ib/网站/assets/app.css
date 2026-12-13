@@ -2881,3 +2881,129 @@ footer {
     gap: 4px;
   }
 }
+
+.notes-task {
+  grid-column: 1 / -1;
+}
+
+.note-progress-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.note-progress-line .mini-track {
+  height: 8px;
+}
+
+.note-progress-line .mini-track i {
+  background: linear-gradient(90deg, var(--cobalt), var(--teal));
+}
+
+.note-progress-line > span {
+  color: var(--muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.note-unit-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: 12px 0 14px;
+}
+
+.note-unit-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px 44px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #e1ddd2;
+  border-radius: 12px;
+  background: #fbfaf6;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+
+.note-unit-row:hover {
+  border-color: #bfcbe0;
+  background: #f7f9fd;
+  transform: translateY(-1px);
+}
+
+.note-unit-row.is-complete {
+  border-color: #b9d6ce;
+  background: #f0f8f5;
+}
+
+.note-unit-row input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.note-unit-check {
+  position: relative;
+  display: block;
+  width: 19px;
+  height: 19px;
+  border: 1.5px solid #b6bcbf;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.note-unit-row input:focus-visible + .note-unit-check {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.note-unit-row input:checked + .note-unit-check {
+  border-color: var(--teal);
+  background: var(--teal);
+}
+
+.note-unit-row input:checked + .note-unit-check::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 6px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.note-unit-id {
+  color: var(--orange);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.note-unit-label {
+  color: #4f5868;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.note-unit-row.is-complete .note-unit-label {
+  color: var(--teal);
+}
+
+@media (max-width: 760px) {
+  .note-unit-list {
+    grid-template-columns: 1fr;
+  }
+
+  .note-unit-row {
+    grid-template-columns: 20px 42px minmax(0, 1fr);
+  }
+}

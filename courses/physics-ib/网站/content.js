@@ -146,7 +146,16 @@ window.PHYSICS_IB_CONTENT = {
       tasks: {
         r1: {
           noteFile: "",
-          noteLabel: "静电学笔记整理"
+          noteLabel: "静电学笔记整理",
+          units: [
+            { id: "11.1", label: "电荷、电场强度与场强叠加" },
+            { id: "11.2", label: "电通量与高斯定理" },
+            { id: "11.3", label: "电势能与电势" },
+            { id: "11.4", label: "等势面与场强、电势的微分关系" },
+            { id: "12.1", label: "静电场中的导体" },
+            { id: "12.2", label: "电介质中的静电场" },
+            { id: "12.3", label: "电容与静电场能量" }
+          ]
         },
         r2: {
           total: 0,
@@ -177,7 +186,13 @@ window.PHYSICS_IB_CONTENT = {
       tasks: {
         r1: {
           noteFile: "",
-          noteLabel: "恒定磁场笔记整理"
+          noteLabel: "恒定磁场笔记整理",
+          units: [
+            { id: "13.1", label: "恒定电流与磁场" },
+            { id: "13.2", label: "磁通量、安培环路与磁介质" },
+            { id: "13.3", label: "磁场对电荷与电流的作用" },
+            { id: "13.4", label: "公式体系与静电—恒磁对比" }
+          ]
         },
         r2: {
           total: 0,
@@ -208,7 +223,13 @@ window.PHYSICS_IB_CONTENT = {
       tasks: {
         r1: {
           noteFile: "",
-          noteLabel: "电磁感应笔记整理"
+          noteLabel: "电磁感应笔记整理",
+          units: [
+            { id: "14.1", label: "电动势与电磁感应基本定律" },
+            { id: "14.2", label: "动生电动势与感生电动势" },
+            { id: "14.3", label: "自感、互感和磁场能量" },
+            { id: "14.4", label: "位移电流与麦克斯韦方程组" }
+          ]
         },
         r2: {
           total: 0,
@@ -239,7 +260,13 @@ window.PHYSICS_IB_CONTENT = {
       tasks: {
         r1: {
           noteFile: "",
-          noteLabel: "相对论笔记整理"
+          noteLabel: "相对论笔记整理",
+          units: [
+            { id: "15.1", label: "经典时空观与狭义相对论基本假设" },
+            { id: "15.2", label: "洛伦兹变换" },
+            { id: "15.3", label: "相对论时空观" },
+            { id: "15.4", label: "相对论动力学" }
+          ]
         },
         r2: {
           total: 0,
@@ -270,7 +297,15 @@ window.PHYSICS_IB_CONTENT = {
       tasks: {
         r1: {
           noteFile: "",
-          noteLabel: "量子物理笔记整理"
+          noteLabel: "量子物理笔记整理",
+          units: [
+            { id: "16.1", label: "黑体辐射" },
+            { id: "16.2", label: "光电效应" },
+            { id: "16.3", label: "康普顿效应" },
+            { id: "16.4", label: "氢原子与玻尔理论" },
+            { id: "16.5", label: "德布罗意波与不确定关系" },
+            { id: "16.6", label: "波函数与薛定谔方程" }
+          ]
         },
         r2: {
           total: 0,

@@ -154,9 +154,12 @@
       rounds.forEach(round => {
         values[`${chapter.id}-${round.id}`] = 0;
       });
+      noteUnitsFor(chapter).forEach(unit => {
+        values[noteUnitTaskId(chapter, unit.id)] = 0;
+      });
     });
     return {
-      version: 1,
+      version: 2,
       values,
       totals: {},
       percents: {},
@@ -171,9 +174,12 @@
     try {
       const parsed = JSON.parse(localStorage.getItem(progressStorageKey(activeStudentId)) || "null");
       if (!parsed || typeof parsed !== "object") return fallback;
+      const sourceValues = parsed.values && typeof parsed.values === "object" ? parsed.values : {};
+      const values = { ...fallback.values, ...sourceValues };
+      migrateLegacyNoteValues(values, sourceValues);
       return {
-        version: 1,
-        values: { ...fallback.values, ...(parsed.values || {}) },
+        version: 2,
+        values,
         totals: parsed.totals && typeof parsed.totals === "object" ? { ...parsed.totals } : {},
         percents: parsed.percents && typeof parsed.percents === "object" ? { ...parsed.percents } : {},
         examDate: typeof parsed.examDate === "string" && parsed.examDate ? parsed.examDate : fallback.examDate,
@@ -203,6 +209,31 @@
     return `${chapter.id}-${round.id}`;
   }
 
+  function noteUnitsFor(chapter) {
+    const units = chapter.tasks?.r1?.units;
+    return Array.isArray(units) ? units : [];
+  }
+
+  function noteUnitTaskId(chapter, unitId) {
+    return `${chapter.id}-r1-${unitId}`;
+  }
+
+  function migrateLegacyNoteValues(values, sourceValues) {
+    chapters.forEach(chapter => {
+      const units = noteUnitsFor(chapter);
+      if (!units.length) return;
+      const unitKeys = units.map(unit => noteUnitTaskId(chapter, unit.id));
+      const hasUnitValues = unitKeys.some(key => (
+        Object.prototype.hasOwnProperty.call(sourceValues, key)
+      ));
+      if (!hasUnitValues && Number(sourceValues[`${chapter.id}-r1`]) === 1) {
+        unitKeys.forEach(key => {
+          values[key] = 1;
+        });
+      }
+    });
+  }
+
   function roundData(chapter, round) {
     return chapter.tasks?.[round.id] || {};
   }
@@ -217,7 +248,7 @@
 
   function totalFor(chapter, round) {
     const id = taskId(chapter, round);
-    if (isNotesRound(round)) return 1;
+    if (isNotesRound(round)) return noteUnitsFor(chapter).length;
     if (Object.prototype.hasOwnProperty.call(state.totals, id)) {
       return Math.max(0, Math.floor(Number(state.totals[id]) || 0));
     }
@@ -228,6 +259,11 @@
     const id = taskId(chapter, round);
     const total = totalFor(chapter, round);
     if (total <= 0) return 0;
+    if (isNotesRound(round)) {
+      return noteUnitsFor(chapter).reduce((sum, unit) => (
+        sum + (Number(state.values[noteUnitTaskId(chapter, unit.id)]) === 1 ? 1 : 0)
+      ), 0);
+    }
     return clamp(state.values[id] || 0, 0, total);
   }
 
@@ -365,13 +401,14 @@
     const solvedQuestions = rounds
       .filter(round => !isNotesRound(round))
       .reduce((sum, round) => sum + roundStats(round).solved, 0);
-    const notesCompleted = chapters.filter(chapter => taskPercent(chapter, rounds[0]) === 100).length;
+    const noteTotal = chapters.reduce((sum, chapter) => sum + totalFor(chapter, rounds[0]), 0);
+    const noteCompleted = chapters.reduce((sum, chapter) => sum + completedFor(chapter, rounds[0]), 0);
     const overall = overallProgress();
 
     document.getElementById("heroOverall").textContent = formatPercent(overall);
     document.getElementById("heroSolved").textContent = solvedQuestions;
     document.getElementById("heroQuestionTotal").textContent = totalQuestions;
-    document.getElementById("heroNotes").textContent = `${notesCompleted} / ${chapters.length}`;
+    document.getElementById("heroNotes").textContent = `${noteCompleted} / ${noteTotal}`;
   }
 
   function renderOverall() {
@@ -416,7 +453,7 @@
       const stats = roundStats(round);
       const contribution = stats.progress * round.weight / 100;
       const countText = isNotesRound(round)
-        ? `${chapters.filter(chapter => taskPercent(chapter, round) === 100).length} / ${chapters.length} 部分`
+        ? `${stats.solved} / ${stats.total} 小节 · ${chapters.filter(chapter => taskPercent(chapter, round) === 100).length} / ${chapters.length} 部分`
         : stats.total > 0
           ? `${stats.solved} / ${stats.total} 题${stats.percentTasks ? ` · ${stats.percentTasks} 部分按百分比` : ""}`
           : `${stats.percentTasks} 部分按完成百分比`;
@@ -486,11 +523,25 @@
 
   function renderNotesTask(chapter, round) {
     const data = roundData(chapter, round);
-    const id = taskId(chapter, round);
-    const complete = completedFor(chapter, round) === 1;
+    const units = noteUnitsFor(chapter);
+    const total = totalFor(chapter, round);
+    const completed = completedFor(chapter, round);
+    const progress = taskPercent(chapter, round);
+    const complete = total > 0 && completed === total;
     const noteLink = data.noteFile
       ? `<a class="resource-link" href="${escapeHtml(data.noteFile)}" target="_blank" rel="noreferrer">打开笔记</a>`
       : `<span class="resource-missing">笔记文件待归档</span>`;
+    const unitRows = units.map(unit => {
+      const unitId = noteUnitTaskId(chapter, unit.id);
+      const checked = Number(state.values[unitId]) === 1;
+      return `
+        <label class="note-unit-row ${checked ? "is-complete" : ""}">
+          <input type="checkbox" data-note-id="${unitId}" ${checked ? "checked" : ""}>
+          <span class="note-unit-check" aria-hidden="true"></span>
+          <span class="note-unit-id">${escapeHtml(unit.id)}</span>
+          <span class="note-unit-label">${escapeHtml(unit.label)}</span>
+        </label>`;
+    }).join("");
     return `
       <article class="task-card notes-task ${complete ? "is-complete" : ""}">
         <div class="task-card-head">
@@ -498,15 +549,16 @@
             <span class="task-kicker">${escapeHtml(round.name)} · ${round.weight}% 权重</span>
             <h4>${escapeHtml(data.noteLabel || `${chapter.name}手写笔记`)}</h4>
           </div>
-          <label class="check-control">
-            <input type="checkbox" data-note-id="${id}" ${complete ? "checked" : ""}>
-            <span></span>
-            已完成
-          </label>
+          <strong class="task-percent">${formatPercent(progress)}</strong>
         </div>
-        <p>${escapeHtml(content.rounds[0].source)}。完成后勾选，按本部分 100% 计入一轮。</p>
+        <p>${escapeHtml(content.rounds[0].source)}。每整理完一个小节就勾选一次，本部分进度按已完成小节数计算。</p>
+        <div class="note-progress-line">
+          <div class="mini-track"><i style="width:${progress}%"></i></div>
+          <span>${completed} / ${total} 小节</span>
+        </div>
+        <div class="note-unit-list">${unitRows}</div>
         <div class="task-footer">
-          <span class="task-count">${complete ? "1 / 1" : "0 / 1"}</span>
+          <span class="task-count">${complete ? "本部分笔记已完成" : `还剩 ${total - completed} 小节`}</span>
           ${noteLink}
         </div>
       </article>`;
@@ -767,7 +819,7 @@
         chapter: target,
         round,
         message: isNotesRound(round)
-          ? `先完成本部分笔记整理，再进入对应作业题复盘。`
+          ? `继续整理本部分笔记，还剩 ${totalFor(target, round) - completedFor(target, round)} 个小节。`
           : totalFor(target, round) <= 0 && manualPercentFor(target, round) > 0
             ? `本轮当前按 ${formatPercent(manualPercentFor(target, round))} 记录；登记真实题库后会改为逐题计算。`
           : totalFor(target, round) <= 0
@@ -952,9 +1004,12 @@
       const parsed = JSON.parse(await file.text());
       const imported = parsed.state || parsed;
       const fallback = defaultState();
+      const sourceValues = imported.values && typeof imported.values === "object" ? imported.values : {};
+      const values = { ...fallback.values, ...sourceValues };
+      migrateLegacyNoteValues(values, sourceValues);
       state = {
-        version: 1,
-        values: { ...fallback.values, ...(imported.values || {}) },
+        version: 2,
+        values,
         totals: imported.totals && typeof imported.totals === "object" ? { ...imported.totals } : {},
         percents: imported.percents && typeof imported.percents === "object" ? { ...imported.percents } : {},
         examDate: typeof imported.examDate === "string" && imported.examDate ? imported.examDate : fallback.examDate,
