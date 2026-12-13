@@ -289,13 +289,32 @@
     return average(chapters.map((chapter) => state.r1[chapter.id] ? 100 : 0));
   }
 
-  function questionPointValue(typeConfig, typeId) {
+  function questionPointConfig(typeConfig, typeId, total) {
+    if (Array.isArray(typeConfig.pointsByQuestion)) {
+      const points = typeConfig.pointsByQuestion.slice(0, total).map(Number);
+      const configured = points.length === total && points.every((value) => Number.isFinite(value) && value >= 0);
+      return {
+        pointsEach: null,
+        pointsByQuestion: configured ? points : null,
+        maxPoints: configured ? points.reduce((sum, value) => sum + value, 0) : 0,
+        configured
+      };
+    }
+
     const raw = typeConfig.pointsEach !== undefined
       ? typeConfig.pointsEach
       : content.round2Scoring && content.round2Scoring[typeId];
-    if (raw === null || raw === undefined || raw === "") return null;
+    if (raw === null || raw === undefined || raw === "") {
+      return { pointsEach: null, pointsByQuestion: null, maxPoints: 0, configured: false };
+    }
     const value = Number(raw);
-    return Number.isFinite(value) && value >= 0 ? value : null;
+    const configured = Number.isFinite(value) && value >= 0;
+    return {
+      pointsEach: configured ? value : null,
+      pointsByQuestion: null,
+      maxPoints: configured ? total * value : 0,
+      configured
+    };
   }
 
   function formatPoints(value) {
@@ -309,13 +328,15 @@
     const typeConfig = chapter.r2[type.id];
     const total = Number(typeConfig.total) || 0;
     const solved = clamp(state.r2[chapter.id][type.id], 0, total);
-    const pointsEach = questionPointValue(typeConfig, type.id);
+    const pointConfig = questionPointConfig(typeConfig, type.id, total);
     return {
       total,
       solved,
-      pointsEach,
-      maxPoints: pointsEach === null ? 0 : total * pointsEach,
-      earnedPoints: pointsEach === null ? 0 : solved * pointsEach
+      pointsEach: pointConfig.pointsEach,
+      pointsByQuestion: pointConfig.pointsByQuestion,
+      pointsConfigured: pointConfig.configured,
+      maxPoints: pointConfig.maxPoints,
+      earnedPoints: total ? pointConfig.maxPoints * solved / total : 0
     };
   }
 
@@ -331,7 +352,7 @@
       solved += stats.solved;
       maxPoints += stats.maxPoints;
       earnedPoints += stats.earnedPoints;
-      if (stats.total > 0 && stats.pointsEach === null) hasUnconfiguredPoints = true;
+      if (stats.total > 0 && !stats.pointsConfigured) hasUnconfiguredPoints = true;
     });
     return { total, solved, maxPoints, earnedPoints, hasUnconfiguredPoints };
   }
@@ -536,12 +557,14 @@
         const pdfLink = miniResource(chapter.r2[type.id].pdfFile, "PDF");
         const pointRule = total === 0
           ? "尚未收录题目"
-          : typeStats.pointsEach === null
+          : !typeStats.pointsConfigured
             ? "分值待设置"
-            : `${formatPoints(typeStats.pointsEach)} 分/题`;
+            : typeStats.pointsByQuestion
+              ? `题分：${typeStats.pointsByQuestion.map(formatPoints).join(" + ")} 分`
+              : `${formatPoints(typeStats.pointsEach)} 分/题`;
         const maxPointText = total === 0
           ? "共 0 分"
-          : typeStats.pointsEach === null
+          : !typeStats.pointsConfigured
             ? "—"
             : `共 ${formatPoints(typeStats.maxPoints)} 分`;
         const linkBlock = texLink || pdfLink
@@ -661,9 +684,11 @@
         const percent = total ? current / total * 100 : 0;
         const pointsText = total === 0
           ? "尚未收录题目"
-          : typeStats.pointsEach === null
+          : !typeStats.pointsConfigured
             ? "分值待设置"
-            : `${formatPoints(typeStats.pointsEach)} 分/题 · 共 ${formatPoints(typeStats.maxPoints)} 分`;
+            : typeStats.pointsByQuestion
+              ? `题分：${typeStats.pointsByQuestion.map(formatPoints).join(" + ")} 分 · 共 ${formatPoints(typeStats.maxPoints)} 分`
+              : `${formatPoints(typeStats.pointsEach)} 分/题 · 共 ${formatPoints(typeStats.maxPoints)} 分`;
         const links = miniResource(chapter.r2[type.id].texFile, "TeX") + miniResource(chapter.r2[type.id].pdfFile, "PDF");
         return `
           <div class="question-type-row" data-question-type-row="${chapter.id}-${type.id}" data-type="${type.id}">
@@ -770,7 +795,6 @@
     if (!state) return;
 
     const overall = overallProgress();
-    document.documentElement.dataset.hubProgress = overall.toFixed(2);
     const roundValues = {
       r1: round1Progress(),
       r2: round2Progress(),
