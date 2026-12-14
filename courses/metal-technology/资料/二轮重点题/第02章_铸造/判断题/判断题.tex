@@ -1,5 +1,5 @@
 \documentclass[11pt,a4paper]{ctexart}
-\usepackage[margin=2.3cm]{geometry}
+\usepackage[top=2.05cm,bottom=2.05cm,left=2.3cm,right=2.3cm]{geometry}
 \usepackage{fancyhdr}
 
 \pagestyle{fancy}
@@ -10,26 +10,30 @@
 \renewcommand{\headrulewidth}{0.4pt}
 \setlength{\headheight}{24pt}
 \setlength{\parindent}{2em}
-\setlength{\parskip}{0.65em}
+\setlength{\parskip}{0.5em}
 
 \newcommand{\question}[2]{%
-  \par\noindent\textbf{题 #1}\quad #2\par
+  \par\noindent
+  \begin{minipage}{\linewidth}
+  \setlength{\parindent}{2em}%
+  \setlength{\parskip}{0.5em}%
+  \noindent\textbf{题 #1}\quad #2\par
 }
 \newcommand{\answer}[2]{%
   \vspace{0.15em}%
   \noindent\textbf{答案：}#1\par
   \noindent\textbf{依据：}#2\par
-  \vspace{0.45em}%
+  \end{minipage}\par\vspace{0.2em}%
 }
 
 \begin{document}
 
 \begin{center}
-  {\LARGE\bfseries 第二章\quad 铸造}\\[0.5em]
-  {\large 二轮重点题 · 判断题（共 6 题）}
+  {\LARGE\bfseries 第二章\quad 铸造}\\[0.35em]
+  {\large 二轮重点题 · 判断题（共 7 题）}
 \end{center}
 
-\vspace{0.5em}
+\vspace{0.2em}
 
 \question{1}{合金流动性差时，铸件容易出现浇不足或冷隔的缺陷。}
 
@@ -55,10 +59,14 @@
 
 \answer{正确。}{固态收缩若受到铸型、型芯或铸件各部分冷却不均的约束，会产生内应力；应力继续作用可导致变形，超过材料承载能力时则形成裂纹。}
 
+\question{7}{铸件产生热应力的根本原因是铸件各部分冷却速度不相同。}
+
+\answer{正确。}{铸件各部分冷却速度不同，会使各处温度及固态收缩的先后不一致；先冷却部分与后冷却部分相互约束，从而在铸件内部产生热应力。}
+
 \vfill
 
 \noindent\rule{\linewidth}{0.4pt}
 
-\noindent\textbf{二轮速记：}流动性差 → 浇不足、冷隔；共晶成分 → 凝固区窄 → 流动性好；液态与凝固收缩 → 缩孔、缩松；固态收缩 → 内应力、变形、裂纹。
+\noindent\textbf{二轮速记：}流动性差 → 浇不足、冷隔；共晶成分 → 凝固区窄 → 流动性好；液态与凝固收缩 → 缩孔、缩松；固态收缩 → 内应力、变形、裂纹；各部分冷却速度不同 → 热应力。
 
 \end{document}

@@ -291,12 +291,19 @@
 
   function questionPointConfig(typeConfig, typeId, total) {
     if (Array.isArray(typeConfig.pointsByQuestion)) {
-      const points = typeConfig.pointsByQuestion.slice(0, total).map(Number);
-      const configured = points.length === total && points.every((value) => Number.isFinite(value) && value >= 0);
+      const rawPoints = typeConfig.pointsByQuestion.slice(0, total);
+      const points = rawPoints.map((value) => {
+        if (value === null || value === undefined || value === "") return null;
+        const number = Number(value);
+        return Number.isFinite(number) && number >= 0 ? number : null;
+      });
+      const configuredCount = points.filter((value) => value !== null).length;
+      const configured = points.length === total && configuredCount === total;
       return {
         pointsEach: null,
-        pointsByQuestion: configured ? points : null,
-        maxPoints: configured ? points.reduce((sum, value) => sum + value, 0) : 0,
+        pointsByQuestion: configuredCount > 0 ? points : null,
+        configuredCount,
+        maxPoints: points.reduce((sum, value) => sum + (value === null ? 0 : value), 0),
         configured
       };
     }
@@ -558,14 +565,18 @@
         const pointRule = total === 0
           ? "尚未收录题目"
           : !typeStats.pointsConfigured
-            ? "分值待设置"
+            ? typeStats.maxPoints > 0
+              ? `已配置 ${formatPoints(typeStats.maxPoints)} 分 · 待补齐`
+              : "分值待设置"
             : typeStats.pointsByQuestion
               ? `题分：${typeStats.pointsByQuestion.map(formatPoints).join(" + ")} 分`
               : `${formatPoints(typeStats.pointsEach)} 分/题`;
         const maxPointText = total === 0
           ? "共 0 分"
           : !typeStats.pointsConfigured
-            ? "—"
+            ? typeStats.maxPoints > 0
+              ? `已知 ${formatPoints(typeStats.maxPoints)} 分`
+              : "—"
             : `共 ${formatPoints(typeStats.maxPoints)} 分`;
         const linkBlock = texLink || pdfLink
           ? `<div class="question-type-links">${texLink}${pdfLink}</div>`
@@ -685,7 +696,9 @@
         const pointsText = total === 0
           ? "尚未收录题目"
           : !typeStats.pointsConfigured
-            ? "分值待设置"
+            ? typeStats.maxPoints > 0
+              ? `已配置题分合计 ${formatPoints(typeStats.maxPoints)} 分 · 其余待补齐`
+              : "分值待设置"
             : typeStats.pointsByQuestion
               ? `题分：${typeStats.pointsByQuestion.map(formatPoints).join(" + ")} 分 · 共 ${formatPoints(typeStats.maxPoints)} 分`
               : `${formatPoints(typeStats.pointsEach)} 分/题 · 共 ${formatPoints(typeStats.maxPoints)} 分`;
