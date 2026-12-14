@@ -1,5 +1,5 @@
 window.METAL_REVIEW_CONTENT = {
-  version: "2026-12-14.6",
+  version: "2026-12-14.7",
   course: "金属工艺学",
   semester: "2026 秋季学期",
   examDate: "2027-01-04",
@@ -44,8 +44,8 @@ window.METAL_REVIEW_CONTENT = {
           pdfFile: "../资料/二轮重点题/第02章_铸造/判断题/判断题.pdf"
         },
         short: {
-          total: 2,
-          pointsByQuestion: [5, 5],
+          total: 3,
+          pointsByQuestion: [5, 5, 2],
           texFile: "../资料/二轮重点题/第02章_铸造/简答题/简答题.tex",
           pdfFile: "../资料/二轮重点题/第02章_铸造/简答题/简答题.pdf"
         }
