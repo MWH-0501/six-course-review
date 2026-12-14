@@ -2716,6 +2716,45 @@ footer {
   }
 }
 
+.paper-file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.paper-file-actions .resource-link {
+  min-height: 28px;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.paper-file-actions .resource-link + .resource-link {
+  margin-left: 0;
+}
+
+.paper-file-link.is-original {
+  border-color: var(--navy);
+  color: var(--navy);
+  background: #f1f7f5;
+}
+
+.paper-file-link.is-handwritten {
+  border-color: #d4b08c;
+  color: #8b4d28;
+  background: #fff8f1;
+}
+
+.paper-file-actions .resource-link.is-pending {
+  border-style: dashed;
+  border-color: #cfc9bc;
+  color: #858b92;
+  background: rgba(247, 244, 236, .72);
+  cursor: default;
+  pointer-events: none;
+}
+
 .study-toolbar {
   display: flex;
   flex-wrap: wrap;

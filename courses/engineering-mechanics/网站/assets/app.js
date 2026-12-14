@@ -510,6 +510,16 @@
     return links.join("");
   }
 
+  function roundThreeFileLinks(data) {
+    const original = data.originalPdfFile
+      ? `<a class="resource-link paper-file-link is-original" href="${escapeHtml(data.originalPdfFile)}" target="_blank" rel="noreferrer">查看原题 PDF <span aria-hidden="true">↗</span></a>`
+      : `<span class="resource-link paper-file-link is-original is-pending" aria-disabled="true">原题 PDF 待上传</span>`;
+    const handwritten = data.handwrittenPdfFile
+      ? `<a class="resource-link paper-file-link is-handwritten" href="${escapeHtml(data.handwrittenPdfFile)}" target="_blank" rel="noreferrer">查看手写解析 <span aria-hidden="true">↗</span></a>`
+      : `<span class="resource-link paper-file-link is-handwritten is-pending" aria-disabled="true">手写解析待上传</span>`;
+    return `<div class="paper-file-actions">${original}${handwritten}</div>`;
+  }
+
   function renderCheckTask(chapter, round) {
     const data = roundData(chapter, round);
     const id = taskId(chapter, round);
@@ -608,7 +618,7 @@
           <div class="mini-track"><i style="width:${progress}%"></i></div>
         </div>
         <div class="task-footer">
-          <div class="task-resources">${resourceLinks(data, chapter, round)}</div>
+          <div class="task-resources">${round.id === "r3" ? roundThreeFileLinks(data) : resourceLinks(data, chapter, round)}</div>
           ${controls}
         </div>
       </article>`;
@@ -735,7 +745,7 @@
               <strong>${escapeHtml(round.name)} · ${escapeHtml(round.label)}</strong>
               <span>${total > 0 ? `${total} ${taskUnit(round)}` : `按 ${formatPercent(manualPercentFor(chapter, round))} 记录`}</span>
             </div>
-            <div class="resource-actions">${resourceLinks(data, chapter, round)}</div>
+            <div class="resource-actions">${round.id === "r3" ? roundThreeFileLinks(data) : resourceLinks(data, chapter, round)}</div>
           </div>`;
       }).join("");
       return `

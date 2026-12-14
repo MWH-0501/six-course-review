@@ -262,7 +262,22 @@ window.ENGINEERING_MECHANICS_CONTENT = {
         { title: "圆轴强度刚度设计", trigger: "要求确定直径或许可扭矩", steps: ["作扭矩图找危险段", "分别写强度与刚度条件", "反求直径或载荷并取控制值"], pitfall: "只做强度校核会漏掉变形过大导致的刚度失效" },
         { title: "传动轴外力偶换算", trigger: "电动机、带轮、齿轮传动", steps: ["用功率与转速求各轮外力偶", "按输入输出转向确定扭矩", "作扭矩图找最大值"], pitfall: "功率单位与转速单位未统一会造成数量级错误" }
       ],
-      keyProblems: [],
+      keyProblems: [
+        {
+          type: "圆轴的扭转 · 强度校核",
+          title: "例 8-1 阶梯形圆轴",
+          gist: "由功率与转速求各轮外力偶，再作扭矩图并检查阶梯轴的强度危险段。",
+          check: "外力偶方向、两段直径与最大扭矩所在段。",
+          pdfFile: "../题库/08_圆轴的扭转/三轮_课本重点题/第八章_圆轴扭转_课本重点题.pdf"
+        },
+        {
+          type: "圆轴的扭转 · 强度与刚度设计",
+          title: "例 8-2 四皮带轮实心圆轴",
+          gist: "先由各轮外力偶作扭矩图，再分别按强度与刚度条件设计直径。",
+          check: "单位长度扭转角的单位换算，以及全轴相对扭转角的分段叠加。",
+          pdfFile: "../题库/08_圆轴的扭转/三轮_课本重点题/第八章_圆轴扭转_课本重点题.pdf"
+        }
+      ],
       highlighted: [],
       tasks: {
         r1: {
@@ -271,7 +286,13 @@ window.ENGINEERING_MECHANICS_CONTENT = {
           notePdfLabel: "查看我的电子笔记 PDF"
         },
         r2: { summaryLabel: "圆轴的扭转 · 我的二轮汇总", notePdfFile: "" },
-        r3: { total: 0, note: "题源待补充；当前按完成百分比记录。" },
+        r3: {
+          total: 2,
+          note: "已归档 2 道课本重点题；原题 PDF 可查看，手写解析待上传。",
+          originalPdfFile: "../题库/08_圆轴的扭转/三轮_课本重点题/第八章_圆轴扭转_课本重点题.pdf",
+          originalTexFile: "../题库/08_圆轴的扭转/三轮_课本重点题/第八章_圆轴扭转_课本重点题.tex",
+          handwrittenPdfFile: ""
+        },
         r4: { total: 0, note: "题源待补充；当前按完成百分比记录。" }
       }
     },
