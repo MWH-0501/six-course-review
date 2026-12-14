@@ -20,7 +20,6 @@
   let activeStudentId = "";
   let state = null;
   let saveTimer = null;
-  let studyMode = "notes";
 
   function progressStorageKey(studentId) {
     return `engineering-mechanics-review-progress-v${PROGRESS_VERSION}-${studentId}`;
@@ -943,10 +942,7 @@
     renderRoundOverview();
     renderMatrix();
     renderChapters();
-    renderBankTable();
-    renderResources();
     renderGuide();
-    renderStudy();
     renderNextAction();
   }
 
@@ -992,13 +988,6 @@
   });
 
   document.addEventListener("click", event => {
-    const studyFilter = event.target.closest("[data-study-mode]");
-    if (studyFilter) {
-      studyMode = studyFilter.dataset.studyMode;
-      renderStudy();
-      return;
-    }
-
     const stepButton = event.target.closest("[data-step]");
     if (stepButton) {
       const id = stepButton.dataset.taskId;

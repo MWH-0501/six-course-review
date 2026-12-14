@@ -162,14 +162,8 @@
       <button class="tab" type="button" id="tab-chapters" role="tab" aria-selected="false" aria-controls="panel-chapters">
         <span>03</span> 章节进度
       </button>
-      <button class="tab" type="button" id="tab-study" role="tab" aria-selected="false" aria-controls="panel-study">
-        <span>04</span> 核心讲义
-      </button>
-      <button class="tab" type="button" id="tab-bank" role="tab" aria-selected="false" aria-controls="panel-bank">
-        <span>05</span> 题库与资料
-      </button>
       <button class="tab" type="button" id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide">
-        <span>06</span> 计分规则
+        <span>04</span> 计分规则
       </button>
     </nav>
 
@@ -196,7 +190,7 @@
             <p id="overallDetail">先完成各章的电子笔记闭环；第四章不考，不计入总体进度。</p>
             <div class="focus-actions">
               <button class="button primary" type="button" data-go-tab="tab-chapters">继续复习</button>
-              <button class="button" type="button" data-go-tab="tab-study">打开核心讲义</button>
+              <button class="button" type="button" data-go-tab="tab-intel">查看考试情报</button>
             </div>
           </div>
         </article>
@@ -316,66 +310,6 @@
       <div class="chapter-grid" id="chapterGrid"></div>
     </section>
 
-    <section class="panel" id="panel-study" role="tabpanel" aria-labelledby="tab-study" hidden>
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">STUDY NOTES</p>
-          <h2>核心讲义与重点考法</h2>
-        </div>
-        <p>内置讲义用于复述知识骨架和查题型入口；你的电子笔记与二轮汇总 PDF 在对应章节任务卡中查看和打卡。</p>
-      </div>
-
-      <div class="study-toolbar" role="group" aria-label="讲义内容筛选">
-        <button class="study-filter is-active" type="button" data-study-mode="notes">核心笔记</button>
-        <button class="study-filter" type="button" data-study-mode="methods">重点考法</button>
-        <button class="study-filter" type="button" data-study-mode="problems">课本重点题</button>
-        <button class="study-filter" type="button" data-study-mode="highlighted">勾画重点题</button>
-      </div>
-
-      <div class="study-grid" id="studyGrid"></div>
-    </section>
-
-    <section class="panel" id="panel-bank" role="tabpanel" aria-labelledby="tab-bank" hidden>
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">QUESTION BANK</p>
-          <h2>题库与章节上限</h2>
-        </div>
-        <p id="bankSummary">当前已登记题库：0 题</p>
-      </div>
-
-      <article class="card bank-panel">
-        <div class="bank-note">
-          <strong>题量由已上传的题目实时统计</strong>
-          <p>
-            你把题目发来后，会按“章节 × 轮次”核对数量并写入上限。三轮、四轮只需点
-            − / ＋ 记录已掌握题数，不能超过该组题目的真实数量；题目尚未上传时暂不虚构题量。
-          </p>
-        </div>
-        <div class="table-scroll">
-          <table class="bank-table">
-            <thead>
-              <tr>
-                <th>章节</th>
-                <th>三轮 课本重点题</th>
-                <th>四轮 勾画重点题</th>
-              </tr>
-            </thead>
-            <tbody id="bankTableBody"></tbody>
-          </table>
-        </div>
-      </article>
-
-      <div class="resource-heading">
-        <div>
-          <p class="eyebrow">ARCHIVED FILES</p>
-          <h2>题册文件入口</h2>
-        </div>
-        <p>题目入库后，PDF 与 TeX 会按轮次和章节分别挂到这里；个人电子笔记与二轮汇总在章节卡中打开。</p>
-      </div>
-      <div class="resource-grid" id="resourceGrid"></div>
-    </section>
-
     <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
       <div class="section-heading">
         <div>
@@ -450,7 +384,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="content.js"></script>
-  <script src="assets/hub-bridge.js" data-course="engineering-mechanics"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
