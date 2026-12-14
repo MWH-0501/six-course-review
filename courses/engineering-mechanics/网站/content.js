@@ -288,10 +288,10 @@ window.ENGINEERING_MECHANICS_CONTENT = {
         r2: { summaryLabel: "圆轴的扭转 · 我的二轮汇总", notePdfFile: "" },
         r3: {
           total: 2,
-          note: "已归档 2 道课本重点题；原题 PDF 可查看，手写解析待上传。",
+          note: "已归档 2 道课本重点题；原题 PDF 与手写解析均可查看。",
           originalPdfFile: "../题库/08_圆轴的扭转/三轮_课本重点题/第八章_圆轴扭转_课本重点题.pdf",
           originalTexFile: "../题库/08_圆轴的扭转/三轮_课本重点题/第八章_圆轴扭转_课本重点题.tex",
-          handwrittenPdfFile: ""
+          handwrittenPdfFile: "../题库/08_圆轴的扭转/三轮_课本重点题/解析/第八章_圆轴的扭转三轮课本题手写解析.pdf"
         },
         r4: { total: 0, note: "题源待补充；当前按完成百分比记录。" }
       }
