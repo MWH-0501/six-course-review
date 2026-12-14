@@ -42,8 +42,8 @@
       subtitle: "Metal Technology",
       mark: "金",
       credits: 3.5,
-      exam: "2027-01-08T00:00:00+08:00",
-      examLabel: "2027.01.08",
+      exam: "2027-01-04T00:00:00+08:00",
+      examLabel: "2027.01.04",
       color: "#b47735",
       path: "courses/metal-technology/网站/index.html"
     },

@@ -1,8 +1,8 @@
 window.METAL_REVIEW_CONTENT = {
-  version: "2026-12-14.2",
+  version: "2026-12-14.3",
   course: "金属工艺学",
   semester: "2026 秋季学期",
-  examDate: "2027-01-08",
+  examDate: "2027-01-04",
   round2Types: [
     { id: "choice", label: "选择题", shortLabel: "选择", color: "#356b82" },
     { id: "judgment", label: "判断题", shortLabel: "判断", color: "#4e8470" },
