@@ -285,7 +285,11 @@ window.ENGINEERING_MECHANICS_CONTENT = {
           notePdfFile: "../资料/核心笔记/第八章 圆轴的扭矩核心笔记.pdf",
           notePdfLabel: "查看我的电子笔记 PDF"
         },
-        r2: { summaryLabel: "圆轴的扭转 · 我的二轮汇总", notePdfFile: "" },
+        r2: {
+          summaryLabel: "圆轴的扭转 · 我的二轮汇总",
+          notePdfFile: "../资料/二轮汇总/第八章_圆轴的扭转_二轮复习重点汇总.pdf",
+          notePdfLabel: "查看二轮复习重点汇总 PDF"
+        },
         r3: {
           total: 2,
           note: "已归档 2 道课本重点题；原题 PDF 与手写解析均可查看。",
