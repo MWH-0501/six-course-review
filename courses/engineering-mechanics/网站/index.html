@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183a37">
-  <meta name="description" content="工程力学期末复习四轮加权进度、核心笔记、重点考法与重点题库网站">
+  <meta name="description" content="工程力学期末复习：十五章目录、考试情报、四轮加权进度、个人电子笔记与章节题库">
   <title>工程力学 · 期末复习控制台</title>
   <link rel="stylesheet" href="assets/app.css">
 </head>
@@ -25,10 +25,10 @@
         </div>
         <p class="eyebrow">PERSONAL REVIEW SPACE</p>
         <h1 id="accountGateTitle">你的工程力学<br>专属复习空间</h1>
-        <p>输入学号即可创建独立空间。昵称、四轮进度、八部分完成度、笔记状态和备份都只属于这个学号。</p>
+        <p>输入学号即可创建独立空间。昵称、四轮进度、十五章完成度、电子笔记与备份都只属于这个学号。</p>
         <div class="account-features">
           <div class="account-feature">每个学号独立保存复习进度</div>
-          <div class="account-feature">核心笔记、重点考法与题库分层推进</div>
+          <div class="account-feature">考试情报、个人 PDF 笔记与四轮进度分章推进</div>
           <div class="account-feature">切换账户不会覆盖其他人的数据</div>
         </div>
         <div class="account-matrix" aria-hidden="true">
@@ -97,11 +97,11 @@
 
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">四轮复习 · 八部分闭环 · 15 / 10 / 45 / 30</p>
+          <p class="eyebrow">十五章目录 · 十四章计分 · 四轮闭环 · 15 / 10 / 45 / 30</p>
           <h1>工程力学<br><span>期末复习控制台</span></h1>
           <p class="lead">
-            把静力学、强度、刚度和稳定拆成四轮可执行闭环。总进度严格按
-            <b>15% · 10% · 45% · 30%</b> 加权，笔记、考法、课本重点题与勾画重点题分别推进。
+            把静力学、杆件力学与运动学拆成十五章、四轮可执行闭环。总进度严格按
+            <b>15% · 10% · 45% · 30%</b> 加权；第四章不考，不进入任何进度计算。
           </p>
         </div>
 
@@ -114,9 +114,9 @@
           </div>
           <span class="matrix-bracket right"></span>
           <div class="matrix-caption">
-            <span>PARTS</span>
-            <strong>8</strong>
-            <small>EIGHT MODULES</small>
+            <span>CHAPTERS</span>
+            <strong>15</strong>
+            <small>14 章计分</small>
           </div>
         </div>
 
@@ -138,16 +138,16 @@
           <strong id="heroOverall">0%</strong>
         </div>
         <div>
-          <span>已解重点题</span>
+          <span>已掌握重点题</span>
           <strong id="heroSolved">0</strong>
         </div>
         <div>
-          <span>重点题总量</span>
+          <span>题库上限总量</span>
           <strong id="heroQuestionTotal">0</strong>
         </div>
         <div>
           <span>笔记完成</span>
-          <strong id="heroNotes">0 / 8</strong>
+          <strong id="heroNotes">0 / 14</strong>
         </div>
       </div>
     </header>
@@ -156,17 +156,20 @@
       <button class="tab" type="button" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview">
         <span>01</span> 总览
       </button>
+      <button class="tab" type="button" id="tab-intel" role="tab" aria-selected="false" aria-controls="panel-intel">
+        <span>02</span> 考试情报
+      </button>
       <button class="tab" type="button" id="tab-chapters" role="tab" aria-selected="false" aria-controls="panel-chapters">
-        <span>02</span> 八部分进度
+        <span>03</span> 章节进度
       </button>
       <button class="tab" type="button" id="tab-study" role="tab" aria-selected="false" aria-controls="panel-study">
-        <span>03</span> 核心讲义
+        <span>04</span> 核心讲义
       </button>
       <button class="tab" type="button" id="tab-bank" role="tab" aria-selected="false" aria-controls="panel-bank">
-        <span>04</span> 题库与资料
+        <span>05</span> 题库与资料
       </button>
       <button class="tab" type="button" id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide">
-        <span>05</span> 计分规则
+        <span>06</span> 计分规则
       </button>
     </nav>
 
@@ -190,7 +193,7 @@
           <div class="focus-copy">
             <span class="status-pill" id="progressStatus">准备起步</span>
             <h2 id="overallMessage">从受力分析核心笔记开始</h2>
-            <p id="overallDetail">先完成各部分的笔记闭环；题库尚未登记真实题数时，可以直接按完成百分比记录。</p>
+            <p id="overallDetail">先完成各章的电子笔记闭环；第四章不考，不计入总体进度。</p>
             <div class="focus-actions">
               <button class="button primary" type="button" data-go-tab="tab-chapters">继续复习</button>
               <button class="button" type="button" data-go-tab="tab-study">打开核心讲义</button>
@@ -201,9 +204,9 @@
         <aside class="card next-card">
           <p class="eyebrow">NEXT MOVE</p>
           <h3>下一步建议</h3>
-          <div class="next-chapter" id="nextChapter">第01部分 · 静力学基础与受力分析</div>
-          <p id="nextAction">先完成本部分笔记整理，再进入重点考法与题组。</p>
-          <button class="text-action" type="button" data-go-tab="tab-chapters">查看分部分任务 <span>→</span></button>
+          <div class="next-chapter" id="nextChapter">第一章 · 静力学的基本概念</div>
+          <p id="nextAction">查看并记住本章电子笔记后直接打勾；二轮汇总同样按章打卡。</p>
+          <button class="text-action" type="button" data-go-tab="tab-chapters">查看分章任务 <span>→</span></button>
         </aside>
       </div>
 
@@ -213,7 +216,7 @@
             <p class="eyebrow">WEIGHTED ROUNDS</p>
             <h3>四轮权重</h3>
           </div>
-          <span class="small-note">各轮按适用部分等权平均后加权</span>
+          <span class="small-note">各轮按 14 个计分章节等权平均后加权；第四章不参加</span>
         </div>
         <div class="round-list" id="roundOverviewList"></div>
       </article>
@@ -222,20 +225,20 @@
         <div class="card-title-row">
           <div>
             <p class="eyebrow">MODULE MATRIX</p>
-            <h3>八部分完成矩阵</h3>
+            <h3>十五章完成矩阵</h3>
           </div>
-          <span class="small-note">一轮笔记 · 二轮考法 · 三轮课本重点 · 四轮勾画重点</span>
+          <span class="small-note">一轮电子笔记 · 二轮个人汇总 · 三轮课本重点 · 四轮勾画重点</span>
         </div>
         <div class="table-scroll">
           <table class="chapter-table">
             <thead>
               <tr>
-                <th>部分</th>
+                <th>章节</th>
                 <th>一轮 15%</th>
                 <th>二轮 10%</th>
                 <th>三轮 45%</th>
                 <th>四轮 30%</th>
-                <th>部分总进度</th>
+                <th>本章总进度</th>
               </tr>
             </thead>
             <tbody id="chapterMatrix"></tbody>
@@ -244,13 +247,71 @@
       </article>
     </section>
 
+    <section class="panel" id="panel-intel" role="tabpanel" aria-labelledby="tab-intel" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">EXAM INTELLIGENCE</p>
+          <h2>考试情报</h2>
+        </div>
+        <p>把“已经明确的必考”和“大概率出现的填空题”分开看，复习时先抓确定分。</p>
+      </div>
+
+      <article class="intel-lead">
+        <div>
+          <span class="intel-kicker">计算大题总览 · 确定信息</span>
+          <h3>五道计算大题，全部是计算题，没有选择题</h3>
+          <p>五道大题里已经点名三道必考计算：组合变形、压杆稳定、弯曲变形各一道。其余两道题目章节暂未说明，不在此猜题。</p>
+        </div>
+        <div class="intel-numbers" aria-label="计算题数量">
+          <div><strong>5</strong><span>道计算大题</span></div>
+          <div><strong>3</strong><span>道已点名必考</span></div>
+          <div><strong>0</strong><span>道选择题</span></div>
+        </div>
+      </article>
+
+      <div class="intel-grid">
+        <article class="card intel-card is-required">
+          <div class="intel-card-top"><span>第十一章</span><b>必考 · 计算</b></div>
+          <h3>组合变形</h3>
+          <p class="intel-main">必考一道计算题。先外力分解，再找危险截面与危险点，最后按强度理论合成。</p>
+          <p class="intel-foot">对应章节：组合变形的强度分析</p>
+        </article>
+
+        <article class="card intel-card is-required">
+          <div class="intel-card-top"><span>第十二章</span><b>必考 · 计算</b></div>
+          <h3>压杆稳定</h3>
+          <p class="intel-main">必考一道计算题。先判约束与柔度，再选临界力公式，最后做稳定校核或反求许可载荷。</p>
+          <p class="intel-foot">对应章节：压杆稳定</p>
+        </article>
+
+        <article class="card intel-card is-required">
+          <div class="intel-card-top"><span>第九章</span><b>必考 · 计算</b></div>
+          <h3>弯曲变形</h3>
+          <p class="intel-main">必考一道计算题。重点把弯矩、挠曲线、边界条件和叠加法连成完整计算链。</p>
+          <p class="intel-foot">对应章节：梁的应力与变形</p>
+        </article>
+
+        <article class="card intel-card is-likely">
+          <div class="intel-card-top"><span>第十一章 · 组合变形章节</span><b>大概率 · 填空</b></div>
+          <h3>三类基本变形</h3>
+          <p class="intel-main">拉压变形、剪切变形、扭转变形大概率考填空题，先把公式、物理量含义和单位写准确。</p>
+          <div class="intel-chips" aria-label="大概率填空的三类变形">
+            <span>拉压变形</span><span>剪切变形</span><span>扭转变形</span>
+          </div>
+          <p class="intel-foot">“大概率”不等于确定必考；优先背准，但不要挤掉必考计算题。</p>
+        </article>
+      </div>
+
+      <p class="intel-source">以上按你补充的考试信息记录。“必考”“没有选择题”“共五道”为确定信息；“大概率考填空”为概率提示。</p>
+    </section>
+
     <section class="panel" id="panel-chapters" role="tabpanel" aria-labelledby="tab-chapters" hidden>
       <div class="section-heading">
         <div>
-          <p class="eyebrow">MODULE BY MODULE</p>
-          <h2>八部分复习明细</h2>
+          <p class="eyebrow">CHAPTER BY CHAPTER</p>
+          <h2>十五章复习明细</h2>
         </div>
-        <p>一轮按笔记打卡；其余轮次登记真实题数后逐题计数，尚未取得题库时按 0–100% 记录。</p>
+        <p>一轮电子笔记、二轮个人汇总都是看完并记住直接打勾；三轮、四轮登记真实题数后逐题计数。第四章不考、不计分。</p>
       </div>
       <div class="chapter-grid" id="chapterGrid"></div>
     </section>
@@ -261,7 +322,7 @@
           <p class="eyebrow">STUDY NOTES</p>
           <h2>核心讲义与重点考法</h2>
         </div>
-        <p>先复述知识骨架，再看题型入口和标准步骤；题目卡片用于三轮与四轮自查。</p>
+        <p>内置讲义用于复述知识骨架和查题型入口；你的电子笔记与二轮汇总 PDF 在对应章节任务卡中查看和打卡。</p>
       </div>
 
       <div class="study-toolbar" role="group" aria-label="讲义内容筛选">
@@ -278,25 +339,24 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow">QUESTION BANK</p>
-          <h2>题库与题数登记</h2>
+          <h2>题库与章节上限</h2>
         </div>
         <p id="bankSummary">当前已登记题库：0 题</p>
       </div>
 
       <article class="card bank-panel">
         <div class="bank-note">
-          <strong>题数必须来自实际题库</strong>
+          <strong>题量由已上传的题目实时统计</strong>
           <p>
-            网站默认不虚构题数。归档题源后可登记每部分每轮的真实总题数；
-            总题数为 0 时，该任务自动使用完成百分比记录。
+            你把题目发来后，会按“章节 × 轮次”核对数量并写入上限。三轮、四轮只需点
+            − / ＋ 记录已掌握题数，不能超过该组题目的真实数量；题目尚未上传时暂不虚构题量。
           </p>
         </div>
         <div class="table-scroll">
           <table class="bank-table">
             <thead>
               <tr>
-                <th>部分</th>
-                <th>二轮 重点考法</th>
+                <th>章节</th>
                 <th>三轮 课本重点题</th>
                 <th>四轮 勾画重点题</th>
               </tr>
@@ -311,7 +371,7 @@
           <p class="eyebrow">ARCHIVED FILES</p>
           <h2>题册文件入口</h2>
         </div>
-        <p>题目入库后，PDF 与 TeX 会按轮次和部分分别挂到这里。</p>
+        <p>题目入库后，PDF 与 TeX 会按轮次和章节分别挂到这里；个人电子笔记与二轮汇总在章节卡中打开。</p>
       </div>
       <div class="resource-grid" id="resourceGrid"></div>
     </section>
@@ -338,7 +398,7 @@
             <b>+ 四轮 × 30%</b>
           </div>
           <p>
-            每一轮先计算八个部分的完成率，再等权平均。题库登记真实总题数后按逐题计数；
+            每一轮先计算 14 个计分章节的完成率，再等权平均。第四章不考，不进入任何一轮；题库登记真实总题数后按逐题计数，
             尚未取得完整原页时，可先用完成百分比记录，避免虚构题量。
           </p>
         </article>
@@ -347,15 +407,15 @@
       <article class="card rules-card">
         <h3>使用规则</h3>
         <div class="rule-list">
-          <div><span>01</span><p><b>只记真实进度。</b>看过答案、收藏题源或只做浏览，不等于已经弄懂。</p></div>
-          <div><span>02</span><p><b>题库优先。</b>登记真实总题数后，任务切换为“已完成题数 ÷ 总题数”。</p></div>
-          <div><span>03</span><p><b>各轮各司其职。</b>一轮背知识骨架，二轮掌握考法，三轮吃透课本重点题，四轮只攻老师勾画题。</p></div>
+          <div><span>01</span><p><b>只记真实进度。</b>一轮电子笔记与二轮汇总必须看过并记住后再勾选；只打开 PDF 不等于完成。</p></div>
+          <div><span>02</span><p><b>题量由上传题目统计。</b>三轮、四轮按“章节 × 轮次”设上限，只用 − / ＋ 记录已掌握题数，不能超过上限。</p></div>
+          <div><span>03</span><p><b>各轮各司其职。</b>一轮看自己的电子笔记，二轮看自己的汇总，三轮吃透课本重点题，四轮只攻勾画题；第四章不考。</p></div>
           <div><span>04</span><p><b>定期备份。</b>数据保存在当前浏览器，换设备或清理站点数据前先导出 JSON。</p></div>
         </div>
         <div class="danger-zone">
           <div>
             <strong>重置全部进度</strong>
-            <p>同时清空笔记状态、完成百分比、已完成题数和自定义题数。建议先导出备份。</p>
+            <p>同时清空电子笔记与二轮汇总的打勾状态、三轮四轮已掌握题数和临时百分比。建议先导出备份。</p>
           </div>
           <button class="button danger" type="button" id="resetBtn">清空进度</button>
         </div>
@@ -364,7 +424,7 @@
 
     <footer>
       <span>工程力学 · 期末复习控制台</span>
-      <span>本地离线运行 · 最近整理 2026-12-13</span>
+      <span>本地离线运行 · 最近整理 2026-12-14</span>
     </footer>
   </main>
 

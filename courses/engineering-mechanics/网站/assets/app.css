@@ -2372,6 +2372,350 @@ footer {
   }
 }
 
+/* 2026-12-14：十五章目录、考试情报、个人 PDF 与章节题量上限 */
+.tabs {
+  max-width: 980px;
+}
+
+.note-pdf-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid var(--navy);
+  border-radius: 10px;
+  color: #fff;
+  background: var(--navy);
+  font-size: 10px;
+  font-weight: 850;
+  text-decoration: none;
+  box-shadow: 0 7px 16px rgba(24, 58, 55, .14);
+  transition: transform .2s ease, background .2s ease;
+}
+
+.note-pdf-link:hover {
+  background: var(--cobalt);
+  transform: translateY(-1px);
+}
+
+.note-pdf-link.is-pending {
+  border-style: dashed;
+  border-color: #cfc8ba;
+  color: #858b92;
+  background: rgba(255, 255, 255, .58);
+  box-shadow: none;
+  cursor: default;
+}
+
+.note-pdf-link.is-pending:hover {
+  background: rgba(255, 255, 255, .58);
+  transform: none;
+}
+
+.check-task .task-footer {
+  flex-wrap: wrap;
+}
+
+.chapter-card.is-exam-exempt {
+  border-style: dashed;
+  background:
+    repeating-linear-gradient(-45deg, rgba(201, 194, 178, .08) 0 8px, transparent 8px 16px),
+    rgba(250, 248, 242, .92);
+}
+
+.chapter-card.is-exam-exempt > summary {
+  cursor: default;
+}
+
+.chapter-card.is-exam-exempt .chapter-number {
+  color: #b9b2a5;
+}
+
+.chapter-card.is-exam-exempt .chapter-summary-progress strong {
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 17px;
+  letter-spacing: .08em;
+}
+
+.chapter-card.is-exam-exempt .chapter-summary-progress span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.exempt-callout {
+  margin-top: 14px;
+  padding: 15px 17px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: rgba(255, 253, 248, .72);
+}
+
+.exempt-callout strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+.exempt-callout p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.chapter-table tr.is-excluded td,
+.bank-table tr.is-excluded td {
+  color: var(--muted);
+  background: rgba(239, 235, 225, .48);
+}
+
+.chapter-table tr.is-excluded .table-chapter span,
+.chapter-table tr.is-excluded .table-chapter strong {
+  color: var(--muted);
+}
+
+.bank-limit {
+  display: inline-flex;
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: var(--cobalt);
+  background: var(--cobalt-soft);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.intel-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 28px;
+  align-items: center;
+  padding: 27px 29px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  color: #fff;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(255, 255, 255, .16), transparent 14rem),
+    linear-gradient(120deg, var(--navy-deep), var(--navy) 58%, #2e7168);
+  box-shadow: var(--shadow);
+}
+
+.intel-kicker {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: #f2b18d;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .1em;
+}
+
+.intel-lead h3 {
+  max-width: 660px;
+  margin: 0 0 8px;
+  font-family: "STZhongsong", "SimSun", serif;
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: 1.25;
+}
+
+.intel-lead p {
+  max-width: 720px;
+  margin: 0;
+  color: rgba(255, 255, 255, .78);
+  font-size: 11px;
+}
+
+.intel-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(86px, 1fr));
+  gap: 9px;
+}
+
+.intel-numbers > div {
+  display: grid;
+  min-height: 104px;
+  padding: 14px 13px;
+  place-content: center;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .08);
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.intel-numbers strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.intel-numbers span {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, .72);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.intel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 15px;
+}
+
+.intel-card {
+  position: relative;
+  min-width: 0;
+  padding: 22px 23px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 194, 178, .7);
+}
+
+.intel-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--teal);
+}
+
+.intel-card.is-likely {
+  grid-column: 1 / -1;
+  border-color: #d8b79f;
+  background:
+    radial-gradient(circle at 92% 10%, rgba(185, 94, 54, .12), transparent 18rem),
+    var(--card);
+}
+
+.intel-card.is-likely::before {
+  background: var(--orange);
+}
+
+.intel-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.intel-card-top span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.intel-card-top b {
+  display: inline-flex;
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: #1f655e;
+  background: var(--teal-soft);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.intel-card.is-likely .intel-card-top b {
+  color: #914522;
+  background: var(--orange-soft);
+}
+
+.intel-card h3 {
+  margin: 13px 0 7px;
+  font-family: "STZhongsong", "SimSun", serif;
+  font-size: 23px;
+}
+
+.intel-main {
+  margin: 0;
+  color: #3f4954;
+  font-size: 11px;
+}
+
+.intel-foot {
+  margin: 15px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #ece8df;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.intel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.intel-chips span {
+  padding: 6px 12px;
+  border: 1px solid #e4c5af;
+  border-radius: 999px;
+  color: #8d4524;
+  background: #fbf0e8;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.intel-source {
+  margin: 13px 2px 0;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+@media (max-width: 760px) {
+  .intel-lead {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 22px;
+  }
+
+  .intel-numbers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .intel-numbers > div {
+    min-height: 86px;
+    padding: 11px 7px;
+  }
+
+  .intel-numbers strong {
+    font-size: 27px;
+  }
+
+  .intel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intel-card.is-likely {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .intel-lead {
+    padding: 19px 17px;
+  }
+
+  .intel-numbers {
+    gap: 6px;
+  }
+
+  .intel-numbers span {
+    font-size: 8px;
+    white-space: normal;
+  }
+
+  .intel-card-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .note-pdf-link {
+    width: 100%;
+  }
+}
+
 .study-toolbar {
   display: flex;
   flex-wrap: wrap;

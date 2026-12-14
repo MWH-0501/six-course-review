@@ -5,6 +5,7 @@
   const ACCOUNTS_KEY = "engineering-mechanics-review-accounts-v1";
   const ACTIVE_STUDENT_KEY = "engineering-mechanics-review-active-student-v1";
   const DEFAULT_EXAM_DATE = content?.defaultExamDate || "2027-01-11";
+  const PROGRESS_VERSION = Math.max(2, Number(content?.progressVersion) || 2);
 
   if (!content || !Array.isArray(content.chapters) || !Array.isArray(content.rounds)) {
     document.body.innerHTML = "<p style='padding:40px;font-family:sans-serif'>讲义配置未加载，请确认 content.js 与 index.html 位于同一目录。</p>";
@@ -13,6 +14,7 @@
 
   const rounds = content.rounds;
   const chapters = content.chapters;
+  const includedChapters = chapters.filter(chapter => chapter.examStatus !== "not-exam");
 
   let accounts = loadAccounts();
   let activeStudentId = "";
@@ -21,7 +23,7 @@
   let studyMode = "notes";
 
   function progressStorageKey(studentId) {
-    return `engineering-mechanics-review-progress-v1-${studentId}`;
+    return `engineering-mechanics-review-progress-v${PROGRESS_VERSION}-${studentId}`;
   }
 
   function loadAccounts() {
@@ -157,7 +159,7 @@
       });
     });
     return {
-      version: 1,
+      version: PROGRESS_VERSION,
       values,
       totals: {},
       percents: {},
@@ -173,7 +175,7 @@
       const parsed = JSON.parse(localStorage.getItem(progressStorageKey(activeStudentId)) || "null");
       if (!parsed || typeof parsed !== "object") return fallback;
       return {
-        version: 1,
+        version: PROGRESS_VERSION,
         values: { ...fallback.values, ...(parsed.values || {}) },
         totals: parsed.totals && typeof parsed.totals === "object" ? { ...parsed.totals } : {},
         percents: parsed.percents && typeof parsed.percents === "object" ? { ...parsed.percents } : {},
@@ -208,24 +210,25 @@
     return chapter.tasks?.[round.id] || {};
   }
 
-  function isNotesRound(round) {
-    return round.id === "r1";
+  function isCheckRound(round) {
+    return round.id === "r1" || round.id === "r2";
   }
 
   function taskUnit(round) {
-    return round.id === "r2" ? "项" : "题";
+    if (round.id === "r2") return "份";
+    return isCheckRound(round) ? "份" : "题";
+  }
+
+  function isIncluded(chapter) {
+    return chapter.examStatus !== "not-exam";
   }
 
   function isApplicable(chapter, round) {
-    return roundData(chapter, round).applicable !== false;
+    return isIncluded(chapter) && roundData(chapter, round).applicable !== false;
   }
 
   function totalFor(chapter, round) {
-    const id = taskId(chapter, round);
-    if (isNotesRound(round)) return 1;
-    if (Object.prototype.hasOwnProperty.call(state.totals, id)) {
-      return Math.max(0, Math.floor(Number(state.totals[id]) || 0));
-    }
+    if (isCheckRound(round)) return 1;
     return Math.max(0, Math.floor(Number(roundData(chapter, round).total) || 0));
   }
 
@@ -365,19 +368,19 @@
 
   function renderHeaderMetrics() {
     const totalQuestions = rounds
-      .filter(round => !isNotesRound(round) && round.id !== "r2")
+      .filter(round => !isCheckRound(round))
       .reduce((sum, round) => sum + roundStats(round).total, 0);
     const solvedQuestions = rounds
-      .filter(round => !isNotesRound(round) && round.id !== "r2")
+      .filter(round => !isCheckRound(round))
       .reduce((sum, round) => sum + roundStats(round).solved, 0);
-    const notesCompleted = chapters.filter(chapter => taskPercent(chapter, rounds[0]) === 100).length;
+    const notesCompleted = includedChapters.filter(chapter => taskPercent(chapter, rounds[0]) === 100).length;
     const overall = overallProgress();
 
     document.documentElement.dataset.hubProgress = overall.toFixed(2);
     document.getElementById("heroOverall").textContent = formatPercent(overall);
     document.getElementById("heroSolved").textContent = solvedQuestions;
     document.getElementById("heroQuestionTotal").textContent = totalQuestions;
-    document.getElementById("heroNotes").textContent = `${notesCompleted} / ${chapters.length}`;
+    document.getElementById("heroNotes").textContent = `${notesCompleted} / ${includedChapters.length}`;
   }
 
   function renderOverall() {
@@ -391,24 +394,24 @@
 
     let status = "准备起步";
     let message = "从受力分析核心笔记开始";
-    let detail = "先完成各部分的笔记闭环；题库没有确认真实题数时，可直接按完成百分比记录。";
+    let detail = "一轮先看并记住自己的电子笔记；二轮汇总同样按章打卡。第四章不考，不进入总体进度。";
 
     if (rounded >= 90) {
       status = "冲刺收口";
       message = "进入最后查漏补缺";
-      detail = "优先回看仍未满的部分和轮次，保持公式推导与限时计算手感。";
+      detail = "优先回看仍未满的章节和轮次，保持公式推导与限时计算手感。";
     } else if (rounded >= 70) {
       status = "主体成型";
       message = "多数复习闭环已经形成";
-      detail = "把最低完成度的部分排在前面，避免任何一部分长期空白。";
+      detail = "把最低完成度的章节排在前面，避免任何一章长期空白。";
     } else if (rounded >= 40) {
       status = "刷题推进";
       message = "复习已经进入主推进阶段";
-      detail = "保持每部分至少一个轮次在推进，优先补齐缺口最大的部分。";
+      detail = "保持每章至少一个轮次在推进，优先补齐缺口最大的章节。";
     } else if (rounded > 0) {
       status = "已经起步";
       message = "先把受力分析完整闭环";
-      detail = "下一项优先完成仍为空白的轮次，不要同时铺开过多部分。";
+      detail = "下一项优先完成仍为空白的轮次，不要同时铺开过多章节。";
     }
 
     document.getElementById("progressStatus").textContent = status;
@@ -421,11 +424,11 @@
     list.innerHTML = rounds.map(round => {
       const stats = roundStats(round);
       const contribution = stats.progress * round.weight / 100;
-      const countText = isNotesRound(round)
-        ? `${chapters.filter(chapter => taskPercent(chapter, round) === 100).length} / ${chapters.length} 部分`
+      const countText = isCheckRound(round)
+        ? `${includedChapters.filter(chapter => taskPercent(chapter, round) === 100).length} / ${includedChapters.length} 章`
         : stats.total > 0
-          ? `${stats.solved} / ${stats.total} ${taskUnit(round)}${stats.percentTasks ? ` · ${stats.percentTasks} 部分按百分比` : ""}`
-          : `${stats.percentTasks} 部分按完成百分比`;
+          ? `${stats.solved} / ${stats.total} ${taskUnit(round)}${stats.percentTasks ? ` · ${stats.percentTasks} 章按百分比` : ""}`
+          : `${stats.percentTasks} 章按完成百分比`;
       return `
         <div class="round-row">
           <div class="round-identity">
@@ -455,6 +458,19 @@
   function renderMatrix() {
     const body = document.getElementById("chapterMatrix");
     body.innerHTML = chapters.map(chapter => {
+      if (!isIncluded(chapter)) {
+        return `
+          <tr class="is-excluded">
+            <td>
+              <div class="table-chapter">
+                <span>${escapeHtml(chapter.number)}</span>
+                <strong>${escapeHtml(chapter.name)}</strong>
+              </div>
+            </td>
+            ${rounds.map(() => "<td>—</td>").join("")}
+            <td class="chapter-progress-cell"><b>不计入</b></td>
+          </tr>`;
+      }
       const cells = rounds.map(round => (
         `<td>${isApplicable(chapter, round) ? formatPercent(taskPercent(chapter, round)) : "—"}</td>`
       )).join("");
@@ -494,30 +510,37 @@
     return links.join("");
   }
 
-  function renderNotesTask(chapter, round) {
+  function renderCheckTask(chapter, round) {
     const data = roundData(chapter, round);
     const id = taskId(chapter, round);
     const complete = completedFor(chapter, round) === 1;
-    const noteLink = data.noteFile
-      ? `<a class="resource-link" href="${escapeHtml(data.noteFile)}" target="_blank" rel="noreferrer">打开笔记</a>`
-      : `<span class="resource-missing">笔记文件待归档</span>`;
+    const isSummary = round.id === "r2";
+    const defaultLabel = isSummary ? `${chapter.name} · 我的二轮汇总` : `${chapter.name} · 我的电子笔记`;
+    const pdfLabel = isSummary ? "查看我的二轮汇总 PDF" : "查看我的电子笔记 PDF";
+    const pendingLabel = isSummary ? "二轮汇总 PDF 待上传整理" : "电子笔记 PDF 待归档";
+    const guide = isSummary
+      ? "上传我的二轮汇总并整理成 PDF 后，看过、记住就勾选。每章一份，按本章 100% 计入二轮，不需要逐项加数。"
+      : "查看并记住我的电子笔记后勾选。每章一份，按本章 100% 计入一轮；PDF 归档后从下方按钮直接打开。";
+    const pdfLink = data.notePdfFile
+      ? `<a class="note-pdf-link" href="${escapeHtml(data.notePdfFile)}" target="_blank" rel="noreferrer">${escapeHtml(data.notePdfLabel || pdfLabel)} <span aria-hidden="true">↗</span></a>`
+      : `<span class="note-pdf-link is-pending" aria-disabled="true">${escapeHtml(data.notePdfLabel || pendingLabel)}</span>`;
     return `
-      <article class="task-card notes-task ${complete ? "is-complete" : ""}">
+      <article class="task-card notes-task check-task ${complete ? "is-complete" : ""}">
         <div class="task-card-head">
           <div>
             <span class="task-kicker">${escapeHtml(round.name)} · ${round.weight}% 权重</span>
-            <h4>${escapeHtml(data.noteLabel || `${chapter.name}核心笔记`)}</h4>
+            <h4>${escapeHtml(data.noteLabel || data.summaryLabel || defaultLabel)}</h4>
           </div>
           <label class="check-control">
             <input type="checkbox" data-note-id="${id}" ${complete ? "checked" : ""}>
             <span></span>
-            已完成
+            看过并记住
           </label>
         </div>
-        <p>${escapeHtml(content.rounds[0].source)}。完成后勾选，按本部分 100% 计入一轮。</p>
+        <p>${escapeHtml(guide)}</p>
         <div class="task-footer">
           <span class="task-count">${complete ? "1 / 1" : "0 / 1"}</span>
-          ${noteLink}
+          ${pdfLink}
         </div>
       </article>`;
   }
@@ -537,7 +560,7 @@
           </div>
           <p>${escapeHtml(data.note)}</p>
           <div class="task-progress-line">
-            <span>本部分不参加第四轮平均</span>
+            <span>本章不参加本轮平均</span>
             <div class="mini-track"><i style="width:0%"></i></div>
           </div>
           <div class="task-footer">
@@ -554,10 +577,10 @@
     const controls = hasBank
       ? `
         <div class="stepper">
-          <button type="button" data-step="-1" data-task-id="${id}" aria-label="减少已完成题数">−</button>
+          <button type="button" data-step="-1" data-task-id="${id}" aria-label="减少已掌握题数">−</button>
           <input type="number" min="0" max="${total}" step="1" value="${completed}"
-            data-completed-id="${id}" aria-label="${escapeHtml(chapter.name)}${escapeHtml(round.label)}已完成题数">
-          <button type="button" data-step="1" data-task-id="${id}" aria-label="增加已完成题数">+</button>
+            data-completed-id="${id}" aria-label="${escapeHtml(chapter.name)}${escapeHtml(round.label)}已掌握题数">
+          <button type="button" data-step="1" data-task-id="${id}" aria-label="增加已掌握题数">+</button>
         </div>`
       : `
         <div class="percent-editor">
@@ -581,7 +604,7 @@
         </div>
         <p>${escapeHtml(data.note || round.description)}</p>
         <div class="task-progress-line">
-          <span>${hasBank ? `${completed} / ${total} ${taskUnit(round)}` : `按完成度记录 · ${formatPercent(manualPercent)}`}</span>
+          <span>${hasBank ? `已掌握 ${completed} / 题库上限 ${total} ${taskUnit(round)}` : `题目待上传 · 暂按完成度 ${formatPercent(manualPercent)} 估记`}</span>
           <div class="mini-track"><i style="width:${progress}%"></i></div>
         </div>
         <div class="task-footer">
@@ -594,10 +617,37 @@
   function renderChapters() {
     const grid = document.getElementById("chapterGrid");
     grid.innerHTML = chapters.map((chapter, index) => {
+      if (!isIncluded(chapter)) {
+        return `
+          <details class="chapter-card is-exam-exempt">
+            <summary>
+              <span class="chapter-number">${String(index + 1).padStart(2, "0")}</span>
+              <div class="chapter-heading">
+                <span>${escapeHtml(chapter.number)}</span>
+                <h3>${escapeHtml(chapter.name)}</h3>
+                <p>${escapeHtml(chapter.scope)}</p>
+              </div>
+              <div class="chapter-summary-progress">
+                <strong>不考</strong>
+                <span>不计入总体进度</span>
+              </div>
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="chapter-card-body">
+              <div class="focus-tags">
+                ${chapter.focus.map(item => `<span>${escapeHtml(item)}</span>`).join("")}
+              </div>
+              <div class="exempt-callout">
+                <strong>这一章不进入任何一轮</strong>
+                <p>保留章节位置供识别目录；一轮、二轮、三轮、四轮均不统计，也不会成为“下一步建议”。</p>
+              </div>
+            </div>
+          </details>`;
+      }
       const progress = chapterProgress(chapter);
       const roundCards = rounds.map(round => (
-        isNotesRound(round)
-          ? renderNotesTask(chapter, round)
+        isCheckRound(round)
+          ? renderCheckTask(chapter, round)
           : renderQuestionTask(chapter, round)
       )).join("");
       return `
@@ -627,23 +677,26 @@
 
   function renderBankTable() {
     const body = document.getElementById("bankTableBody");
-    const questionRounds = rounds.filter(round => !isNotesRound(round));
+    const questionRounds = rounds.filter(round => !isCheckRound(round));
     body.innerHTML = chapters.map(chapter => {
+      if (!isIncluded(chapter)) {
+        return `
+          <tr class="is-excluded">
+            <td><strong>${escapeHtml(chapter.number)}</strong><span class="bank-chapter-name">${escapeHtml(chapter.name)}</span></td>
+            <td class="not-applicable-cell" colspan="${questionRounds.length}"><span>不考，无需登记题库</span></td>
+          </tr>`;
+      }
       const cells = questionRounds.map(round => {
         const id = taskId(chapter, round);
         if (!isApplicable(chapter, round)) {
-          return `<td class="not-applicable-cell"><span>本部分不适用</span></td>`;
+          return `<td class="not-applicable-cell"><span>本轮不适用</span></td>`;
         }
         const total = totalFor(chapter, round);
         const completed = completedFor(chapter, round);
         return `
           <td>
-            <label class="total-editor">
-              <input type="number" min="0" step="1" value="${total}"
-                data-total-id="${id}" aria-label="${escapeHtml(chapter.name)}${escapeHtml(round.label)}题库总数">
-              <span>${taskUnit(round)}</span>
-            </label>
-            <small>${total > 0 ? `已完成 ${completed}` : `按 ${formatPercent(manualPercentFor(chapter, round))} 记录`}</small>
+            <span class="bank-limit">${total > 0 ? `上限 ${total} ${taskUnit(round)}` : "题目待上传"}</span>
+            <small>${total > 0 ? `已掌握 ${completed}` : `暂按 ${formatPercent(manualPercentFor(chapter, round))} 估记`}</small>
           </td>`;
       }).join("");
       return `
@@ -654,15 +707,15 @@
     }).join("");
 
     const total = rounds
-      .filter(round => !isNotesRound(round) && round.id !== "r2")
+      .filter(round => !isCheckRound(round))
       .reduce((sum, round) => sum + roundStats(round).total, 0);
     document.getElementById("bankSummary").textContent = `当前已登记重点题库：${total} 题`;
   }
 
   function renderResources() {
-    const questionRounds = rounds.filter(round => !isNotesRound(round));
+    const questionRounds = rounds.filter(round => !isCheckRound(round));
     const grid = document.getElementById("resourceGrid");
-    grid.innerHTML = chapters.map(chapter => {
+    grid.innerHTML = includedChapters.map(chapter => {
       const rows = questionRounds.map(round => {
         const data = roundData(chapter, round);
         const total = totalFor(chapter, round);
@@ -671,7 +724,7 @@
             <div class="resource-row is-not-applicable">
               <div>
                 <strong>${escapeHtml(round.name)} · ${escapeHtml(round.label)}</strong>
-                <span>本部分不适用</span>
+                <span>本轮不适用</span>
               </div>
               <div class="resource-actions"><span class="resource-missing">无需归档</span></div>
             </div>`;
@@ -787,7 +840,7 @@
     const emptyState = `
       <div class="study-empty">
         <strong>题目已清空</strong>
-        <p>当前部分暂不展示题目卡片。后续由你自行补录题源后，在这里统一呈现。</p>
+        <p>当前章节暂不展示题目卡片。你发来题目并确认轮次后，会按章节归档并同步题量上限。</p>
       </div>`;
     return `
       <article class="study-chapter-card" id="${mode}-${chapter.id}">
@@ -823,11 +876,11 @@
     const grid = document.getElementById("studyGrid");
     if (!grid) return;
     if (studyMode === "notes") {
-      grid.innerHTML = chapters.map(renderStudyNotes).join("");
+      grid.innerHTML = includedChapters.map(renderStudyNotes).join("");
     } else if (studyMode === "methods") {
-      grid.innerHTML = chapters.map(renderStudyMethods).join("");
+      grid.innerHTML = includedChapters.map(renderStudyMethods).join("");
     } else {
-      grid.innerHTML = chapters.map((chapter, index) => renderProblemCards(chapter, index, studyMode)).join("");
+      grid.innerHTML = includedChapters.map((chapter, index) => renderProblemCards(chapter, index, studyMode)).join("");
     }
     document.querySelectorAll("[data-study-mode]").forEach(button => {
       button.classList.toggle("is-active", button.dataset.studyMode === studyMode);
@@ -836,7 +889,7 @@
   }
 
   function findNextTask() {
-    const chapterOrder = chapters
+    const chapterOrder = includedChapters
       .map((chapter, index) => ({ chapter, index, progress: chapterProgress(chapter) }))
       .filter(item => item.progress < 99.999)
       .sort((a, b) => a.progress - b.progress || a.index - b.index);
@@ -847,20 +900,22 @@
       return {
         chapter: target,
         round,
-        message: isNotesRound(round)
-          ? `先完成本部分核心笔记，再进入老师强调的重点考法。`
+        message: isCheckRound(round)
+          ? round.id === "r2"
+            ? "查看并记住本章的二轮汇总 PDF 后，直接打勾计入二轮。"
+            : "查看并记住本章的电子笔记 PDF 后，直接打勾计入一轮。"
           : totalFor(target, round) <= 0 && manualPercentFor(target, round) > 0
             ? `本轮当前按 ${formatPercent(manualPercentFor(target, round))} 记录；登记真实题库后会改为逐题计算。`
           : totalFor(target, round) <= 0
             ? "该轮还没有登记题数，可先按完成百分比记录，或在题库中心补齐真实题数。"
-            : `继续完成本部分“${round.label}”，剩余 ${totalFor(target, round) - completedFor(target, round)} ${taskUnit(round)}。`
+            : `继续完成本章“${round.label}”，剩余 ${totalFor(target, round) - completedFor(target, round)} ${taskUnit(round)}。`
       };
     }
 
     return {
-      chapter: chapters[0],
+      chapter: includedChapters[0],
       round: rounds[0],
-      message: "八部分四轮均已标记完成，进入公式回顾、限时整卷与错题二刷。"
+      message: `${includedChapters.length} 个计分章节的四轮均已标记完成，进入公式回顾、限时整卷与错题二刷。`
     };
   }
 
@@ -924,17 +979,6 @@
       return;
     }
 
-    const totalInput = event.target.closest("[data-total-id]");
-    if (totalInput) {
-      const id = totalInput.dataset.totalId;
-      const [chapterId, roundId] = id.split("-");
-      const chapter = chapters.find(item => item.id === chapterId);
-      const round = rounds.find(item => item.id === roundId);
-      const total = Math.max(0, Math.floor(Number(totalInput.value) || 0));
-      state.totals[id] = total;
-      state.values[id] = clamp(state.values[id] || 0, 0, total);
-      saveState({ immediate: true });
-    }
   });
 
   document.addEventListener("click", event => {
@@ -1039,9 +1083,13 @@
     try {
       const parsed = JSON.parse(await file.text());
       const imported = parsed.state || parsed;
+      if ((Number(imported.version) || 1) !== PROGRESS_VERSION) {
+        showToast("这是旧版八模块备份；已保留原文件，但不会自动套入十五章进度");
+        return;
+      }
       const fallback = defaultState();
       state = {
-        version: 1,
+        version: PROGRESS_VERSION,
         values: { ...fallback.values, ...(imported.values || {}) },
         totals: imported.totals && typeof imported.totals === "object" ? { ...imported.totals } : {},
         percents: imported.percents && typeof imported.percents === "object" ? { ...imported.percents } : {},

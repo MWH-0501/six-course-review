@@ -48,7 +48,7 @@
     "engineering-mechanics": {
       accountsKey: "engineering-mechanics-review-accounts-v1",
       activeKey: "engineering-mechanics-review-active-student-v1",
-      progressKey: (id) => `engineering-mechanics-review-progress-v1-${id}`,
+      progressKey: (id) => `engineering-mechanics-review-progress-v2-${id}`,
       defaultNickname: (id) => `力学同学 ${id.slice(-4)}`,
       progressSelector: "#heroOverall, #overallPercent"
     }
