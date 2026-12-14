@@ -5,7 +5,7 @@ window.ENGINEERING_MECHANICS_CONTENT = {
   progressVersion: 2,
   defaultExamDate: "2027-01-11",
   explanation:
-    "十五章目录中，第四章不考、不计入进度；其余十四章按四轮推进。总进度严格按 15%、10%、45%、30% 加权。",
+    "十五章目录中，第四章不考、权重为 0%；其余十四章按指定章节权重计入每一轮，再按一轮 15%、二轮 10%、三轮 45%、四轮 30% 汇总。",
   rounds: [
     {
       id: "r1",
@@ -47,6 +47,7 @@ window.ENGINEERING_MECHANICS_CONTENT = {
   chapters: [
     {
       id: "ch01",
+      progressWeight: 2,
       number: "第一章",
       name: "静力学的基本概念",
       scope: "力、刚体、平衡、约束与受力图，是静力分析的共同起点。",
@@ -75,6 +76,7 @@ window.ENGINEERING_MECHANICS_CONTENT = {
     },
     {
       id: "ch02",
+      progressWeight: 2,
       number: "第二章",
       name: "平面汇交力系和平面力偶系",
       scope: "力的合成与分解、力对点之矩、力偶及其等效替换。",
@@ -104,6 +106,7 @@ window.ENGINEERING_MECHANICS_CONTENT = {
     },
     {
       id: "ch03",
+      progressWeight: 8,
       number: "第三章",
       name: "平面一般力系",
       scope: "力系向一点简化、主矢主矩、平面平衡方程与静定结构。",
@@ -134,6 +137,7 @@ window.ENGINEERING_MECHANICS_CONTENT = {
     },
     {
       id: "ch04",
+      progressWeight: 0,
       number: "第四章",
       name: "不考章节",
       scope: "你已明确：第四章不考。保留章节位置，不参加任何一轮，也不计入总体进度。",
@@ -153,6 +157,7 @@ window.ENGINEERING_MECHANICS_CONTENT = {
     },
     {
       id: "ch05",
+      progressWeight: 2,
       number: "第五章",
       name: "弹性杆件力学的基本概念",
       scope: "可变形固体的基本假设、内力、应力、应变与材料力学性能。",
@@ -182,6 +187,7 @@ window.ENGINEERING_MECHANICS_CONTENT = {
     },
     {
       id: "ch06",
+      progressWeight: 8,
       number: "第六章",
       name: "内力与内力图",
       scope: "截面法、内力正负号、轴力图、剪力图与弯矩图的作图规律。",
@@ -211,6 +217,7 @@ window.ENGINEERING_MECHANICS_CONTENT = {
     },
     {
       id: "ch07",
+      progressWeight: 7,
       number: "第七章",
       name: "轴向拉伸与压缩",
       scope: "轴力、正应力、轴向变形、材料性能与拉压强度设计。",
@@ -242,6 +249,7 @@ window.ENGINEERING_MECHANICS_CONTENT = {
     },
     {
       id: "ch08",
+      progressWeight: 7,
       number: "第八章",
       name: "圆轴的扭转",
       scope: "扭矩图、圆轴切应力、扭转变形、强度与刚度设计。",
@@ -302,6 +310,7 @@ window.ENGINEERING_MECHANICS_CONTENT = {
     },
     {
       id: "ch09",
+      progressWeight: 14,
       number: "第九章",
       name: "梁的应力与变形",
       scope: "平面弯曲正应力、截面几何性质、梁的强度校核以及挠度与转角。",
@@ -333,6 +342,7 @@ window.ENGINEERING_MECHANICS_CONTENT = {
     },
     {
       id: "ch10",
+      progressWeight: 3,
       number: "第十章",
       name: "应力状态与强度理论",
       scope: "平面与空间应力状态、主应力、应力圆及常用强度理论。",
@@ -364,6 +374,7 @@ window.ENGINEERING_MECHANICS_CONTENT = {
     },
     {
       id: "ch11",
+      progressWeight: 12,
       number: "第十一章",
       name: "组合变形的强度分析",
       scope: "拉压、剪切、扭转与弯曲的组合；基本变形填空考点和必考计算集中整理。",
@@ -397,6 +408,7 @@ window.ENGINEERING_MECHANICS_CONTENT = {
     },
     {
       id: "ch12",
+      progressWeight: 8,
       number: "第十二章",
       name: "压杆稳定",
       scope: "平衡稳定性的概念、欧拉临界力、长细比与压杆稳定计算。",
@@ -426,6 +438,7 @@ window.ENGINEERING_MECHANICS_CONTENT = {
     },
     {
       id: "ch13",
+      progressWeight: 3,
       number: "第十三章",
       name: "点的运动与刚体的简单运动",
       scope: "点的矢量法与自然法描述，以及刚体的平动和定轴转动。",
@@ -455,6 +468,7 @@ window.ENGINEERING_MECHANICS_CONTENT = {
     },
     {
       id: "ch14",
+      progressWeight: 12,
       number: "第十四章",
       name: "点的复合运动",
       scope: "动点与动系的选择、绝对运动与相对运动的分解，以及速度与加速度合成。",
@@ -485,6 +499,7 @@ window.ENGINEERING_MECHANICS_CONTENT = {
     },
     {
       id: "ch15",
+      progressWeight: 12,
       number: "第十五章",
       name: "刚体的平面运动",
       scope: "平面运动的分解、基点法、速度投影定理、瞬心法与加速度分析。",

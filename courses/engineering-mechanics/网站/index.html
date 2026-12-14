@@ -198,7 +198,7 @@
         <aside class="card next-card">
           <p class="eyebrow">NEXT MOVE</p>
           <h3>下一步建议</h3>
-          <div class="next-chapter" id="nextChapter">第一章 · 静力学的基本概念</div>
+          <div class="next-chapter" id="nextChapter">第九章 · 梁的应力与变形</div>
           <p id="nextAction">查看并记住本章电子笔记后直接打勾；二轮汇总同样按章打卡。</p>
           <button class="text-action" type="button" data-go-tab="tab-chapters">查看分章任务 <span>→</span></button>
         </aside>
@@ -210,7 +210,7 @@
             <p class="eyebrow">WEIGHTED ROUNDS</p>
             <h3>四轮权重</h3>
           </div>
-          <span class="small-note">各轮按 14 个计分章节等权平均后加权；第四章不参加</span>
+          <span class="small-note">每一轮按各章指定权重加权；第四章权重 0%，不参加统计</span>
         </div>
         <div class="round-list" id="roundOverviewList"></div>
       </article>
@@ -228,6 +228,7 @@
             <thead>
               <tr>
                 <th>章节</th>
+                <th>章节权重</th>
                 <th>一轮 15%</th>
                 <th>二轮 10%</th>
                 <th>三轮 45%</th>
@@ -325,15 +326,15 @@
           <p class="eyebrow">FORMULA</p>
           <h3>总进度公式</h3>
           <div class="formula">
+            <span>本章进度 =</span>
+            <b>一轮 × 15% + 二轮 × 10% + 三轮 × 45% + 四轮 × 30%</b>
             <span>总进度 =</span>
-            <b>一轮 × 15%</b>
-            <b>+ 二轮 × 10%</b>
-            <b>+ 三轮 × 45%</b>
-            <b>+ 四轮 × 30%</b>
+            <b>Σ（本章进度 × 本章权重）</b>
           </div>
+          <div class="chapter-weight-list" id="chapterWeightGuide" aria-label="各章进度权重"></div>
           <p>
-            每一轮先计算 14 个计分章节的完成率，再等权平均。第四章不考，不进入任何一轮；题库登记真实总题数后按逐题计数，
-            尚未取得完整原页时，可先用完成百分比记录，避免虚构题量。
+            每一轮先在计分章节内按章节权重加权平均，再按四轮权重合成总进度。第一、二、三、五、六、七、八、九、十、十一、十二、十三、十四、十五章权重合计 100%；
+            第四章不考，权重为 0%，不进入任何一轮。题库登记真实总题数后按逐题计数，尚未取得完整原页时可临时按百分比估记。
           </p>
         </article>
       </div>

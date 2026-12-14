@@ -254,16 +254,23 @@
     return completedFor(chapter, round) / total * 100;
   }
 
-  function average(values) {
-    return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 0;
+  function chapterWeight(chapter) {
+    if (!isIncluded(chapter)) return 0;
+    const weight = Number(chapter.progressWeight);
+    return Number.isFinite(weight) && weight > 0 ? weight : 0;
   }
 
   function roundProgress(round) {
-    return average(
-      chapters
-        .filter(chapter => isApplicable(chapter, round))
-        .map(chapter => taskPercent(chapter, round))
-    );
+    let weightedPercent = 0;
+    let totalWeight = 0;
+    chapters
+      .filter(chapter => isApplicable(chapter, round))
+      .forEach(chapter => {
+        const weight = chapterWeight(chapter);
+        weightedPercent += taskPercent(chapter, round) * weight;
+        totalWeight += weight;
+      });
+    return totalWeight > 0 ? weightedPercent / totalWeight : 0;
   }
 
   function chapterProgress(chapter) {
@@ -278,7 +285,14 @@
   }
 
   function overallProgress() {
-    return rounds.reduce((sum, round) => sum + roundProgress(round) * round.weight / 100, 0);
+    let weightedPercent = 0;
+    let totalWeight = 0;
+    includedChapters.forEach(chapter => {
+      const weight = chapterWeight(chapter);
+      weightedPercent += chapterProgress(chapter) * weight;
+      totalWeight += weight;
+    });
+    return totalWeight > 0 ? weightedPercent / totalWeight : 0;
   }
 
   function roundStats(round) {
@@ -402,11 +416,11 @@
     } else if (rounded >= 70) {
       status = "主体成型";
       message = "多数复习闭环已经形成";
-      detail = "把最低完成度的章节排在前面，避免任何一章长期空白。";
+      detail = "把高权重且完成度偏低的章节排在前面，优先补齐对总分影响最大的缺口。";
     } else if (rounded >= 40) {
       status = "刷题推进";
       message = "复习已经进入主推进阶段";
-      detail = "保持每章至少一个轮次在推进，优先补齐缺口最大的章节。";
+      detail = "保持每章至少一个轮次在推进，优先补齐高权重章节的进度缺口。";
     } else if (rounded > 0) {
       status = "已经起步";
       message = "先把受力分析完整闭环";
@@ -466,6 +480,7 @@
                 <strong>${escapeHtml(chapter.name)}</strong>
               </div>
             </td>
+            <td><span class="chapter-weight-badge is-excluded">不计</span></td>
             ${rounds.map(() => "<td>—</td>").join("")}
             <td class="chapter-progress-cell"><b>不计入</b></td>
           </tr>`;
@@ -482,6 +497,7 @@
               <strong>${escapeHtml(chapter.name)}</strong>
             </div>
           </td>
+          <td><span class="chapter-weight-badge">${chapterWeight(chapter)}%</span></td>
           ${cells}
           <td class="chapter-progress-cell">
             <div class="mini-track"><i style="width:${progress}%"></i></div>
@@ -537,7 +553,7 @@
       <article class="task-card notes-task check-task ${complete ? "is-complete" : ""}">
         <div class="task-card-head">
           <div>
-            <span class="task-kicker">${escapeHtml(round.name)} · ${round.weight}% 权重</span>
+            <span class="task-kicker">${escapeHtml(round.name)} · 轮次 ${round.weight}% · 本章 ${chapterWeight(chapter)}%</span>
             <h4>${escapeHtml(data.noteLabel || data.summaryLabel || defaultLabel)}</h4>
           </div>
           <label class="check-control">
@@ -562,7 +578,7 @@
         <article class="task-card is-not-applicable">
           <div class="task-card-head">
             <div>
-              <span class="task-kicker">${escapeHtml(round.name)} · ${round.weight}% 权重</span>
+              <span class="task-kicker">${escapeHtml(round.name)} · 轮次 ${round.weight}% · 本章 ${chapterWeight(chapter)}%</span>
               <h4>${escapeHtml(round.label)}</h4>
             </div>
             <strong class="task-percent">—</strong>
@@ -606,7 +622,7 @@
       <article class="task-card ${hasBank ? "" : "is-manual"}">
         <div class="task-card-head">
           <div>
-            <span class="task-kicker">${escapeHtml(round.name)} · ${round.weight}% 权重</span>
+            <span class="task-kicker">${escapeHtml(round.name)} · 轮次 ${round.weight}% · 本章 ${chapterWeight(chapter)}%</span>
             <h4>${escapeHtml(round.label)}</h4>
           </div>
           <strong class="task-percent">${formatPercent(progress)}</strong>
@@ -638,7 +654,7 @@
               </div>
               <div class="chapter-summary-progress">
                 <strong>不考</strong>
-                <span>不计入总体进度</span>
+                <span>权重 0% · 不计入总体进度</span>
               </div>
               <span class="accordion-icon" aria-hidden="true"></span>
             </summary>
@@ -669,6 +685,7 @@
               <p>${escapeHtml(chapter.scope)}</p>
             </div>
             <div class="chapter-summary-progress">
+              <span class="chapter-weight-label">章节权重 ${chapterWeight(chapter)}%</span>
               <strong>${formatPercent(progress)}</strong>
               <div class="mini-track"><i style="width:${progress}%"></i></div>
             </div>
@@ -770,6 +787,15 @@
           <small>${escapeHtml(round.source)}</small>
         </div>
       </article>`).join("");
+    const weightGuide = document.getElementById("chapterWeightGuide");
+    if (weightGuide) {
+      weightGuide.innerHTML = includedChapters.map(chapter => `
+        <div class="chapter-weight-chip">
+          <span>${escapeHtml(chapter.number)}</span>
+          <strong>${escapeHtml(chapter.name)}</strong>
+          <b>${chapterWeight(chapter)}%</b>
+        </div>`).join("");
+    }
   }
 
   function studyLinks(item) {
@@ -899,9 +925,17 @@
 
   function findNextTask() {
     const chapterOrder = includedChapters
-      .map((chapter, index) => ({ chapter, index, progress: chapterProgress(chapter) }))
+      .map((chapter, index) => {
+        const progress = chapterProgress(chapter);
+        return {
+          chapter,
+          index,
+          progress,
+          impact: (100 - progress) * chapterWeight(chapter)
+        };
+      })
       .filter(item => item.progress < 99.999)
-      .sort((a, b) => a.progress - b.progress || a.index - b.index);
+      .sort((a, b) => b.impact - a.impact || a.index - b.index);
 
     if (chapterOrder.length) {
       const target = chapterOrder[0].chapter;
