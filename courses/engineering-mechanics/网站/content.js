@@ -265,7 +265,11 @@ window.ENGINEERING_MECHANICS_CONTENT = {
       keyProblems: [],
       highlighted: [],
       tasks: {
-        r1: { noteLabel: "圆轴的扭转 · 我的笔记", notePdfFile: "" },
+        r1: {
+          noteLabel: "圆轴的扭转 · 我的笔记",
+          notePdfFile: "../资料/核心笔记/第八章 圆轴的扭矩核心笔记.pdf",
+          notePdfLabel: "查看我的电子笔记 PDF"
+        },
         r2: { summaryLabel: "圆轴的扭转 · 我的二轮汇总", notePdfFile: "" },
         r3: { total: 0, note: "题源待补充；当前按完成百分比记录。" },
         r4: { total: 0, note: "题源待补充；当前按完成百分比记录。" }
