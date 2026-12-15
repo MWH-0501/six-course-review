@@ -437,7 +437,8 @@
     .button.primary:hover { background: var(--navy-2); }
     .button.danger { color: var(--red); }
     .button input { display: none; }
-    .task .note-button {
+    .task .note-button,
+    .task .file-button {
       margin-top: 9px;
       min-height: 34px;
       padding: 6px 11px;
@@ -446,30 +447,10 @@
       background: #f5f9fa;
       font-size: 12px;
     }
-    .task .note-button:hover { border-color: var(--navy-2); background: #e8f2f5; }
+    .task .note-button:hover,
+    .task .file-button:hover { border-color: var(--navy-2); background: #e8f2f5; }
+    .task-files { display: flex; flex-wrap: wrap; gap: 7px; }
     .save-status { color: var(--muted); font-size: 12px; }
-
-    .library-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 15px;
-    }
-
-    .library-card { padding: 19px; }
-    .library-card h3 { margin-bottom: 7px; font-size: 18px; }
-    .library-card p { margin-bottom: 12px; color: var(--muted); font-size: 12px; }
-    .library-links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .count-tag {
-      display: inline-block;
-      margin-left: 6px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      color: var(--teal);
-      background: #e4f1ee;
-      font-size: 10px;
-      font-weight: 850;
-      vertical-align: middle;
-    }
 
     .guide-grid {
       display: grid;
@@ -499,7 +480,6 @@
       .overall-card { grid-template-columns: 1fr; }
       .countdown { width: min(100%, 330px); }
       .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .library-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
@@ -542,7 +522,6 @@
     <nav class="tabs" aria-label="页面导航" role="tablist">
       <button class="tab" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview">总览</button>
       <button class="tab" id="tab-chapters" role="tab" aria-selected="false" aria-controls="panel-chapters">分章进度</button>
-      <button class="tab" id="tab-library" role="tab" aria-selected="false" aria-controls="panel-library">题库文件</button>
       <button class="tab" id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide">计分说明</button>
     </nav>
 
@@ -639,52 +618,6 @@
         <p>2026-12-08 起重新统计；当前题目和复习进度均为零基线。</p>
       </div>
       <div class="chapter-grid" id="chapterGrid"></div>
-    </section>
-
-    <section class="panel" id="panel-library" role="tabpanel" aria-labelledby="tab-library" hidden>
-      <div class="section-head">
-        <div>
-          <p class="eyebrow" style="color:var(--amber)">可编辑题册</p>
-          <h2>按轮次整理的 LaTeX 文件</h2>
-        </div>
-        <p>题册按轮次和章节分别保存；当前已录入二轮第四、五章 PPT 题与三轮第四、五章作业题。</p>
-      </div>
-
-      <div class="library-grid">
-        <article class="card library-card">
-          <h3>二轮 · PPT 题<span class="count-tag">6 题</span></h3>
-          <p>第四章 4 题：沿程损失、求流量、求管径与阀门压降系统；第五章 2 题：液体出流，保留原图截图。</p>
-          <div class="library-links">
-            <a class="button primary" href="../题库/二轮_PPT题/二轮_PPT题.pdf">打开 PDF</a>
-            <a class="button" href="../题库/二轮_PPT题/main.tex">打开整册 TeX</a>
-            <a class="button" href="../题库/二轮_PPT题/chapter-05.tex">打开第五章 TeX</a>
-          </div>
-        </article>
-
-        <article class="card library-card">
-          <h3>三轮 · 老师作业<span class="count-tag">11 题</span></h3>
-          <p>第四章 8 题沿用 LaTeX 题干与装置截图；第五章 3 题直接保留原图截图。</p>
-          <div class="library-links">
-            <a class="button primary" href="../题库/三轮_老师作业题/三轮_老师作业题.pdf">打开 PDF</a>
-            <a class="button" href="../题库/三轮_老师作业题/chapter-04.tex">打开第四章 TeX</a>
-            <a class="button" href="../题库/三轮_老师作业题/chapter-05.tex">打开第五章 TeX</a>
-          </div>
-        </article>
-
-        <article class="card library-card">
-          <h3>五轮 · 非作业课后题<span class="count-tag">0 题</span></h3>
-          <p>从 2026-12-08 起重新收录，原有课后题册已移入归档。</p>
-          <div class="library-links"><span class="button">当前题库为空</span></div>
-        </article>
-
-        <article class="card library-card">
-          <h3>四轮 · 课本例题<span class="count-tag">进度项</span></h3>
-          <p>按你手头教材自行完成。网站只记录完成百分比，不读取、复制或生成课本例题文件。</p>
-          <div class="library-links">
-            <span class="button">在“分章进度”中记录百分比</span>
-          </div>
-        </article>
-      </div>
     </section>
 
     <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
@@ -807,10 +740,10 @@
             { id: "ch4-r1-checkin", label: "读了且学会了", note: "先点开本章核心笔记阅读，确认读懂并学会后再打卡。", type: "checkin", notePdf: "../资料/一轮核心笔记/第四章_管道流动与损失计算_核心笔记.pdf" }
           ],
           r2: [
-            { id: "ch4-ppt", label: "PPT 题", note: "2026-12-08 新收录 4 题：沿程损失、求流量、求管径、阀门压降", total: 4 }
+            { id: "ch4-ppt", label: "PPT 题", note: "2026-12-08 新收录 4 题：沿程损失、求流量、求管径、阀门压降", total: 4, pdf: "../题库/二轮_PPT题/chapter-04.pdf", tex: "../题库/二轮_PPT题/chapter-04.tex" }
           ],
           r3: [
-            { id: "ch4-hw", label: "老师布置作业", note: "2026-12-11 新收录第四章 8 题", total: 8 }
+            { id: "ch4-hw", label: "老师布置作业", note: "2026-12-11 新收录第四章 8 题", total: 8, pdf: "../题库/三轮_老师作业题/chapter-04.pdf", tex: "../题库/三轮_老师作业题/chapter-04.tex" }
           ],
           r4: [
             { id: "ch4-example", label: "课本例题", note: "按你手头教材自行完成并整理；本网站未读取课本内容", type: "percent" }
@@ -830,10 +763,10 @@
             { id: "ch5-r1-checkin", label: "读了且学会了", note: "先点开本章核心笔记阅读，确认读懂并学会后再打卡。", type: "checkin", notePdf: "../资料/一轮核心笔记/第五章_液体出流_核心笔记.pdf" }
           ],
           r2: [
-            { id: "ch5-ppt", label: "PPT 题", note: "2026-12-15 新收录 2 题：压力箱与敞口容器孔口出流、隔板调节的水池双孔出流", total: 2 }
+            { id: "ch5-ppt", label: "PPT 题", note: "2026-12-15 新收录 2 题：压力箱与敞口容器孔口出流、隔板调节的水池双孔出流", total: 2, pdf: "../题库/二轮_PPT题/chapter-05.pdf", tex: "../题库/二轮_PPT题/chapter-05.tex" }
           ],
           r3: [
-            { id: "ch5-hw", label: "老师布置作业", note: "2026-12-15 新收录 3 题：虹吸管、开敞水箱孔口、两水箱间孔口出流", total: 3 }
+            { id: "ch5-hw", label: "老师布置作业", note: "2026-12-15 新收录 3 题：虹吸管、开敞水箱孔口、两水箱间孔口出流", total: 3, pdf: "../题库/三轮_老师作业题/chapter-05.pdf", tex: "../题库/三轮_老师作业题/chapter-05.tex" }
           ],
           r4: [
             { id: "ch5-example", label: "课本例题", note: "按你手头教材自行完成并整理；本网站未读取课本内容", type: "percent" }
@@ -1161,11 +1094,20 @@
             <span class="task-value">${valueText}</span>
           </div>`;
       }
+      const fileButtons = [
+        task.pdf
+          ? `<a class="button file-button" data-file-kind="pdf" href="${task.pdf}" target="_blank" rel="noopener">打开本章 PDF ↗</a>`
+          : "",
+        task.tex
+          ? `<a class="button file-button" data-file-kind="tex" href="${task.tex}" target="_blank" rel="noopener">打开本章 LaTeX ↗</a>`
+          : ""
+      ].filter(Boolean).join("");
       return `
         <div class="task">
           <div>
             <div class="task-title">${task.label}</div>
             <span class="task-note">${task.note}</span>
+            ${fileButtons ? `<div class="task-files">${fileButtons}</div>` : ""}
           </div>
           ${controls}
         </div>`;

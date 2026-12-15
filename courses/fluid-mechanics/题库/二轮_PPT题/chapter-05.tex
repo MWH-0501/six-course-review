@@ -1,13 +1,30 @@
-\FlowChapter{第 5 章}{液体出流}
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{../_common/flowbook}
+\SetReviewRound{二轮 · PPT 题}
+\graphicspath{{figures/}}
+
+\begin{document}
+\FlowTitle
+  {工程流体力学 · 二轮 PPT 题}
+  {第 5 章 · 液体出流}
+  {本章收录 2 题；按本章顺序从第 1 题连续编号。}
 
 \begin{flowquestion}{压力箱与敞口容器的孔口出流}
-  \begin{center}
-    \includegraphics[width=\linewidth]{chapter05-pressure-tank-outflow.jpg}
-  \end{center}
+图示水箱孔口出流，已知压力箱上压力表读数 $p=0.5\,\mathrm{at}$，
+玻璃管内水位恒定 $h_1=2\,\mathrm{m}$，孔口直径 $d_1=40\,\mathrm{mm}$；
+敞口容器底部孔口直径 $d_2=30\,\mathrm{mm}$，$h_3=1\,\mathrm{m}$。
+求 $h_2$ 及流量 $Q$。
+\fig{chapter05-pressure-tank-diagram}{.82}
 \end{flowquestion}
 
 \begin{flowquestion}{隔板调节的水池双孔出流}
-  \begin{center}
-    \includegraphics[width=\linewidth]{chapter05-dual-orifice-partition.jpg}
-  \end{center}
+某水池壁厚 $\delta=20\,\mathrm{cm}$，两侧壁上各有一个直径
+$d=60\,\mathrm{mm}$ 的圆孔，水池的来水量为 $30\,\mathrm{L/s}$，
+通过该两孔流出。为了调节两孔的出流量，池内设有隔板，
+隔板上开有与池壁孔径相等的圆孔。求池内水位恒定情况下，
+池壁两孔的出流量各为多少？
+\fig{chapter05-partition-diagram}{.84}
 \end{flowquestion}
+
+\end{document}
