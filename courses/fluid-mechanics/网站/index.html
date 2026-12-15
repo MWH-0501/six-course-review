@@ -740,10 +740,10 @@
             { id: "ch4-r1-checkin", label: "读了且学会了", note: "先点开本章核心笔记阅读，确认读懂并学会后再打卡。", type: "checkin", notePdf: "../资料/一轮核心笔记/第四章_管道流动与损失计算_核心笔记.pdf" }
           ],
           r2: [
-            { id: "ch4-ppt", label: "PPT 题", note: "2026-12-08 新收录 4 题：沿程损失、求流量、求管径、阀门压降", total: 4, pdf: "../题库/二轮_PPT题/chapter-04.pdf", tex: "../题库/二轮_PPT题/chapter-04.tex" }
+            { id: "ch4-ppt", label: "PPT 题", note: "2026-12-08 新收录 4 题：沿程损失、求流量、求管径、阀门压降", total: 4, pdf: "../题库/二轮_PPT题/chapter-04.pdf" }
           ],
           r3: [
-            { id: "ch4-hw", label: "老师布置作业", note: "2026-12-11 新收录第四章 8 题", total: 8, pdf: "../题库/三轮_老师作业题/chapter-04.pdf", tex: "../题库/三轮_老师作业题/chapter-04.tex" }
+            { id: "ch4-hw", label: "老师布置作业", note: "2026-12-11 新收录第四章 8 题", total: 8, pdf: "../题库/三轮_老师作业题/chapter-04.pdf" }
           ],
           r4: [
             { id: "ch4-example", label: "课本例题", note: "按你手头教材自行完成并整理；本网站未读取课本内容", type: "percent" }
@@ -763,10 +763,10 @@
             { id: "ch5-r1-checkin", label: "读了且学会了", note: "先点开本章核心笔记阅读，确认读懂并学会后再打卡。", type: "checkin", notePdf: "../资料/一轮核心笔记/第五章_液体出流_核心笔记.pdf" }
           ],
           r2: [
-            { id: "ch5-ppt", label: "PPT 题", note: "2026-12-15 新收录 2 题：压力箱与敞口容器孔口出流、隔板调节的水池双孔出流", total: 2, pdf: "../题库/二轮_PPT题/chapter-05.pdf", tex: "../题库/二轮_PPT题/chapter-05.tex" }
+            { id: "ch5-ppt", label: "PPT 题", note: "2026-12-15 新收录 2 题：压力箱与敞口容器孔口出流、隔板调节的水池双孔出流", total: 2, pdf: "../题库/二轮_PPT题/chapter-05.pdf", solutionPdf: "../题库/二轮_PPT题/解析/chapter-05-手写解析.pdf" }
           ],
           r3: [
-            { id: "ch5-hw", label: "老师布置作业", note: "2026-12-15 新收录 3 题：虹吸管、开敞水箱孔口、两水箱间孔口出流", total: 3, pdf: "../题库/三轮_老师作业题/chapter-05.pdf", tex: "../题库/三轮_老师作业题/chapter-05.tex" }
+            { id: "ch5-hw", label: "老师布置作业", note: "2026-12-15 新收录 3 题：虹吸管、开敞水箱孔口、两水箱间孔口出流", total: 3, pdf: "../题库/三轮_老师作业题/chapter-05.pdf" }
           ],
           r4: [
             { id: "ch5-example", label: "课本例题", note: "按你手头教材自行完成并整理；本网站未读取课本内容", type: "percent" }
@@ -1098,8 +1098,8 @@
         task.pdf
           ? `<a class="button file-button" data-file-kind="pdf" href="${task.pdf}" target="_blank" rel="noopener">打开本章 PDF ↗</a>`
           : "",
-        task.tex
-          ? `<a class="button file-button" data-file-kind="tex" href="${task.tex}" target="_blank" rel="noopener">打开本章 LaTeX ↗</a>`
+        task.solutionPdf
+          ? `<a class="button file-button" data-file-kind="solution-pdf" href="${task.solutionPdf}" target="_blank" rel="noopener">打开手写解析 PDF ↗</a>`
           : ""
       ].filter(Boolean).join("");
       return `
