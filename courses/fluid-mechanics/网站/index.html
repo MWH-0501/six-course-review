@@ -437,6 +437,16 @@
     .button.primary:hover { background: var(--navy-2); }
     .button.danger { color: var(--red); }
     .button input { display: none; }
+    .task .note-button {
+      margin-top: 9px;
+      min-height: 34px;
+      padding: 6px 11px;
+      border-color: #b7cbd3;
+      color: var(--navy);
+      background: #f5f9fa;
+      font-size: 12px;
+    }
+    .task .note-button:hover { border-color: var(--navy-2); background: #e8f2f5; }
     .save-status { color: var(--muted); font-size: 12px; }
 
     .library-grid {
@@ -792,7 +802,7 @@
         scope: "雷诺数与流态判别、沿程损失、局部损失、能量损失与水头线",
         tasks: {
           r1: [
-            { id: "ch4-r1-checkin", label: "读了且学会了", note: "确认已经读懂并学会本章笔记后再打卡，不再记录百分比。", type: "checkin" }
+            { id: "ch4-r1-checkin", label: "读了且学会了", note: "先点开本章核心笔记阅读，确认读懂并学会后再打卡。", type: "checkin", notePdf: "../资料/一轮核心笔记/第四章_管道流动与损失计算_核心笔记.pdf" }
           ],
           r2: [
             { id: "ch4-ppt", label: "PPT 题", note: "2026-12-08 新收录 4 题：沿程损失、求流量、求管径、阀门压降", total: 4 }
@@ -815,7 +825,7 @@
         scope: "孔口与管嘴出流、流量系数、收缩断面与出流计算",
         tasks: {
           r1: [
-            { id: "ch5-r1-checkin", label: "读了且学会了", note: "确认已经读懂并学会本章笔记后再打卡，不再记录百分比。", type: "checkin" }
+            { id: "ch5-r1-checkin", label: "读了且学会了", note: "先点开本章核心笔记阅读，确认读懂并学会后再打卡。", type: "checkin", notePdf: "../资料/一轮核心笔记/第五章_液体出流_核心笔记.pdf" }
           ],
           r2: [
             { id: "ch5-ppt", label: "PPT 题", note: "对应题册当前尚未录入", type: "percent" }
@@ -1108,11 +1118,15 @@
       const raw = clamp(state.values[task.id] || 0, 0, limit);
       if (task.type === "checkin") {
         const checked = raw === 1;
+        const noteButton = task.notePdf
+          ? `<a class="button note-button" href="${task.notePdf}" target="_blank" rel="noopener">查看核心笔记 PDF ↗</a>`
+          : "";
         return `
           <div class="task task-checkin${checked ? " is-checked" : ""}">
             <div>
               <div class="task-title">${task.label}</div>
               <span class="task-note">${task.note}</span>
+              ${noteButton}
             </div>
             <label class="checkin-toggle">
               <input type="checkbox" data-checkin-id="${task.id}" ${checked ? "checked" : ""}>
