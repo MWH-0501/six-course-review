@@ -687,7 +687,7 @@
             <h2 id="overallMessage">从第一章笔记开始</h2>
             <p id="overallDetail">所有调整都会即时折算到四轮总进度。</p>
             <div class="mini-stats">
-              <span class="chip">自 12-08 起新录 21 题</span>
+              <span class="chip">自 12-08 起新录 22 题</span>
               <span class="chip">旧题已归档</span>
               <span class="chip">更新于 <span id="lastUpdated">尚未记录</span></span>
             </div>
@@ -841,6 +841,14 @@
             <a class="file-link" href="../题库/08_压气机/一轮复习/工热第八章压气机核心笔记.pdf"><span>一轮 · 压气机核心笔记</span><small>PDF</small></a>
             <a class="file-link" href="../题库/08_压气机/08_压气机_PPT重点题.pdf"><span>PPT 课堂重点题</span><small>11 题</small></a>
             <a class="file-link" href="../题库/08_压气机/08_压气机_PPT重点题.tex"><span>LaTeX 源文件</span><small>TeX</small></a>
+          </div>
+        </article>
+
+        <article class="card bank-card">
+          <h3>第 9 章 · 气体动力循环</h3>
+          <p>2026-12-16 二轮新录 1 题：内可逆狄塞尔循环。</p>
+          <div class="link-list">
+            <a class="file-link" href="../题库/09_气体动力循环/09_气体动力循环_二轮题.pdf"><span>二轮题</span><small>1 题</small></a>
           </div>
         </article>
 
@@ -1057,6 +1065,36 @@
             { id: "ch8-ppt", label: "PPT 课堂重点题", note: "2026-12-11 累计新录 11 题", total: 11 }
           ]
         }
+      },
+      {
+        id: "ch9", number: "第 9 章", name: "气体动力循环", available: 1,
+        meta: "二轮 · 内可逆狄塞尔循环",
+        tasks: {
+          r2: [
+            { id: "ch9-r2-book", label: "二轮题", note: "2026-12-16 新收录 1 题：内可逆狄塞尔循环", total: 1, href: "../题库/09_气体动力循环/09_气体动力循环_二轮题.pdf", resourceLabel: "打开本章 PDF" }
+          ]
+        }
+      },
+      {
+        id: "ch10", number: "第 10 章", name: "蒸汽动力循环", available: 0,
+        meta: "二轮 · 作业题待录入",
+        tasks: {
+          r2: [
+            { id: "ch10-r2-homework", label: "二轮作业题", note: "老师已布置；题册尚未录入", type: "percent" }
+          ]
+        }
+      },
+      {
+        id: "ch11", number: "第 11 章", name: "制冷循环", available: 0,
+        meta: "老师未留作业题 · 不设二轮复习环节",
+        notice: "老师未留作业题，本章不设置二轮复习环节。",
+        tasks: {}
+      },
+      {
+        id: "ch12", number: "第 12 章", name: "实际气体", available: 0,
+        meta: "老师未留作业题 · 不设二轮复习环节",
+        notice: "老师未留作业题，本章不设置二轮复习环节。",
+        tasks: {}
       }
     ];
 
@@ -1438,18 +1476,21 @@
               <div class="task-list">${tasks.map(renderTask).join("")}</div>
             </section>`;
         }).join("");
+        const notice = chapter.notice
+          ? `<div class="formula-note">${chapter.notice}</div>`
+          : "";
         return `
           <details class="card chapter-card" ${index === 0 ? "open" : ""}>
             <summary class="chapter-summary">
               <div>
                 <div class="chapter-kicker">${chapter.number} · 已录 ${chapter.available} 题</div>
                 <h3>${chapter.name}</h3>
-                <div class="chapter-meta">手写笔记 → 作业思考 → 考前留心 → PPT重点</div>
+                <div class="chapter-meta">${chapter.meta || "手写笔记 → 作业思考 → 考前留心 → PPT重点"}</div>
               </div>
               <div class="chapter-percent">${formatPercent(percent)}</div>
               <div class="chevron" aria-hidden="true">+</div>
             </summary>
-            <div class="chapter-body">${roundBlocks}</div>
+            <div class="chapter-body">${roundBlocks}${notice}</div>
           </details>`;
       }).join("");
     }
