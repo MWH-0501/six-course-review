@@ -251,7 +251,7 @@
     .round-list { display: grid; gap: 14px; }
     .round-row {
       display: grid;
-      grid-template-columns: 154px minmax(0, 1fr) 54px;
+      grid-template-columns: 154px minmax(0, 1fr) 74px;
       gap: 12px;
       align-items: center;
     }
@@ -265,7 +265,7 @@
     .fill.r3 { background: #d28724; }
     .fill.r4 { background: #80698f; }
     .fill.r5 { background: #a94f46; }
-    .round-value { text-align: right; font-weight: 850; font-variant-numeric: tabular-nums; }
+    .round-value { text-align: right; font-weight: 850; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     .matrix-card { margin-top: 18px; padding: 6px; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; min-width: 900px; }
@@ -349,6 +349,54 @@
     .task-controls { display: grid; grid-template-columns: minmax(0, 1fr) 58px; gap: 10px; align-items: center; }
     .task-controls input[type="range"] { width: 100%; accent-color: var(--navy); }
     .task-value { text-align: right; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .task-checkin { background: #fffefa; transition: border-color .2s ease, background .2s ease; }
+    .task-checkin.is-checked { border-color: #a9cdbd; background: #f1f8f4; }
+    .checkin-toggle {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 248px;
+      padding: 9px 12px;
+      border: 1px solid #bdc9c9;
+      border-radius: 12px;
+      color: var(--navy);
+      background: #f8faf7;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .checkin-toggle:hover { border-color: var(--teal); background: #f1f7f3; box-shadow: 0 4px 14px rgba(31,122,120,.10); }
+    .checkin-toggle input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      clip-path: inset(50%);
+    }
+    .checkin-tick {
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 2px solid #91a9a7;
+      border-radius: 9px;
+      color: transparent;
+      background: #fff;
+      font-size: 17px;
+      font-weight: 900;
+      transition: color .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .checkin-toggle input:checked + .checkin-tick { color: #fff; border-color: var(--green); background: var(--green); }
+    .checkin-toggle input:focus-visible + .checkin-tick { outline: 3px solid rgba(36,95,130,.28); outline-offset: 2px; }
+    .checkin-copy { display: grid; gap: 1px; line-height: 1.35; }
+    .checkin-copy strong { font-size: 13px; font-weight: 820; }
+    .checkin-copy small { color: var(--muted); font-size: 11px; }
+    .checkin-toggle input:checked ~ .checkin-copy strong { color: var(--green); }
+    .checkin-status { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; color: var(--muted); background: #edf0ed; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .checkin-status.is-checked { color: #fff; background: var(--green); }
     .stepper { display: grid; grid-template-columns: 32px minmax(50px, 1fr) 32px; gap: 5px; }
     .stepper button,
     .stepper input {
@@ -450,8 +498,9 @@
       .tabs { margin-top: 11px; border-radius: 15px; }
       .overall-card { padding: 18px; }
       .dial { width: 150px; }
-      .round-row { grid-template-columns: 122px minmax(0, 1fr) 44px; }
+      .round-row { grid-template-columns: 122px minmax(0, 1fr) 64px; }
       .task { grid-template-columns: 1fr; gap: 9px; }
+      .checkin-toggle { min-width: 0; width: 100%; }
       .chapter-summary { grid-template-columns: minmax(0, 1fr) 74px 32px; padding: 17px; }
       .chapter-body { padding: 0 17px 17px; }
       .chapter-summary h3 { font-size: 18px; }
@@ -468,8 +517,8 @@
           <p class="eyebrow">Engineering Fluid Mechanics · Final Review</p>
           <h1>工程流体力学<br>期末复习进度</h1>
           <p class="hero-copy">
-            按五轮复习记录每章完成度。总进度严格按笔记 20%、PPT 题 10%、老师作业 25%、
-            课本例题 25%、非作业课后题 20% 加权计算。
+            按五轮复习记录每章完成度。一轮读了且学会后按章打卡，以 20% 计入总进度；
+            PPT 题 10%、老师作业 25%、课本例题 25%、非作业课后题 20% 照常加权。
           </p>
         </div>
         <div class="countdown">
@@ -524,9 +573,9 @@
         <article class="card round-card">
           <div class="round-list">
             <div class="round-row">
-              <div class="round-label"><strong>一轮 · 笔记</strong><span>权重 20%</span></div>
+              <div class="round-label"><strong>一轮 · 笔记</strong><span>学会打卡 · 权重 20%</span></div>
               <div class="track"><div class="fill r1" id="round1Fill"></div></div>
-              <div class="round-value" id="round1Value">0%</div>
+              <div class="round-value" id="round1Value">0 / 4 章</div>
             </div>
             <div class="round-row">
               <div class="round-label"><strong>二轮 · PPT 题</strong><span>权重 10%</span></div>
@@ -557,7 +606,7 @@
           <thead>
             <tr>
               <th>章节</th>
-              <th>一轮</th>
+              <th>一轮（打卡）</th>
               <th>二轮</th>
               <th>三轮</th>
               <th>四轮</th>
@@ -632,11 +681,11 @@
           <p class="eyebrow" style="color:var(--amber)">权重口径</p>
           <h2>进度怎样算</h2>
         </div>
-        <p>章节等权；每轮内部先按任务完成比例平均，再进入总进度。</p>
+        <p>章节等权；一轮按章打卡，其余各轮按任务完成比例平均，再进入总进度。</p>
       </div>
 
       <div class="guide-grid">
-        <article class="card guide-card"><strong>一轮 · 20%</strong><p>手写章节笔记 + 老师强调的重点考点标注。</p></article>
+        <article class="card guide-card"><strong>一轮 · 20%</strong><p>读完并学会本章笔记后打卡。每章一个打卡，不再用百分比记录。</p></article>
         <article class="card guide-card"><strong>二轮 · 10%</strong><p>完成并整理老师 PPT 中的对应题目。</p></article>
         <article class="card guide-card"><strong>三轮 · 25%</strong><p>完成并整理老师布置的作业题。</p></article>
         <article class="card guide-card"><strong>四轮 · 25%</strong><p>完成对应章节的课本例题。</p></article>
@@ -646,7 +695,8 @@
       <article class="card note-card">
         <h2>使用规则</h2>
         <ul>
-          <li>百分比按“已整理并完成”计算，只浏览未整理、未订正不计入。</li>
+          <li>一轮是学习打卡：确认“读了且学会了”再勾选；取消勾选即可撤销打卡。</li>
+          <li>打卡后该章一轮记作完成，整章按 20% 进入加权；没有打卡不计入一轮。</li>
           <li>题目任务按已完成题数记录，达到总题数即该任务 100%。</li>
           <li>总进度会随每次修改即时更新，并保存在当前浏览器。</li>
           <li>换浏览器、清理浏览器数据前，先点击“导出进度备份”。</li>
@@ -673,8 +723,7 @@
         scope: "连续介质、密度、压缩性、黏性、表面张力、质量力与表面力",
         tasks: {
           r1: [
-            { id: "ch1-r1-notes", label: "手写章节笔记", note: "定义与特征、连续介质、密度、压缩性、黏性、表面张力、作用力" },
-            { id: "ch1-r1-key", label: "老师强调重点标注", note: "牛顿内摩擦定律、黏度、温度影响、转轴例题" }
+            { id: "ch1-r1-checkin", label: "读了且学会了", note: "确认已经读懂并学会本章笔记后再打卡，不再记录百分比。", type: "checkin" }
           ],
           r2: [
             { id: "ch1-ppt", label: "PPT 题", note: "2026-12-08 起重新收录，当前尚未录入", type: "percent" }
@@ -697,8 +746,7 @@
         scope: "平衡微分方程、静压分布、测压计、相对平衡、总压力、浮力",
         tasks: {
           r1: [
-            { id: "ch2-r1-notes", label: "手写章节笔记", note: "静压特性、欧拉方程、等压面、测压计、平面/曲面总压力、浮力" },
-            { id: "ch2-r1-key", label: "老师强调重点标注", note: "压力中心、压力体、相对平衡、测压计连算" }
+            { id: "ch2-r1-checkin", label: "读了且学会了", note: "确认已经读懂并学会本章笔记后再打卡，不再记录百分比。", type: "checkin" }
           ],
           r2: [
             { id: "ch2-ppt", label: "PPT 题", note: "2026-12-08 起重新收录，当前尚未录入", type: "percent" }
@@ -721,8 +769,7 @@
         scope: "加速度、迹线流线、连续性方程、动量方程、伯努利方程",
         tasks: {
           r1: [
-            { id: "ch3-r1-notes", label: "手写章节笔记", note: "描述方法、流场分类、连续性、动量、能量、伯努利应用" },
-            { id: "ch3-r1-key", label: "老师强调重点标注", note: "控制体取法、动量方程、水头线、连续性联立" }
+            { id: "ch3-r1-checkin", label: "读了且学会了", note: "确认已经读懂并学会本章笔记后再打卡，不再记录百分比。", type: "checkin" }
           ],
           r2: [
             { id: "ch3-ppt", label: "PPT 题", note: "2026-12-08 起重新收录，当前尚未录入", type: "percent" }
@@ -745,8 +792,7 @@
         scope: "能量损失、雷诺数、沿程/局部阻力、管路计算、孔口与管嘴出流",
         tasks: {
           r1: [
-            { id: "ch4-r1-notes", label: "手写章节笔记", note: "流态、沿程阻力、局部阻力、串联/并联管路、孔口与管嘴" },
-            { id: "ch4-r1-key", label: "老师强调重点标注", note: "阻力区判别、莫迪图、短管/长管、流量系数与水头线" }
+            { id: "ch4-r1-checkin", label: "读了且学会了", note: "确认已经读懂并学会本章笔记后再打卡，不再记录百分比。", type: "checkin" }
           ],
           r2: [
             { id: "ch4-ppt", label: "PPT 题", note: "2026-12-08 新收录 4 题：沿程损失、求流量、求管径、阀门压降", total: 4 }
@@ -765,7 +811,7 @@
     ];
 
     const roundInfo = {
-      r1: { label: "一轮 · 笔记", weight: 0.20 },
+      r1: { label: "一轮 · 笔记打卡", weight: 0.20 },
       r2: { label: "二轮 · PPT 题", weight: 0.10 },
       r3: { label: "三轮 · 老师作业", weight: 0.25 },
       r4: { label: "四轮 · 课本例题", weight: 0.25 },
@@ -776,13 +822,25 @@
     let saveTimer = null;
 
     function defaultState() {
+      return { version: 2, values: normalizeValues({}), updatedAt: "" };
+    }
+
+    function normalizeValues(source) {
+      const input = source && typeof source === "object" ? source : {};
       const values = {};
       chapters.forEach(chapter => {
         Object.values(chapter.tasks).flat().forEach(task => {
-          values[task.id] = 0;
+          const raw = input[task.id];
+          if (raw === undefined) {
+            values[task.id] = 0;
+          } else if (task.type === "checkin") {
+            values[task.id] = raw === true || raw === 1 || raw === "1" ? 1 : 0;
+          } else {
+            values[task.id] = raw;
+          }
         });
       });
-      return { version: 1, values, updatedAt: "" };
+      return values;
     }
 
     function loadState() {
@@ -792,8 +850,8 @@
         if (!raw) return fallback;
         const parsed = JSON.parse(raw);
         return {
-          version: 1,
-          values: { ...fallback.values, ...(parsed.values || {}) },
+          version: 2,
+          values: normalizeValues(parsed.values),
           updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : ""
         };
       } catch (error) {
@@ -808,15 +866,17 @@
     }
 
     function taskLimit(task) {
+      if (task.type === "checkin") return 1;
       return task.type === "percent" || !task.total ? 100 : task.total;
     }
 
     function isPercentTask(task) {
-      return task.type === "percent" || !task.total;
+      return task.type !== "checkin" && (task.type === "percent" || !task.total);
     }
 
     function taskPercent(task) {
       const raw = clamp(state.values[task.id] || 0, 0, taskLimit(task));
+      if (task.type === "checkin") return raw ? 100 : 0;
       return isPercentTask(task) ? raw : (raw / task.total) * 100;
     }
 
@@ -881,7 +941,6 @@
     function renderOverall() {
       const total = overallProgress();
       const rounded = Math.round(total);
-      document.documentElement.dataset.hubProgress = total.toFixed(2);
       const dial = document.getElementById("overallDial");
       dial.style.setProperty("--p", rounded);
       dial.setAttribute("aria-label", "总进度 " + rounded + "%");
@@ -908,7 +967,13 @@
       ["r1", "r2", "r3", "r4", "r5"].forEach(round => {
         const value = roundProgress(round);
         document.getElementById("round" + round.slice(1) + "Fill").style.width = value + "%";
-        document.getElementById("round" + round.slice(1) + "Value").textContent = formatPercent(value);
+        if (round === "r1") {
+          const tasks = chapters.flatMap(chapter => chapterTasks(chapter, round));
+          const checked = tasks.filter(task => taskPercent(task) === 100).length;
+          document.getElementById("round1Value").textContent = `${checked} / ${tasks.length} 章`;
+        } else {
+          document.getElementById("round" + round.slice(1) + "Value").textContent = formatPercent(value);
+        }
       });
 
       const updated = state.updatedAt
@@ -927,7 +992,13 @@
       body.innerHTML = chapters.map(chapter => {
         const value = chapterProgress(chapter);
         const cells = Object.keys(roundInfo)
-          .map(round => formatPercent(chapterRound(chapter, round)))
+          .map(round => {
+            if (round === "r1") {
+              const checked = chapterRound(chapter, round) === 100;
+              return `<span class="checkin-status${checked ? " is-checked" : ""}">${checked ? "已打卡" : "未打卡"}</span>`;
+            }
+            return formatPercent(chapterRound(chapter, round));
+          })
           .map(cell => `<td>${cell}</td>`)
           .join("");
         return `
@@ -943,6 +1014,24 @@
     function renderTask(task) {
       const limit = taskLimit(task);
       const raw = clamp(state.values[task.id] || 0, 0, limit);
+      if (task.type === "checkin") {
+        const checked = raw === 1;
+        return `
+          <div class="task task-checkin${checked ? " is-checked" : ""}">
+            <div>
+              <div class="task-title">${task.label}</div>
+              <span class="task-note">${task.note}</span>
+            </div>
+            <label class="checkin-toggle">
+              <input type="checkbox" data-checkin-id="${task.id}" ${checked ? "checked" : ""}>
+              <span class="checkin-tick" aria-hidden="true">✓</span>
+              <span class="checkin-copy">
+                <strong>${checked ? "已打卡 · 读了且学会了" : "读了且学会了，打卡"}</strong>
+                <small>${checked ? "本章一轮已完成，再点可撤销" : "确认读懂并学会后再勾选"}</small>
+              </span>
+            </label>
+          </div>`;
+      }
       const valueText = isPercentTask(task) ? `${Math.round(raw)}%` : `${raw} / ${task.total}`;
       let controls;
       if (isPercentTask(task)) {
@@ -979,11 +1068,14 @@
       grid.innerHTML = chapters.map((chapter, index) => {
         const blocks = Object.entries(roundInfo).map(([round, info]) => {
           const tasks = chapterTasks(chapter, round);
+          const roundSummary = round === "r1"
+            ? `${chapterRound(chapter, round) === 100 ? "已打卡" : "未打卡"} · 权重 ${Math.round(info.weight * 100)}%`
+            : `${formatPercent(chapterRound(chapter, round))} · 权重 ${Math.round(info.weight * 100)}%`;
           return `
             <section class="round-block">
               <div class="round-head">
                 <h4>${info.label}</h4>
-                <span>${formatPercent(chapterRound(chapter, round))} · 权重 ${Math.round(info.weight * 100)}%</span>
+                <span>${roundSummary}</span>
               </div>
               <div class="task-list">${tasks.map(renderTask).join("")}</div>
             </section>`;
@@ -1028,6 +1120,12 @@
       if (taskId) setTaskValue(taskId, event.target.value);
     });
 
+    document.addEventListener("change", event => {
+      const taskId = event.target.dataset.checkinId;
+      if (!taskId) return;
+      setTaskValue(taskId, event.target.checked ? 1 : 0);
+    });
+
     document.addEventListener("click", event => {
       const stepButton = event.target.closest("[data-step]");
       if (stepButton) {
@@ -1066,10 +1164,9 @@
       if (!file) return;
       try {
         const parsed = JSON.parse(await file.text());
-        const fallback = defaultState();
         state = {
-          version: 1,
-          values: { ...fallback.values, ...(parsed.values || {}) },
+          version: 2,
+          values: normalizeValues(parsed.values),
           updatedAt: new Date().toISOString()
         };
         saveState(true);
