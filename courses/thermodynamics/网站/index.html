@@ -992,24 +992,26 @@
         }
       },
       {
-        id: "ch10", number: "第 10 章", name: "蒸汽动力循环", available: 0,
-        meta: "二轮 · 作业题待录入",
+        id: "ch10", number: "第 10 章", name: "蒸汽动力循环", available: 1,
+        meta: "二轮 · 朗肯循环作业题",
         tasks: {
           r2: [
-            { id: "ch10-r2-homework", label: "二轮作业题", note: "老师已布置；题册尚未录入", type: "percent" }
+            { id: "ch10-r2-homework", label: "二轮作业题", note: "2026-12-18 新收录 1 题：朗肯循环的功、热量、热效率与㶲损失", total: 1, href: "../题库/10_蒸汽动力循环/10_蒸汽动力循环_二轮作业题.pdf", resourceLabel: "打开本章 PDF" }
           ]
         }
       },
       {
         id: "ch11", number: "第 11 章", name: "制冷循环", available: 0,
-        meta: "老师未留作业题 · 不设二轮复习环节",
-        notice: "老师未留作业题，本章不设置二轮复习环节。",
+        meta: "老师未留作业 · 不设二轮，原二轮占比均分至一轮、三轮",
+        notice: "老师未留作业，本章不设二轮复习环节。原二轮占比 20% 均分给一轮和三轮：一轮 20% → 30%，二轮 20% → 0%，三轮 30% → 40%，四轮保持 30%。",
+        roundWeights: { r1: 0.3, r2: 0, r3: 0.4, r4: 0.3 },
         tasks: {}
       },
       {
         id: "ch12", number: "第 12 章", name: "实际气体", available: 0,
-        meta: "老师未留作业题 · 不设二轮复习环节",
-        notice: "老师未留作业题，本章不设置二轮复习环节。",
+        meta: "老师未留作业 · 不设二轮，原二轮占比均分至一轮、三轮",
+        notice: "老师未留作业，本章不设二轮复习环节。原二轮占比 20% 均分给一轮和三轮：一轮 20% → 30%，二轮 20% → 0%，三轮 30% → 40%，四轮保持 30%。",
+        roundWeights: { r1: 0.3, r2: 0, r3: 0.4, r4: 0.3 },
         tasks: {}
       }
     ];
@@ -1223,9 +1225,15 @@
       return average(chapterTasks(chapter, round).map(taskPercent));
     }
 
+    function chapterRoundWeight(chapter, round) {
+      return chapter.roundWeights && chapter.roundWeights[round] !== undefined
+        ? chapter.roundWeights[round]
+        : roundInfo[round].weight;
+    }
+
     function chapterProgress(chapter) {
-      return Object.entries(roundInfo).reduce((sum, [round, info]) => {
-        return sum + chapterRound(chapter, round) * info.weight;
+      return Object.entries(roundInfo).reduce((sum, [round]) => {
+        return sum + chapterRound(chapter, round) * chapterRoundWeight(chapter, round);
       }, 0);
     }
 
