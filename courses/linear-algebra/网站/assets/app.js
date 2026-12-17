@@ -375,7 +375,7 @@
 
     let status = "准备起步";
     let message = "从第一章手写笔记开始";
-    let detail = "题库尚未录入时，先完成一轮手写笔记；上传题源后再在题库中心登记实际题数。";
+    let detail = "题库以实际归档题源为准；先从一轮手写笔记开始，再进入对应章节复盘。";
 
     if (rounded >= 90) {
       status = "冲刺收口";
@@ -575,64 +575,6 @@
     }).join("");
   }
 
-  function renderBankTable() {
-    const body = document.getElementById("bankTableBody");
-    const questionRounds = rounds.filter(round => !isNotesRound(round));
-    body.innerHTML = chapters.map(chapter => {
-      const cells = questionRounds.map(round => {
-        const id = taskId(chapter, round);
-        const total = totalFor(chapter, round);
-        const completed = completedFor(chapter, round);
-        return `
-          <td>
-            <label class="total-editor">
-              <input type="number" min="0" step="1" value="${total}"
-                data-total-id="${id}" aria-label="${escapeHtml(chapter.name)}${escapeHtml(round.label)}题库总数">
-              <span>题</span>
-            </label>
-            <small>已完成 ${completed}</small>
-          </td>`;
-      }).join("");
-      return `
-        <tr>
-          <td><strong>${escapeHtml(chapter.number)}</strong><span class="bank-chapter-name">${escapeHtml(chapter.name)}</span></td>
-          ${cells}
-        </tr>`;
-    }).join("");
-
-    const total = rounds
-      .filter(round => !isNotesRound(round))
-      .reduce((sum, round) => sum + roundStats(round).total, 0);
-    document.getElementById("bankSummary").textContent = `当前题库总数：${total} 题`;
-  }
-
-  function renderResources() {
-    const questionRounds = rounds.filter(round => !isNotesRound(round));
-    const grid = document.getElementById("resourceGrid");
-    grid.innerHTML = chapters.map(chapter => {
-      const rows = questionRounds.map(round => {
-        const data = roundData(chapter, round);
-        const total = totalFor(chapter, round);
-        return `
-          <div class="resource-row">
-            <div>
-              <strong>${escapeHtml(round.name)} · ${escapeHtml(round.label)}</strong>
-              <span>${total > 0 ? `${total} 题` : "待录入"}</span>
-            </div>
-            <div class="resource-actions">${resourceLinks(data, chapter, round)}</div>
-          </div>`;
-      }).join("");
-      return `
-        <article class="card resource-card">
-          <div class="resource-card-title">
-            <span>${escapeHtml(chapter.number.slice(0, 2))}</span>
-            <h3>${escapeHtml(chapter.name)}</h3>
-          </div>
-          ${rows}
-        </article>`;
-    }).join("");
-  }
-
   function renderGuide() {
     const guide = document.getElementById("roundGuide");
     guide.innerHTML = rounds.map(round => `
@@ -664,7 +606,7 @@
           : totalFor(target, round) <= 0 && estimatedPercentFor(target, round) > 0
             ? `本轮当前按 ${formatPercent(estimatedPercentFor(target, round))} 估算；录入真实题库后可改为逐题记录。`
           : totalFor(target, round) <= 0
-            ? "该轮题库还没有登记题数，请先到题库中心补齐真实题数与文件入口。"
+            ? "该轮题库尚未录入；题源归档后会按实际题数自动计入。"
             : `继续完成本章${round.label}，剩余 ${totalFor(target, round) - completedFor(target, round)} 题。`
       };
     }
@@ -690,8 +632,6 @@
     renderRoundOverview();
     renderMatrix();
     renderChapters();
-    renderBankTable();
-    renderResources();
     renderGuide();
     renderNextAction();
   }
@@ -723,19 +663,6 @@
       const chapter = chapters.find(item => item.id === chapterId);
       const round = rounds.find(item => item.id === roundId);
       state.values[id] = clamp(completedInput.value, 0, totalFor(chapter, round));
-      saveState({ immediate: true });
-      return;
-    }
-
-    const totalInput = event.target.closest("[data-total-id]");
-    if (totalInput) {
-      const id = totalInput.dataset.totalId;
-      const [chapterId, roundId] = id.split("-");
-      const chapter = chapters.find(item => item.id === chapterId);
-      const round = rounds.find(item => item.id === roundId);
-      const total = Math.max(0, Math.floor(Number(totalInput.value) || 0));
-      state.totals[id] = total;
-      state.values[id] = clamp(state.values[id] || 0, 0, total);
       saveState({ immediate: true });
     }
   });

@@ -139,10 +139,10 @@ window.LINEAR_ALGEBRA_CONTENT = {
           noteLabel: "第三章手写笔记"
         },
         r2: {
-          total: 0,
+          total: 10,
           texFile: "",
-          pdfFile: "",
-          note: "题库尚未录入。归档后在此登记实际题数与文件入口。"
+          pdfFile: "../题库/第03章_向量组与向量空间/二轮_所有作业题/向量空间/向量空间_二轮作业题.pdf",
+          note: "类型：向量空间。已录入二轮作业题 10 题，最终只提供 PDF。"
         },
         r3: {
           total: 0,

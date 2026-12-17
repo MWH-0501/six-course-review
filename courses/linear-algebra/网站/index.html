@@ -159,11 +159,8 @@
       <button class="tab" type="button" id="tab-chapters" role="tab" aria-selected="false" aria-controls="panel-chapters">
         <span>02</span> 五章进度
       </button>
-      <button class="tab" type="button" id="tab-bank" role="tab" aria-selected="false" aria-controls="panel-bank">
-        <span>03</span> 题库中心
-      </button>
       <button class="tab" type="button" id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide">
-        <span>04</span> 计分规则
+        <span>03</span> 计分规则
       </button>
     </nav>
 
@@ -187,10 +184,10 @@
           <div class="focus-copy">
             <span class="status-pill" id="progressStatus">准备起步</span>
             <h2 id="overallMessage">从第一章手写笔记开始</h2>
-            <p id="overallDetail">题库尚未录入时，先完成一轮手写笔记；上传题源后再在题库中心登记实际题数。</p>
+            <p id="overallDetail">题库以实际归档题源为准；先从一轮手写笔记开始，再进入对应章节复盘。</p>
             <div class="focus-actions">
               <button class="button primary" type="button" data-go-tab="tab-chapters">继续复习</button>
-              <button class="button" type="button" data-go-tab="tab-bank">管理题库</button>
+              <button class="button" type="button" data-go-tab="tab-guide">查看计分规则</button>
             </div>
           </div>
         </article>
@@ -253,49 +250,6 @@
       <div class="chapter-grid" id="chapterGrid"></div>
     </section>
 
-    <section class="panel" id="panel-bank" role="tabpanel" aria-labelledby="tab-bank" hidden>
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">QUESTION BANK</p>
-          <h2>题库与题数登记</h2>
-        </div>
-        <p id="bankSummary">当前题库总数：0 题</p>
-      </div>
-
-      <article class="card bank-panel">
-        <div class="bank-note">
-          <strong>题数必须来自实际题库</strong>
-          <p>
-            网站默认不虚构题数。题源归档后，可在下表登记每章每轮的真实总题数；
-            已完成数应在“五章进度”中随刷题过程更新。
-          </p>
-        </div>
-        <div class="table-scroll">
-          <table class="bank-table">
-            <thead>
-              <tr>
-                <th>章节</th>
-                <th>二轮 作业题</th>
-                <th>三轮 辅导 / 网课</th>
-                <th>四轮 没咋了强化</th>
-                <th>五轮 练习册补充</th>
-              </tr>
-            </thead>
-            <tbody id="bankTableBody"></tbody>
-          </table>
-        </div>
-      </article>
-
-      <div class="resource-heading">
-        <div>
-          <p class="eyebrow">ARCHIVED FILES</p>
-          <h2>题册文件入口</h2>
-        </div>
-        <p>题目入库后，PDF 与 TeX 会按轮次和章节分别挂到这里。</p>
-      </div>
-      <div class="resource-grid" id="resourceGrid"></div>
-    </section>
-
     <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
       <div class="section-heading">
         <div>
@@ -329,7 +283,7 @@
         <h3>使用规则</h3>
         <div class="rule-list">
           <div><span>01</span><p><b>只记真实进度。</b>浏览、收藏或只对答案，不等于完成复盘。</p></div>
-          <div><span>02</span><p><b>题数以题库为准。</b>先在题库中心登记真实题数，再逐题累计完成。</p></div>
+          <div><span>02</span><p><b>题数以题库为准。</b>题数由实际归档题源写入配置，完成数随刷题过程逐题累计。</p></div>
           <div><span>03</span><p><b>各轮对应各章。</b>不把某一章的高完成度挪到另一章使用。</p></div>
           <div><span>04</span><p><b>定期备份。</b>数据保存在当前浏览器，换设备或清理站点数据前先导出 JSON。</p></div>
         </div>

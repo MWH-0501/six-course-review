@@ -1,4 +1,4 @@
-const CACHE_NAME = "six-course-review-shell-v20261214-engineering-chapter-weights";
+const CACHE_NAME = "six-course-review-shell-v20261217-linear-algebra-cleanup";
 const CORE_FILES = [
   "./",
   "./index.html",
