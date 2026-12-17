@@ -214,7 +214,7 @@
 
     .round-card { padding: 20px; }
     .round-list { display: grid; gap: 14px; }
-    .round-row { display: grid; grid-template-columns: 116px minmax(0, 1fr) 54px; gap: 12px; align-items: center; }
+    .round-row { display: grid; grid-template-columns: 162px minmax(0, 1fr) 54px; gap: 12px; align-items: center; }
     .round-label strong { display: block; font-size: 14px; }
     .round-label span { color: var(--muted); font-size: 12px; }
     .track { height: 12px; overflow: hidden; border-radius: 999px; background: #e7e9e5; }
@@ -223,6 +223,7 @@
     .fill.r2 { background: #4f8c7b; }
     .fill.r3 { background: #c97716; }
     .fill.r4 { background: #8c6587; }
+    .fill.r5 { background: #a94f46; }
     .round-value { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
 
     .matrix-card { margin-top: 18px; padding: 6px; overflow-x: auto; }
@@ -616,7 +617,7 @@
         <div>
           <p class="eyebrow">Engineering Thermodynamics · Final Review</p>
           <h1>工程热力学<br>期末复习进度</h1>
-          <p class="hero-copy">按四轮复习强度累计总进度。每次调整会自动保存在当前浏览器，也可以随时导出备份。</p>
+          <p class="hero-copy">按五轮复习强度累计总进度。每次调整会自动保存在当前浏览器，也可以随时导出备份。</p>
           <div class="account-bar">
             <div class="account-identity">
               <span class="account-avatar" id="accountAvatar" aria-hidden="true">工</span>
@@ -649,8 +650,8 @@
     <section class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
       <div class="section-head">
         <div>
-          <h2>四轮加权进度</h2>
-          <p>轮次权重固定为 20% / 20% / 30% / 30%</p>
+          <h2>五轮加权进度</h2>
+          <p>普通章节权重为 20% / 20% / 30% / 10% / 20%</p>
         </div>
       </div>
 
@@ -664,7 +665,7 @@
           </div>
           <div class="overall-copy">
             <h2 id="overallMessage">从第一章笔记开始</h2>
-            <p id="overallDetail">所有调整都会即时折算到四轮总进度。</p>
+            <p id="overallDetail">所有调整都会即时折算到五轮总进度。</p>
             <div class="mini-stats">
               <span class="chip">自 12-08 起新录 22 题</span>
               <span class="chip">旧题已归档</span>
@@ -691,9 +692,14 @@
               <div class="round-value" id="round3Value">0%</div>
             </div>
             <div class="round-row">
-              <div class="round-label"><strong>四轮 · PPT题</strong><span>30%</span></div>
+              <div class="round-label"><strong>四轮 · PPT题</strong><span>10%</span></div>
               <div class="track"><div class="fill r4" id="round4Fill"></div></div>
               <div class="round-value" id="round4Value">0%</div>
+            </div>
+            <div class="round-row">
+              <div class="round-label"><strong>五轮 · 重点思考/简答</strong><span>20%</span></div>
+              <div class="track"><div class="fill r5" id="round5Fill"></div></div>
+              <div class="round-value" id="round5Value">0%</div>
             </div>
           </div>
         </article>
@@ -714,6 +720,7 @@
               <th>二轮</th>
               <th>三轮</th>
               <th>四轮</th>
+              <th>五轮</th>
               <th class="bar-cell">综合进度</th>
               <th style="text-align:right">当前</th>
             </tr>
@@ -802,9 +809,10 @@
             <li>二轮占 20%：老师留的作业和思考题完成题数。</li>
             <li>三轮占 30%：重点留心题 40%，判断/选择/简答题组 60%。</li>
             <li>三轮题组内部：26 届占 70%，24 届占 30%。</li>
-            <li>四轮占 30%：各章 PPT 重点题完成题数。</li>
+            <li>四轮占 10%：各章 PPT 重点题完成题数。</li>
+            <li>五轮占 20%：各章重点思考题与简答题的完成度。</li>
           </ul>
-          <p>章节综合进度使用同一组 20/20/30/30 权重。总进度先汇总七章的轮次完成度，再按轮次权重折算。</p>
+          <p>普通章节使用 20/20/30/10/20 权重。第 11、12 章未留作业，不设二轮；原二轮 20% 均分给一轮、三轮后为 30/0/40/10/20。总进度先汇总各章的轮次完成度，再按轮次权重折算。</p>
         </article>
 
         <article class="card settings-card">
@@ -866,6 +874,9 @@
           ],
           r4: [
             { id: "ch1-ppt", label: "PPT 重点题", note: "当前材料未单列", type: "percent" }
+          ],
+          r5: [
+            { id: "ch1-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
           ]
         }
       },
@@ -885,6 +896,9 @@
           ],
           r4: [
             { id: "ch2-ppt", label: "PPT 课堂重点题", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+          ],
+          r5: [
+            { id: "ch2-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
           ]
         }
       },
@@ -904,6 +918,9 @@
           ],
           r4: [
             { id: "ch3-ppt", label: "PPT 重点题", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+          ],
+          r5: [
+            { id: "ch3-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
           ]
         }
       },
@@ -922,6 +939,9 @@
           ],
           r4: [
             { id: "ch5-ppt", label: "PPT 课堂重点题", note: "2026-12-08 新录基本概念理解题 2 题", total: 2, href: "../题库/05_基本热力过程/05_基本热力过程_PPT重点题.pdf", resourceLabel: "打开本章 PDF" }
+          ],
+          r5: [
+            { id: "ch5-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
           ]
         }
       },
@@ -941,6 +961,9 @@
           ],
           r4: [
             { id: "ch6-ppt", label: "PPT 课堂重点题", note: "2026-12-08 新录 8 题", total: 8, href: "../题库/06_热力学第二定律/06_热力学第二定律_PPT重点题.pdf", resourceLabel: "打开本章 PDF" }
+          ],
+          r5: [
+            { id: "ch6-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
           ]
         }
       },
@@ -960,6 +983,9 @@
           ],
           r4: [
             { id: "ch7-ppt", label: "PPT 课堂重点题", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+          ],
+          r5: [
+            { id: "ch7-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
           ]
         }
       },
@@ -979,6 +1005,9 @@
           ],
           r4: [
             { id: "ch8-ppt", label: "PPT 课堂重点题", note: "2026-12-11 累计新录 11 题", total: 11, href: "../题库/08_压气机/08_压气机_PPT重点题.pdf", resourceLabel: "打开本章 PDF" }
+          ],
+          r5: [
+            { id: "ch8-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
           ]
         }
       },
@@ -997,6 +1026,9 @@
           ],
           r4: [
             { id: "ch9-ppt", label: "PPT 课堂重点题", note: "初始模板；待录入课堂 PPT 重点题", type: "percent" }
+          ],
+          r5: [
+            { id: "ch9-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
           ]
         }
       },
@@ -1015,14 +1047,17 @@
           ],
           r4: [
             { id: "ch10-ppt", label: "PPT 课堂重点题", note: "初始模板；待录入课堂 PPT 重点题", type: "percent" }
+          ],
+          r5: [
+            { id: "ch10-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
           ]
         }
       },
       {
         id: "ch11", number: "第 11 章", name: "制冷循环", available: 0,
-        meta: "老师未留作业 · 不设二轮，原二轮占比均分至一轮、三轮",
-        notice: "老师未留作业，本章不设二轮复习环节。原二轮占比 20% 均分给一轮和三轮：一轮 20% → 30%，二轮 20% → 0%，三轮 30% → 40%，四轮保持 30%。",
-        roundWeights: { r1: 0.3, r2: 0, r3: 0.4, r4: 0.3 },
+        meta: "老师未留作业 · 不设二轮；五轮权重：30% / 0% / 40% / 10% / 20%",
+        notice: "老师未留作业，本章不设二轮复习环节。原二轮占比 20% 均分给一轮和三轮，同时从四轮划出 20 个百分点给五轮：一轮 30%、二轮 0%、三轮 40%、四轮 10%、五轮 20%。",
+        roundWeights: { r1: 0.3, r2: 0, r3: 0.4, r4: 0.1, r5: 0.2 },
         tasks: {
           r1: [
             { id: "ch11-r1-notes", label: "手写章节笔记", note: "空气压缩制冷、蒸气压缩制冷、吸收式制冷与热泵", type: "check" },
@@ -1033,14 +1068,17 @@
           ],
           r4: [
             { id: "ch11-ppt", label: "PPT 课堂重点题", note: "初始模板；待录入课堂 PPT 重点题", type: "percent" }
+          ],
+          r5: [
+            { id: "ch11-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
           ]
         }
       },
       {
         id: "ch12", number: "第 12 章", name: "实际气体", available: 0,
-        meta: "老师未留作业 · 不设二轮，原二轮占比均分至一轮、三轮",
-        notice: "老师未留作业，本章不设二轮复习环节。原二轮占比 20% 均分给一轮和三轮：一轮 20% → 30%，二轮 20% → 0%，三轮 30% → 40%，四轮保持 30%。",
-        roundWeights: { r1: 0.3, r2: 0, r3: 0.4, r4: 0.3 },
+        meta: "老师未留作业 · 不设二轮；五轮权重：30% / 0% / 40% / 10% / 20%",
+        notice: "老师未留作业，本章不设二轮复习环节。原二轮占比 20% 均分给一轮和三轮，同时从四轮划出 20 个百分点给五轮：一轮 30%、二轮 0%、三轮 40%、四轮 10%、五轮 20%。",
+        roundWeights: { r1: 0.3, r2: 0, r3: 0.4, r4: 0.1, r5: 0.2 },
         tasks: {
           r1: [
             { id: "ch12-r1-notes", label: "手写章节笔记", note: "范德瓦耳斯方程、压缩因子与对应态原理", type: "check" },
@@ -1051,6 +1089,9 @@
           ],
           r4: [
             { id: "ch12-ppt", label: "PPT 课堂重点题", note: "初始模板；待录入课堂 PPT 重点题", type: "percent" }
+          ],
+          r5: [
+            { id: "ch12-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
           ]
         }
       }
@@ -1060,7 +1101,8 @@
       r1: { label: "一轮 · 笔记", weight: 0.2 },
       r2: { label: "二轮 · 作业", weight: 0.2 },
       r3: { label: "三轮 · 考前题", weight: 0.3 },
-      r4: { label: "四轮 · PPT题", weight: 0.3 }
+      r4: { label: "四轮 · PPT题", weight: 0.1 },
+      r5: { label: "五轮 · 重点思考/简答题", weight: 0.2 }
     };
 
     const testDefs = [
@@ -1341,7 +1383,7 @@
       document.getElementById("overallPercent").textContent = rounded + "%";
 
       let message = "从第一章笔记开始";
-      let detail = "所有调整都会即时折算到四轮总进度。";
+      let detail = "所有调整都会即时折算到五轮总进度。";
       if (rounded >= 85) {
         message = "进入查漏补缺阶段";
         detail = "优先处理未满的章节和三轮题组，保持公式与题型手感。";
@@ -1350,7 +1392,7 @@
         detail = "下一轮优先补齐最低完成度章节，再做整章限时回看。";
       } else if (rounded >= 30) {
         message = "复习重心正在转入刷题";
-        detail = "确保每章都没有完全空的轮次，再集中推三轮与四轮。";
+        detail = "确保每章都没有完全空的轮次，再集中推进三轮、四轮与五轮。";
       } else if (rounded > 0) {
         message = "已经起步，继续消除零进度章节";
         detail = "先完成一章的笔记和重点标注，再滚动到下一章。";
@@ -1373,14 +1415,13 @@
       const body = document.getElementById("chapterMatrix");
       body.innerHTML = chapters.map(chapter => {
         const value = chapterProgress(chapter);
-        const cells = Object.keys(roundInfo).map(round => chapterTasks(chapter, round).length ? formatPercent(chapterRound(chapter, round)) : "—");
+        const cells = Object.keys(roundInfo)
+          .map(round => `<td>${chapterTasks(chapter, round).length ? formatPercent(chapterRound(chapter, round)) : "—"}</td>`)
+          .join("");
         return `
           <tr>
             <td><span class="chapter-name">${chapter.number}</span> ${chapter.name}</td>
-            <td>${cells[0]}</td>
-            <td>${cells[1]}</td>
-            <td>${cells[2]}</td>
-            <td>${cells[3]}</td>
+            ${cells}
             <td class="bar-cell"><div class="thin-track"><div class="thin-fill" style="width:${value}%"></div></div></td>
             <td class="num">${formatPercent(value)}</td>
           </tr>`;
@@ -1448,7 +1489,7 @@
               <div>
                 <div class="chapter-kicker">${chapter.number} · 已录 ${chapter.available} 题</div>
                 <h3>${chapter.name}</h3>
-                <div class="chapter-meta">${chapter.meta || "手写笔记 → 作业思考 → 考前留心 → PPT重点"}</div>
+                <div class="chapter-meta">${chapter.meta || "手写笔记 → 作业思考 → 考前留心 → PPT重点 → 重点思考/简答"}</div>
               </div>
               <div class="chapter-percent">${formatPercent(percent)}</div>
               <div class="chevron" aria-hidden="true">+</div>
