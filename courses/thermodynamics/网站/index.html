@@ -734,7 +734,7 @@
       <div class="section-head">
         <div>
           <h2>逐章执行</h2>
-          <p>百分比项用于笔记和重点标注；计数项按实际完成题数累计</p>
+          <p>一轮笔记按章打卡；百分比项用于其余轮次，计数项按实际完成题数累计</p>
         </div>
       </div>
       <div class="chapter-grid" id="chapterGrid"></div>
@@ -805,7 +805,7 @@
         <article class="card settings-card">
           <h3>进度规则</h3>
           <ul>
-            <li>一轮占 20%：各章手写笔记与老师强调重点的完整度。</li>
+            <li>一轮占 20%：各章笔记完成打卡即记 100%。</li>
             <li>二轮占 20%：老师留的作业和思考题完成题数。</li>
             <li>三轮占 30%：重点留心题 40%，判断/选择/简答题组 60%。</li>
             <li>三轮题组内部：26 届占 70%，24 届占 30%。</li>
@@ -862,8 +862,7 @@
         id: "ch1", number: "第 1 章", name: "基本概念及定义", available: 0,
         tasks: {
           r1: [
-            { id: "ch1-r1-notes", label: "手写章节笔记", note: "系统、状态、功热、循环", type: "check" },
-            { id: "ch1-r1-key", label: "老师强调重点标注", note: "本章重点考点整理", type: "check" }
+            { id: "ch1-r1-notes", label: "手写章节笔记", note: "系统、状态、功热、循环", type: "check" }
           ],
           r2: [
             { id: "ch1-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" },
@@ -884,8 +883,7 @@
         id: "ch2", number: "第 2 章", name: "热力学第一定律", available: 0,
         tasks: {
           r1: [
-            { id: "ch2-r1-notes", label: "手写章节笔记", note: "闭口、开口、稳定流动、充气", type: "check" },
-            { id: "ch2-r1-key", label: "老师强调重点标注", note: "符号、控制体、三套能量方程", type: "check" }
+            { id: "ch2-r1-notes", label: "手写章节笔记", note: "闭口、开口、稳定流动、充气", type: "check" }
           ],
           r2: [
             { id: "ch2-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" },
@@ -906,8 +904,7 @@
         id: "ch3", number: "第 3 章", name: "气体和蒸汽的性质", available: 0,
         tasks: {
           r1: [
-            { id: "ch3-r1-notes", label: "手写章节笔记", note: "理想气体、比热、水蒸气性质", type: "check" },
-            { id: "ch3-r1-key", label: "老师强调重点标注", note: "状态方程、性质表、干度", type: "check" }
+            { id: "ch3-r1-notes", label: "手写章节笔记", note: "理想气体、比热、水蒸气性质", type: "check" }
           ],
           r2: [
             { id: "ch3-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" },
@@ -928,8 +925,7 @@
         id: "ch5", number: "第 5 章", name: "气体与蒸汽基本热力过程", available: 2,
         tasks: {
           r1: [
-            { id: "ch5-r1-notes", label: "手写章节笔记", note: "基本过程、多变过程、T-s 图", type: "check" },
-            { id: "ch5-r1-key", label: "老师强调重点标注", note: "过程线、面积、功热判断", type: "check" }
+            { id: "ch5-r1-notes", label: "手写章节笔记", note: "基本过程、多变过程、T-s 图", type: "check" }
           ],
           r2: [
             { id: "ch5-homework", label: "作业与思考题", note: "当前未找到此章独立作业题源", type: "percent" }
@@ -949,8 +945,7 @@
         id: "ch6", number: "第 6 章", name: "热力学第二定律", available: 8,
         tasks: {
           r1: [
-            { id: "ch6-r1-notes", label: "手写章节笔记", note: "卡诺、克劳修斯、熵流与熵产", type: "check" },
-            { id: "ch6-r1-key", label: "老师强调重点标注", note: "方向判据、作功能力损失", type: "check" }
+            { id: "ch6-r1-notes", label: "手写章节笔记", note: "卡诺、克劳修斯、熵流与熵产", type: "check" }
           ],
           r2: [
             { id: "ch6-homework", label: "作业与思考题", note: "当前未找到此章独立作业题源", type: "percent" }
@@ -971,8 +966,7 @@
         id: "ch7", number: "第 7 章", name: "气体与蒸汽的流动", available: 0,
         tasks: {
           r1: [
-            { id: "ch7-r1-notes", label: "手写章节笔记", note: "喷管、扩压管、节流、湿空气", type: "check" },
-            { id: "ch7-r1-key", label: "老师强调重点标注", note: "临界压力比、喷管选型与湿空气", type: "check" }
+            { id: "ch7-r1-notes", label: "手写章节笔记", note: "喷管、扩压管、节流、湿空气", type: "check" }
           ],
           r2: [
             { id: "ch7-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" },
@@ -993,8 +987,7 @@
         id: "ch8", number: "第 8 章", name: "压气机", available: 11,
         tasks: {
           r1: [
-            { id: "ch8-r1-notes", label: "一轮核心笔记", note: "单级与多级活塞式压气机、叶轮式压气机", type: "check", href: "../题库/08_压气机/一轮复习/工热第八章压气机核心笔记.pdf", resourceLabel: "打开核心笔记 PDF" },
-            { id: "ch8-r1-key", label: "老师强调重点标注", note: "余隙影响、级间冷却与最佳中间压力", type: "check" }
+            { id: "ch8-r1-notes", label: "一轮核心笔记", note: "单级与多级活塞式压气机、叶轮式压气机", type: "check", href: "../题库/08_压气机/一轮复习/工热第八章压气机核心笔记.pdf", resourceLabel: "打开核心笔记 PDF" }
           ],
           r2: [
             { id: "ch8-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" },
@@ -1015,8 +1008,7 @@
         id: "ch9", number: "第 9 章", name: "气体动力循环", available: 1,
         tasks: {
           r1: [
-            { id: "ch9-r1-notes", label: "手写章节笔记", note: "内燃机、燃气轮机与喷气发动机循环", type: "check" },
-            { id: "ch9-r1-key", label: "老师强调重点标注", note: "循环效率、各循环比较与㶲分析", type: "check" }
+            { id: "ch9-r1-notes", label: "手写章节笔记", note: "内燃机、燃气轮机与喷气发动机循环", type: "check" }
           ],
           r2: [
             { id: "ch9-r2-book", label: "二轮题", note: "2026-12-16 新收录 1 题：内可逆狄塞尔循环", total: 1, href: "../题库/09_气体动力循环/09_气体动力循环_二轮题.pdf", resourceLabel: "打开本章 PDF" }
@@ -1036,8 +1028,7 @@
         id: "ch10", number: "第 10 章", name: "蒸汽动力循环", available: 1,
         tasks: {
           r1: [
-            { id: "ch10-r1-notes", label: "手写章节笔记", note: "朗肯循环、再热与回热循环、热电联产", type: "check" },
-            { id: "ch10-r1-key", label: "老师强调重点标注", note: "平均吸放热温度、热效率与㶲分析", type: "check" }
+            { id: "ch10-r1-notes", label: "一轮核心笔记", note: "理想朗肯循环、蒸汽参数影响、实际循环、再热与回热循环", type: "check", href: "../题库/10_蒸汽动力循环/一轮复习/工热第十章 蒸汽动力循环核心笔记.pdf", resourceLabel: "打开核心笔记 PDF" }
           ],
           r2: [
             { id: "ch10-r2-homework", label: "二轮作业题", note: "2026-12-18 新收录 1 题：朗肯循环的功、热量、热效率与㶲损失", total: 1, href: "../题库/10_蒸汽动力循环/10_蒸汽动力循环_二轮作业题.pdf", resourceLabel: "打开本章 PDF" }
@@ -1060,8 +1051,7 @@
         roundWeights: { r1: 0.3, r2: 0, r3: 0.4, r4: 0.1, r5: 0.2 },
         tasks: {
           r1: [
-            { id: "ch11-r1-notes", label: "手写章节笔记", note: "空气压缩制冷、蒸气压缩制冷、吸收式制冷与热泵", type: "check" },
-            { id: "ch11-r1-key", label: "老师强调重点标注", note: "制冷系数、热泵性能系数与㶲效率", type: "check" }
+            { id: "ch11-r1-notes", label: "手写章节笔记", note: "空气压缩制冷、蒸气压缩制冷、吸收式制冷与热泵", type: "check" }
           ],
           r3: [
             { id: "ch11-watch", label: "本章考前重点留心题", note: "初始模板；待录入老师考前重点题", type: "percent" }
@@ -1081,8 +1071,7 @@
         roundWeights: { r1: 0.3, r2: 0, r3: 0.4, r4: 0.1, r5: 0.2 },
         tasks: {
           r1: [
-            { id: "ch12-r1-notes", label: "手写章节笔记", note: "范德瓦耳斯方程、压缩因子与对应态原理", type: "check" },
-            { id: "ch12-r1-key", label: "老师强调重点标注", note: "实际气体状态方程、对比状态参数与性质表", type: "check" }
+            { id: "ch12-r1-notes", label: "手写章节笔记", note: "范德瓦耳斯方程、压缩因子与对应态原理", type: "check" }
           ],
           r3: [
             { id: "ch12-watch", label: "本章考前重点留心题", note: "初始模板；待录入老师考前重点题", type: "percent" }
@@ -1269,7 +1258,6 @@
         const values = { ...fallback.values, ...(parsed.values || {}) };
         if (sourceVersion < 2) {
           values["ch8-r1-notes"] = 1;
-          values["ch8-r1-key"] = 1;
         }
         return {
           version: Math.max(2, sourceVersion),
@@ -1395,7 +1383,7 @@
         detail = "确保每章都没有完全空的轮次，再集中推进三轮、四轮与五轮。";
       } else if (rounded > 0) {
         message = "已经起步，继续消除零进度章节";
-        detail = "先完成一章的笔记和重点标注，再滚动到下一章。";
+        detail = "先完成一章的笔记打卡，再滚动到下一章。";
       }
       document.getElementById("overallMessage").textContent = message;
       document.getElementById("overallDetail").textContent = detail;
@@ -1642,7 +1630,6 @@
         const values = { ...fallback.values, ...(parsed.values || {}) };
         if (sourceVersion < 2) {
           values["ch8-r1-notes"] = 1;
-          values["ch8-r1-key"] = 1;
         }
         state = {
           version: Math.max(2, sourceVersion),
