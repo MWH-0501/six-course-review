@@ -460,6 +460,13 @@
 
   function resourceLinks(data, chapter, round) {
     const links = [];
+    if (Array.isArray(data.pdfFiles)) {
+      data.pdfFiles.forEach(item => {
+        if (item?.file) {
+          links.push(`<a class="resource-link" href="${escapeHtml(item.file)}" target="_blank" rel="noreferrer">${escapeHtml(item.label || "PDF")}</a>`);
+        }
+      });
+    }
     if (data.pdfFile) {
       links.push(`<a class="resource-link" href="${escapeHtml(data.pdfFile)}" target="_blank" rel="noreferrer">PDF</a>`);
     }
