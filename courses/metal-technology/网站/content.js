@@ -1,5 +1,5 @@
 window.METAL_REVIEW_CONTENT = {
-  version: "2026-12-19.1",
+  version: "2026-12-19.2",
   course: "金属工艺学",
   semester: "2026 秋季学期",
   examDate: "2027-01-04",
@@ -38,7 +38,7 @@ window.METAL_REVIEW_CONTENT = {
       r1: { noteFile: null, noteLabel: null },
       r2: {
         choice: {
-          total: 15,
+          total: 29,
           pointsEach: 1,
           texFile: "../资料/二轮重点题/第02章_铸造/选择题/选择题.tex",
           pdfFile: "../资料/二轮重点题/第02章_铸造/选择题/选择题.pdf"
