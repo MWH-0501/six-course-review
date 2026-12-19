@@ -1,5 +1,5 @@
 window.METAL_REVIEW_CONTENT = {
-  version: "2026-12-19.2",
+  version: "2026-12-19.3",
   course: "金属工艺学",
   semester: "2026 秋季学期",
   examDate: "2027-01-04",
@@ -65,7 +65,12 @@ window.METAL_REVIEW_CONTENT = {
       focus: ["塑性变形", "锻造", "冲压", "工艺选择"],
       r1: { noteFile: null, noteLabel: null },
       r2: {
-        choice: { total: 0, texFile: null, pdfFile: null },
+        choice: {
+          total: 15,
+          pointsEach: 1,
+          texFile: "../资料/二轮重点题/第03章_压力加工/选择题/选择题.tex",
+          pdfFile: "../资料/二轮重点题/第03章_压力加工/选择题/选择题.pdf"
+        },
         judgment: { total: 0, texFile: null, pdfFile: null },
         short: { total: 0, texFile: null, pdfFile: null }
       }
