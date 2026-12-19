@@ -6,6 +6,12 @@
   const ACCOUNTS_KEY = "linear-algebra-review-accounts-v1";
   const ACTIVE_STUDENT_KEY = "linear-algebra-review-active-student-v1";
   const DEFAULT_EXAM_DATE = "2027-01-12";
+  const STATE_VERSION = 2;
+  const LEGACY_CHAPTER_ID_MAP = {
+    ch03: "ch04",
+    ch04: "ch05",
+    ch05: "ch06"
+  };
 
   if (!content || !Array.isArray(content.chapters) || !Array.isArray(content.rounds)) {
     document.body.innerHTML = "<p style='padding:40px;font-family:sans-serif'>题库配置未加载，请确认 content.js 与 index.html 位于同一目录。</p>";
@@ -166,11 +172,36 @@
       });
     });
     return {
-      version: 1,
+      version: STATE_VERSION,
       values,
       totals: {},
       examDate: DEFAULT_EXAM_DATE,
       updatedAt: ""
+    };
+  }
+
+  function remapLegacyTaskKeys(tasks) {
+    if (!tasks || typeof tasks !== "object" || Array.isArray(tasks)) return {};
+    return Object.fromEntries(Object.entries(tasks).map(([key, value]) => {
+      const legacyId = Object.keys(LEGACY_CHAPTER_ID_MAP).find(id => key.startsWith(`${id}-`));
+      if (!legacyId) return [key, value];
+      return [`${LEGACY_CHAPTER_ID_MAP[legacyId]}${key.slice(legacyId.length)}`, value];
+    }));
+  }
+
+  function restoreSavedState(saved, { touch = false } = {}) {
+    const fallback = defaultState();
+    const source = saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+    const migrate = (Number(source.version) || 1) < STATE_VERSION;
+    const values = migrate ? remapLegacyTaskKeys(source.values) : source.values;
+    const totals = migrate ? remapLegacyTaskKeys(source.totals) : source.totals;
+    return {
+      version: STATE_VERSION,
+      values: { ...fallback.values, ...(values && typeof values === "object" ? values : {}) },
+      totals: totals && typeof totals === "object" && !Array.isArray(totals) ? { ...totals } : {},
+      examDate: typeof source.examDate === "string" && source.examDate ? source.examDate : fallback.examDate,
+      updatedAt: touch ? new Date().toISOString() :
+        typeof source.updatedAt === "string" ? source.updatedAt : ""
     };
   }
 
@@ -180,13 +211,7 @@
     try {
       const parsed = JSON.parse(localStorage.getItem(progressStorageKey(activeStudentId)) || "null");
       if (!parsed || typeof parsed !== "object") return fallback;
-      return {
-        version: 1,
-        values: { ...fallback.values, ...(parsed.values || {}) },
-        totals: parsed.totals && typeof parsed.totals === "object" ? { ...parsed.totals } : {},
-        examDate: typeof parsed.examDate === "string" && parsed.examDate ? parsed.examDate : fallback.examDate,
-        updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : ""
-      };
+      return restoreSavedState(parsed);
     } catch {
       return fallback;
     }
@@ -621,7 +646,7 @@
     return {
       chapter: chapters[0],
       round: rounds[0],
-      message: "五章五轮均已标记完成，进入公式回顾、限时整卷与错题二刷。"
+      message: "六章五轮均已标记完成，进入公式回顾、限时整卷与错题二刷。"
     };
   }
 
@@ -769,14 +794,7 @@
     try {
       const parsed = JSON.parse(await file.text());
       const imported = parsed.state || parsed;
-      const fallback = defaultState();
-      state = {
-        version: 1,
-        values: { ...fallback.values, ...(imported.values || {}) },
-        totals: imported.totals && typeof imported.totals === "object" ? { ...imported.totals } : {},
-        examDate: typeof imported.examDate === "string" && imported.examDate ? imported.examDate : fallback.examDate,
-        updatedAt: new Date().toISOString()
-      };
+      state = restoreSavedState(imported, { touch: true });
       localStorage.setItem(progressStorageKey(activeStudentId), JSON.stringify(state));
       renderAll();
       showToast("备份已导入");
