@@ -259,14 +259,10 @@ window.PHYSICS_IB_CONTENT = {
       focus: ["相对性原理与光速不变", "洛伦兹变换", "同时性的相对性", "时间膨胀与长度收缩", "相对论动量、能量与质能关系"],
       tasks: {
         r1: {
-          noteFile: "",
-          noteLabel: "相对论笔记整理",
-          units: [
-            { id: "15.1", label: "经典时空观与狭义相对论基本假设" },
-            { id: "15.2", label: "洛伦兹变换" },
-            { id: "15.3", label: "相对论时空观" },
-            { id: "15.4", label: "相对论动力学" }
-          ]
+          noteFile: "../资料/一轮笔记/04_相对论/大学物理相对论核心笔记.pdf",
+          noteLabel: "大学物理相对论核心笔记",
+          singleCheck: true,
+          legacyUnitIds: ["15.1", "15.2", "15.3", "15.4"]
         },
         r2: {
           total: 0,

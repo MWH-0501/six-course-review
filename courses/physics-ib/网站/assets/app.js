@@ -159,7 +159,7 @@
       });
     });
     return {
-      version: 2,
+      version: 3,
       values,
       totals: {},
       percents: {},
@@ -176,9 +176,9 @@
       if (!parsed || typeof parsed !== "object") return fallback;
       const sourceValues = parsed.values && typeof parsed.values === "object" ? parsed.values : {};
       const values = { ...fallback.values, ...sourceValues };
-      migrateLegacyNoteValues(values, sourceValues);
+      migrateLegacyNoteValues(values, sourceValues, Number(parsed.version) || 1);
       return {
-        version: 2,
+        version: 3,
         values,
         totals: parsed.totals && typeof parsed.totals === "object" ? { ...parsed.totals } : {},
         percents: parsed.percents && typeof parsed.percents === "object" ? { ...parsed.percents } : {},
@@ -218,10 +218,19 @@
     return `${chapter.id}-r1-${unitId}`;
   }
 
-  function migrateLegacyNoteValues(values, sourceValues) {
+  function migrateLegacyNoteValues(values, sourceValues, sourceVersion = 1) {
     chapters.forEach(chapter => {
       const units = noteUnitsFor(chapter);
-      if (!units.length) return;
+      if (!units.length) {
+        if (sourceVersion < 3) {
+          const legacyIds = roundData(chapter, rounds[0]).legacyUnitIds || [];
+          const allLegacyCompleted = legacyIds.length > 0 && legacyIds.every(id => (
+            Number(sourceValues[noteUnitTaskId(chapter, id)]) === 1
+          ));
+          if (allLegacyCompleted) values[`${chapter.id}-r1`] = 1;
+        }
+        return;
+      }
       const unitKeys = units.map(unit => noteUnitTaskId(chapter, unit.id));
       const hasUnitValues = unitKeys.some(key => (
         Object.prototype.hasOwnProperty.call(sourceValues, key)
@@ -248,7 +257,11 @@
 
   function totalFor(chapter, round) {
     const id = taskId(chapter, round);
-    if (isNotesRound(round)) return noteUnitsFor(chapter).length;
+    if (isNotesRound(round)) {
+      const unitCount = noteUnitsFor(chapter).length;
+      if (unitCount > 0) return unitCount;
+      return roundData(chapter, round).singleCheck ? 1 : 0;
+    }
     if (Object.prototype.hasOwnProperty.call(state.totals, id)) {
       return Math.max(0, Math.floor(Number(state.totals[id]) || 0));
     }
@@ -260,6 +273,9 @@
     const total = totalFor(chapter, round);
     if (total <= 0) return 0;
     if (isNotesRound(round)) {
+      if (!noteUnitsFor(chapter).length) {
+        return clamp(state.values[id] || 0, 0, total);
+      }
       return noteUnitsFor(chapter).reduce((sum, unit) => (
         sum + (Number(state.values[noteUnitTaskId(chapter, unit.id)]) === 1 ? 1 : 0)
       ), 0);
@@ -453,7 +469,7 @@
       const stats = roundStats(round);
       const contribution = stats.progress * round.weight / 100;
       const countText = isNotesRound(round)
-        ? `${stats.solved} / ${stats.total} 小节 · ${chapters.filter(chapter => taskPercent(chapter, round) === 100).length} / ${chapters.length} 部分`
+        ? `${stats.solved} / ${stats.total} 项 · ${chapters.filter(chapter => taskPercent(chapter, round) === 100).length} / ${chapters.length} 部分`
         : stats.total > 0
           ? `${stats.solved} / ${stats.total} 题${stats.percentTasks ? ` · ${stats.percentTasks} 部分按百分比` : ""}`
           : `${stats.percentTasks} 部分按完成百分比`;
@@ -529,8 +545,34 @@
     const progress = taskPercent(chapter, round);
     const complete = total > 0 && completed === total;
     const noteLink = data.noteFile
-      ? `<a class="resource-link" href="${escapeHtml(data.noteFile)}" target="_blank" rel="noreferrer">打开笔记</a>`
+      ? `<a class="resource-link" href="${escapeHtml(data.noteFile)}" target="_blank" rel="noreferrer">${data.singleCheck ? "打开笔记 PDF" : "打开笔记"}</a>`
       : `<span class="resource-missing">笔记文件待归档</span>`;
+    if (!units.length) {
+      const id = taskId(chapter, round);
+      return `
+        <article class="task-card notes-task single-note-task ${complete ? "is-complete" : ""}">
+          <div class="task-card-head">
+            <div>
+              <span class="task-kicker">${escapeHtml(round.name)} · ${round.weight}% 权重</span>
+              <h4>${escapeHtml(data.noteLabel || `${chapter.name}笔记整理`)}</h4>
+            </div>
+            <label class="check-control">
+              <input type="checkbox" data-note-id="${id}" ${complete ? "checked" : ""}>
+              <span></span>
+              已完成
+            </label>
+          </div>
+          <p>本部分内容较少，整理并回顾完这份核心笔记后直接勾选，按本部分 100% 计入一轮。</p>
+          <div class="note-progress-line">
+            <div class="mini-track"><i style="width:${progress}%"></i></div>
+            <span>${completed} / ${total} 项</span>
+          </div>
+          <div class="task-footer">
+            <span class="task-count">${complete ? "本部分笔记已完成" : "完成整份笔记后打卡"}</span>
+            ${noteLink}
+          </div>
+        </article>`;
+    }
     const unitRows = units.map(unit => {
       const unitId = noteUnitTaskId(chapter, unit.id);
       const checked = Number(state.values[unitId]) === 1;
@@ -819,7 +861,7 @@
         chapter: target,
         round,
         message: isNotesRound(round)
-          ? `继续整理本部分笔记，还剩 ${totalFor(target, round) - completedFor(target, round)} 个小节。`
+          ? `继续整理本部分笔记，还剩 ${totalFor(target, round) - completedFor(target, round)} 项。`
           : totalFor(target, round) <= 0 && manualPercentFor(target, round) > 0
             ? `本轮当前按 ${formatPercent(manualPercentFor(target, round))} 记录；登记真实题库后会改为逐题计算。`
           : totalFor(target, round) <= 0
@@ -1006,9 +1048,9 @@
       const fallback = defaultState();
       const sourceValues = imported.values && typeof imported.values === "object" ? imported.values : {};
       const values = { ...fallback.values, ...sourceValues };
-      migrateLegacyNoteValues(values, sourceValues);
+      migrateLegacyNoteValues(values, sourceValues, Number(imported.version) || 1);
       state = {
-        version: 2,
+        version: 3,
         values,
         totals: imported.totals && typeof imported.totals === "object" ? { ...imported.totals } : {},
         percents: imported.percents && typeof imported.percents === "object" ? { ...imported.percents } : {},
