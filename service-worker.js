@@ -1,4 +1,4 @@
-const CACHE_NAME = "six-course-review-shell-v20261220-lol-quotes";
+const CACHE_NAME = "six-course-review-shell-v20261220-lol-quotes-clean";
 const CORE_FILES = [
   "./",
   "./index.html",
