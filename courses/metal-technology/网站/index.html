@@ -26,12 +26,12 @@
         <div class="gate-copy">
           <p class="eyebrow">期末复习 · 四轮推进</p>
           <h1 id="accountGateTitle">把零散笔记，<br>锻造成完整知识链。</h1>
-          <p>九章重点、分类题库、三套真题与每日背诵进度，统一收进你的专属复习工作台。</p>
+          <p>九章重点、内置刷题、两套真题与双轨背诵进度，统一收进你的专属复习工作台。</p>
         </div>
 
         <div class="gate-metrics" aria-label="复习结构">
           <div><strong>40%</strong><span>一轮 · 重点知识</span></div>
-          <div><strong>30%</strong><span>二轮 · 分类题</span></div>
+          <div><strong>30%</strong><span>二轮 · 内置刷题</span></div>
           <div><strong>10%</strong><span>三轮 · 真题</span></div>
           <div><strong>20%</strong><span>四轮 · 背诵</span></div>
         </div>
@@ -131,26 +131,26 @@
             <span><b>一轮 · 重点知识</b><small>九章笔记</small></span>
             <em>40%</em>
           </button>
-          <button class="nav-item" type="button" data-panel="questions">
+          <button class="nav-item" type="button" data-panel="quiz">
             <span class="nav-index">02</span>
-            <span><b>二轮 · 分类题</b><small>选择 / 判断 / 简答</small></span>
+            <span><b>二轮 · 内置刷题</b><small>小测 / 重点 · 错题重刷</small></span>
             <em>30%</em>
           </button>
           <button class="nav-item" type="button" data-panel="exams">
             <span class="nav-index">03</span>
-            <span><b>三轮 · 真题</b><small>三套练习</small></span>
+            <span><b>三轮 · 真题</b><small>两套练习</small></span>
             <em>10%</em>
           </button>
           <button class="nav-item" type="button" data-panel="recite">
             <span class="nav-index">04</span>
-            <span><b>四轮 · 背诵</b><small>每日打卡</small></span>
+            <span><b>四轮 · 双轨背诵</b><small>大题 / 老师勾画重点</small></span>
             <em>20%</em>
           </button>
         </nav>
 
         <div class="sidebar-rule">
           <span>PROGRESS MODEL</span>
-          <p>总进度 = 一轮 40% + 二轮 30% + 三轮 10% + 四轮 20%</p>
+          <p>总进度 = 一轮 40% + 刷题 30% + 两套真题 10% + 双轨背诵 20%</p>
         </div>
       </aside>
 
@@ -179,6 +179,8 @@
                 <div class="hero-actions">
                   <button class="primary-button" type="button" data-go-panel="chapters">进入分章复习 <span>→</span></button>
                   <button class="ghost-button" type="button" data-go-panel="recite">今日背诵打卡</button>
+                  <button class="quiz-home-button is-quiz" type="button" data-quiz-launch="quiz">刷小测题 <span>10 题 / 组</span></button>
+                  <button class="quiz-home-button is-key" type="button" data-quiz-launch="key">刷重点题 <span>5 题大题 · 10 题小题</span></button>
                 </div>
               </div>
               <div class="progress-dial" id="overallDial" style="--progress:0" aria-label="总进度 0%">
@@ -259,19 +261,31 @@
           <div class="chapter-grid" id="chapterGrid"></div>
         </section>
 
+        <section class="panel" id="panel-quiz" data-panel-view="quiz" hidden>
+          <div class="panel-heading quiz-heading">
+            <div>
+              <p class="eyebrow">ROUND 02 · BUILT-IN PRACTICE</p>
+              <h1>二轮复习 · 内置刷题</h1>
+              <p>小测题与重点题互不重合。小题每轮 10 题自动判分，大题每轮 5 题对照参考答案自评。</p>
+            </div>
+            <div class="heading-stat"><strong>30%</strong><span>刷题权重</span></div>
+          </div>
+          <div id="quizApp" class="quiz-app"></div>
+        </section>
+
         <section class="panel" id="panel-questions" data-panel-view="questions" hidden>
           <div class="panel-heading">
             <div>
-              <p class="eyebrow">ROUND 02 · QUESTION TYPE DRILL</p>
-              <h1>二轮复习 · 分类题再梳理</h1>
-              <p>每天收到老师重点题后，按章节与题型归入这里；LaTeX 与 PDF 会作为题目入口保留。</p>
+              <p class="eyebrow">ROUND 02 · QUESTION ARCHIVE</p>
+              <h1>二轮题库 · 题目汇总</h1>
+              <p>核对每章题量、分值与原始讲义。返回内置刷题后，系统按“已掌握题数 ÷ 本章题数”自动计算二轮进度。</p>
             </div>
             <div class="heading-stat"><strong>30%</strong><span>轮次权重</span></div>
           </div>
 
           <div class="question-summary-bar">
             <div><span>已录题数</span><strong id="questionTotalCount">0</strong></div>
-            <div><span>已完成</span><strong id="questionSolvedCount">0</strong></div>
+            <div><span>已掌握</span><strong id="questionSolvedCount">0</strong></div>
             <div><span>二轮进度</span><strong id="questionRoundPercent">0%</strong></div>
             <div class="question-summary-copy">
               <b>题型结构</b>
@@ -324,9 +338,9 @@
         <section class="panel" id="panel-exams" data-panel-view="exams" hidden>
           <div class="panel-heading">
             <div>
-              <p class="eyebrow">ROUND 03 · REAL EXAM DRILL</p>
-              <h1>三轮复习 · 真题练习</h1>
-              <p>三套真题分别记录完成状态、得分与日期；完成一套，总进度自动增加。</p>
+              <p class="eyebrow">ROUND 03 · TWO REAL EXAM SETS</p>
+              <h1>三轮复习 · 两套真题</h1>
+              <p>两套真题分别记录完成状态、得分与日期；每完成一套，本轮进度增加 50%。</p>
             </div>
             <div class="heading-stat"><strong>10%</strong><span>轮次权重</span></div>
           </div>
@@ -334,7 +348,7 @@
           <div class="exam-progress-banner">
             <div>
               <span class="section-kicker">EXAM SETS</span>
-              <h2 id="examProgressTitle">三套真题等待录入</h2>
+              <h2 id="examProgressTitle">两套真题等待录入</h2>
               <p>建议按“限时完成 → 对答案 → 回到章节补缺”的顺序使用。</p>
             </div>
             <div class="exam-progress-number"><strong id="examProgressPercent">0%</strong><span>本轮进度</span></div>
@@ -346,9 +360,9 @@
         <section class="panel" id="panel-recite" data-panel-view="recite" hidden>
           <div class="panel-heading">
             <div>
-              <p class="eyebrow">ROUND 04 · RECITATION LOG</p>
-              <h1>四轮复习 · 资料背诵</h1>
-              <p>拖动每一章的背诵进度条，再点“今日完成打卡”，留下当天复习快照。</p>
+              <p class="eyebrow">ROUND 04 · DUAL RECITATION LOG</p>
+              <h1>四轮复习 · 双轨背诵打卡</h1>
+              <p>大题背诵与老师勾画重点题背诵各占本轮一半；分别拖动九章进度条，再统一打卡。</p>
             </div>
             <div class="heading-stat"><strong>20%</strong><span>轮次权重</span></div>
           </div>
@@ -357,7 +371,7 @@
             <div class="checkin-copy">
               <span class="section-kicker">TODAY · <span id="checkinTodayLabel">—</span></span>
               <h2 id="checkinHeadline">今天还没有背诵打卡</h2>
-              <p>进度条会自动保存；打卡会记录当天九章的整体背诵状态。</p>
+              <p>两组进度条都会自动保存；打卡同时记录大题背诵和老师勾画重点题的九章状态。</p>
             </div>
             <div class="checkin-primary">
               <div class="checkin-ring" id="todayAverageDial" style="--progress:0">
@@ -373,10 +387,10 @@
           </div>
 
           <div class="recite-section-heading">
-            <div><span class="section-kicker">NINE-CHAPTER RECITATION</span><h2>九章背诵进度</h2></div>
+            <div><span class="section-kicker">NINE-CHAPTER RECITATION</span><h2>双轨背诵进度</h2></div>
             <span class="micro-note">拖动后自动保存</span>
           </div>
-          <div class="recite-grid" id="reciteGrid"></div>
+          <div class="recite-tracks" id="reciteGrid"></div>
 
           <div class="card history-card">
             <div class="card-heading">
@@ -415,7 +429,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="content.js"></script>
+          <script src="content.js"></script>
+          <script src="quiz-data.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

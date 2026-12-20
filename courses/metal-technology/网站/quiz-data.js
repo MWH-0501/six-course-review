@@ -1,0 +1,2729 @@
+window.METAL_REVIEW_QUIZ = {
+  "version": "2026-12-20.1",
+  "generatedFrom": "资料/二轮重点题 TeX 维护源",
+  "pools": {
+    "quiz": {
+      "label": "小测题",
+      "groupSize": 10,
+      "tone": "quiz"
+    },
+    "key": {
+      "label": "重点题",
+      "groupSize": 10,
+      "tone": "key",
+      "note": "重点题用红色标识"
+    }
+  },
+  "families": {
+    "objective": {
+      "label": "小题",
+      "groupSize": 10,
+      "description": "选择与判断 · 提交后自动判分"
+    },
+    "subjective": {
+      "label": "大题",
+      "groupSize": 5,
+      "description": "简答 · 对照参考答案自评"
+    }
+  },
+  "types": {
+    "single": {
+      "label": "单选",
+      "family": "objective"
+    },
+    "multiple": {
+      "label": "多选",
+      "family": "objective"
+    },
+    "judgment": {
+      "label": "判断",
+      "family": "objective"
+    },
+    "short": {
+      "label": "简答",
+      "family": "subjective"
+    }
+  },
+  "meta": {
+    "total": 77,
+    "byPool": {
+      "quiz": 44,
+      "key": 33
+    },
+    "byFamily": {
+      "objective": 70,
+      "subjective": 7
+    },
+    "byType": {
+      "single": 31,
+      "multiple": 29,
+      "judgment": 10,
+      "short": 7
+    },
+    "sourceHashes": {
+      "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
+      "第02章_铸造/判断题/判断题.tex": "da4eede0477e26eca3ac8af1f17423ab7868f9dacb7b5c5edc00949caa17142f",
+      "第02章_铸造/简答题/简答题.tex": "4e0d090d6a5b7a11b8816813da76ece03a9c6c1f98b516066f96fe9fb193329f",
+      "第03章_压力加工/选择题/选择题.tex": "4c3e6e8649bc8e48cc99cd172383ed60f88c1b36248d333dfe155e0340225006",
+      "第04章_焊接/选择题/选择题.tex": "6bea8d6e66a344c50db218a7ae5e88563506ab55ada17099794066a2bfe49cce",
+      "第05章_切削加工基础/选择题/选择题.tex": "4ddd26dd7bc6f2ad739194a5baec0668bd263eafe53fe0d2e19f1b2cf6eef9ee",
+      "第05章_切削加工基础/判断题/判断题.tex": "761050bd279522f7bd81e95abed73af5e2aa063fea948dd84513c2580a39ff52",
+      "第05章_切削加工基础/简答题/简答题.tex": "dbeef89c9256120ee4b2b89e06d5f91763a0e1b4210a0597c854eb6887ed5b87"
+    }
+  },
+  "questions": [
+    {
+      "id": "ch02-single-01",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "金属材料的各种力学性能有着密切的联系，通常提高金属材料的强度，其塑性会（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "升高"
+        },
+        {
+          "label": "B",
+          "html": "降低"
+        },
+        {
+          "label": "C",
+          "html": "不变"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "提高金属材料的强度和硬度，通常会使塑性和韧性降低。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 1
+      }
+    },
+    {
+      "id": "ch02-single-02",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "莱氏体是（）的机械混合物。",
+      "options": [
+        {
+          "label": "A",
+          "html": "铁素体和渗碳体"
+        },
+        {
+          "label": "B",
+          "html": "奥氏体和渗碳体"
+        },
+        {
+          "label": "C",
+          "html": "铁素体和奥氏体"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "高温下的莱氏体由奥氏体和渗碳体机械混合而成；727 ℃以下的转变产物通常记作变态莱氏体。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 2
+      }
+    },
+    {
+      "id": "ch02-single-03",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "纯铁在常温下是（）晶格类型。",
+      "options": [
+        {
+          "label": "A",
+          "html": "体心立方"
+        },
+        {
+          "label": "B",
+          "html": "面心立方"
+        },
+        {
+          "label": "C",
+          "html": "密排六方"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "answerHtml": "A",
+      "explanationHtml": "常温下的纯铁为 <span class=\"math\">α</span>-Fe，具有体心立方晶格；<span class=\"math\">γ</span>-Fe 为面心立方晶格。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 3
+      }
+    },
+    {
+      "id": "ch02-single-04",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "HT200适合（）生产。",
+      "options": [
+        {
+          "label": "A",
+          "html": "铸造"
+        },
+        {
+          "label": "B",
+          "html": "锻造"
+        },
+        {
+          "label": "C",
+          "html": "焊接"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "answerHtml": "A",
+      "explanationHtml": "HT200 是灰铸铁牌号，塑性、韧性低，不能锻造，焊接性也差，主要采用铸造生产。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 4
+      }
+    },
+    {
+      "id": "ch02-single-05",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "HT200中石墨的形态为（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "球状"
+        },
+        {
+          "label": "B",
+          "html": "片状"
+        },
+        {
+          "label": "C",
+          "html": "团絮状"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "HT200 为普通灰铸铁，其中的石墨呈片状；球状石墨对应球墨铸铁，团絮状石墨对应可锻铸铁。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 5
+      }
+    },
+    {
+      "id": "ch02-single-06",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "设计铸件的外部形状时，应该尽量避免外部（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "呈斜面"
+        },
+        {
+          "label": "B",
+          "html": "呈锥面"
+        },
+        {
+          "label": "C",
+          "html": "侧凹"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "answerHtml": "C",
+      "explanationHtml": "外部侧凹会增加起模困难，往往需要增加分型面或活块，应尽量改为凸台、筋条等便于起模的结构。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 6
+      }
+    },
+    {
+      "id": "ch02-single-07",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "设计铸件的内腔时，应该尽量简化造型工艺，（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "少用或不用型芯"
+        },
+        {
+          "label": "B",
+          "html": "多用型芯"
+        },
+        {
+          "label": "C",
+          "html": "多用型芯撑"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "answerHtml": "A",
+      "explanationHtml": "内腔越复杂，型芯制作、安放、固定、排气和清理越困难；应尽量少用或不用型芯。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 7
+      }
+    },
+    {
+      "id": "ch02-single-08",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "铸件产生内应力的基本原因是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "凝固收缩"
+        },
+        {
+          "label": "B",
+          "html": "固态收缩"
+        },
+        {
+          "label": "C",
+          "html": "液态收缩"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "液态和凝固收缩主要引起缩孔、缩松；固态收缩不均匀或受到阻碍，是产生铸造内应力、变形和裂纹的基本原因。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 8
+      }
+    },
+    {
+      "id": "ch02-single-09",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "设计铸件时，铸件壁厚必须大于合金的最小壁厚，否则会出现（）缺陷。",
+      "options": [
+        {
+          "label": "A",
+          "html": "缩孔"
+        },
+        {
+          "label": "B",
+          "html": "气孔"
+        },
+        {
+          "label": "C",
+          "html": "冷隔"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "answerHtml": "C",
+      "explanationHtml": "壁厚过小时金属液冷却过快、流动性迅速下降，易产生浇不足或冷隔；本题所列选项中应选冷隔。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 9
+      }
+    },
+    {
+      "id": "ch02-single-10",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "适合生产小型、薄壁、复杂形状低熔点合金铸件的方法是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "金属型铸造"
+        },
+        {
+          "label": "B",
+          "html": "压力铸造"
+        },
+        {
+          "label": "C",
+          "html": "低压铸造"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "压力铸造以高压、高速将金属液充入金属型，适合大批量生产小型、薄壁、形状复杂的低熔点有色合金铸件。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 10
+      }
+    },
+    {
+      "id": "ch02-single-11",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "适合生产管、套类铸件的方法是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "熔模铸造"
+        },
+        {
+          "label": "B",
+          "html": "离心铸造"
+        },
+        {
+          "label": "C",
+          "html": "低压铸造"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "离心铸造利用铸型旋转产生的离心力使金属液充型和凝固，特别适合管、套、缸套等圆筒类铸件。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 11
+      }
+    },
+    {
+      "id": "ch02-single-12",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "为防止热应力的形成，其铸造工艺采用（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "顺序凝固"
+        },
+        {
+          "label": "B",
+          "html": "同时凝固"
+        },
+        {
+          "label": "C",
+          "html": "提高型砂强度"
+        },
+        {
+          "label": "D",
+          "html": "提高型砂退让性"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "同时凝固通过缩小铸件各部分温差、使冷却和收缩更趋同步来减小热应力；顺序凝固主要用于补缩。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 12
+      }
+    },
+    {
+      "id": "ch02-single-13",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "为防止铸件产生机械应力，其铸造工艺采用（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "提高型砂透气性"
+        },
+        {
+          "label": "B",
+          "html": "提高型砂耐火性"
+        },
+        {
+          "label": "C",
+          "html": "提高型砂退让性"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "answerHtml": "C",
+      "explanationHtml": "机械应力来自铸型或型芯对固态收缩的阻碍；提高型砂和型芯的退让性，可减小这种机械阻碍。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 13
+      }
+    },
+    {
+      "id": "ch02-single-14",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "设计铸件时，其壁不宜过薄是防止出现（）缺陷。",
+      "options": [
+        {
+          "label": "A",
+          "html": "缩孔、缩松"
+        },
+        {
+          "label": "B",
+          "html": "浇不足、冷隔"
+        },
+        {
+          "label": "C",
+          "html": "偏芯"
+        },
+        {
+          "label": "D",
+          "html": "错型"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "壁厚过薄时，金属液流经薄壁处冷却快、黏度增大并过早失去流动性，容易产生浇不足或冷隔。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 14
+      }
+    },
+    {
+      "id": "ch02-single-15",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "由于铸件壁厚不均匀，冷却时会形成内应力，室温下厚壁受（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "拉应力"
+        },
+        {
+          "label": "B",
+          "html": "压应力"
+        },
+        {
+          "label": "C",
+          "html": "剪应力"
+        },
+        {
+          "label": "D",
+          "html": "扭转应力"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "answerHtml": "A",
+      "explanationHtml": "热应力常呈“厚拉薄压”：厚壁冷却较慢，最终收缩受已冷却部分约束而受拉；薄壁受压。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 15
+      }
+    },
+    {
+      "id": "ch02-multiple-16",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "下列关于金属材料的晶体结构正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "室温下纯铁的晶体结构是体心立方"
+        },
+        {
+          "label": "B",
+          "html": "铁素体的晶体结构是体心立方"
+        },
+        {
+          "label": "C",
+          "html": "奥氏体的晶体结构是面心立方"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answerHtml": "A、B、C",
+      "explanationHtml": "室温下纯铁为 <span class=\"math\">α</span>-Fe，铁素体也是体心立方晶格；奥氏体为面心立方晶格。三项均正确。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 16
+      }
+    },
+    {
+      "id": "ch02-multiple-17",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "下列关于铁碳合金的相描述正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "珠光体是铁素体和渗碳体的机械混合物"
+        },
+        {
+          "label": "B",
+          "html": "莱氏体是奥氏体和渗碳体的机械混合物"
+        },
+        {
+          "label": "C",
+          "html": "铁素体和奥氏体是固溶体"
+        },
+        {
+          "label": "D",
+          "html": "渗碳体是金属化合物"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answerHtml": "A、B、C、D",
+      "explanationHtml": "珠光体由铁素体和渗碳体组成；高温莱氏体由奥氏体和渗碳体组成；铁素体、奥氏体均为固溶体；渗碳体是金属化合物。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 17
+      }
+    },
+    {
+      "id": "ch02-multiple-18",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "下列关于铸铁中石墨形态描述正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "灰铸铁中的石墨呈片状"
+        },
+        {
+          "label": "B",
+          "html": "蠕墨铸铁中的石墨呈蠕虫状"
+        },
+        {
+          "label": "C",
+          "html": "可锻铸铁中的石墨呈团絮状"
+        },
+        {
+          "label": "D",
+          "html": "球墨铸铁中的石墨呈球状"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answerHtml": "A、B、C、D",
+      "explanationHtml": "四类铸铁的石墨形态依次为片状、蠕虫状、团絮状、球状，四项均正确。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 18
+      }
+    },
+    {
+      "id": "ch02-multiple-19",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于铸造描述正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "铸造的实质是液态成形"
+        },
+        {
+          "label": "B",
+          "html": "铸造可以成形复杂零件"
+        },
+        {
+          "label": "C",
+          "html": "铸造适应范围广"
+        },
+        {
+          "label": "D",
+          "html": "铸造生产成本低"
+        },
+        {
+          "label": "E",
+          "html": "铸件的力学性能较压力加工件的高"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answerHtml": "A、B、C、D",
+      "explanationHtml": "铸造使液态合金在铸型中冷却凝固成形，适于制造形状复杂、尤其带复杂内腔的毛坯，适应范围广、设备费用相对低。E 错：铸态组织通常较粗大，并可能有缩孔、缩松，力学性能一般不及同材质压力加工件。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 19
+      }
+    },
+    {
+      "id": "ch02-multiple-20",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于合金的流动性说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "合金的流动性差易产生浇不足和冷隔缺陷"
+        },
+        {
+          "label": "B",
+          "html": "合金的流动性好易制造薄壁和形状复杂的铸件"
+        },
+        {
+          "label": "C",
+          "html": "共晶成分的合金的流动性好"
+        },
+        {
+          "label": "D",
+          "html": "亚、过共晶成分的流动性好"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answerHtml": "A、B、C",
+      "explanationHtml": "流动性差时，金属液可能在凝固前不能充满型腔，易产生浇不足和冷隔；流动性好则有利于充满薄壁、复杂型腔。共晶成分结晶温度范围最窄，枝晶阻碍小，流动性好；亚共晶、过共晶成分的结晶温度范围较宽，流动性通常较差，D 错。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 20
+      }
+    },
+    {
+      "id": "ch02-multiple-21",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "影响合金流动性的主要因素有（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "合金的化学成分"
+        },
+        {
+          "label": "B",
+          "html": "浇注温度"
+        },
+        {
+          "label": "C",
+          "html": "铸型充填条件"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answerHtml": "A、B、C",
+      "explanationHtml": "化学成分决定结晶温度范围；浇注温度影响保持液态的时间和黏度；铸型导热、预热、充型压力和型腔阻力等充填条件也会影响实际充型能力。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 21
+      }
+    },
+    {
+      "id": "ch02-multiple-22",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于铸造缺陷说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "顺序凝固方式可以防止在铸件内产生缩孔和缩松"
+        },
+        {
+          "label": "B",
+          "html": "同时凝固方式可以防止在铸件内产生热应力"
+        },
+        {
+          "label": "C",
+          "html": "增加铸型或型芯的退让性可以防止在铸件内产生机械应力"
+        },
+        {
+          "label": "D",
+          "html": "铸件受残余压应力的部位产生内凹变形"
+        },
+        {
+          "label": "E",
+          "html": "铸件受残余压应力的部位产生外凸变形"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "answerHtml": "A、B、C、E",
+      "explanationHtml": "顺序凝固建立朝向冒口的补缩通道，防止缩孔、缩松；同时凝固缩小温差，减小热应力；提高退让性可减少机械阻碍。残余压应力区通过拉伸变形而外凸，残余拉应力区则内凹，因此 E 对、D 错。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 22
+      }
+    },
+    {
+      "id": "ch02-multiple-23",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "铸件浇注位置的选择应考虑（）原则。",
+      "options": [
+        {
+          "label": "A",
+          "html": "铸件的重要加工面朝下或位于侧面"
+        },
+        {
+          "label": "B",
+          "html": "铸件的大平面朝下"
+        },
+        {
+          "label": "C",
+          "html": "应有利铸件的补缩"
+        },
+        {
+          "label": "D",
+          "html": "应有利于充填铸型"
+        },
+        {
+          "label": "E",
+          "html": "应能减少型芯的数量，便于型芯的固定和排气"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answerHtml": "A、B、C、D、E",
+      "explanationHtml": "五项均为浇注位置选择原则：重要面朝下或侧面以提高质量；大平面朝下可减少上部型砂受热损坏；同时兼顾补缩、充型和减少并稳定、排气型芯。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 23
+      }
+    },
+    {
+      "id": "ch02-multiple-24",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "铸型分型面的选择应考虑（）原则。",
+      "options": [
+        {
+          "label": "A",
+          "html": "应使铸件全部或大部分置于同一半型内"
+        },
+        {
+          "label": "B",
+          "html": "应减少分型面的数目"
+        },
+        {
+          "label": "C",
+          "html": "应尽量选用平面"
+        },
+        {
+          "label": "D",
+          "html": "应便于下芯、合型及检查型腔尺寸"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answerHtml": "A、B、C、D",
+      "explanationHtml": "四项均为分型面选择原则，目的是减少错型、简化造型与合型，方便安放型芯和检查型腔。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 24
+      }
+    },
+    {
+      "id": "ch02-multiple-25",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "下列关于特种铸造说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "金属型铸造又称永久型铸造"
+        },
+        {
+          "label": "B",
+          "html": "压力铸造易产生皮下气孔，主要用于低熔点、小型、薄壁有色金属件的铸造"
+        },
+        {
+          "label": "C",
+          "html": "低压铸造主要用于质量要求高的铝合金、镁合金件的铸造"
+        },
+        {
+          "label": "D",
+          "html": "熔模铸造又称精密铸造"
+        },
+        {
+          "label": "E",
+          "html": "离心铸造便于铸造管套、双金属铸件"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answerHtml": "A、B、C、D、E",
+      "explanationHtml": "金属型可重复使用，又称永久型；压力铸造高速充型易卷入气体，适合低熔点、小型薄壁有色合金件；低压铸造充型平稳、组织致密，适合高质量铝镁合金件；熔模铸造精度高，又称精密铸造；离心铸造适合管、套、缸套及双金属件。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 25
+      }
+    },
+    {
+      "id": "ch02-multiple-26",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于铸造工艺对铸件外形设计的要求说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "应避免外部侧凹"
+        },
+        {
+          "label": "B",
+          "html": "分型面尽量平直"
+        },
+        {
+          "label": "C",
+          "html": "分型面为任意表面"
+        },
+        {
+          "label": "D",
+          "html": "改进凸台、筋条结构便于铸造"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "D"
+      ],
+      "answerHtml": "A、B、D",
+      "explanationHtml": "应避免外部侧凹、使分型面尽量平直，并改进凸台和筋条结构以便起模和简化造型；分型面不能任意选取，C 错。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 26
+      }
+    },
+    {
+      "id": "ch02-multiple-27",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于铸造工艺对铸件内腔设计的要求说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "尽量多用型芯"
+        },
+        {
+          "label": "B",
+          "html": "尽量少用型芯"
+        },
+        {
+          "label": "C",
+          "html": "应便于型芯的固定、排气和清理"
+        }
+      ],
+      "correct": [
+        "B",
+        "C"
+      ],
+      "answerHtml": "B、C",
+      "explanationHtml": "内腔设计应尽量减少或不用型芯，以简化造型、降低成本；确需型芯时，还应便于安放固定、排气和清理，A 错。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 27
+      }
+    },
+    {
+      "id": "ch02-multiple-28",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "合金的铸造性能对铸件的壁厚设计要求说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "铸件的壁厚可以任意大小"
+        },
+        {
+          "label": "B",
+          "html": "铸件的壁厚不应小于最小壁厚"
+        },
+        {
+          "label": "C",
+          "html": "铸件壁厚不应过厚"
+        },
+        {
+          "label": "D",
+          "html": "铸件的壁厚应相等"
+        },
+        {
+          "label": "E",
+          "html": "铸件的壁厚应均匀"
+        }
+      ],
+      "correct": [
+        "B",
+        "C",
+        "E"
+      ],
+      "answerHtml": "B、C、E",
+      "explanationHtml": "壁太薄易浇不足、冷隔，壁太厚易形成热节和缩孔、缩松，因此不应小于最小壁厚也不应过厚。壁厚均匀指各壁冷却速度相近，并非要求所有壁厚绝对相等，故 E 对、D 错。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 28
+      }
+    },
+    {
+      "id": "ch02-multiple-29",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "合金的铸造性能对铸件壁的连接设计要求说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "铸件壁连接处应设计结构内、外圆角"
+        },
+        {
+          "label": "B",
+          "html": "铸件壁之间应避免锐角连接和交叉"
+        },
+        {
+          "label": "C",
+          "html": "厚壁与薄壁间的连接要逐渐过渡"
+        },
+        {
+          "label": "D",
+          "html": "铸件壁连接处可以任意设计"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answerHtml": "A、B、C",
+      "explanationHtml": "连接处设内外圆角可减小应力集中和热节，避免锐角连接和交叉，厚薄壁之间逐渐过渡可缓和冷却速度与截面刚度突变。连接处不能任意设计，D 错。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/选择题/选择题.tex",
+        "number": 29
+      }
+    },
+    {
+      "id": "ch02-judgment-01",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "合金流动性差时，铸件容易出现浇不足或冷隔的缺陷。",
+      "options": [],
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "流动性决定液态合金能否在凝固前充满型腔。流动性差时，金属液可能未充满型腔而形成浇不足；两股金属液相遇后未充分熔合，则会形成冷隔。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/判断题/判断题.tex",
+        "number": 1
+      }
+    },
+    {
+      "id": "ch02-judgment-02",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "共晶成分合金流动性最好。",
+      "options": [],
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "共晶成分的结晶温度范围最窄，凝固时液固两相共存区小，先析出固相和枝晶骨架对液流的阻碍较少，因此流动性最好。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/判断题/判断题.tex",
+        "number": 2
+      }
+    },
+    {
+      "id": "ch02-judgment-03",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "合金液态、凝固收缩越快，缩孔越大。",
+      "options": [],
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "液态收缩和凝固收缩会减少可补缩的金属体积。收缩量越大且得不到足够补缩时，铸件最后凝固部位形成的缩孔容积越大。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/判断题/判断题.tex",
+        "number": 3
+      }
+    },
+    {
+      "id": "ch02-judgment-04",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "合金固态收缩越快，缩孔越小。",
+      "options": [],
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "缩孔主要形成于液态收缩和凝固收缩阶段；进入固态后，收缩主要影响铸件尺寸、内应力和裂纹。固态收缩较快时，参与形成缩孔的时间较短，缩孔倾向较小。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/判断题/判断题.tex",
+        "number": 4
+      }
+    },
+    {
+      "id": "ch02-judgment-05",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "液态、凝固收缩是铸件产生缩孔缩松的基本原因。",
+      "options": [],
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "液态收缩和凝固收缩使金属体积减小；若补缩通道不足或最后凝固区域得不到液态金属补充，就会分别形成集中的缩孔或分散的缩松。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/判断题/判断题.tex",
+        "number": 5
+      }
+    },
+    {
+      "id": "ch02-judgment-06",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "固态收缩是铸件产生内应力、变形和裂纹的基本原因。",
+      "options": [],
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "固态收缩若受到铸型、型芯或铸件各部分冷却不均的约束，会产生内应力；应力继续作用可导致变形，超过材料承载能力时则形成裂纹。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/判断题/判断题.tex",
+        "number": 6
+      }
+    },
+    {
+      "id": "ch02-judgment-07",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "铸件产生热应力的根本原因是铸件各部分冷却速度不相同。",
+      "options": [],
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "铸件各部分冷却速度不同，会使各处温度及固态收缩的先后不一致；先冷却部分与后冷却部分相互约束，从而在铸件内部产生热应力。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/判断题/判断题.tex",
+        "number": 7
+      }
+    },
+    {
+      "id": "ch02-judgment-08",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "判断大小：模样 <span class=\"math\">&gt;</span> 零件 <span class=\"math\">&gt;</span> 铸件。",
+      "options": [],
+      "correct": false,
+      "answerHtml": "错误",
+      "explanationHtml": "正确的大小关系是模样 <span class=\"math\">&gt;</span> 铸件 <span class=\"math\">&gt;</span> 零件。模样尺寸比铸件多考虑一个收缩率，铸件尺寸比零件多留出机械加工余量，因此模样最大、零件最小。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第02章_铸造/判断题/判断题.tex",
+        "number": 8
+      }
+    },
+    {
+      "id": "ch02-judgment-09",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "铸件结构斜度和拔模斜度是同一个概念。",
+      "options": [],
+      "correct": false,
+      "answerHtml": "错误",
+      "explanationHtml": "铸件结构斜度在零件图上示出，且斜度值较大，主要用于不加工表面；拔模斜度是在铸造工艺图上，对零件图上没有结构斜度的立壁给予的很小角度，便于起模。二者不是同一概念。",
+      "solutionBlocks": [
+        {
+          "html": "<strong>二轮速记：</strong>流动性差 → 浇不足、冷隔；共晶成分 → 凝固区窄 → 流动性好；液态与凝固收缩 → 缩孔、缩松；固态收缩 → 内应力、变形、裂纹；各部分冷却速度不同 → 热应力；模样 <span class=\"math\">&gt;</span> 铸件 <span class=\"math\">&gt;</span> 零件。结构斜度在零件图、较大、用于不加工表面；拔模斜度在工艺图、较小、便于起模。"
+        }
+      ],
+      "source": {
+        "file": "第02章_铸造/判断题/判断题.tex",
+        "number": 9
+      }
+    },
+    {
+      "id": "ch02-short-01",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch02",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "缩孔、缩松的防止措施是什么？请详细说明顺序凝固的定义、作用以及适用范围。（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "答案",
+          "html": "防止缩孔、缩松的主要措施是采用顺序凝固。"
+        },
+        {
+          "label": "定义",
+          "html": "在铸件上可能出现缩孔、缩松的厚大部位（称为热节）安放冒口，使远离冒口的部位先凝固，随后靠近冒口的部位凝固，最后让冒口本身凝固。凝固过程中，冒口继续向尚未凝固的区域补充液态金属。"
+        },
+        {
+          "label": "作用",
+          "html": "建立从铸件远端朝向冒口的顺序凝固方向，并尽量保持补缩通道畅通，使最后凝固的热节能够持续得到液态金属补充，从而防止铸件内部产生集中的缩孔和分散的缩松。"
+        },
+        {
+          "label": "适用范围",
+          "html": "主要用于容易产生缩孔、缩松且需要补缩的铸件，例如铝青铜、铝硅合金等铝合金铸件，以及钢和铸钢件。实际生产中还可配合冷铁调整温度梯度，使远离冒口处先凝、冒口处后凝。"
+        }
+      ],
+      "source": {
+        "file": "第02章_铸造/简答题/简答题.tex",
+        "number": 1
+      }
+    },
+    {
+      "id": "ch02-short-02",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch02",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "铸造热应力的防止措施是什么？请给出其定义、作用以及适用范围。（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "答案",
+          "html": "防止铸造热应力的主要措施是采用同时凝固。"
+        },
+        {
+          "label": "定义",
+          "html": "采取适当的工艺措施，使铸件在冷却过程中各处的温度尽量一致。例如，将内浇道开设在铸件的薄壁处，以增加薄壁处的热量，减缓其冷却速度；也可以在铸件的厚壁处增设冷铁，以加快厚壁处的冷却速度。"
+        },
+        {
+          "label": "作用",
+          "html": "尽量缩小铸件各部分的温度差，使冷却和固态收缩更趋于同步，从而防止铸件内部产生热应力。"
+        },
+        {
+          "label": "适用范围",
+          "html": "适用于不易产生缩孔、缩松的铸件，例如普通灰口铸铁件和锡青铜铸件。"
+        },
+        {
+          "html": "<strong>易混提醒：</strong>顺序凝固用于防止缩孔、缩松；同时凝固用于防止热应力，二者的目的和适用范围不能混用。"
+        }
+      ],
+      "source": {
+        "file": "第02章_铸造/简答题/简答题.tex",
+        "number": 2
+      }
+    },
+    {
+      "id": "ch02-short-03",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch02",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "简述壁厚均匀的实际含义。（2 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "答案",
+          "html": "铸件各壁的冷却速度相近，并非要求所有壁厚完全相同。"
+        },
+        {
+          "html": "<strong>理解：</strong>壁厚均匀强调各壁应具有相近的冷却条件，避免厚大部位形成热节、过薄部位过早凝固；它是冷却均匀的工艺要求，不是要求各处几何壁厚绝对相等。"
+        }
+      ],
+      "source": {
+        "file": "第02章_铸造/简答题/简答题.tex",
+        "number": 3
+      }
+    },
+    {
+      "id": "ch03-single-01",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "关于金属材料塑性变形，说法不正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "单晶体的塑性变形是位错的滑移"
+        },
+        {
+          "label": "B",
+          "html": "多晶体的塑性变形只有晶间变形"
+        },
+        {
+          "label": "C",
+          "html": "多晶体的塑性变形既有晶间变形又有晶内变形"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "单晶体的塑性变形主要以位错沿滑移面的滑移实现。多晶体中，常温下塑性变形以晶内滑移和孪生为主，高温或特定条件下晶界滑动和晶粒转动的作用增大，因此并不是只有晶间变形。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第03章_压力加工/选择题/选择题.tex",
+        "number": 1
+      }
+    },
+    {
+      "id": "ch03-single-02",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "金属材料的加工硬化现象，其有利的一面是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "提高了塑性、韧性"
+        },
+        {
+          "label": "B",
+          "html": "用来强化一些材料"
+        },
+        {
+          "label": "C",
+          "html": "不利于进一步压力加工"
+        },
+        {
+          "label": "D",
+          "html": "可降低变形抗力"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "冷变形时，随变形程度增加，金属的强度和硬度升高、塑性和韧性下降，变形抗力增大。人们可以利用加工硬化提高冷拉钢丝、冷轧板等材料的强度；塑性、韧性下降以及继续变形困难则是不利的一面。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第03章_压力加工/选择题/选择题.tex",
+        "number": 2
+      }
+    },
+    {
+      "id": "ch03-single-03",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "关于加工硬化，说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "加工硬化现象与金属的组织变化无关"
+        },
+        {
+          "label": "B",
+          "html": "加工硬化后的金属坯料进一步变形变得困难"
+        },
+        {
+          "label": "C",
+          "html": "回复可以完全消除金属材料的加工硬化"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "冷变形过程中位错增多、晶格畸变加剧，使金属的强度和硬度升高、塑性和韧性下降，继续变形更困难。加工硬化与组织变化密切相关；回复只能部分消除内应力和加工硬化，完全软化通常需再结晶退火。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第03章_压力加工/选择题/选择题.tex",
+        "number": 3
+      }
+    },
+    {
+      "id": "ch03-single-04",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "关于再结晶，说法不正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "再结晶可以完全消除塑性变形引起的组织变化"
+        },
+        {
+          "label": "B",
+          "html": "再结晶可以完全消除塑性变形引起的性能变化"
+        },
+        {
+          "label": "C",
+          "html": "在再结晶温度以下的变形为热变形"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "answerHtml": "C",
+      "explanationHtml": "再结晶时形成新的等轴晶粒，可消除冷变形造成的加工硬化，使组织和性能恢复到变形前状态。再结晶温度以下的变形为冷变形，再结晶温度以上的变形才是热变形。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第03章_压力加工/选择题/选择题.tex",
+        "number": 4
+      }
+    },
+    {
+      "id": "ch03-single-05",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "关于再结晶，说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "<span class=\"math\">T<sub>再</sub>=0.4T<sub>熔</sub></span>"
+        },
+        {
+          "label": "B",
+          "html": "再结晶组织的晶粒较再结晶前的粗大"
+        },
+        {
+          "label": "C",
+          "html": "在再结晶温度以上的变形为热变形"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "answerHtml": "C",
+      "explanationHtml": "再结晶温度与熔点有关，工程上常用 <span class=\"math\">T<sub>再</sub>≈0.4T<sub>熔</sub></span> 估算，温度须用热力学温度，不能把该式理解为对所有金属都严格成立的等式。再结晶把被拉长、破碎的变形晶粒替换为新的等轴晶粒；以再结晶温度为界，其上为热变形，其下为冷变形。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第03章_压力加工/选择题/选择题.tex",
+        "number": 5
+      }
+    },
+    {
+      "id": "ch03-single-06",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "关于冷、热变形，说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "冷变形组织的塑性、韧性高而强度、硬度低"
+        },
+        {
+          "label": "B",
+          "html": "热变形组织的综合力学性能得到提高"
+        },
+        {
+          "label": "C",
+          "html": "热变形过程中不产生加工硬化现象"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "冷变形后材料存在加工硬化，强度、硬度升高而塑性、韧性降低。热变形过程中加工硬化和再结晶软化同时发生，硬化不会像冷变形那样不断累积；变形后获得再结晶组织，并可细化晶粒、压实缺陷、改善夹杂物分布和形成有利的纤维组织，使综合力学性能提高。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第03章_压力加工/选择题/选择题.tex",
+        "number": 6
+      }
+    },
+    {
+      "id": "ch03-single-07",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "关于纤维组织，说法不正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "纤维组织使金属材料的力学性能出现方向性"
+        },
+        {
+          "label": "B",
+          "html": "热处理可以改变纤维组织的方向"
+        },
+        {
+          "label": "C",
+          "html": "塑性变形可以改变纤维组织的方向"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "热变形时，夹杂物、第二相及晶粒等沿金属流动方向被拉长、排列，形成具有方向性的纤维组织，使纵向与横向的塑性和韧性不同。纤维方向不能靠热处理改变，只能通过后续塑性变形改变。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第03章_压力加工/选择题/选择题.tex",
+        "number": 7
+      }
+    },
+    {
+      "id": "ch03-single-08",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "关于纤维组织，说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "尽量使纤维组织的分布与零件轮廓相符且可以被切断"
+        },
+        {
+          "label": "B",
+          "html": "最大正应力方向与纤维方向垂直"
+        },
+        {
+          "label": "C",
+          "html": "最大切应力方向与纤维方向垂直"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "answerHtml": "C",
+      "explanationHtml": "热变形形成的纤维具有方向性。设计锻件时，应尽量使纤维沿零件轮廓连续分布而不被切断，并使最大正应力方向与纤维方向重合（平行），最大切应力方向与纤维方向垂直。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第03章_压力加工/选择题/选择题.tex",
+        "number": 8
+      }
+    },
+    {
+      "id": "ch03-single-09",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "关于锻造性能，说法不正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "塑性和强度是衡量锻造性能的因素"
+        },
+        {
+          "label": "B",
+          "html": "塑性和变形抗力是衡量锻造性能的因素"
+        },
+        {
+          "label": "C",
+          "html": "塑性越好、变形抗力越小的金属的锻造性能越好"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "answerHtml": "A",
+      "explanationHtml": "金属的锻造性能（可锻性）通常用塑性和变形抗力综合衡量。塑性越好，越不易开裂；变形抗力越小，越容易成形，因此综合锻造性能越好。普通强度指标不能代替变形抗力作为这里的衡量因素。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第03章_压力加工/选择题/选择题.tex",
+        "number": 9
+      }
+    },
+    {
+      "id": "ch03-single-10",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "金属材料的加工硬化现象，其不利的一面是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "提高了塑性、韧性"
+        },
+        {
+          "label": "B",
+          "html": "用来强化一些材料"
+        },
+        {
+          "label": "C",
+          "html": "不利于进一步压力加工"
+        },
+        {
+          "label": "D",
+          "html": "可降低变形抗力"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "answerHtml": "C",
+      "explanationHtml": "加工硬化使金属的强度、硬度升高，塑性和韧性下降，变形抗力增大，继续塑性变形更困难，常需安排中间退火。利用加工硬化强化材料是其有利的一面；它不会提高塑性、韧性，也不会降低变形抗力。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第03章_压力加工/选择题/选择题.tex",
+        "number": 10
+      }
+    },
+    {
+      "id": "ch03-single-11",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "下列钢中，锻造性能最好的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "65"
+        },
+        {
+          "label": "B",
+          "html": "W18Cr4V"
+        },
+        {
+          "label": "C",
+          "html": "45"
+        },
+        {
+          "label": "D",
+          "html": "T12"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "answerHtml": "C",
+      "explanationHtml": "45 钢的含碳量适中，塑性较好、变形抗力较小，锻造温度范围较宽，锻造性能较好。65 钢和 T12 钢含碳量较高，塑性较差、变形抗力较大；W18Cr4V 为高合金高速钢，合金元素和碳化物多，锻造性能差。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第03章_压力加工/选择题/选择题.tex",
+        "number": 11
+      }
+    },
+    {
+      "id": "ch03-single-12",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "绘制锻件图时加上余块的目的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "便于起模"
+        },
+        {
+          "label": "B",
+          "html": "便于锻造"
+        },
+        {
+          "label": "C",
+          "html": "便于计算坯料质量"
+        },
+        {
+          "label": "D",
+          "html": "便于计算坯料尺寸"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "余块是为简化锻件形状而额外添加的金属。它用金属填补难锻的台阶、凹槽或小孔等，使锻件便于锻造，之后通常由切削加工去除；加工余量才是为保证后续加工而留出的金属层。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第03章_压力加工/选择题/选择题.tex",
+        "number": 12
+      }
+    },
+    {
+      "id": "ch03-single-13",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "关于锤上模锻模膛，说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "带有飞边槽的模膛为终锻模膛"
+        },
+        {
+          "label": "B",
+          "html": "预锻模膛的斜度和圆角较终锻模膛的小"
+        },
+        {
+          "label": "C",
+          "html": "制坯模膛是模锻工艺中不可缺少的结构"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "answerHtml": "A",
+      "explanationHtml": "终锻模膛使坯料最终成形，边缘设有飞边槽，以容纳多余金属并促使金属充满模膛。预锻模膛的斜度和圆角较终锻模膛大，且不设飞边槽；制坯模膛是否采用取决于坯料和锻件形状，并非所有模锻工艺都不可缺少。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第03章_压力加工/选择题/选择题.tex",
+        "number": 13
+      }
+    },
+    {
+      "id": "ch03-single-14",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "设计冲孔模时，先由制件孔的尺寸确定（）尺寸，且取公差（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "凸模 上限"
+        },
+        {
+          "label": "B",
+          "html": "凹模 上限"
+        },
+        {
+          "label": "C",
+          "html": "凸模 下限"
+        },
+        {
+          "label": "D",
+          "html": "凹模 下限"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "answerHtml": "A",
+      "explanationHtml": "冲孔时孔径由凸模刃口决定，因此先以凸模为基准确定其刃口尺寸，再按合理间隙确定凹模尺寸。凸模磨损后尺寸会变小，其基本尺寸应取制件孔的最大极限尺寸（公差上限），制造偏差向凸模本体内分配，以保留磨损余量。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第03章_压力加工/选择题/选择题.tex",
+        "number": 14
+      }
+    },
+    {
+      "id": "ch03-single-15",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "关于冲裁和拉深，说法不正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "冲裁模周边有锋利刃口"
+        },
+        {
+          "label": "B",
+          "html": "拉深模周边有锋利的刃口"
+        },
+        {
+          "label": "C",
+          "html": "拉深凸凹模的间隙值较冲裁模的大"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "冲裁依靠凸、凹模的锋利刃口使板料产生应力集中并分离；拉深依靠金属流动形成空心件，模具工作部分应做成适当圆角，不能采用锋利刃口，否则易擦伤或拉裂板料。拉深凸、凹模间隙也比冲裁模的合理间隙大。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第03章_压力加工/选择题/选择题.tex",
+        "number": 15
+      }
+    },
+    {
+      "id": "ch04-multiple-01",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于焊接电弧的极性说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "采用直流电源时，工件接阳极，焊条接阴极，则为正接"
+        },
+        {
+          "label": "B",
+          "html": "工件接阴极，焊条接阳极，则为反接"
+        },
+        {
+          "label": "C",
+          "html": "当采用直流电源焊接时，则有正接和反接两种极性接法"
+        },
+        {
+          "label": "D",
+          "html": "当采用交流电源焊接时，则有正接和反接两种极性接法"
+        },
+        {
+          "label": "E",
+          "html": "直流正接适宜焊接厚大工件"
+        },
+        {
+          "label": "F",
+          "html": "直流反接适宜焊接厚大工件"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "answerHtml": "A、B、C、E",
+      "explanationHtml": "直流正接又称正极性，工件接正极、焊条接负极；直流反接相反，故 A、B、C 正确。交流焊接时两极极性周期性交替，不作固定的正、反接之分，D 错。直流正接时工件为阳极、受热较多、熔深较大，适宜厚大件；直流反接时焊条受热较多、工件受热较少，适宜薄小件，故 E 对、F 错。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第04章_焊接/选择题/选择题.tex",
+        "number": 1
+      }
+    },
+    {
+      "id": "ch04-multiple-02",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于焊条中焊芯的说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "焊芯可以作为电极导电引弧"
+        },
+        {
+          "label": "B",
+          "html": "焊芯熔化可以作为填充金属"
+        },
+        {
+          "label": "C",
+          "html": "焊条中没有焊芯也可以引燃电弧"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "answerHtml": "A、B",
+      "explanationHtml": "焊芯是焊条的金属芯，既传导电流、引燃并维持电弧，又熔化后作为焊缝的填充金属，故 A、B 正确。没有焊芯就没有导电电极和填充金属，不能完成焊条电弧焊，C 错。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第04章_焊接/选择题/选择题.tex",
+        "number": 2
+      }
+    },
+    {
+      "id": "ch04-multiple-03",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于焊条中药皮的说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "药皮可以改善焊接工艺性"
+        },
+        {
+          "label": "B",
+          "html": "药皮可以起到冶金处理的作用"
+        },
+        {
+          "label": "C",
+          "html": "药皮具有机械保护作用"
+        },
+        {
+          "label": "D",
+          "html": "焊条药皮如果有起鼓或剥落现象，这根焊条仍可进行焊接。"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answerHtml": "A、B、C",
+      "explanationHtml": "药皮主要有三方面作用：稳弧、改善熔滴过渡等工艺性能；燃烧分解形成气体和熔渣，隔绝空气并保护熔池；参与脱氧、去硫、渗合金等冶金处理。药皮起鼓、剥落会破坏保护和工艺性能，应判定为受损焊条，不能照常使用，D 错。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第04章_焊接/选择题/选择题.tex",
+        "number": 3
+      }
+    },
+    {
+      "id": "ch04-multiple-04",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于焊条说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "焊条由焊芯和药皮组成"
+        },
+        {
+          "label": "B",
+          "html": "酸性焊条的熔渣中只有酸性氧化物"
+        },
+        {
+          "label": "C",
+          "html": "碱性焊条焊接焊缝的力学性能优于酸性焊条焊接的"
+        },
+        {
+          "label": "D",
+          "html": "焊接重要结构件应选用碱性焊条"
+        },
+        {
+          "label": "E",
+          "html": "碱性焊条一般要求采用直流电源"
+        }
+      ],
+      "correct": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "answerHtml": "A、C、D、E",
+      "explanationHtml": "焊条由焊芯和药皮组成。酸性焊条熔渣以酸性氧化物为主，并不是只有酸性氧化物，B 错。碱性焊条焊缝的塑性、韧性尤其是冲击韧性和抗裂性较好，重要结构件常选低氢碱性焊条；碱性焊条一般要求直流电源，故 A、C、D、E 正确。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第04章_焊接/选择题/选择题.tex",
+        "number": 4
+      }
+    },
+    {
+      "id": "ch04-multiple-05",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于焊接接头说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "焊接接头由焊缝区、热影响区和熔合区组成"
+        },
+        {
+          "label": "B",
+          "html": "焊接接头的热影响区由过热区、正火区和部分相变区组成"
+        },
+        {
+          "label": "C",
+          "html": "熔合区和过热区是焊接接头中力学性能差的区域"
+        },
+        {
+          "label": "D",
+          "html": "正火区是焊接接头中力学性能好的区域"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answerHtml": "A、B、C、D",
+      "explanationHtml": "低碳钢熔焊接头由焊缝区、熔合区和热影响区组成；热影响区按受热峰值和组织变化分为过热区、正火区、部分相变区。熔合区组织、成分很不均匀，过热区晶粒粗大，都是接头的薄弱区；正火区晶粒细小均匀，力学性能好。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第04章_焊接/选择题/选择题.tex",
+        "number": 5
+      }
+    },
+    {
+      "id": "ch04-multiple-06",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "下列说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "焊接接头焊缝区组织为铸态组织，力学性能与母材相差不大"
+        },
+        {
+          "label": "B",
+          "html": "焊接接头熔合区的组织为铸态组织和过热组织，力学性能最差"
+        },
+        {
+          "label": "C",
+          "html": "过热区的组织是过热组织，力学性能较差。"
+        },
+        {
+          "label": "D",
+          "html": "正火区组织为正火组织，是焊接接头中力学性能最好的区域。"
+        },
+        {
+          "label": "E",
+          "html": "部分相变区组织为部分相变组织，力学性能较母材差。"
+        },
+        {
+          "label": "F",
+          "html": "淬火是改善焊接接头性能常用的热处理方法。"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answerHtml": "A、B、C、D、E",
+      "explanationHtml": "焊缝区由熔池凝固成铸态组织，课件例中其力学性能与母材相差不大；熔合区兼有铸态组织和过热组织，冷却后组织、性能很不均匀，是最薄弱区；过热区晶粒粗大、性能较差；正火区晶粒细小均匀、力学性能最好；部分相变区仅部分组织转变，晶粒不均匀、性能较差，故 A—E 正确。改善焊接接头性能常用正火等焊后热处理，淬火急冷易产生硬脆组织，不是常用方法，F 错。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第04章_焊接/选择题/选择题.tex",
+        "number": 6
+      }
+    },
+    {
+      "id": "ch04-multiple-07",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于电阻焊说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "点焊和缝焊属于电阻焊"
+        },
+        {
+          "label": "B",
+          "html": "点焊件具有密封性"
+        },
+        {
+          "label": "C",
+          "html": "缝焊件具有密封性"
+        },
+        {
+          "label": "D",
+          "html": "缝焊的点焊分流现象较点焊严重"
+        },
+        {
+          "label": "E",
+          "html": "点焊常用于汽车和飞机中的薄板件焊接"
+        },
+        {
+          "label": "F",
+          "html": "缝焊常用于油箱及管道的焊接"
+        }
+      ],
+      "correct": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "answerHtml": "A、C、D、E、F",
+      "explanationHtml": "点焊、缝焊均利用电阻热，属于电阻焊。点焊得到彼此离散的熔核，一般不具密封性；缝焊用滚轮电极形成连续重叠的熔核，可得到密封接头。缝焊相邻焊点紧密重叠，已焊部分构成并联分流通道，分流比普通点焊更严重。点焊常用于汽车、飞机等薄板结构，缝焊常用于油箱、薄壁管道等要求密封的接头，故 B 错，其余正确。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第04章_焊接/选择题/选择题.tex",
+        "number": 7
+      }
+    },
+    {
+      "id": "ch04-multiple-08",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "下列关于钎焊说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "硬、软钎焊是由钎剂熔点高于还是低于450 ℃来区分的"
+        },
+        {
+          "label": "B",
+          "html": "硬、软钎焊是由钎料熔点高于还是低于450 ℃来区分的"
+        },
+        {
+          "label": "C",
+          "html": "焊接重要工件时应选用硬钎焊"
+        },
+        {
+          "label": "D",
+          "html": "软钎焊接头的强度较硬钎焊的高"
+        }
+      ],
+      "correct": [
+        "B",
+        "C"
+      ],
+      "answerHtml": "B、C",
+      "explanationHtml": "钎焊按钎料的熔化温度分为软钎焊和硬钎焊，通常以约 450 ℃ 为界；分类看钎料，不看钎剂，A 错、B 对。硬钎焊接头强度和耐温性较高，重要或承载要求较高的接头通常选硬钎焊；软钎焊接头强度较低，D 错。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第04章_焊接/选择题/选择题.tex",
+        "number": 8
+      }
+    },
+    {
+      "id": "ch04-multiple-09",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于金属材料的焊接性能说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "金属材料的焊接性能越好，越好焊接。"
+        },
+        {
+          "label": "B",
+          "html": "金属材料的含碳量越低越好焊接"
+        },
+        {
+          "label": "C",
+          "html": "金属材料的碳当量越低越好焊接"
+        },
+        {
+          "label": "D",
+          "html": "金属材料的碳当量超过0.6%时焊接性能良好"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answerHtml": "A、B、C",
+      "explanationHtml": "焊接性好的材料在给定焊接条件下容易获得无缺陷、满足使用要求的接头，A 正确。对钢而言，含碳量、碳当量越低，淬硬和冷裂倾向通常越小，焊接性越好；碳当量超过 0.60% 时焊接性不好，需较高预热、控制热输入和缓冷等，D 错。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第04章_焊接/选择题/选择题.tex",
+        "number": 9
+      }
+    },
+    {
+      "id": "ch04-multiple-10",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "下列关于焊缝布置说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "焊缝布置应便于操作。"
+        },
+        {
+          "label": "B",
+          "html": "焊缝应避开最大应力部位"
+        },
+        {
+          "label": "C",
+          "html": "焊缝应避免密集交叉"
+        },
+        {
+          "label": "D",
+          "html": "焊缝应尽量对称"
+        },
+        {
+          "label": "E",
+          "html": "焊缝应避开加工部位"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answerHtml": "A、B、C、D、E",
+      "explanationHtml": "焊缝布置应便于焊条或焊枪到达并保持合适角度；避开最大应力和应力集中部位；防止多条焊缝密集交叉、热影响叠加；尽量对称布置以减小收缩造成的弯曲变形；一般还应避开机械加工表面，减少变形和加工困难。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第04章_焊接/选择题/选择题.tex",
+        "number": 10
+      }
+    },
+    {
+      "id": "ch04-multiple-11",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于电阻对焊和闪光对焊说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "电阻对焊件的内在质量差，表面质量高"
+        },
+        {
+          "label": "B",
+          "html": "闪光对焊件的内在质量高，表面质量差"
+        },
+        {
+          "label": "C",
+          "html": "电阻对焊是先通电再加压进行焊接"
+        },
+        {
+          "label": "D",
+          "html": "闪光对焊是先加压再通电进行焊接"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "answerHtml": "A、B",
+      "explanationHtml": "电阻对焊先压紧端面再通电加热，随后顶锻；端面较平整、表面质量好，但端面氧化和加热不均使内在质量较差。闪光对焊先通电，再使端面逐渐接近，借闪光加热清理端面，之后顶锻挤出氧化物；内在质量高，但毛刺和损耗使表面质量较差。C、D 把两种方法的顺序说反。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第04章_焊接/选择题/选择题.tex",
+        "number": 11
+      }
+    },
+    {
+      "id": "ch04-multiple-12",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于气体保护说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "二氧化碳气体保护焊的热源是二氧化碳气体"
+        },
+        {
+          "label": "B",
+          "html": "二氧化碳气体保护焊的热源是电弧"
+        },
+        {
+          "label": "C",
+          "html": "氩弧焊中气体的保护作用较二氧化碳气体的好"
+        },
+        {
+          "label": "D",
+          "html": "氩弧焊适宜焊接有色金属、不锈钢、耐热钢等"
+        },
+        {
+          "label": "E",
+          "html": "二氧化碳气体保护焊适宜焊接有色金属"
+        }
+      ],
+      "correct": [
+        "B",
+        "C",
+        "D"
+      ],
+      "answerHtml": "B、C、D",
+      "explanationHtml": "CO<span class=\"math\"><sub>2</sub></span> 气体保护焊仍以电弧为热源，CO<span class=\"math\"><sub>2</sub></span> 是保护气体并参与冶金反应，不是热源，A 错、B 对。氩气为惰性气体，不与熔融金属发生化学作用，保护效果优于活性气体 CO<span class=\"math\"><sub>2</sub></span>；氩弧焊适于铝、镁、铜、钛等有色金属及不锈钢、耐热钢等，C、D 对。CO<span class=\"math\"><sub>2</sub></span> 焊主要适于低碳钢和部分低合金结构钢，不宜有色金属，E 错。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第04章_焊接/选择题/选择题.tex",
+        "number": 12
+      }
+    },
+    {
+      "id": "ch04-multiple-13",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "下列说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "二氧化碳气体保护焊常用来焊接碳钢"
+        },
+        {
+          "label": "B",
+          "html": "埋弧自动焊适宜批量焊接长直的焊缝"
+        },
+        {
+          "label": "C",
+          "html": "氩弧焊常用来焊接碳钢"
+        },
+        {
+          "label": "D",
+          "html": "软钎焊常用于焊接仪表、电气零部件及导线等"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "D"
+      ],
+      "answerHtml": "A、B、D",
+      "explanationHtml": "CO<span class=\"math\"><sub>2</sub></span> 气体保护焊成本较低、生产率高，常用于碳钢和部分低合金钢；埋弧自动焊适于平焊位置的长直缝、大直径环缝的批量生产；软钎焊温度较低，适于仪表、电气零件、导线及薄壁小件的连接。氩气成本较高，氩弧焊主要用于不锈钢、耐热钢和有色金属等，一般不用于普通碳钢，C 错。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第04章_焊接/选择题/选择题.tex",
+        "number": 13
+      }
+    },
+    {
+      "id": "ch04-multiple-14",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "焊条的选用原则是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "应与母材的化学成分相同或相近"
+        },
+        {
+          "label": "B",
+          "html": "应与母材的强度尽量相等，若不等，尽量选用低强度的焊条"
+        },
+        {
+          "label": "C",
+          "html": "焊件承受动载荷时尽量选用酸性焊条"
+        },
+        {
+          "label": "D",
+          "html": "焊件承受动载荷时尽量选用碱性焊条"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "D"
+      ],
+      "answerHtml": "A、B、D",
+      "explanationHtml": "选用焊条首先要保证接头满足使用性能：耐热、耐蚀等按等成分原则，选熔敷金属化学成分与母材相同或相近的焊条；普通结构钢按等强度原则，强度尽量与母材匹配，不能完全等强时宁可稍低，避免盲目追求超高强度而损害塑韧性。承受动载荷和冲击载荷的接头应选塑性、韧性好、抗裂性好的碱性低氢焊条，故 C 错。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第04章_焊接/选择题/选择题.tex",
+        "number": 14
+      }
+    },
+    {
+      "id": "ch04-multiple-15",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于氩弧焊说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "钨极氩弧焊的钨电极不熔化只起导电作用"
+        },
+        {
+          "label": "B",
+          "html": "钨极氩弧焊一般采用直流正接"
+        },
+        {
+          "label": "C",
+          "html": "钨极氩弧焊焊接镁、铝合金时采用直流反接"
+        },
+        {
+          "label": "D",
+          "html": "钨极氩弧焊可以焊接高合金钢"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answerHtml": "A、B、C、D",
+      "explanationHtml": "钨熔点高，钨极氩弧焊的钨极不熔化，不作为填充金属，主要导电、发射电子并维持电弧，A 对；通常采用直流正接，使钨极接负、降低其受热，B 对。按本课程小测口径，铝、镁合金用直流反接时工件为阴极，可借阴极清理去除氧化膜，C 对；实际生产常用交流兼顾清理和控制钨极受热。氩气保护适合不锈钢、耐热钢等高合金钢，D 对。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第04章_焊接/选择题/选择题.tex",
+        "number": 15
+      }
+    },
+    {
+      "id": "ch05-single-01",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "在下面几个选项中选择材料切削加工性最好的。",
+      "options": [
+        {
+          "label": "A",
+          "html": "<span class=\"math\">K<sub>r</sub>=2</span>"
+        },
+        {
+          "label": "B",
+          "html": "<span class=\"math\">K<sub>r</sub>=3</span>"
+        },
+        {
+          "label": "C",
+          "html": "<span class=\"math\">K<sub>r</sub>=4</span>"
+        },
+        {
+          "label": "D",
+          "html": "<span class=\"math\">K<sub>r</sub>=5</span>"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "answerHtml": "D",
+      "explanationHtml": "相对加工性 <span class=\"math\">K<sub>r</sub></span> 越高，材料切削加工性越好。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第05章_切削加工基础/选择题/选择题.tex",
+        "number": 1
+      }
+    },
+    {
+      "id": "ch05-judgment-01",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "切深抗力（径向力）<span class=\"math\">F<sub>y</sub></span>不做功，不消耗功率。",
+      "options": [],
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "正确。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第05章_切削加工基础/判断题/判断题.tex",
+        "number": 1
+      }
+    },
+    {
+      "id": "ch05-short-01",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch05",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "简述影响积屑瘤的主要因素。",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "答案",
+          "html": "切削速度是影响积屑瘤的主要因素。"
+        },
+        {
+          "number": "1",
+          "html": "当低速切削时，切削温度较低，切屑内部分子结合力较大，前刀面与切屑摩擦力较小，不易形成积屑瘤。"
+        },
+        {
+          "number": "2",
+          "html": "当高速切削时，切削温度较高，切屑底面金属呈微熔状态，减小了摩擦，因而不会产生积屑瘤。"
+        },
+        {
+          "number": "3",
+          "html": "当中速切削时，切削温度较低速切削升高，摩擦加大，易于形成积屑瘤。"
+        }
+      ],
+      "source": {
+        "file": "第05章_切削加工基础/简答题/简答题.tex",
+        "number": 1
+      }
+    },
+    {
+      "id": "ch05-short-02",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch05",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "切削用量应按什么顺序选择？ （6 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "答案",
+          "html": "首先应选择尽可能大的切削深度，其次选择尽可能大的进给量 <span class=\"math\">f</span>，最后选择尽可能大的切削速度 <span class=\"math\">v</span>。"
+        },
+        {
+          "number": "1",
+          "html": "当选择切削深度 <span class=\"math\">a<sub>p</sub></span> 时，在保证半精加工和精加工必要余量的前提下，应当尽量将加工余量一次切掉。"
+        },
+        {
+          "number": "2",
+          "html": "当选择进给量 <span class=\"math\">f</span> 时，若是粗加工，一般对工件表面质量要求不太高，进给量主要受机床、刀具和工件所能承受切削力的限制；精加工时，切深较小，进给量不大，依据工件的表面粗糙度来限制进给量大小。"
+        },
+        {
+          "number": "3",
+          "html": "当选择切削速度 <span class=\"math\">v</span> 时，可在切深和进给量确定之后，根据合理的刀具耐用度，用计算法或查表法选择切削速度；若是粗加工，由于切削力较大，选择 <span class=\"math\">v</span> 时要考虑机床功率；精加工时，切削力较小，切削速度主要受刀具耐用度限制。"
+        }
+      ],
+      "source": {
+        "file": "第05章_切削加工基础/简答题/简答题.tex",
+        "number": 2
+      }
+    },
+    {
+      "id": "ch05-short-03",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch05",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "简述车刀前角的作用以及选择。 （3 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "答案",
+          "html": "增大车刀前角，可以使切削刃变薄，切削力、切削热、功率减小（优点）。"
+        },
+        {
+          "number": "1",
+          "html": "但当前角过大时，切削刃变弱，散热条件和受力状态变差，刀具磨损加快，耐用度降低，甚至崩刃。"
+        },
+        {
+          "number": "2",
+          "html": "前角过小时，切削刃较强固，散热条件和受力状态较好，但切削刃变钝。"
+        }
+      ],
+      "source": {
+        "file": "第05章_切削加工基础/简答题/简答题.tex",
+        "number": 3
+      }
+    },
+    {
+      "id": "ch05-short-04",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch05",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "简述冷加工中加工硬化的定义，不良影响以及相应对策。 （5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "定义",
+          "html": "切削塑性材料时，工件已加工表面的金属层硬度比原来材料硬度高很多，这种现象叫加工硬化，是表层金属经过反复多次变形和摩擦的结果。"
+        },
+        {
+          "label": "不良影响",
+          "html": "会形成残余应力，进而引起微裂纹，使表面粗糙度和疲劳强度变差，影响尺寸、形状精度；刀具磨损增大。"
+        },
+        {
+          "label": "对策",
+          "html": "增大前角，减小切削刃圆弧半径，限制刀具后刀面的摩擦，提高切削速度，减小进给量，采用合适的切削液。"
+        }
+      ],
+      "source": {
+        "file": "第05章_切削加工基础/简答题/简答题.tex",
+        "number": 4
+      }
+    }
+  ]
+};

@@ -1,5 +1,5 @@
 window.METAL_REVIEW_CONTENT = {
-  version: "2026-12-19.4",
+  version: "2026-12-20.1",
   course: "金属工艺学",
   semester: "2026 秋季学期",
   examDate: "2027-01-04",
@@ -195,14 +195,6 @@ window.METAL_REVIEW_CONTENT = {
       id: "exam02",
       number: "02",
       title: "真题练习二",
-      subtitle: "待录入完整试卷与参考答案",
-      file: null,
-      answerFile: null
-    },
-    {
-      id: "exam03",
-      number: "03",
-      title: "真题练习三",
       subtitle: "待录入完整试卷与参考答案",
       file: null,
       answerFile: null

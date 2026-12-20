@@ -10,6 +10,9 @@
   const chapters = content.chapters;
   const exams = content.exams;
   const questionTypes = content.round2Types;
+  const quizBank = window.METAL_REVIEW_QUIZ || { questions: [], pools: {}, families: {}, types: {}, meta: {} };
+  const quizQuestions = Array.isArray(quizBank.questions) ? quizBank.questions : [];
+  const quizQuestionById = new Map(quizQuestions.map((question) => [question.id, question]));
   const COLLECTION_NAME = "metalworking-review-2026";
   const ACCOUNTS_KEY = `${COLLECTION_NAME}-accounts-v1`;
   const ACTIVE_ACCOUNT_KEY = `${COLLECTION_NAME}-active-account-v1`;
@@ -17,16 +20,29 @@
   const EXAM_DATE = parseCalendarDate(content.examDate);
   const ROUND_INFO = {
     r1: { label: "一轮", detail: "重点知识", weight: 0.4, tone: "r1" },
-    r2: { label: "二轮", detail: "分类题", weight: 0.3, tone: "r2" },
-    r3: { label: "三轮", detail: "真题练习", weight: 0.1, tone: "r3" },
-    r4: { label: "四轮", detail: "资料背诵", weight: 0.2, tone: "r4" }
+    r2: { label: "二轮", detail: "内置刷题", weight: 0.3, tone: "r2" },
+    r3: { label: "三轮", detail: "两套真题", weight: 0.1, tone: "r3" },
+    r4: { label: "四轮", detail: "双轨背诵", weight: 0.2, tone: "r4" }
   };
 
   const ui = {
     activePanel: "dashboard",
     questionChapter: "all",
-    questionType: "all"
+    questionType: "all",
+    quiz: createQuizUi()
   };
+
+  function createQuizUi() {
+    return {
+      pool: "quiz",
+      family: "objective",
+      chapter: "all",
+      type: "all",
+      mode: "setup",
+      session: null,
+      result: null
+    };
+  }
 
   let accounts = loadAccounts();
   let activeStudentId = "";
@@ -147,12 +163,13 @@
     $("#studentIdInput").value = "";
 
     state = loadProgressState();
+    ui.quiz = createQuizUi();
     saveState(true);
     renderAccountIdentity();
     renderApplication();
 
     const requestedPanel = location.hash.replace("#", "");
-    switchPanel(Object.prototype.hasOwnProperty.call(ROUND_INFO, requestedPanel) || requestedPanel === "dashboard" || requestedPanel === "chapters" || requestedPanel === "questions" || requestedPanel === "exams" || requestedPanel === "recite"
+    switchPanel(Object.prototype.hasOwnProperty.call(ROUND_INFO, requestedPanel) || requestedPanel === "dashboard" || requestedPanel === "chapters" || requestedPanel === "quiz" || requestedPanel === "questions" || requestedPanel === "exams" || requestedPanel === "recite"
       ? requestedPanel
       : "dashboard", false);
   }
@@ -161,6 +178,7 @@
     if (activeStudentId) saveState(true);
     activeStudentId = "";
     state = null;
+    ui.quiz = createQuizUi();
     localStorage.removeItem(ACTIVE_ACCOUNT_KEY);
     closeAccountMenu();
     showAccountGate("");
@@ -171,10 +189,12 @@
     const r1 = {};
     const r2 = {};
     const r4 = {};
+    const r4Key = {};
 
     chapters.forEach((chapter) => {
       r1[chapter.id] = Boolean(chapter.r1.completed);
       r4[chapter.id] = 0;
+      r4Key[chapter.id] = 0;
       r2[chapter.id] = {};
       questionTypes.forEach((type) => {
         r2[chapter.id][type.id] = 0;
@@ -192,6 +212,8 @@
       r2,
       r3,
       r4,
+      r4Key,
+      quiz: { records: {} },
       history: {},
       updatedAt: ""
     };
@@ -219,6 +241,7 @@
         ? wasCompleted || Boolean(chapter.r1.completed)
         : wasCompleted;
       merged.r4[chapter.id] = clamp(Number(raw.r4 && raw.r4[chapter.id]) || 0, 0, 100);
+      merged.r4Key[chapter.id] = clamp(Number(raw.r4Key && raw.r4Key[chapter.id]) || 0, 0, 100);
 
       questionTypes.forEach((type) => {
         const total = chapter.r2[type.id].total;
@@ -244,10 +267,39 @@
         chapters.forEach((chapter) => {
           values[chapter.id] = clamp(Number(entry.values && entry.values[chapter.id]) || 0, 0, 100);
         });
+        const bigValues = {};
+        const keyValues = {};
+        chapters.forEach((chapter) => {
+          bigValues[chapter.id] = clamp(Number(entry.bigValues && entry.bigValues[chapter.id]) || 0, 0, 100);
+          keyValues[chapter.id] = clamp(Number(entry.keyValues && entry.keyValues[chapter.id]) || 0, 0, 100);
+        });
         merged.history[dateKey] = {
           values,
+          bigValues,
+          keyValues,
           average: clamp(Number(entry.average) || 0, 0, 100),
           at: typeof entry.at === "string" ? entry.at : ""
+        };
+      });
+    }
+
+    if (raw.quiz && raw.quiz.records && typeof raw.quiz.records === "object") {
+      Object.entries(raw.quiz.records).forEach(([questionId, record]) => {
+        if (!quizQuestionById.has(questionId) || !record || typeof record !== "object") return;
+        const attempts = Math.max(0, Math.round(Number(record.attempts) || 0));
+        const correct = clamp(Math.round(Number(record.correct) || 0), 0, attempts);
+        const wrong = clamp(Math.round(Number(record.wrong) || 0), 0, attempts);
+        const weak = Boolean(record.weak) && attempts > 0;
+        merged.quiz.records[questionId] = {
+          attempts,
+          correct,
+          wrong,
+          weak,
+          retryStreak: weak ? clamp(Math.round(Number(record.retryStreak) || 0), 0, 2) : 0,
+          lastCorrect: typeof record.lastCorrect === "boolean" ? record.lastCorrect : null,
+          lastAttemptAt: typeof record.lastAttemptAt === "string" ? record.lastAttemptAt : "",
+          masteredAt: typeof record.masteredAt === "string" ? record.masteredAt : "",
+          clearedAt: typeof record.clearedAt === "string" ? record.clearedAt : ""
         };
       });
     }
@@ -334,7 +386,7 @@
   function questionStatsForType(chapter, type) {
     const typeConfig = chapter.r2[type.id];
     const total = Number(typeConfig.total) || 0;
-    const solved = clamp(state.r2[chapter.id][type.id], 0, total);
+    const solved = quizMasteredCount(chapter.id, type.id);
     const pointConfig = questionPointConfig(typeConfig, type.id, total);
     return {
       total,
@@ -345,6 +397,27 @@
       maxPoints: pointConfig.maxPoints,
       earnedPoints: total ? pointConfig.maxPoints * solved / total : 0
     };
+  }
+
+  function quizRecordFor(questionId) {
+    return state.quiz.records[questionId] || null;
+  }
+
+  function isQuizMastered(questionId) {
+    const record = quizRecordFor(questionId);
+    return Boolean(record && record.attempts > 0 && !record.weak);
+  }
+
+  function quizCatalogType(typeId) {
+    return typeId === "single" || typeId === "multiple" ? "choice" : typeId;
+  }
+
+  function quizMasteredCount(chapterId, typeId) {
+    return quizQuestions.filter((question) => (
+      question.chapterId === chapterId &&
+      quizCatalogType(question.type) === typeId &&
+      isQuizMastered(question.id)
+    )).length;
   }
 
   function questionTotalsForChapter(chapter) {
@@ -385,8 +458,20 @@
     return average(exams.map((exam) => state.r3[exam.id].done ? 100 : 0));
   }
 
-  function round4Progress() {
+  function round4BigProgress() {
     return average(chapters.map((chapter) => state.r4[chapter.id] || 0));
+  }
+
+  function round4KeyProgress() {
+    return average(chapters.map((chapter) => state.r4Key[chapter.id] || 0));
+  }
+
+  function round4Progress() {
+    return average([round4BigProgress(), round4KeyProgress()]);
+  }
+
+  function chapterRecitationProgress(chapter) {
+    return average([state.r4[chapter.id] || 0, state.r4Key[chapter.id] || 0]);
   }
 
   function chapterProgress(chapter) {
@@ -394,7 +479,7 @@
       (state.r1[chapter.id] ? 100 : 0) * ROUND_INFO.r1.weight +
       questionChapterProgress(chapter) * ROUND_INFO.r2.weight +
       round3Progress() * ROUND_INFO.r3.weight +
-      (state.r4[chapter.id] || 0) * ROUND_INFO.r4.weight
+      chapterRecitationProgress(chapter) * ROUND_INFO.r4.weight
     );
   }
 
@@ -535,6 +620,7 @@
     renderQuestionFiltersAndCards();
     renderExamCards();
     renderReciteCards();
+    renderQuizPanel();
     applyQuestionFilters();
     refreshComputedViews();
   }
@@ -556,9 +642,9 @@
     const grid = $("#chapterGrid");
     grid.innerHTML = chapters.map((chapter, index) => {
       const typeCards = questionTypes.map((type) => {
-        const current = state.r2[chapter.id][type.id] || 0;
         const total = chapter.r2[type.id].total;
         const typeStats = questionStatsForType(chapter, type);
+        const current = typeStats.solved;
         const percent = total ? current / total * 100 : 0;
         const texLink = miniResource(chapter.r2[type.id].texFile, "TeX");
         const pdfLink = miniResource(chapter.r2[type.id].pdfFile, "PDF");
@@ -593,10 +679,7 @@
             </div>
             <div class="type-progress-bottom">
               <span data-chapter-type-percent="${chapter.id}-${type.id}">${formatPercent(percent)}</span>
-              <input class="count-input" type="number" min="0" max="${total}" step="1"
-                value="${current}" ${total ? "" : "disabled"}
-                aria-label="${escapeHtml(chapter.name)}${type.label}已完成题数"
-                data-question-input data-chapter-id="${chapter.id}" data-type-id="${type.id}">
+              <span class="auto-count-note">刷题后自动统计</span>
             </div>
             <div class="type-point-summary">
               <span data-type-point-rule="${chapter.id}-${type.id}">${pointRule}</span>
@@ -652,23 +735,21 @@
 
             <section class="chapter-round">
               <div class="chapter-round-head">
-                <h3>二轮 · 重点题再梳理</h3>
-                <span>权重 30% · 选择 / 判断 / 简答</span>
+                <h3>二轮 · 内置刷题掌握度</h3>
+                <span>权重 30% · 已掌握题数 / 本章题数</span>
               </div>
               <div class="type-progress-grid">${typeCards}</div>
             </section>
 
             <section class="chapter-round">
               <div class="chapter-round-head">
-                <h3>四轮 · 本章背诵</h3>
-                <span>权重 20%</span>
+                <h3>四轮 · 本章双轨背诵</h3>
+                <span>权重 20% · 两类各占一半</span>
               </div>
-              <div class="chapter-recite-row">
-                <div class="range-wrap">
-                  <input type="range" min="0" max="100" step="1" value="${state.r4[chapter.id] || 0}"
-                    data-recite-chapter="${chapter.id}" aria-label="${escapeHtml(chapter.name)}背诵进度">
-                </div>
-                <span class="range-value" data-recite-value="${chapter.id}">${Math.round(state.r4[chapter.id] || 0)}%</span>
+              <div class="chapter-dual-recite">
+                <div><span>大题背诵</span><strong>${Math.round(state.r4[chapter.id] || 0)}%</strong></div>
+                <div><span>老师勾画重点题</span><strong>${Math.round(state.r4Key[chapter.id] || 0)}%</strong></div>
+                <div><span>本章背诵均值</span><strong data-recite-value="${chapter.id}">${Math.round(chapterRecitationProgress(chapter))}%</strong></div>
               </div>
             </section>
           </div>
@@ -690,8 +771,8 @@
     $("#questionGrid").innerHTML = chapters.map((chapter) => {
       const rows = questionTypes.map((type) => {
         const total = chapter.r2[type.id].total;
-        const current = state.r2[chapter.id][type.id] || 0;
         const typeStats = questionStatsForType(chapter, type);
+        const current = typeStats.solved;
         const percent = total ? current / total * 100 : 0;
         const pointsText = total === 0
           ? "尚未收录题目"
@@ -776,24 +857,38 @@
   }
 
   function renderReciteCards() {
-    $("#reciteGrid").innerHTML = chapters.map((chapter) => `
-      <article class="recite-card">
-        <div class="recite-card-head">
-          <div>
-            <span>${chapter.number}</span>
-            <h3>${escapeHtml(chapter.name)}</h3>
-          </div>
-          <strong class="recite-percent" data-recite-card-value="${chapter.id}">${Math.round(state.r4[chapter.id] || 0)}%</strong>
+    const tracks = [
+      { id: "big", title: "大题背诵", detail: "简答与综合大题 · 本轮占 10%", values: state.r4 },
+      { id: "key", title: "老师勾画重点题背诵", detail: "老师明确勾画的重点题 · 本轮占 10%", values: state.r4Key }
+    ];
+    $("#reciteGrid").innerHTML = tracks.map((track) => `
+      <section class="recite-track" data-recite-track-section="${track.id}">
+        <div class="recite-track-head">
+          <div><span class="section-kicker">${track.id === "big" ? "SHORT-ANSWER RECITATION" : "TEACHER-MARKED KEY POINTS"}</span><h2>${track.title}</h2></div>
+          <span>${track.detail}</span>
         </div>
-        <div class="range-wrap">
-          <input type="range" min="0" max="100" step="1" value="${state.r4[chapter.id] || 0}"
-            data-recite-chapter="${chapter.id}" aria-label="${escapeHtml(chapter.name)}背诵进度">
+        <div class="recite-grid">
+          ${chapters.map((chapter) => {
+            const value = Math.round(track.values[chapter.id] || 0);
+            return `
+              <article class="recite-card" data-recite-card="${track.id}-${chapter.id}">
+                <div class="recite-card-head">
+                  <div><span>${chapter.number}</span><h3>${escapeHtml(chapter.name)}</h3></div>
+                  <strong class="recite-percent" data-recite-card-value="${track.id}-${chapter.id}">${value}%</strong>
+                </div>
+                <div class="range-wrap">
+                  <input type="range" min="0" max="100" step="1" value="${value}"
+                    data-recite-chapter="${chapter.id}" data-recite-kind="${track.id}" aria-label="${escapeHtml(chapter.name)}${track.title}进度">
+                </div>
+                <div class="recite-card-foot">
+                  <span>${escapeHtml(chapter.kicker)}</span>
+                  <span data-recite-today="${track.id}-${chapter.id}">${state.history[dateKey()] ? "今日已记录" : "尚未记录今日进度"}</span>
+                </div>
+              </article>
+            `;
+          }).join("")}
         </div>
-        <div class="recite-card-foot">
-          <span>${escapeHtml(chapter.kicker)}</span>
-          <span data-recite-today="${chapter.id}">${state.history[dateKey()] ? "今日已记录" : "尚未记录今日进度"}</span>
-        </div>
-      </article>
+      </section>
     `).join("");
 
     $$('input[type="range"]', $("#reciteGrid")).forEach(updateRangeFill);
@@ -877,7 +972,7 @@
         <td>${state.r1[chapter.id] ? "已完成" : "待完成"}</td>
         <td>${formatPercent(questionChapterProgress(chapter))}</td>
         <td>${formatPercent(r3)}</td>
-        <td>${formatPercent(state.r4[chapter.id] || 0)}</td>
+        <td>${formatPercent(chapterRecitationProgress(chapter))}</td>
         <td class="matrix-overall">${formatPercent(chapterProgress(chapter))}</td>
       </tr>
     `).join("");
@@ -903,7 +998,7 @@
       const chapterStats = questionTotalsForChapter(chapter);
       questionTypes.forEach((type) => {
         const total = chapter.r2[type.id].total;
-        const current = state.r2[chapter.id][type.id] || 0;
+        const current = questionStatsForType(chapter, type).solved;
         const percent = total ? current / total * 100 : 0;
         const key = `${chapter.id}-${type.id}`;
         const count = $(`[data-chapter-type-count="${key}"]`);
@@ -931,8 +1026,8 @@
     const doneCount = exams.filter((exam) => state.r3[exam.id].done).length;
     $("#examProgressPercent").textContent = formatPercent(r3);
     $("#examProgressTitle").textContent = doneCount
-      ? `已完成 ${doneCount} / 3 套真题`
-      : "三套真题等待录入";
+      ? `已完成 ${doneCount} / ${exams.length} 套真题`
+      : "两套真题等待录入";
 
     exams.forEach((exam) => {
       const card = $(`[data-exam-card="${exam.id}"]`);
@@ -975,15 +1070,18 @@
     }
 
     chapters.forEach((chapter) => {
-      const value = Math.round(state.r4[chapter.id] || 0);
-      $$(`[data-recite-chapter="${chapter.id}"]`).forEach((range) => {
-        range.value = value;
-        updateRangeFill(range);
+      ["big", "key"].forEach((kind) => {
+        const value = Math.round((kind === "big" ? state.r4 : state.r4Key)[chapter.id] || 0);
+        const range = $(`[data-recite-chapter="${chapter.id}"][data-recite-kind="${kind}"]`);
+        if (range) {
+          range.value = value;
+          updateRangeFill(range);
+        }
+        $(`[data-recite-card-value="${kind}-${chapter.id}"]`)?.replaceChildren(document.createTextNode(`${value}%`));
+        const todayLabel = $(`[data-recite-today="${kind}-${chapter.id}"]`);
+        if (todayLabel) todayLabel.textContent = todayEntry ? "今日已记录" : "尚未记录今日进度";
       });
-      $(`[data-recite-value="${chapter.id}"]`)?.replaceChildren(document.createTextNode(`${value}%`));
-      $(`[data-recite-card-value="${chapter.id}"]`)?.replaceChildren(document.createTextNode(`${value}%`));
-      const todayLabel = $(`[data-recite-today="${chapter.id}"]`);
-      if (todayLabel) todayLabel.textContent = todayEntry ? "今日已记录" : "尚未记录今日进度";
+      $(`[data-recite-value="${chapter.id}"]`)?.replaceChildren(document.createTextNode(`${Math.round(chapterRecitationProgress(chapter))}%`));
     });
 
     renderDashboardWeek();
@@ -1015,6 +1113,8 @@
 
     list.innerHTML = rows.map(([date, entry]) => {
       const checkedChapters = Object.values(entry.values || {}).filter((value) => Number(value) > 0).length;
+      const checkedBig = Object.values(entry.bigValues || {}).filter((value) => Number(value) > 0).length;
+      const checkedKey = Object.values(entry.keyValues || {}).filter((value) => Number(value) > 0).length;
       return `
         <div class="history-row">
           <span class="history-date">${escapeHtml(date)}</span>
@@ -1023,7 +1123,7 @@
           </div>
           <strong>${formatPercent(entry.average)}</strong>
         </div>
-        <div class="micro-note" style="margin:-6px 0 5px 99px">${checkedChapters} / 9 章有背诵记录</div>
+        <div class="micro-note" style="margin:-6px 0 5px 99px">${checkedBig || checkedKey ? `大题 ${checkedBig} / 9 章 · 老师勾画重点 ${checkedKey} / 9 章有记录` : `${checkedChapters} / 9 章有背诵记录`}</div>
       `;
     }).join("");
   }
@@ -1031,12 +1131,18 @@
   function recordCheckin() {
     const today = dateKey();
     const values = {};
+    const bigValues = {};
+    const keyValues = {};
     chapters.forEach((chapter) => {
-      values[chapter.id] = Number(state.r4[chapter.id] || 0);
+      bigValues[chapter.id] = Number(state.r4[chapter.id] || 0);
+      keyValues[chapter.id] = Number(state.r4Key[chapter.id] || 0);
+      values[chapter.id] = chapterRecitationProgress(chapter);
     });
 
     state.history[today] = {
       values,
+      bigValues,
+      keyValues,
       average: round4Progress(),
       at: new Date().toISOString()
     };
@@ -1060,6 +1166,7 @@
       history.replaceState(null, "", `#${panelName}`);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+    if (panelName === "quiz") renderQuizPanel();
     closeAccountMenu();
   }
 
@@ -1162,7 +1269,605 @@
     toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2400);
   }
 
+  const QUIZ_POOL_LABELS = { quiz: "小测题", key: "重点题" };
+  const QUIZ_FAMILY_LABELS = { objective: "小题", subjective: "大题" };
+  const QUIZ_TYPE_LABELS = { all: "全部混合", single: "单选", multiple: "多选", judgment: "判断", short: "简答" };
+
+  function quizQuestionsFor(filters, onlyWeak = false) {
+    return quizQuestions.filter((question) => {
+      if (filters.pool && question.pool !== filters.pool) return false;
+      if (filters.family && question.family !== filters.family) return false;
+      if (filters.chapter && filters.chapter !== "all" && question.chapterId !== filters.chapter) return false;
+      if (filters.type && filters.type !== "all" && question.type !== filters.type) return false;
+      if (onlyWeak && !quizRecordFor(question.id)?.weak) return false;
+      return true;
+    });
+  }
+
+  function quizFilterState() {
+    return {
+      pool: ui.quiz.pool,
+      family: ui.quiz.family,
+      chapter: ui.quiz.chapter,
+      type: ui.quiz.type
+    };
+  }
+
+  function normaliseQuizFilters() {
+    if (!quizBank.pools[ui.quiz.pool]) ui.quiz.pool = "quiz";
+    const families = Object.keys(quizBank.families || {});
+    const familiesInPool = families.filter((family) => quizQuestionsFor({ pool: ui.quiz.pool, family }).length > 0);
+    if (!familiesInPool.includes(ui.quiz.family)) ui.quiz.family = familiesInPool[0] || "objective";
+    if (ui.quiz.chapter !== "all" && !chapters.some((chapter) => chapter.id === ui.quiz.chapter)) ui.quiz.chapter = "all";
+    const scoped = quizQuestionsFor({ pool: ui.quiz.pool, family: ui.quiz.family, chapter: ui.quiz.chapter });
+    if (ui.quiz.type !== "all" && !scoped.some((question) => question.type === ui.quiz.type)) ui.quiz.type = "all";
+  }
+
+  function quizStats(questions) {
+    return questions.reduce((stats, question) => {
+      const record = quizRecordFor(question.id);
+      if (!record || record.attempts === 0) stats.unseen += 1;
+      else if (record.weak) stats.weak += 1;
+      else stats.mastered += 1;
+      stats.total += 1;
+      return stats;
+    }, { total: 0, mastered: 0, weak: 0, unseen: 0 });
+  }
+
+  function shuffleQuestions(items) {
+    const copy = items.slice();
+    for (let index = copy.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [copy[index], copy[swapIndex]] = [copy[swapIndex], copy[index]];
+    }
+    return copy;
+  }
+
+  function quizGroupSize() {
+    return ui.quiz.family === "subjective" ? 5 : 10;
+  }
+
+  function pickQuizQuestions(questions, retryMode) {
+    const size = quizGroupSize();
+    const randomOrder = shuffleQuestions(questions);
+    randomOrder.sort((left, right) => {
+      const leftRecord = quizRecordFor(left.id);
+      const rightRecord = quizRecordFor(right.id);
+      if (retryMode) {
+        const streakDifference = (rightRecord?.retryStreak || 0) - (leftRecord?.retryStreak || 0);
+        if (streakDifference) return streakDifference;
+      } else {
+        const leftSeen = leftRecord?.attempts ? 1 : 0;
+        const rightSeen = rightRecord?.attempts ? 1 : 0;
+        if (leftSeen !== rightSeen) return leftSeen - rightSeen;
+      }
+      return String(leftRecord?.lastAttemptAt || "").localeCompare(String(rightRecord?.lastAttemptAt || ""));
+    });
+    return shuffleQuestions(randomOrder.slice(0, size));
+  }
+
+  function startQuizSession(retryMode = false) {
+    normaliseQuizFilters();
+    const scoped = quizQuestionsFor(quizFilterState(), retryMode);
+    const eligible = retryMode ? scoped : scoped.filter((question) => !quizRecordFor(question.id)?.weak);
+    if (!eligible.length) {
+      showToast(retryMode ? "当前筛选下没有待销账错题。" : "当前筛选下没有可开始的新题或已销账题。");
+      return;
+    }
+    const selected = pickQuizQuestions(eligible, retryMode);
+    ui.quiz.mode = "session";
+    ui.quiz.session = {
+      retryMode,
+      pool: ui.quiz.pool,
+      family: ui.quiz.family,
+      chapter: ui.quiz.chapter,
+      type: ui.quiz.type,
+      ids: selected.map((question) => question.id),
+      answers: {},
+      drafts: {},
+      revealed: {},
+      ratings: {},
+      submitted: false,
+      outcomes: {},
+      startedAt: new Date().toISOString()
+    };
+    renderQuizPanel();
+  }
+
+  function quizCardMeta(question) {
+    const chapter = chapters.find((item) => item.id === question.chapterId);
+    return `${chapter?.number || ""} 章 · ${question.typeLabel}`;
+  }
+
+  function renderSolutionBlocks(question) {
+    return `<div class="quiz-solution-blocks">${(question.solutionBlocks || []).map((block) => {
+      if (block.label) return `<div class="quiz-solution-block"><strong>${escapeHtml(block.label)}</strong><p>${block.html}</p></div>`;
+      if (block.number) return `<p class="quiz-solution-item"><b>${escapeHtml(block.number)}.</b><span>${block.html}</span></p>`;
+      return `<p class="quiz-solution-note">${block.html}</p>`;
+    }).join("")}</div>`;
+  }
+
+  function renderQuizReference(question) {
+    if (question.family === "subjective") return renderSolutionBlocks(question);
+    return `
+      <div class="quiz-reference-answer">
+        <p><span>正确答案</span><strong>${question.answerHtml}</strong></p>
+        ${question.explanationHtml ? `<div><span>解析</span><p>${question.explanationHtml}</p></div>` : ""}
+      </div>
+    `;
+  }
+
+  function renderQuizQuestionCard(question, index, session) {
+    const id = question.id;
+    const answer = session.answers[id];
+    let response = "";
+    if (question.family === "objective") {
+      const choices = question.type === "judgment"
+        ? [{ value: "true", label: "正确", html: "正确" }, { value: "false", label: "错误", html: "错误" }]
+        : question.options.map((option) => ({ value: option.label, label: option.label, html: option.html }));
+      const inputType = question.type === "multiple" ? "checkbox" : "radio";
+      response = `
+        <div class="quiz-options ${question.type === "judgment" ? "is-judgment" : ""}">
+          ${choices.map((choice) => {
+            const checked = Array.isArray(answer) ? answer.includes(choice.value) : answer === choice.value;
+            return `
+              <label class="quiz-option ${checked ? "is-selected" : ""}">
+                <input type="${inputType}" name="quiz-${id}" value="${choice.value}"
+                  data-quiz-choice="${id}" ${checked ? "checked" : ""}>
+                <span class="quiz-option-mark">${question.type === "judgment" ? (choice.value === "true" ? "✓" : "×") : escapeHtml(choice.label)}</span>
+                <span>${choice.html}</span>
+              </label>
+            `;
+          }).join("")}
+        </div>
+      `;
+    } else {
+      const draft = session.drafts[id] || "";
+      const revealed = Boolean(session.revealed[id]);
+      const rating = session.ratings[id];
+      response = `
+        <div class="quiz-written-response">
+          <label for="quiz-draft-${id}">先写下你的答题要点</label>
+          <textarea id="quiz-draft-${id}" rows="4" data-quiz-draft="${id}" placeholder="在这里作答，再对照参考答案自评…">${escapeHtml(draft)}</textarea>
+          <button class="ghost-button quiz-reveal-button" type="button" data-quiz-reveal="${id}">${revealed ? "收起参考答案" : "显示参考答案并自评"}</button>
+          ${revealed ? `
+            <div class="quiz-reference">
+              <span class="section-kicker">REFERENCE ANSWER</span>
+              ${renderSolutionBlocks(question)}
+              <div class="quiz-self-rating">
+                <p>对照得分点，如实判断：</p>
+                <button type="button" class="${rating === true ? "is-selected is-correct" : ""}" data-quiz-rate="${id}" data-rate="correct">掌握</button>
+                <button type="button" class="${rating === false ? "is-selected is-wrong" : ""}" data-quiz-rate="${id}" data-rate="wrong">没掌握</button>
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+    return `
+      <article class="quiz-question-card ${question.pool === "key" ? "is-key-question" : "is-quiz-question"}" data-quiz-question-card="${id}">
+        <div class="quiz-question-head">
+          <div><span class="quiz-question-number">${String(index + 1).padStart(2, "0")}</span><strong>${quizCardMeta(question)}</strong></div>
+          <div class="quiz-question-badges">
+            <span class="quiz-pool-badge is-${question.pool}">${QUIZ_POOL_LABELS[question.pool]}</span>
+            <span>${question.typeLabel}</span>
+          </div>
+        </div>
+        <div class="quiz-prompt">${question.promptHtml}</div>
+        ${response}
+      </article>
+    `;
+  }
+
+  function quizSessionProgress(session) {
+    let complete = 0;
+    session.ids.forEach((id) => {
+      const question = quizQuestionById.get(id);
+      if (!question) return;
+      if (question.family === "objective") {
+        const answer = session.answers[id];
+        if (Array.isArray(answer) ? answer.length > 0 : Boolean(answer)) complete += 1;
+      } else if (typeof session.ratings[id] === "boolean") {
+        complete += 1;
+      }
+    });
+    return { complete, total: session.ids.length };
+  }
+
+  function quizProgressText(session) {
+    const progress = quizSessionProgress(session);
+    return session.family === "subjective"
+      ? `已自评 ${progress.complete} / ${progress.total} 题`
+      : `已作答 ${progress.complete} / ${progress.total} 题`;
+  }
+
+  function updateQuizSessionProgress() {
+    const session = ui.quiz.session;
+    if (!session) return;
+    const text = $("[data-quiz-session-progress]");
+    const fill = $("[data-quiz-session-fill]");
+    if (text) text.textContent = quizProgressText(session);
+    if (fill) {
+      const progress = quizSessionProgress(session);
+      fill.style.width = `${progress.total ? progress.complete / progress.total * 100 : 0}%`;
+    }
+  }
+
+  function renderQuizSession(session) {
+    const questions = session.ids.map((id) => quizQuestionById.get(id)).filter(Boolean);
+    const scope = session.chapter === "all" ? "全部章节" : chapters.find((chapter) => chapter.id === session.chapter)?.name || "指定章节";
+    const typeText = QUIZ_TYPE_LABELS[session.type] || "全部混合";
+    const progress = quizSessionProgress(session);
+    return `
+      <div class="quiz-session-top">
+        <button class="text-button" type="button" data-quiz-exit>← 退出本组</button>
+        <div>
+          <span class="section-kicker">${session.retryMode ? "WRONG-ANSWER RETRY · 连续答对 3 次销账" : "PRACTICE SESSION"}</span>
+          <h2>${QUIZ_POOL_LABELS[session.pool]} · ${QUIZ_FAMILY_LABELS[session.family]} ${session.retryMode ? "错题重刷" : "练习"}</h2>
+          <p>${scope} · ${typeText} · 本轮 ${questions.length} 题</p>
+        </div>
+        <div class="quiz-session-count"><strong>${progress.complete}</strong><span>/ ${progress.total} 已完成</span></div>
+      </div>
+      <div class="quiz-session-progress"><div><i data-quiz-session-fill style="width:${progress.total ? progress.complete / progress.total * 100 : 0}%"></i></div><span data-quiz-session-progress>${quizProgressText(session)}</span></div>
+      ${session.retryMode ? '<div class="quiz-retry-note"><strong>销账规则</strong><span>错题必须在本模式中连续答对 3 次；中途答错会从 0/3 重新计数。</span></div>' : ""}
+      <div class="quiz-question-list">${questions.map((question, index) => renderQuizQuestionCard(question, index, session)).join("")}</div>
+      <div class="quiz-submit-bar">
+        <div><strong data-quiz-submit-title>${session.family === "subjective" ? "先自评每一道大题" : "完成整组后再统一交卷"}</strong><span>${session.family === "subjective" ? "评分以自评结果为准，参考答案不会自动替代你的判断。" : "提交后一次性判分并显示答案与解析。"}</span></div>
+        <button class="primary-button" type="button" data-quiz-submit>${session.family === "subjective" ? "提交本组自评" : "提交本组并判分"} <span>→</span></button>
+      </div>
+    `;
+  }
+
+  function selectedAnswerText(question, session) {
+    const answer = session.answers[question.id];
+    if (question.type === "judgment") return answer === "true" ? "正确" : answer === "false" ? "错误" : "未作答";
+    return Array.isArray(answer) ? (answer.length ? answer.sort().join("、") : "未作答") : answer || "未作答";
+  }
+
+  function isObjectiveCorrect(question, session) {
+    const answer = session.answers[question.id];
+    if (question.type === "judgment") return (answer === "true") === question.correct;
+    const selected = Array.isArray(answer) ? answer.slice().sort() : answer ? [answer] : [];
+    return selected.length === question.correct.length && selected.every((letter, index) => letter === question.correct[index]);
+  }
+
+  function applyQuizOutcome(question, correct, retryMode) {
+    const now = new Date().toISOString();
+    const records = state.quiz.records;
+    const record = records[question.id] || {
+      attempts: 0,
+      correct: 0,
+      wrong: 0,
+      weak: false,
+      retryStreak: 0,
+      lastCorrect: null,
+      lastAttemptAt: "",
+      masteredAt: "",
+      clearedAt: ""
+    };
+    const wasWeak = record.weak;
+    record.attempts += 1;
+    record.lastAttemptAt = now;
+    record.lastCorrect = correct;
+    let message = "";
+    let cleared = false;
+
+    if (!correct) {
+      record.wrong += 1;
+      record.weak = true;
+      record.retryStreak = 0;
+      record.masteredAt = "";
+      record.clearedAt = "";
+      message = retryMode
+        ? "本次仍未掌握，错题重刷进度重置为 0 / 3。"
+        : "本题已进入错题重刷；需在错题重刷中连续答对 3 次才算销账。";
+    } else {
+      record.correct += 1;
+      if (wasWeak && retryMode) {
+        record.retryStreak = Math.min(3, record.retryStreak + 1);
+        if (record.retryStreak >= 3) {
+          record.weak = false;
+          record.retryStreak = 0;
+          record.clearedAt = now;
+          record.masteredAt = now;
+          cleared = true;
+          message = "连续答对 3 次，错题已经销账并计入本章掌握度。";
+        } else {
+          message = `错题重刷答对，连续答对进度 ${record.retryStreak} / 3。`;
+        }
+      } else if (wasWeak) {
+        message = "本次答对，但错题销账只认“错题重刷”中的连续 3 次答对；当前进度不变。";
+      } else if (record.masteredAt) {
+        record.masteredAt ||= now;
+        message = "保持掌握，已计入本章进度并更新最近练习时间。";
+      } else {
+        record.masteredAt = now;
+        message = "本题已掌握，已计入本章掌握度。";
+      }
+    }
+    records[question.id] = record;
+    return {
+      correct,
+      retryMode,
+      weak: record.weak,
+      retryStreak: record.retryStreak,
+      cleared,
+      message
+    };
+  }
+
+  function submitQuizSession() {
+    const session = ui.quiz.session;
+    if (!session || session.submitted) return;
+    const progress = quizSessionProgress(session);
+    if (progress.complete !== progress.total) {
+      showToast(session.family === "subjective" ? `还有 ${progress.total - progress.complete} 道大题没有自评。` : `还有 ${progress.total - progress.complete} 道题没有作答。`);
+      return;
+    }
+    session.ids.forEach((id) => {
+      const question = quizQuestionById.get(id);
+      const correct = question.family === "objective" ? isObjectiveCorrect(question, session) : session.ratings[id] === true;
+      session.outcomes[id] = applyQuizOutcome(question, correct, session.retryMode);
+    });
+    session.submitted = true;
+    session.finishedAt = new Date().toISOString();
+    saveState(true);
+    refreshComputedViews();
+    renderQuizPanel();
+  }
+
+  function renderQuizResult(session) {
+    const questions = session.ids.map((id) => quizQuestionById.get(id)).filter(Boolean);
+    const correctCount = session.ids.filter((id) => session.outcomes[id]?.correct).length;
+    const weakNow = quizQuestions.filter((question) => quizRecordFor(question.id)?.weak).length;
+    const scope = session.chapter === "all" ? "全部章节" : chapters.find((chapter) => chapter.id === session.chapter)?.name || "指定章节";
+    const resultTitle = session.retryMode
+      ? `错题重刷完成：${correctCount} / ${questions.length} 题答对`
+      : session.family === "subjective"
+        ? `本组大题完成：自评掌握 ${correctCount} / ${questions.length} 题`
+        : `本组得分：${correctCount} / ${questions.length}`;
+    return `
+      <div class="quiz-result-hero">
+        <div>
+          <span class="section-kicker">${session.retryMode ? "RETRY RESULT" : "SESSION COMPLETE"}</span>
+          <h2>${resultTitle}</h2>
+          <p>${scope} · ${QUIZ_POOL_LABELS[session.pool]} · ${QUIZ_FAMILY_LABELS[session.family]}。当前全站还有 <strong>${weakNow}</strong> 道错题待销账。</p>
+        </div>
+        <div class="quiz-result-score"><strong>${correctCount}</strong><span>/ ${questions.length}</span></div>
+      </div>
+      <div class="quiz-result-actions">
+        <button class="primary-button" type="button" data-quiz-next>${session.retryMode ? "再刷一组错题" : "再来一组"}</button>
+        <button class="ghost-button" type="button" data-quiz-home>返回刷题设置</button>
+      </div>
+      <div class="quiz-question-list is-review">
+        ${questions.map((question, index) => {
+          const outcome = session.outcomes[question.id];
+          let reviewAnswer = "";
+          if (question.family === "objective") {
+            const selected = Array.isArray(session.answers[question.id]) ? session.answers[question.id] : session.answers[question.id] ? [session.answers[question.id]] : [];
+            reviewAnswer = `
+              <div class="quiz-review-options">
+                ${(question.type === "judgment"
+                  ? [{ label: "正确", value: "true", html: "正确" }, { label: "错误", value: "false", html: "错误" }]
+                  : question.options).map((option) => {
+                    const isAnswer = question.type === "judgment" ? (option.value === "true") === question.correct : question.correct.includes(option.label);
+                    const chosen = selected.includes(option.value || option.label);
+                    return `<div class="${isAnswer ? "is-answer" : ""} ${chosen && !isAnswer ? "is-wrong-choice" : ""}"><b>${escapeHtml(option.label)}</b><span>${option.html}</span>${chosen ? '<em>你的选择</em>' : ""}</div>`;
+                  }).join("")}
+              </div>
+              <p class="quiz-review-given">你的答案：<strong>${selectedAnswerText(question, session)}</strong>　正确答案：<strong>${question.answerHtml}</strong></p>
+            `;
+          }
+          return `
+            <article class="quiz-result-card ${outcome.correct ? "is-correct" : "is-wrong"}">
+              <div class="quiz-result-card-head"><span>第 ${index + 1} 题 · ${quizCardMeta(question)}</span><strong>${outcome.correct ? "本次正确" : "本次错误"}</strong></div>
+              <div class="quiz-prompt">${question.promptHtml}</div>
+              ${reviewAnswer}
+              ${question.family === "subjective" ? `<div class="quiz-reference is-always-open">${renderSolutionBlocks(question)}</div>` : `<div class="quiz-reference is-always-open">${renderQuizReference(question)}</div>`}
+              <div class="quiz-outcome-message ${outcome.weak ? "is-weak" : "is-mastered"}">${escapeHtml(outcome.message)}</div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderQuizSetup() {
+    normaliseQuizFilters();
+    const allStats = quizStats(quizQuestions);
+    const poolQuestions = quizQuestionsFor({ pool: ui.quiz.pool });
+    const poolStats = quizStats(poolQuestions);
+    const familyQuestions = quizQuestionsFor({ pool: ui.quiz.pool, family: ui.quiz.family });
+    const scoped = quizQuestionsFor(quizFilterState());
+    const scopedStats = quizStats(scoped);
+    const eligible = scoped.filter((question) => !quizRecordFor(question.id)?.weak);
+    const normalCount = Math.min(quizGroupSize(), eligible.length);
+    const wrongCount = Math.min(quizGroupSize(), scopedStats.weak);
+    const availableTypes = Object.keys(QUIZ_TYPE_LABELS).filter((type) => type === "all" || familyQuestions.some((question) => question.type === type));
+    const poolTabs = Object.entries(quizBank.pools).map(([poolId, pool]) => {
+      const stats = quizStats(quizQuestionsFor({ pool: poolId }));
+      return `
+        <button type="button" class="${ui.quiz.pool === poolId ? "is-active" : ""} is-${poolId}" data-quiz-pool="${poolId}" aria-pressed="${ui.quiz.pool === poolId}">
+          <span>${pool.label}</span><strong>${stats.mastered} / ${stats.total}</strong><small>${poolId === "key" ? "红色标识 · 与小测题不重合" : "小测专用 · 不与重点题重合"}</small>
+        </button>
+      `;
+    }).join("");
+    const familyTabs = Object.entries(quizBank.families).map(([familyId, family]) => {
+      const count = quizQuestionsFor({ pool: ui.quiz.pool, family: familyId }).length;
+      const size = familyId === "subjective" ? 5 : 10;
+      return `
+        <button type="button" class="${ui.quiz.family === familyId ? "is-active" : ""}" data-quiz-family="${familyId}" aria-pressed="${ui.quiz.family === familyId}" ${count ? "" : "disabled"}>
+          <span><strong>${familyId === "subjective" ? "大题" : "小题"}</strong><em>${size} 题 / 组</em></span>
+          <small>${family.description}</small>
+          <b>${count ? `${count} 道可用` : "本池暂无此类题"}</b>
+        </button>
+      `;
+    }).join("");
+    const typeButtons = availableTypes.map((typeId) => {
+      const count = familyQuestions.filter((question) => typeId === "all" || question.type === typeId).length;
+      return `<button type="button" class="${ui.quiz.type === typeId ? "is-active" : ""}" data-quiz-type="${typeId}">${QUIZ_TYPE_LABELS[typeId]} <span>${count}</span></button>`;
+    }).join("");
+    const chapterOptions = chapters.map((chapter) => {
+      const count = quizQuestionsFor({ pool: ui.quiz.pool, family: ui.quiz.family, chapter: chapter.id }).length;
+      return `<option value="${chapter.id}" ${ui.quiz.chapter === chapter.id ? "selected" : ""}>${chapter.number} · ${escapeHtml(chapter.name)}（${count} 题）</option>`;
+    }).join("");
+    return `
+      <div class="quiz-pool-switch" aria-label="选择题池">${poolTabs}</div>
+      <div class="quiz-overall-strip">
+        <div><span>全站已掌握</span><strong>${allStats.mastered} / ${allStats.total}</strong></div>
+        <div><span>错题待销账</span><strong>${allStats.weak}</strong></div>
+        <div><span>当前题池掌握度</span><strong>${poolStats.total ? formatPercent(poolStats.mastered / poolStats.total * 100) : "0%"}</strong></div>
+        <div><span>销账规则</span><strong>连续答对 3 次</strong></div>
+      </div>
+      <div class="quiz-family-grid">${familyTabs}</div>
+      <div class="quiz-config-card">
+        <div class="quiz-config-heading"><div><span class="section-kicker">FILTER & START</span><h2>${availableTypes.length > 1 ? "选择章节与题型" : "当前题型"}</h2></div><span class="micro-note">随机抽题，优先安排未练题</span></div>
+        <div class="quiz-filter-row">
+          <label class="quiz-chapter-select"><span>章节</span><select id="quizChapterFilter"><option value="all" ${ui.quiz.chapter === "all" ? "selected" : ""}>全部九章（${familyQuestions.length} 题）</option>${chapterOptions}</select></label>
+          <div class="quiz-type-filter" aria-label="按题型筛选">${typeButtons}</div>
+        </div>
+        <div class="quiz-start-panel">
+          <div class="quiz-start-summary">
+            <span>当前筛选共 <strong>${scopedStats.total}</strong> 题</span>
+            <span>已掌握 <strong>${scopedStats.mastered}</strong></span>
+            <span>待销账错题 <strong>${scopedStats.weak}</strong></span>
+            <span>可正常刷题 <strong>${eligible.length}</strong></span>
+          </div>
+          <div class="quiz-start-actions">
+            <button class="primary-button" type="button" data-quiz-start ${normalCount ? "" : "disabled"}>开始刷题 <span>${normalCount ? `${normalCount} 题` : "暂无可用题"}</span></button>
+            <button class="ghost-button quiz-wrong-button" type="button" data-quiz-start-wrong ${wrongCount ? "" : "disabled"}>错题重刷 <span>${wrongCount ? `${wrongCount} 题待销账` : "暂无错题"}</span></button>
+          </div>
+          <p class="quiz-start-rule">${ui.quiz.family === "subjective" ? "大题每轮 5 道，提交前先对照参考答案逐题自评。标记“没掌握”的题会进入错题重刷。" : "小题每轮 10 道，必须完成整组后统一交卷。答错会进入错题重刷，并暂时退出本章已掌握数量。"}${wrongCount ? " 本组错题完成销账后才算重新掌握。" : ""}</p>
+        </div>
+      </div>
+      <div class="quiz-archive-link"><span>TeX / PDF 原始题目仍完整保留。</span><button class="text-button" type="button" data-go-panel="questions">查看题目汇总与附件 →</button></div>
+    `;
+  }
+
+  function renderQuizPanel() {
+    const root = $("#quizApp");
+    if (!root || !state) return;
+    if (!quizQuestions.length) {
+      root.innerHTML = '<div class="empty-state">题库数据加载失败，请检查 quiz-data.js。</div>';
+      return;
+    }
+    if (ui.quiz.mode === "session" && ui.quiz.session) {
+      root.innerHTML = ui.quiz.session.submitted ? renderQuizResult(ui.quiz.session) : renderQuizSession(ui.quiz.session);
+    } else {
+      root.innerHTML = renderQuizSetup();
+    }
+  }
+
+  function handleQuizClick(event) {
+    const launch = event.target.closest("[data-quiz-launch]");
+    if (launch) {
+      ui.quiz = createQuizUi();
+      ui.quiz.pool = launch.dataset.quizLaunch === "key" ? "key" : "quiz";
+      normaliseQuizFilters();
+      switchPanel("quiz");
+      renderQuizPanel();
+      return true;
+    }
+    if (!event.target.closest("#quizApp")) return false;
+    const poolButton = event.target.closest("[data-quiz-pool]");
+    if (poolButton) {
+      ui.quiz.pool = poolButton.dataset.quizPool;
+      ui.quiz.type = "all";
+      normaliseQuizFilters();
+      renderQuizPanel();
+      return true;
+    }
+    const familyButton = event.target.closest("[data-quiz-family]");
+    if (familyButton && !familyButton.disabled) {
+      ui.quiz.family = familyButton.dataset.quizFamily;
+      ui.quiz.type = "all";
+      normaliseQuizFilters();
+      renderQuizPanel();
+      return true;
+    }
+    const typeButton = event.target.closest("[data-quiz-type]");
+    if (typeButton) {
+      ui.quiz.type = typeButton.dataset.quizType;
+      normaliseQuizFilters();
+      renderQuizPanel();
+      return true;
+    }
+    if (event.target.closest("[data-quiz-start]")) {
+      startQuizSession(false);
+      return true;
+    }
+    if (event.target.closest("[data-quiz-start-wrong]")) {
+      startQuizSession(true);
+      return true;
+    }
+    if (event.target.closest("[data-quiz-exit], [data-quiz-home]")) {
+      ui.quiz.mode = "setup";
+      ui.quiz.session = null;
+      renderQuizPanel();
+      return true;
+    }
+    if (event.target.closest("[data-quiz-submit]")) {
+      submitQuizSession();
+      return true;
+    }
+    if (event.target.closest("[data-quiz-next]")) {
+      const retryMode = Boolean(ui.quiz.session?.retryMode);
+      startQuizSession(retryMode);
+      return true;
+    }
+    const revealButton = event.target.closest("[data-quiz-reveal]");
+    if (revealButton && ui.quiz.session) {
+      const id = revealButton.dataset.quizReveal;
+      ui.quiz.session.revealed[id] = !ui.quiz.session.revealed[id];
+      renderQuizPanel();
+      return true;
+    }
+    const rateButton = event.target.closest("[data-quiz-rate]");
+    if (rateButton && ui.quiz.session) {
+      ui.quiz.session.ratings[rateButton.dataset.quizRate] = rateButton.dataset.rate === "correct";
+      updateQuizSessionProgress();
+      renderQuizPanel();
+      return true;
+    }
+    return false;
+  }
+
+  function handleQuizChange(event) {
+    const target = event.target;
+    if (target.matches("#quizChapterFilter")) {
+      ui.quiz.chapter = target.value;
+      normaliseQuizFilters();
+      renderQuizPanel();
+      return;
+    }
+    if (target.matches("[data-quiz-choice]") && ui.quiz.session) {
+      const id = target.dataset.quizChoice;
+      const question = quizQuestionById.get(id);
+      if (!question) return;
+      if (question.type === "multiple") {
+        const selected = new Set(ui.quiz.session.answers[id] || []);
+        if (target.checked) selected.add(target.value);
+        else selected.delete(target.value);
+        ui.quiz.session.answers[id] = Array.from(selected).sort();
+      } else {
+        ui.quiz.session.answers[id] = target.value;
+      }
+      target.closest(".quiz-options")?.querySelectorAll(".quiz-option").forEach((label) => {
+        label.classList.toggle("is-selected", Boolean(label.querySelector("input")?.checked));
+      });
+      updateQuizSessionProgress();
+    }
+  }
+
+  function handleQuizInput(event) {
+    const target = event.target;
+    if (target.matches("[data-quiz-draft]") && ui.quiz.session) {
+      ui.quiz.session.drafts[target.dataset.quizDraft] = target.value;
+    }
+  }
+
   function handleDocumentClick(event) {
+    if (handleQuizClick(event)) return;
     const navItem = event.target.closest("[data-panel]");
     if (navItem) {
       switchPanel(navItem.dataset.panel);
@@ -1205,7 +1910,8 @@
 
     if (target.matches("[data-recite-chapter]")) {
       const value = Math.round(clamp(Number(target.value) || 0, 0, 100));
-      state.r4[target.dataset.reciteChapter] = value;
+      const track = target.dataset.reciteKind === "key" ? state.r4Key : state.r4;
+      track[target.dataset.reciteChapter] = value;
       updateRangeFill(target);
       saveState();
       refreshComputedViews();
@@ -1277,6 +1983,8 @@
 
     document.addEventListener("click", handleDocumentClick);
     document.addEventListener("input", handleDocumentInput);
+    document.addEventListener("change", handleQuizChange);
+    document.addEventListener("input", handleQuizInput);
 
     const savedSession = localStorage.getItem(ACTIVE_ACCOUNT_KEY);
     if (savedSession && accounts[savedSession]) {
