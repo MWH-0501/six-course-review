@@ -1,7 +1,7 @@
 window.ENGINEERING_MECHANICS_CONTENT = {
   course: "工程力学",
   examLabel: "期末考试",
-  updatedAt: "2026-12-14",
+  updatedAt: "2026-12-20",
   progressVersion: 2,
   defaultExamDate: "2027-01-11",
   explanation:
@@ -430,7 +430,11 @@ window.ENGINEERING_MECHANICS_CONTENT = {
       keyProblems: [],
       highlighted: [],
       tasks: {
-        r1: { noteLabel: "压杆稳定 · 我的笔记", notePdfFile: "" },
+        r1: {
+          noteLabel: "压杆稳定 · 我的笔记",
+          notePdfFile: "../资料/核心笔记/第十二章 压杆稳定核心笔记.pdf",
+          notePdfLabel: "查看我的电子笔记 PDF"
+        },
         r2: { summaryLabel: "压杆稳定 · 我的二轮汇总", notePdfFile: "" },
         r3: { total: 0, note: "题源待补充；当前按完成百分比记录。" },
         r4: { total: 0, note: "题源待补充；当前按完成百分比记录。" }
