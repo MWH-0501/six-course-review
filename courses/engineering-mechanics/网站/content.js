@@ -435,9 +435,23 @@ window.ENGINEERING_MECHANICS_CONTENT = {
           notePdfFile: "../资料/核心笔记/第十二章 压杆稳定核心笔记.pdf",
           notePdfLabel: "查看我的电子笔记 PDF"
         },
-        r2: { summaryLabel: "压杆稳定 · 我的二轮汇总", notePdfFile: "" },
-        r3: { total: 0, note: "题源待补充；当前按完成百分比记录。" },
-        r4: { total: 0, note: "题源待补充；当前按完成百分比记录。" }
+        r2: {
+          summaryLabel: "压杆稳定 · 我的二轮汇总",
+          notePdfFile: "../资料/二轮汇总/第十二章_压杆稳定_二轮复习重点汇总.pdf",
+          notePdfLabel: "查看二轮复习重点汇总 PDF"
+        },
+        r3: {
+          total: 3,
+          note: "已归档 3 道三轮复习题；原题 PDF 可查看，手写解析待上传。",
+          originalPdfFile: "../题库/12_压杆稳定/三轮_复习题/第十二章_压杆稳定_三轮复习题.pdf",
+          originalTexFile: "../题库/12_压杆稳定/三轮_复习题/第十二章_压杆稳定_三轮复习题.tex",
+          handwrittenPdfFile: ""
+        },
+        r4: {
+          total: 1,
+          note: "已归档 1 道四轮复习题；题面 PDF 可查看。",
+          pdfFile: "../题库/12_压杆稳定/四轮_复习题/第十二章_压杆稳定_四轮复习题.pdf"
+        }
       }
     },
     {

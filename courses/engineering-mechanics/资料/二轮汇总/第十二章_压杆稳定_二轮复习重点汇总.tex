@@ -1,0 +1,173 @@
+\documentclass[10pt,a4paper]{ctexart}
+
+\usepackage[margin=1.55cm,top=1.55cm,bottom=1.45cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{fancyhdr}
+
+\definecolor{deepgreen}{HTML}{183A37}
+\definecolor{softgreen}{HTML}{F2F7F5}
+\definecolor{accent}{HTML}{B34B2E}
+\definecolor{rulergray}{HTML}{D8D3C8}
+\definecolor{headgray}{HTML}{E8ECEA}
+
+\setlength{\headheight}{22pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{deepgreen}工程力学\quad 第十二章\quad 压杆稳定}
+\rhead{\small\color{deepgreen}二轮复习重点 · 公式与解题提醒}
+\cfoot{\small 第 \thepage 页}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulergray}\leaders\hrule height \headrulewidth\hfill}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\fboxsep}{5pt}
+\renewcommand{\arraystretch}{1.22}
+
+\newcommand{\sectionband}[1]{%
+  \vspace{1.4mm}%
+  \noindent\colorbox{deepgreen}{\color{white}\bfseries\strut #1}\par
+  \vspace{1.2mm}%
+}
+
+\begin{document}
+
+\begin{center}
+  {\color{deepgreen}\zihao{2}\bfseries 第十二章\quad 压杆稳定}\par
+  \vspace{1pt}
+  {\zihao{4}\bfseries 二轮复习重点 · 公式、长度系数表与三条硬提醒}\par
+\end{center}
+
+\vspace{0.5mm}
+{\color{deepgreen}\hrule height 0.7pt}
+
+\sectionband{01\quad 柔度：先算惯性半径，再算无量纲柔度}
+
+\begin{minipage}[t]{0.51\linewidth}
+  \fcolorbox{deepgreen}{softgreen}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+      \[
+        i=\sqrt{\frac{I}{A}}
+        \qquad
+        \boxed{\lambda=\frac{\mu l}{i}}
+      \]
+      \(i\)：截面对中性轴的惯性半径；\(\mu l\)：压杆的相当长度。
+    \end{minipage}%
+  }
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.455\linewidth}
+  \textbf{大柔度界限：}\quad
+  \(\displaystyle \lambda_p=\pi\sqrt{\frac{E}{\sigma_p}}\)\par
+  \vspace{1mm}
+  \textbf{塑性材料：}\quad
+  \(\displaystyle \lambda_s=\frac{a-\sigma_s}{b}\)\par
+  \vspace{1mm}
+  \textbf{脆性材料：}\quad
+  \(\displaystyle \lambda_s=\frac{a-\sigma_b}{b}\)
+\end{minipage}
+
+\sectionband{02\quad 长度系数 \(\mu\)：由两端约束直接确定}
+
+\begin{minipage}[t]{0.56\linewidth}
+  \vspace{0pt}
+  \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{0.28\linewidth}}
+    \rowcolor{deepgreen}
+    \color{white}\bfseries 支承情况 & \color{white}\bfseries 长度系数 \(\mu\) \\
+    \rowcolor{softgreen}
+    两端铰支 & \(1\) \\
+    一端固定，一端自由 & \(2\) \\
+    \rowcolor{softgreen}
+    一端固定，一端铰支 & \(0.7\) \\
+    两端固定 & \(0.5\) \\
+    \arrayrulecolor{rulergray}\hline
+  \end{tabularx}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.41\linewidth}
+  \vspace{0pt}
+  \fcolorbox{deepgreen}{softgreen}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+      \textbf{按 \(\lambda\) 落到哪一档：}\par
+      \vspace{0.5mm}
+      \textcolor{deepgreen}{\textbf{大柔度杆}}\quad
+      \(\lambda\geq\lambda_p\)\par
+      \textcolor{accent}{\textbf{中柔度杆}}\quad
+      \(\lambda_s\leq\lambda<\lambda_p\)\par
+      小柔度杆\quad \(\lambda<\lambda_s\)
+    \end{minipage}%
+  }
+\end{minipage}
+
+\sectionband{03\quad 临界力：先判柔度档位，再选对应公式}
+
+\begin{minipage}[t]{0.47\linewidth}
+  \fcolorbox{deepgreen}{softgreen}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+      \textbf{大柔度杆（细长压杆）}\par
+      \[
+        \boxed{F_{\mathrm{cr}}=\frac{\pi^2EI}{(\mu l)^2}}
+      \]
+      欧拉临界力公式。
+    \end{minipage}%
+  }
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.50\linewidth}
+  \fcolorbox{accent}{softgreen}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+      \textbf{中柔度杆}\par
+      \[
+        \boxed{\sigma_{\mathrm{cr}}=a-b\lambda},
+        \qquad
+        \boxed{F_{\mathrm{cr}}=\sigma_{\mathrm{cr}}A}
+      \]
+      \(a,b\) 为与材料力学性能有关的常数。
+    \end{minipage}%
+  }
+\end{minipage}
+
+\sectionband{04\quad 稳定校核：最后必须回到原始判据}
+
+\begin{center}
+  \fcolorbox{deepgreen}{softgreen}{%
+    \begin{minipage}{0.89\linewidth}
+      \centering
+      \[
+        \boxed{\displaystyle n=\frac{F_{\mathrm{cr}}}{F}\geq n_{\mathrm{st}}}
+      \]
+      \(F_{\mathrm{cr}}\)：临界力；\(F\)：由平衡求得的实际轴向压力；
+      \(n_{\mathrm{st}}\)：规定的稳定安全系数。
+    \end{minipage}%
+  }
+\end{center}
+
+\sectionband{05\quad 做题时必须刻在脑子里的三条硬提醒}
+
+\begin{center}
+  \fcolorbox{accent}{softgreen}{%
+    \begin{minipage}{0.965\linewidth}
+      \setlength{\parskip}{2.2pt}
+      \textbf{\textcolor{accent}{1. 解题框架极其固定。}}\quad
+      解受力、求柔度（占 5 分）\ \textcolor{deepgreen}{\(\longrightarrow\)}\
+      根据柔度所属范围代入相应的临界力公式\ \textcolor{deepgreen}{\(\longrightarrow\)}\
+      计算安全系数。不要跳步，也不要用强度校核代替稳定校核。
+
+      \textbf{\textcolor{accent}{2. 算出柔度后必须马上比较大小并写出结论句。}}\quad
+      明确写下“该压杆为中柔度杆”或“该压杆为大柔度杆”，这是给分点。
+      \textbf{考试题一定不是小柔度杆；如果算出 \(\lambda<\lambda_s\)，那肯定是算错了}，
+      立即回查受力、\(\mu\)、\(i\)、\(I\) 与数据。
+
+      \textbf{\textcolor{accent}{3. 最后校核一定要代入原始公式。}}\quad
+      必须写出并代入
+      \(\displaystyle n=\frac{F_{\mathrm{cr}}}{F}\geq n_{\mathrm{st}}\)，
+      用数值完成比较后再给“满足/不满足稳定要求”的结论，不能只报一个 \(n\)。
+    \end{minipage}%
+  }
+\end{center}
+
+\end{document}
