@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-21.7",
+  "version": "2026-12-21.8",
   "generatedFrom": "资料/二轮重点题 TeX 维护源",
   "pools": {
     "quiz": {
@@ -45,19 +45,19 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 84,
+    "total": 85,
     "byPool": {
       "quiz": 44,
-      "key": 40
+      "key": 41
     },
     "byFamily": {
-      "objective": 74,
+      "objective": 75,
       "subjective": 10
     },
     "byType": {
       "single": 31,
       "multiple": 29,
-      "judgment": 14,
+      "judgment": 15,
       "short": 10
     },
     "sourceHashes": {
@@ -67,7 +67,7 @@ window.METAL_REVIEW_QUIZ = {
       "第03章_压力加工/选择题/选择题.tex": "4c3e6e8649bc8e48cc99cd172383ed60f88c1b36248d333dfe155e0340225006",
       "第04章_焊接/选择题/选择题.tex": "6bea8d6e66a344c50db218a7ae5e88563506ab55ada17099794066a2bfe49cce",
       "第05章_切削加工基础/选择题/选择题.tex": "4ddd26dd7bc6f2ad739194a5baec0668bd263eafe53fe0d2e19f1b2cf6eef9ee",
-      "第05章_切削加工基础/判断题/判断题.tex": "9b507ca24b4fb83d785b08458d1973887b026ed0c7d14ee90aae9e13f84eea39",
+      "第05章_切削加工基础/判断题/判断题.tex": "daf4ec4755ca8e2b245a63dcde19b0b9ee099e09bd6840319bc849deefd83804",
       "第05章_切削加工基础/简答题/简答题.tex": "5cb7255c07b44ed631a024e1bc00ae948be8cb7e944ef71665e1939e984d4f02"
     }
   },
@@ -2667,6 +2667,24 @@ window.METAL_REVIEW_QUIZ = {
       "source": {
         "file": "第05章_切削加工基础/判断题/判断题.tex",
         "number": 5
+      }
+    },
+    {
+      "id": "ch05-judgment-06",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "主切削力 <span class=\"math\">F<sub>z</sub></span> 占总切削力比重最大，约为 80%～90%。",
+      "options": [],
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "正确。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第05章_切削加工基础/判断题/判断题.tex",
+        "number": 6
       }
     },
     {
