@@ -310,6 +310,105 @@
       font-size: 13px;
     }
 
+    .prediction-banner {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+      margin-top: 6px;
+      padding: 28px 30px;
+      border-radius: 26px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 88% 5%, rgba(246, 183, 96, .22), transparent 15rem),
+        linear-gradient(125deg, #173d63 0%, #245b8d 100%);
+      box-shadow: var(--shadow);
+    }
+    .prediction-banner::after {
+      content: "";
+      position: absolute;
+      right: -55px;
+      bottom: -130px;
+      width: 250px;
+      height: 250px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 50%;
+      box-shadow: 0 0 0 34px rgba(255,255,255,.035), 0 0 0 68px rgba(255,255,255,.02);
+    }
+    .prediction-banner .eyebrow { margin-bottom: 5px; color: #ffdba9; }
+    .prediction-banner h2 { position: relative; z-index: 1; margin: 0 0 7px; font-size: clamp(27px, 4vw, 39px); letter-spacing: -.025em; }
+    .prediction-banner p { position: relative; z-index: 1; max-width: 690px; margin: 0; color: #dceaf4; font-size: 14px; }
+    .prediction-count {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      justify-items: center;
+      min-width: 112px;
+      padding: 15px 18px 13px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 20px;
+      background: rgba(255,255,255,.09);
+    }
+    .prediction-count strong { font-size: 42px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .prediction-count span { margin-top: 6px; color: #dceaf4; font-size: 11px; }
+    .prediction-note {
+      margin: 16px 0 18px;
+      padding: 15px 18px;
+      border-left: 4px solid var(--amber);
+      border-radius: 0 16px 16px 0;
+      background: #fff9ed;
+      color: #5b4b34;
+      font-size: 13px;
+    }
+    .prediction-grid { display: grid; gap: 18px; }
+    .prediction-card { padding: 24px 26px 26px; }
+    .prediction-head { display: flex; align-items: flex-start; gap: 17px; }
+    .prediction-index {
+      flex: 0 0 auto;
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      color: #fff;
+      background: linear-gradient(145deg, #d88a24, #b8640d);
+      box-shadow: 0 9px 20px rgba(185, 105, 16, .23);
+      font-size: 23px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    .prediction-copy { min-width: 0; }
+    .prediction-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 5px; }
+    .prediction-tag { padding: 3px 9px; border-radius: 999px; color: var(--navy); background: var(--mist); font-size: 11px; font-weight: 800; }
+    .prediction-tag.exam { color: #8a4c06; background: #fff0d9; }
+    .prediction-copy h3 { margin: 0; font-size: clamp(21px, 3vw, 28px); line-height: 1.35; }
+    .prediction-question { margin: 9px 0 0; color: #293846; font-size: 17px; line-height: 1.82; }
+    .prediction-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .prediction-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--navy);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .prediction-link.primary { border-color: var(--navy); color: #fff; background: var(--navy); }
+    .prediction-link.answer { border-color: #e7c48d; color: #8a4c06; background: #fff9ed; }
+    .prediction-answer { margin-top: 16px; overflow: hidden; border: 1px solid #dfe5e8; border-radius: 16px; background: #f8fafb; }
+    .prediction-answer summary { padding: 12px 15px; color: var(--navy); font-size: 13px; font-weight: 800; cursor: pointer; }
+    .prediction-answer summary span { float: right; color: var(--muted); font-size: 11px; font-weight: 600; }
+    .prediction-answer-body { padding: 0 12px 12px; }
+    .prediction-answer img { display: block; width: 100%; height: auto; border: 1px solid #e2e6e7; border-radius: 10px; background: #fff; }
+    .prediction-original-note { display: block; margin: 9px 3px 0; color: var(--muted); font-size: 11px; }
+
 
     .settings-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
     .settings-card { padding: 22px; }
@@ -553,6 +652,9 @@
       .dial { width: 145px; }
       .task { grid-template-columns: 1fr; }
       .account-card { grid-template-columns: 1fr; }
+      .prediction-banner { grid-template-columns: 1fr; }
+      .prediction-count { justify-self: start; grid-template-columns: auto auto; align-items: center; gap: 10px; }
+      .prediction-count span { margin-top: 0; }
     }
 
     @media (max-width: 560px) {
@@ -573,6 +675,12 @@
       .chapter-body { padding: 0 12px 14px; }
       .set-row { grid-template-columns: 72px minmax(0, 1fr) 50px; }
       .section-head { align-items: start; flex-direction: column; }
+      .prediction-banner { padding: 24px 22px; border-radius: 22px; }
+      .prediction-card { padding: 20px 17px 21px; }
+      .prediction-head { gap: 12px; }
+      .prediction-index { width: 52px; height: 52px; border-radius: 15px; font-size: 20px; }
+      .prediction-question { font-size: 16px; }
+      .prediction-answer summary span { display: none; }
     }
   </style>
 </head>
@@ -643,6 +751,7 @@
     <nav class="tabs" role="tablist" aria-label="复习进度页面">
       <button class="tab" id="tab-overview" role="tab" aria-controls="panel-overview" aria-selected="true">总览</button>
       <button class="tab" id="tab-chapters" role="tab" aria-controls="panel-chapters" aria-selected="false">章节进度</button>
+      <button class="tab" id="tab-predictions" role="tab" aria-controls="panel-predictions" aria-selected="false">五轮押题专栏</button>
       <button class="tab" id="tab-round3" role="tab" aria-controls="panel-round3" aria-selected="false">三轮执行台</button>
       <button class="tab" id="tab-settings" role="tab" aria-controls="panel-settings" aria-selected="false">数据与规则</button>
     </nav>
@@ -738,6 +847,24 @@
         </div>
       </div>
       <div class="chapter-grid" id="chapterGrid"></div>
+    </section>
+
+    <section class="panel" id="panel-predictions" role="tabpanel" aria-labelledby="tab-predictions" hidden>
+      <div class="prediction-banner">
+        <div>
+          <p class="eyebrow">FIVE-ROUND · CLASSIC SHORT ANSWERS</p>
+          <h2>思考题押题专栏</h2>
+          <p>五轮复习独有的补充题单：持续收录个人判断可能考的经典思考题与简答题。可能与老师所给重点重合，但范围只多不少。</p>
+        </div>
+        <div class="prediction-count" aria-label="专栏已收录题数">
+          <strong id="predictionCount">00</strong>
+          <span>道经典简答题</span>
+        </div>
+      </div>
+      <div class="prediction-note">
+        这是五轮复习的额外补充资料，不计入五轮 20% 进度。建议先打开题目 PDF 独立作答，再展开手写解析原图对照；题目会按上传顺序从 01 连续编号。
+      </div>
+      <div class="prediction-grid" id="predictionGrid"></div>
     </section>
 
     <section class="panel" id="panel-round3" role="tabpanel" aria-labelledby="tab-round3" hidden>
@@ -1101,6 +1228,19 @@
       }
     ];
 
+    const predictionQuestions = [
+      {
+        id: "prediction-01",
+        chapter: "第 3 章 · 气体和蒸汽的性质",
+        type: "重点简答题",
+        title: "水蒸气定压过程的 T–s 图",
+        question: "试画出水蒸气在不同压力下定压加热过程的 T–s 图，并在图上说明“一点、二线、三区、五态”各指什么。",
+        questionPdf: "../题库/五轮押题专栏/押题01_水蒸气定压过程T-s图_题目.pdf",
+        answerImage: "../题库/五轮押题专栏/押题01_水蒸气定压过程T-s图_解析原图.jpg",
+        answerAlt: "思考题押题 01 解析原图：不同压力下水蒸气定压过程的 T-s 图，以及一点、二线、三区、五态的含义"
+      }
+    ];
+
     const roundInfo = {
       r1: { label: "一轮 · 笔记", weight: 0.2 },
       r2: { label: "二轮 · 作业", weight: 0.2 },
@@ -1367,6 +1507,43 @@
       };
       if (immediate) commit();
       else saveTimer = setTimeout(commit, 120);
+    }
+
+    function renderPredictionColumn() {
+      const grid = document.getElementById("predictionGrid");
+      const count = document.getElementById("predictionCount");
+      if (!grid || !count) return;
+      count.textContent = String(predictionQuestions.length).padStart(2, "0");
+      grid.innerHTML = predictionQuestions.map((item, index) => {
+        const number = String(index + 1).padStart(2, "0");
+        return `
+          <article class="card prediction-card" data-prediction-id="${item.id}">
+            <div class="prediction-head">
+              <div class="prediction-index" aria-hidden="true">${number}</div>
+              <div class="prediction-copy">
+                <div class="prediction-tags">
+                  <span class="prediction-tag exam">${item.type}</span>
+                  <span class="prediction-tag">${item.chapter}</span>
+                </div>
+                <h3>${item.title}</h3>
+                <p class="prediction-question">${item.question}</p>
+              </div>
+            </div>
+            <div class="prediction-actions">
+              <a class="prediction-link primary" href="${item.questionPdf}" target="_blank" rel="noopener">打开题目 PDF</a>
+              <a class="prediction-link answer" href="${item.answerImage}" target="_blank" rel="noopener">单独打开解析原图</a>
+            </div>
+            <details class="prediction-answer">
+              <summary>展开解析答案 · 手写原图<span>点击图片可查看原尺寸</span></summary>
+              <div class="prediction-answer-body">
+                <a href="${item.answerImage}" target="_blank" rel="noopener">
+                  <img src="${item.answerImage}" alt="${item.answerAlt}" loading="lazy">
+                </a>
+                <small class="prediction-original-note">解析答案直接保留用户提供的手写原图，未转写、未裁切、未重绘。</small>
+              </div>
+            </details>
+          </article>`;
+      }).join("");
     }
 
     function renderCountdown() {
@@ -1668,6 +1845,7 @@
       saveState(true);
     });
 
+    renderPredictionColumn();
     bootAccountSystem();
   </script>
 </body>
