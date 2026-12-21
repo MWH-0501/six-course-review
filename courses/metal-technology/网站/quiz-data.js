@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-22.2",
+  "version": "2026-12-22.3",
   "generatedFrom": "资料/二轮重点题 TeX 维护源",
   "pools": {
     "quiz": {
@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 88,
+    "total": 89,
     "byPool": {
       "quiz": 44,
-      "key": 44
+      "key": 45
     },
     "byFamily": {
       "objective": 75,
-      "subjective": 13
+      "subjective": 14
     },
     "byType": {
       "single": 31,
       "multiple": 29,
       "judgment": 15,
-      "short": 13
+      "short": 14
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -68,7 +68,7 @@ window.METAL_REVIEW_QUIZ = {
       "第04章_焊接/选择题/选择题.tex": "6bea8d6e66a344c50db218a7ae5e88563506ab55ada17099794066a2bfe49cce",
       "第05章_切削加工基础/选择题/选择题.tex": "4ddd26dd7bc6f2ad739194a5baec0668bd263eafe53fe0d2e19f1b2cf6eef9ee",
       "第05章_切削加工基础/判断题/判断题.tex": "daf4ec4755ca8e2b245a63dcde19b0b9ee099e09bd6840319bc849deefd83804",
-      "第05章_切削加工基础/简答题/简答题.tex": "01b056680bf4f6c6ae770c75e7c480ed0dbebed7a08fc09059da71ccde0530d1"
+      "第05章_切削加工基础/简答题/简答题.tex": "96bed50c3df5926656ba37b3d2acced8c789f72ddc5b71542e7ad95debf90cb5"
     }
   },
   "questions": [
@@ -3009,6 +3009,40 @@ window.METAL_REVIEW_QUIZ = {
       "source": {
         "file": "第05章_切削加工基础/简答题/简答题.tex",
         "number": 10
+      }
+    },
+    {
+      "id": "ch05-short-11",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch05",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "简述积屑瘤的定义，产生原因以及有利点与不利点。 （8 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "1. 定义",
+          "html": "在一定范围的切速下切削塑性金属时，在刀具前刀面靠近切削刃的部位黏附着一小块很硬的金属，这就是切削过程所产生的积屑瘤，或称刀瘤。"
+        },
+        {
+          "label": "2. 产生原因",
+          "html": "切屑与刀具发生强烈的摩擦，使切屑底面金属的流动速度变慢而形成“滞流层”；在切削过程中产生的适当温度和压力的作用下，当滞流层金属与前刀面的外摩擦阻力大于切屑内部分子的结合力时，部分滞流层金属就会粘结在前刀面上形成积屑瘤。"
+        },
+        {
+          "label": "3. 有利点",
+          "html": "粗加工时，积屑瘤的存在增大了刀具的实际工作前角，使切削轻快；同时因其硬度比工件材料的硬度高，可代替切削刃进行切削，保护切削刃。"
+        },
+        {
+          "label": "4. 不利点",
+          "html": "精加工时，积屑瘤是不稳定的，且其切削顶端伸出切削刃之外，使实际切削深度发生变化，降低了加工精度，增大了表面粗糙度。"
+        }
+      ],
+      "source": {
+        "file": "第05章_切削加工基础/简答题/简答题.tex",
+        "number": 11
       }
     }
   ]
