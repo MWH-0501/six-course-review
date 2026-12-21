@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-21.3",
+  "version": "2026-12-21.4",
   "generatedFrom": "资料/二轮重点题 TeX 维护源",
   "pools": {
     "quiz": {
@@ -45,19 +45,19 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 79,
+    "total": 81,
     "byPool": {
       "quiz": 44,
-      "key": 35
+      "key": 37
     },
     "byFamily": {
-      "objective": 71,
+      "objective": 73,
       "subjective": 8
     },
     "byType": {
       "single": 31,
       "multiple": 29,
-      "judgment": 11,
+      "judgment": 13,
       "short": 8
     },
     "sourceHashes": {
@@ -67,7 +67,7 @@ window.METAL_REVIEW_QUIZ = {
       "第03章_压力加工/选择题/选择题.tex": "4c3e6e8649bc8e48cc99cd172383ed60f88c1b36248d333dfe155e0340225006",
       "第04章_焊接/选择题/选择题.tex": "6bea8d6e66a344c50db218a7ae5e88563506ab55ada17099794066a2bfe49cce",
       "第05章_切削加工基础/选择题/选择题.tex": "4ddd26dd7bc6f2ad739194a5baec0668bd263eafe53fe0d2e19f1b2cf6eef9ee",
-      "第05章_切削加工基础/判断题/判断题.tex": "41277f0cb37acf7e1cd9192b7a639ceb5dfbf84611203291661c3f27b66f5fc6",
+      "第05章_切削加工基础/判断题/判断题.tex": "23be38646fe1970586219af844c797f05c82aad28278667afc29b41551090d51",
       "第05章_切削加工基础/简答题/简答题.tex": "a605a333cf4f298b449f59fec8edbd811b3f7544a84be6cbcadbc685f39018dc"
     }
   },
@@ -2613,6 +2613,42 @@ window.METAL_REVIEW_QUIZ = {
       "source": {
         "file": "第05章_切削加工基础/判断题/判断题.tex",
         "number": 2
+      }
+    },
+    {
+      "id": "ch05-judgment-03",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "刀具的后刀面磨损不能避免。",
+      "options": [],
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "正确。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第05章_切削加工基础/判断题/判断题.tex",
+        "number": 3
+      }
+    },
+    {
+      "id": "ch05-judgment-04",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "刀具的前刀面磨损不能避免。",
+      "options": [],
+      "correct": false,
+      "answerHtml": "错误",
+      "explanationHtml": "错误。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第05章_切削加工基础/判断题/判断题.tex",
+        "number": 4
       }
     },
     {
