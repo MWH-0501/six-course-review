@@ -1,7 +1,7 @@
 window.ENGINEERING_MECHANICS_CONTENT = {
   course: "工程力学",
   examLabel: "期末考试",
-  updatedAt: "2026-12-20",
+  updatedAt: "2026-12-21",
   progressVersion: 2,
   defaultExamDate: "2027-01-11",
   explanation:
@@ -511,8 +511,18 @@ window.ENGINEERING_MECHANICS_CONTENT = {
       tasks: {
         r1: { noteLabel: "点的复合运动 · 我的笔记", notePdfFile: "" },
         r2: { summaryLabel: "点的复合运动 · 我的二轮汇总", notePdfFile: "" },
-        r3: { total: 0, note: "题源待补充；当前按完成百分比记录。" },
-        r4: { total: 0, note: "题源待补充；当前按完成百分比记录。" }
+        r3: {
+          total: 3,
+          note: "已归档 3 道三轮复习题；原题 PDF 可查看，手写解析待上传。",
+          originalPdfFile: "../题库/14_点的复合运动/三轮_复习题/第十四章_点的复合运动_三轮复习题.pdf",
+          originalTexFile: "../题库/14_点的复合运动/三轮_复习题/第十四章_点的复合运动_三轮复习题.tex",
+          handwrittenPdfFile: ""
+        },
+        r4: {
+          total: 1,
+          note: "已归档 1 道四轮复习题；题面 PDF 可查看。",
+          pdfFile: "../题库/14_点的复合运动/四轮_复习题/第十四章_点的复合运动_四轮复习题.pdf"
+        }
       }
     },
     {
