@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-21.8",
+  "version": "2026-12-21.9",
   "generatedFrom": "资料/二轮重点题 TeX 维护源",
   "pools": {
     "quiz": {
@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 85,
+    "total": 86,
     "byPool": {
       "quiz": 44,
-      "key": 41
+      "key": 42
     },
     "byFamily": {
       "objective": 75,
-      "subjective": 10
+      "subjective": 11
     },
     "byType": {
       "single": 31,
       "multiple": 29,
       "judgment": 15,
-      "short": 10
+      "short": 11
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -68,7 +68,7 @@ window.METAL_REVIEW_QUIZ = {
       "第04章_焊接/选择题/选择题.tex": "6bea8d6e66a344c50db218a7ae5e88563506ab55ada17099794066a2bfe49cce",
       "第05章_切削加工基础/选择题/选择题.tex": "4ddd26dd7bc6f2ad739194a5baec0668bd263eafe53fe0d2e19f1b2cf6eef9ee",
       "第05章_切削加工基础/判断题/判断题.tex": "daf4ec4755ca8e2b245a63dcde19b0b9ee099e09bd6840319bc849deefd83804",
-      "第05章_切削加工基础/简答题/简答题.tex": "5cb7255c07b44ed631a024e1bc00ae948be8cb7e944ef71665e1939e984d4f02"
+      "第05章_切削加工基础/简答题/简答题.tex": "ab9d87cf7d0e4cbaf6430a2000cd7f2663a00080ab319a31b84a640adb9c35b7"
     }
   },
   "questions": [
@@ -2891,6 +2891,40 @@ window.METAL_REVIEW_QUIZ = {
       "source": {
         "file": "第05章_切削加工基础/简答题/简答题.tex",
         "number": 7
+      }
+    },
+    {
+      "id": "ch05-short-08",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch05",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "简述后角的作用以及选择原则。 （4 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "后角的作用",
+          "html": "后角可减小刀具后刀面与工件加工表面之间的摩擦。"
+        },
+        {
+          "label": "增大后角",
+          "html": "切削刃圆弧半径更小，切削刃更锋利。"
+        },
+        {
+          "label": "后角过大",
+          "html": "会使切削刃和刀头强度削弱，散热体积减小，加速刀具磨损。"
+        },
+        {
+          "label": "选择原则",
+          "html": "在保证加工质量和刀具耐用度的前提下，后角宜取较小值。"
+        }
+      ],
+      "source": {
+        "file": "第05章_切削加工基础/简答题/简答题.tex",
+        "number": 8
       }
     }
   ]
