@@ -409,6 +409,130 @@
     .prediction-answer img { display: block; width: 100%; height: auto; border: 1px solid #e2e6e7; border-radius: 10px; background: #fff; }
     .prediction-original-note { display: block; margin: 9px 3px 0; color: var(--muted); font-size: 11px; }
 
+    .announcement-hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+      margin-top: 6px;
+      padding: 28px 30px;
+      border-radius: 26px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 90% 0%, rgba(255, 213, 139, .24), transparent 16rem),
+        linear-gradient(125deg, #143c58 0%, #1c6872 100%);
+      box-shadow: var(--shadow);
+    }
+    .announcement-hero::after {
+      content: "";
+      position: absolute;
+      right: -72px;
+      bottom: -154px;
+      width: 270px;
+      height: 270px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%;
+      box-shadow: 0 0 0 38px rgba(255,255,255,.04), 0 0 0 76px rgba(255,255,255,.025);
+    }
+    .announcement-hero .eyebrow { position: relative; z-index: 1; margin-bottom: 5px; color: #ffdba9; }
+    .announcement-hero h2 { position: relative; z-index: 1; margin: 0 0 7px; font-size: clamp(27px, 4vw, 39px); letter-spacing: -.025em; }
+    .announcement-hero p { position: relative; z-index: 1; max-width: 760px; margin: 0; color: #dcecf1; font-size: 14px; }
+    .announcement-stamp {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      justify-items: center;
+      min-width: 132px;
+      padding: 14px 18px 12px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 20px;
+      background: rgba(255,255,255,.09);
+    }
+    .announcement-stamp strong { font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .announcement-stamp span { margin-top: 6px; color: #dcecf1; font-size: 11px; }
+
+    .announcement-day-list { display: grid; gap: 14px; margin-top: 16px; }
+    .announcement-day {
+      overflow: hidden;
+      border: 1px solid rgba(216,221,217,.96);
+      border-radius: 20px;
+      background: rgba(255,253,248,.95);
+      box-shadow: 0 12px 32px rgba(32,48,61,.06);
+    }
+    .announcement-day.is-today { border-color: rgba(23,61,99,.34); }
+    .announcement-day summary {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 18px 22px;
+      cursor: pointer;
+      list-style: none;
+    }
+    .announcement-day summary::-webkit-details-marker { display: none; }
+    .announcement-date { color: var(--navy); font-size: 19px; font-weight: 850; white-space: nowrap; }
+    .announcement-summary { color: var(--muted); font-size: 13px; }
+    .announcement-day-count {
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--navy);
+      background: var(--mist);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .announcement-day[open] .announcement-day-count { color: #fff; background: var(--navy); }
+    .announcement-items { display: grid; gap: 11px; padding: 0 20px 20px; }
+    .announcement-item {
+      display: grid;
+      grid-template-columns: 62px minmax(0, 1fr);
+      gap: 13px;
+      padding: 14px 16px;
+      border: 1px solid #e5e7e2;
+      border-radius: 15px;
+      background: #fff;
+    }
+    .announcement-tag {
+      align-self: start;
+      padding: 4px 8px;
+      border-radius: 999px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+    .announcement-tag.add { color: #21654c; background: #e2f3ea; }
+    .announcement-tag.update { color: var(--navy); background: var(--mist); }
+    .announcement-tag.fix { color: #8a4c06; background: #fff0d9; }
+    .announcement-tag.status { color: #5d6670; background: #eceff1; }
+    .announcement-item h3 { margin: 0 0 3px; font-size: 15px; }
+    .announcement-item p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .inventory-panel { margin-top: 16px; padding: 23px 24px 24px; }
+    .inventory-head { display: flex; justify-content: space-between; gap: 16px; align-items: end; margin-bottom: 16px; }
+    .inventory-head h3 { margin: 0; font-size: 23px; }
+    .inventory-head p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+    .inventory-live { padding: 5px 10px; border-radius: 999px; color: var(--green); background: #e5f3ed; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .inventory-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .inventory-stat { padding: 15px 13px; border-radius: 15px; background: #f7f9f8; border: 1px solid #e2e7e4; text-align: center; }
+    .inventory-stat strong { display: block; color: var(--navy); font-size: 28px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .inventory-stat span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+    .inventory-subhead { margin: 21px 0 9px; color: var(--navy); font-size: 13px; font-weight: 850; letter-spacing: .04em; }
+    .inventory-features { display: flex; flex-wrap: wrap; gap: 7px; }
+    .inventory-feature { padding: 5px 10px; border-radius: 999px; color: #42515f; background: #f3f1eb; border: 1px solid #e5e1d7; font-size: 11px; font-weight: 700; }
+    .inventory-chapter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .inventory-chapter { padding: 12px 13px; border: 1px solid #e4e7e2; border-radius: 14px; background: #fbfaf6; }
+    .inventory-chapter-head { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+    .inventory-chapter h4 { margin: 0; font-size: 13px; line-height: 1.45; }
+    .inventory-badge { flex: 0 0 auto; padding: 2px 7px; border-radius: 999px; color: var(--muted); background: #ecefe9; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .inventory-badge.has-questions { color: #8a4c06; background: #fff0d9; }
+    .inventory-resource-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .inventory-resource { display: inline-flex; align-items: center; padding: 4px 8px; border: 1px solid #d7e1e7; border-radius: 999px; color: var(--navy); background: #fff; font-size: 10px; font-weight: 750; text-decoration: none; }
+    a.inventory-resource::after { content: "↗"; margin-left: 3px; }
+    .inventory-resource.pending { border-style: dashed; border-color: #d8d5cb; color: #7b817d; background: transparent; }
+
 
     .settings-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
     .settings-card { padding: 22px; }
@@ -655,6 +779,10 @@
       .prediction-banner { grid-template-columns: 1fr; }
       .prediction-count { justify-self: start; grid-template-columns: auto auto; align-items: center; gap: 10px; }
       .prediction-count span { margin-top: 0; }
+      .announcement-hero { grid-template-columns: 1fr; }
+      .announcement-stamp { justify-self: start; grid-template-columns: auto auto; align-items: center; gap: 10px; }
+      .announcement-stamp span { margin-top: 0; }
+      .inventory-chapter-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 560px) {
@@ -681,6 +809,14 @@
       .prediction-index { width: 52px; height: 52px; border-radius: 15px; font-size: 20px; }
       .prediction-question { font-size: 16px; }
       .prediction-answer summary span { display: none; }
+      .announcement-hero { padding: 24px 22px; border-radius: 22px; }
+      .announcement-day summary { grid-template-columns: 1fr; gap: 3px; }
+      .announcement-day-count { justify-self: start; }
+      .announcement-item { grid-template-columns: 1fr; gap: 7px; }
+      .announcement-tag { justify-self: start; }
+      .inventory-panel { padding: 19px 15px 18px; }
+      .inventory-head { align-items: start; flex-direction: column; }
+      .inventory-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -750,6 +886,7 @@
 
     <nav class="tabs" role="tablist" aria-label="复习进度页面">
       <button class="tab" id="tab-overview" role="tab" aria-controls="panel-overview" aria-selected="true">总览</button>
+      <button class="tab" id="tab-announcements" role="tab" aria-controls="panel-announcements" aria-selected="false">公告</button>
       <button class="tab" id="tab-chapters" role="tab" aria-controls="panel-chapters" aria-selected="false">章节进度</button>
       <button class="tab" id="tab-predictions" role="tab" aria-controls="panel-predictions" aria-selected="false">五轮押题专栏</button>
       <button class="tab" id="tab-round3" role="tab" aria-controls="panel-round3" aria-selected="false">三轮执行台</button>
@@ -837,6 +974,51 @@
           <tbody id="chapterMatrix"></tbody>
         </table>
       </div>
+    </section>
+
+    <section class="panel" id="panel-announcements" role="tabpanel" aria-labelledby="tab-announcements" hidden>
+      <div class="announcement-hero">
+        <div>
+          <p class="eyebrow">DAILY UPDATE · THERMODYNAMICS</p>
+          <h2>公告与更新</h2>
+          <p>从 <span id="announcementStartedAt">2026-12-21</span> 起，每天记录“今天更新了什么”；下面还会根据站内实时数据自动列出“目前已有什么”。</p>
+        </div>
+        <div class="announcement-stamp" aria-label="今日更新条数">
+          <strong id="announcementTodayCount">00</strong>
+          <span id="announcementTodayLabel">今日更新</span>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>更新日志</h2>
+          <p>最新记录默认展开；历史记录可以折叠回看</p>
+        </div>
+      </div>
+      <div class="announcement-day-list" id="announcementDayList" aria-live="polite"></div>
+
+      <article class="card inventory-panel" aria-labelledby="inventoryTitle">
+        <div class="inventory-head">
+          <div>
+            <h3 id="inventoryTitle">目前已有什么</h3>
+            <p>根据当前章节、题库、五轮押题与资料链接自动汇总，不需要手工重复维护</p>
+          </div>
+          <span class="inventory-live">实时汇总</span>
+        </div>
+        <div class="inventory-stats" id="inventoryStats"></div>
+        <div class="inventory-subhead">已有功能</div>
+        <div class="inventory-features">
+          <span class="inventory-feature">学号独立空间</span>
+          <span class="inventory-feature">五轮加权进度</span>
+          <span class="inventory-feature">章节笔记与题库 PDF</span>
+          <span class="inventory-feature">五轮押题题面与解析原图</span>
+          <span class="inventory-feature">26 / 24 届三套题组</span>
+          <span class="inventory-feature">本地备份与恢复</span>
+          <span class="inventory-feature">公告与每日更新</span>
+        </div>
+        <div class="inventory-subhead">章节资料地图</div>
+        <div class="inventory-chapter-grid" id="inventoryChapterGrid"></div>
+      </article>
     </section>
 
     <section class="panel" id="panel-chapters" role="tabpanel" aria-labelledby="tab-chapters" hidden>
@@ -977,6 +1159,7 @@
     </div>
   </div>
 
+  <script src="announcements.js"></script>
   <script src="assets/hub-bridge.js" data-course="thermodynamics"></script>
   <script>
     const LEGACY_STORAGE_KEY = "thermo-review-progress-v2-20261208-reset";
@@ -1546,6 +1729,153 @@
       }).join("");
     }
 
+    function escapeAnnouncementHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function localDateKey(date = new Date()) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function formatAnnouncementDate(dateKey) {
+      const [year, month, day] = String(dateKey).split("-").map(Number);
+      if (!year || !month || !day) return String(dateKey);
+      const date = new Date(year, month - 1, day);
+      const weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+      return `${year}年${month}月${day}日 · ${weekdays[date.getDay()]}`;
+    }
+
+    function announcementTagClass(tag) {
+      const text = String(tag || "");
+      if (text.includes("新增") || text.includes("上线")) return "add";
+      if (text.includes("订正") || text.includes("修正")) return "fix";
+      if (text.includes("状态") || text.includes("暂无")) return "status";
+      return "update";
+    }
+
+    function chapterInventoryResources(chapter) {
+      const resources = [];
+      Object.entries(chapter.tasks).forEach(([round, tasks]) => {
+        tasks.forEach(task => {
+          if (task.href) {
+            const isCoreNote = round === "r1" && /核心笔记/.test(`${task.label} ${task.resourceLabel || ""}`);
+            let label = isCoreNote
+              ? "一轮 · 核心笔记 PDF"
+              : `${roundInfo[round]?.label || round} · ${task.label}`;
+            if (task.total) label += `（${task.total} 题）`;
+            resources.push({ href: task.href, label });
+          } else if (task.total) {
+            resources.push({
+              label: `${roundInfo[round]?.label || round} · ${task.label}（${task.total} 题）`
+            });
+          }
+        });
+      });
+      if (!resources.length) resources.push({ pending: "一轮笔记 PDF 待补充" });
+      return resources;
+    }
+
+    function renderInventory() {
+      const stats = document.getElementById("inventoryStats");
+      const grid = document.getElementById("inventoryChapterGrid");
+      if (!stats || !grid) return;
+      const notePdfCount = chapters.filter(chapter =>
+        Object.values(chapter.tasks).flat().some(task =>
+          task.id.includes("-r1-") && /核心笔记/.test(`${task.label} ${task.resourceLabel || ""}`) && task.href
+        )
+      ).length;
+      const recordedQuestions = chapters.reduce((sum, chapter) => sum + (Number(chapter.available) || 0), 0);
+      const predictionCount = Array.isArray(predictionQuestions) ? predictionQuestions.length : 0;
+      const inventoryStats = [
+        [chapters.length, "章已上线"],
+        [notePdfCount, "份一轮核心笔记 PDF"],
+        [recordedQuestions, "道已录题目 / 重点题"],
+        [predictionCount, "道五轮押题"]
+      ];
+      stats.innerHTML = inventoryStats.map(([value, label]) => `
+        <div class="inventory-stat">
+          <strong>${escapeAnnouncementHtml(value)}</strong>
+          <span>${escapeAnnouncementHtml(label)}</span>
+        </div>`).join("");
+      grid.innerHTML = chapters.map(chapter => {
+        const resources = chapterInventoryResources(chapter);
+        const hasQuestions = Number(chapter.available) > 0;
+        const resourceHtml = resources.map(resource => {
+          if (resource.href) {
+            return `<a class="inventory-resource" href="${escapeAnnouncementHtml(resource.href)}" target="_blank" rel="noopener">${escapeAnnouncementHtml(resource.label)}</a>`;
+          }
+          return `<span class="inventory-resource pending">${escapeAnnouncementHtml(resource.pending || resource.label)}</span>`;
+        }).join("");
+        return `
+          <section class="inventory-chapter" data-inventory-chapter="${escapeAnnouncementHtml(chapter.id)}">
+            <div class="inventory-chapter-head">
+              <h4>${escapeAnnouncementHtml(chapter.number)} · ${escapeAnnouncementHtml(chapter.name)}</h4>
+              <span class="inventory-badge ${hasQuestions ? "has-questions" : ""}">已录 ${Number(chapter.available) || 0} 题</span>
+            </div>
+            <div class="inventory-resource-list">${resourceHtml}</div>
+          </section>`;
+      }).join("");
+    }
+
+    function renderAnnouncements() {
+      const list = document.getElementById("announcementDayList");
+      const count = document.getElementById("announcementTodayCount");
+      const label = document.getElementById("announcementTodayLabel");
+      const started = document.getElementById("announcementStartedAt");
+      if (!list || !count || !label || !started) return;
+      const source = window.THERMO_ANNOUNCEMENTS || {};
+      const entries = Array.isArray(source.entries)
+        ? source.entries
+            .filter(entry => entry && /^\d{4}-\d{2}-\d{2}$/.test(String(entry.date || "")))
+            .slice()
+            .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+        : [];
+      const today = localDateKey();
+      const todayEntry = entries.find(entry => entry.date === today);
+      const todayCount = Array.isArray(todayEntry?.items) ? todayEntry.items.length : 0;
+      count.textContent = String(todayCount).padStart(2, "0");
+      label.textContent = todayEntry ? "今日更新" : "今日暂无更新";
+      if (source.startedAt) started.textContent = source.startedAt;
+      if (!entries.length) {
+        list.innerHTML = `<div class="card settings-card"><p>公告数据暂未载入，请稍后刷新页面。</p></div>`;
+      } else {
+        list.innerHTML = entries.map((entry, entryIndex) => {
+          const items = Array.isArray(entry.items) ? entry.items : [];
+          const isToday = entry.date === today;
+          const itemHtml = items.map(item => {
+            const tag = String(item.tag || "更新");
+            return `
+              <div class="announcement-item">
+                <span class="announcement-tag ${announcementTagClass(tag)}">${escapeAnnouncementHtml(tag)}</span>
+                <div>
+                  <h3>${escapeAnnouncementHtml(item.title || "")}</h3>
+                  <p>${escapeAnnouncementHtml(item.detail || "")}</p>
+                </div>
+              </div>`;
+          }).join("");
+          return `
+            <details class="announcement-day ${isToday ? "is-today" : ""}" ${entryIndex === 0 || isToday ? "open" : ""}>
+              <summary>
+                <span class="announcement-date">${escapeAnnouncementHtml(formatAnnouncementDate(entry.date))}</span>
+                <span class="announcement-summary">${escapeAnnouncementHtml(entry.summary || "")}</span>
+                <span class="announcement-day-count">${items.length} 项</span>
+              </summary>
+              <div class="announcement-items">${itemHtml}</div>
+            </details>`;
+        }).join("");
+      }
+      renderInventory();
+    }
+
     function renderCountdown() {
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -1845,6 +2175,7 @@
       saveState(true);
     });
 
+    renderAnnouncements();
     renderPredictionColumn();
     bootAccountSystem();
   </script>
