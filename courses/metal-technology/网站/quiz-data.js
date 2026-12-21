@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-21.4",
+  "version": "2026-12-21.7",
   "generatedFrom": "资料/二轮重点题 TeX 维护源",
   "pools": {
     "quiz": {
@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 81,
+    "total": 84,
     "byPool": {
       "quiz": 44,
-      "key": 37
+      "key": 40
     },
     "byFamily": {
-      "objective": 73,
-      "subjective": 8
+      "objective": 74,
+      "subjective": 10
     },
     "byType": {
       "single": 31,
       "multiple": 29,
-      "judgment": 13,
-      "short": 8
+      "judgment": 14,
+      "short": 10
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -67,8 +67,8 @@ window.METAL_REVIEW_QUIZ = {
       "第03章_压力加工/选择题/选择题.tex": "4c3e6e8649bc8e48cc99cd172383ed60f88c1b36248d333dfe155e0340225006",
       "第04章_焊接/选择题/选择题.tex": "6bea8d6e66a344c50db218a7ae5e88563506ab55ada17099794066a2bfe49cce",
       "第05章_切削加工基础/选择题/选择题.tex": "4ddd26dd7bc6f2ad739194a5baec0668bd263eafe53fe0d2e19f1b2cf6eef9ee",
-      "第05章_切削加工基础/判断题/判断题.tex": "23be38646fe1970586219af844c797f05c82aad28278667afc29b41551090d51",
-      "第05章_切削加工基础/简答题/简答题.tex": "a605a333cf4f298b449f59fec8edbd811b3f7544a84be6cbcadbc685f39018dc"
+      "第05章_切削加工基础/判断题/判断题.tex": "9b507ca24b4fb83d785b08458d1973887b026ed0c7d14ee90aae9e13f84eea39",
+      "第05章_切削加工基础/简答题/简答题.tex": "5cb7255c07b44ed631a024e1bc00ae948be8cb7e944ef71665e1939e984d4f02"
     }
   },
   "questions": [
@@ -2652,6 +2652,24 @@ window.METAL_REVIEW_QUIZ = {
       }
     },
     {
+      "id": "ch05-judgment-05",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "换刀重磨最好的阶段是正常磨损阶段的后期，急剧磨损阶段之前。",
+      "options": [],
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "正确。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第05章_切削加工基础/判断题/判断题.tex",
+        "number": 5
+      }
+    },
+    {
       "id": "ch05-short-01",
       "pool": "key",
       "family": "subjective",
@@ -2803,6 +2821,58 @@ window.METAL_REVIEW_QUIZ = {
       "source": {
         "file": "第05章_切削加工基础/简答题/简答题.tex",
         "number": 5
+      }
+    },
+    {
+      "id": "ch05-short-06",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch05",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "简述刀具磨损的形式以及过程。 （5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "1. 刀具磨损形式",
+          "html": "（1）后刀面磨损；（2）前刀面磨损；（3）前、后刀面同时磨损。"
+        },
+        {
+          "label": "2. 刀具磨损过程",
+          "html": "（1）初期磨损阶段：这一阶段磨损较快，这是因为切削刃上应力集中，后刀面上很快被磨出一个窄的面，这样就使压强减小，磨损速度稳定下来；（2）正常磨损阶段：在该阶段里，磨损量随时间均匀增加；（3）急剧磨损阶段：这时，由于刀具变钝，切削力增大，温度升高，使磨损大大加剧。"
+        }
+      ],
+      "source": {
+        "file": "第05章_切削加工基础/简答题/简答题.tex",
+        "number": 6
+      }
+    },
+    {
+      "id": "ch05-short-07",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch05",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "换刀重磨最好的阶段是什么？ （2 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "1. 正常磨损阶段后期",
+          "html": "换刀重磨应选择在刀具正常磨损阶段的后期。"
+        },
+        {
+          "label": "2. 急剧磨损阶段之前",
+          "html": "必须在急剧磨损阶段之前完成换刀重磨。"
+        }
+      ],
+      "source": {
+        "file": "第05章_切削加工基础/简答题/简答题.tex",
+        "number": 7
       }
     }
   ]
