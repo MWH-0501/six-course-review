@@ -1,5 +1,5 @@
 window.METAL_REVIEW_CONTENT = {
-  version: "2026-12-20.2",
+  version: "2026-12-21.1",
   course: "金属工艺学",
   semester: "2026 秋季学期",
   examDate: "2027-01-04",

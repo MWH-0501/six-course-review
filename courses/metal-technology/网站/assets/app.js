@@ -12,6 +12,7 @@
   const questionTypes = content.round2Types;
   const quizBank = window.METAL_REVIEW_QUIZ || { questions: [], pools: {}, families: {}, types: {}, meta: {} };
   const quizQuestions = Array.isArray(quizBank.questions) ? quizBank.questions : [];
+  const shortAnswerQuestions = quizQuestions.filter((question) => question.type === "short" && Array.isArray(question.solutionBlocks) && question.solutionBlocks.length > 1);
   const quizQuestionById = new Map(quizQuestions.map((question) => [question.id, question]));
   const COLLECTION_NAME = "metalworking-review-2026";
   const ACCOUNTS_KEY = `${COLLECTION_NAME}-accounts-v1`;
@@ -22,15 +23,24 @@
     r1: { label: "一轮", detail: "重点知识", weight: 0.4, tone: "r1" },
     r2: { label: "二轮", detail: "内置刷题", weight: 0.3, tone: "r2" },
     r3: { label: "三轮", detail: "两套真题", weight: 0.1, tone: "r3" },
-    r4: { label: "四轮", detail: "双轨背诵", weight: 0.2, tone: "r4" }
+    r4: { label: "四轮", detail: "简答抽背", weight: 0.2, tone: "r4" }
   };
 
   const ui = {
     activePanel: "dashboard",
     questionChapter: "all",
     questionType: "all",
-    quiz: createQuizUi()
+    quiz: createQuizUi(),
+    recite: createReciteUi()
   };
+
+  function createReciteUi() {
+    return {
+      chapter: "all",
+      mode: "setup",
+      session: null
+    };
+  }
 
   function createQuizUi() {
     return {
@@ -408,6 +418,28 @@
     return Boolean(record && record.attempts > 0 && !record.weak);
   }
 
+  function shortAnswerPoints(question) {
+    const configured = chapters.find((chapter) => chapter.id === question.chapterId)?.r2.short.pointsByQuestion;
+    const sourceNumber = Number(question.source?.number) || 1;
+    const configuredPoints = Array.isArray(configured) ? Number(configured[sourceNumber - 1]) : Number.NaN;
+    if (configuredPoints > 0) return configuredPoints;
+    const promptPoints = Number((String(question.promptHtml || "").match(/(\d+)\s*分/) || [])[1]);
+    return promptPoints > 0 ? promptPoints : 5;
+  }
+
+  function shortAnswerStats() {
+    const stats = shortAnswerQuestions.reduce((result, question) => {
+      const record = quizRecordFor(question.id);
+      if (!record || record.attempts === 0) result.unseen += 1;
+      else if (record.weak) result.weak += 1;
+      else result.mastered += 1;
+      result.total += 1;
+      return result;
+    }, { total: 0, mastered: 0, weak: 0, unseen: 0 });
+    stats.progress = stats.total ? stats.mastered / stats.total * 100 : 0;
+    return stats;
+  }
+
   function quizCatalogType(typeId) {
     return typeId === "single" || typeId === "multiple" ? "choice" : typeId;
   }
@@ -459,19 +491,18 @@
   }
 
   function round4BigProgress() {
-    return average(chapters.map((chapter) => state.r4[chapter.id] || 0));
-  }
-
-  function round4KeyProgress() {
-    return average(chapters.map((chapter) => state.r4Key[chapter.id] || 0));
+    return shortAnswerStats().progress;
   }
 
   function round4Progress() {
-    return average([round4BigProgress(), round4KeyProgress()]);
+    return round4BigProgress();
   }
 
   function chapterRecitationProgress(chapter) {
-    return average([state.r4[chapter.id] || 0, state.r4Key[chapter.id] || 0]);
+    const questions = shortAnswerQuestions.filter((question) => question.chapterId === chapter.id);
+    if (!questions.length) return 0;
+    const mastered = questions.filter((question) => isQuizMastered(question.id)).length;
+    return mastered / questions.length * 100;
   }
 
   function chapterProgress(chapter) {
@@ -609,17 +640,11 @@
       day: "numeric",
       weekday: "long"
     }).format(now);
-    $("#checkinTodayLabel").textContent = new Intl.DateTimeFormat("zh-CN", {
-      month: "2-digit",
-      day: "2-digit",
-      weekday: "short"
-    }).format(now);
-
     renderDashboard();
     renderChapterList();
     renderQuestionFiltersAndCards();
     renderExamCards();
-    renderReciteCards();
+    renderRecitePanel();
     renderQuizPanel();
     applyQuestionFilters();
     refreshComputedViews();
@@ -743,13 +768,13 @@
 
             <section class="chapter-round">
               <div class="chapter-round-head">
-                <h3>四轮 · 本章双轨背诵</h3>
-                <span>权重 20% · 两类各占一半</span>
+                <h3>四轮 · 本章简答抽背</h3>
+                <span>权重 20% · 已掌握题数 / 本章简答题数</span>
               </div>
               <div class="chapter-dual-recite">
-                <div><span>大题背诵</span><strong>${Math.round(state.r4[chapter.id] || 0)}%</strong></div>
-                <div><span>老师勾画重点题</span><strong>${Math.round(state.r4Key[chapter.id] || 0)}%</strong></div>
-                <div><span>本章背诵均值</span><strong data-recite-value="${chapter.id}">${Math.round(chapterRecitationProgress(chapter))}%</strong></div>
+                <div><span>本章简答题</span><strong>${shortAnswerQuestions.filter((question) => question.chapterId === chapter.id).length} 道</strong></div>
+                <div><span>已掌握</span><strong>${shortAnswerQuestions.filter((question) => question.chapterId === chapter.id && isQuizMastered(question.id)).length} 道</strong></div>
+                <div><span>本章抽背进度</span><strong data-recite-value="${chapter.id}">${Math.round(chapterRecitationProgress(chapter))}%</strong></div>
               </div>
             </section>
           </div>
@@ -757,7 +782,6 @@
       `;
     }).join("");
 
-    $$('input[type="range"]', grid).forEach(updateRangeFill);
   }
 
   function renderQuestionFiltersAndCards() {
@@ -856,49 +880,6 @@
     }).join("");
   }
 
-  function renderReciteCards() {
-    const tracks = [
-      { id: "big", title: "大题背诵", detail: "简答与综合大题 · 本轮占 10%", values: state.r4 },
-      { id: "key", title: "老师勾画重点题背诵", detail: "老师明确勾画的重点题 · 本轮占 10%", values: state.r4Key }
-    ];
-    $("#reciteGrid").innerHTML = tracks.map((track) => `
-      <section class="recite-track" data-recite-track-section="${track.id}">
-        <div class="recite-track-head">
-          <div><span class="section-kicker">${track.id === "big" ? "SHORT-ANSWER RECITATION" : "TEACHER-MARKED KEY POINTS"}</span><h2>${track.title}</h2></div>
-          <span>${track.detail}</span>
-        </div>
-        <div class="recite-grid">
-          ${chapters.map((chapter) => {
-            const value = Math.round(track.values[chapter.id] || 0);
-            return `
-              <article class="recite-card" data-recite-card="${track.id}-${chapter.id}">
-                <div class="recite-card-head">
-                  <div><span>${chapter.number}</span><h3>${escapeHtml(chapter.name)}</h3></div>
-                  <strong class="recite-percent" data-recite-card-value="${track.id}-${chapter.id}">${value}%</strong>
-                </div>
-                <div class="range-wrap">
-                  <input type="range" min="0" max="100" step="1" value="${value}"
-                    data-recite-chapter="${chapter.id}" data-recite-kind="${track.id}" aria-label="${escapeHtml(chapter.name)}${track.title}进度">
-                </div>
-                <div class="recite-card-foot">
-                  <span>${escapeHtml(chapter.kicker)}</span>
-                  <span data-recite-today="${track.id}-${chapter.id}">${state.history[dateKey()] ? "今日已记录" : "尚未记录今日进度"}</span>
-                </div>
-              </article>
-            `;
-          }).join("")}
-        </div>
-      </section>
-    `).join("");
-
-    $$('input[type="range"]', $("#reciteGrid")).forEach(updateRangeFill);
-  }
-
-  function updateRangeFill(input) {
-    const value = Number(input.value) || 0;
-    input.style.setProperty("--range-fill", `${value}%`);
-  }
-
   function refreshComputedViews() {
     if (!state) return;
 
@@ -951,7 +932,7 @@
     $("#progressHeadline").textContent = headline;
     $("#progressDetail").textContent = detail;
 
-    const todayDone = Boolean(state.history[dateKey()]);
+    const shortStats = shortAnswerStats();
     const remainingDays = daysUntilExam();
     const countdownLead = remainingDays === null
       ? ""
@@ -961,7 +942,7 @@
           ? "今天期末考试 · "
           : "";
     $("#todayHeadline").textContent =
-      `${countdownLead}一轮 ${formatPercent(roundValues.r1)} · 二轮 ${formatPercent(roundValues.r2)} · ${todayDone ? "今日已背诵打卡" : "今日背诵待打卡"}`;
+      `${countdownLead}一轮 ${formatPercent(roundValues.r1)} · 二轮 ${formatPercent(roundValues.r2)} · 简答错题待销账 ${shortStats.weak} 道`;
   }
 
   function renderChapterMatrix() {
@@ -1045,111 +1026,14 @@
   }
 
   function refreshReciteViews(roundValue) {
-    const today = dateKey();
-    const todayEntry = state.history[today];
-    const averageNow = round4Progress();
-    const streak = checkinStreak();
-    const totalDays = Object.keys(state.history).length;
-
-    $("#todayAverageDial").style.setProperty("--progress", Math.round(averageNow));
-    $("#todayAverageValue").textContent = formatPercent(averageNow);
-    $("#reciteStreak").textContent = `${streak} 天`;
-    $("#reciteDays").textContent = totalDays;
-    $("#reciteRoundValue").textContent = formatPercent(roundValue);
-    $("#dashboardStreak").textContent = `${streak} 天`;
-    $("#dashboardCheckinCount").textContent = totalDays;
-    $("#dashboardReciteAverage").textContent = formatPercent(averageNow);
-    $("#dashboardTodayStatus").textContent = todayEntry ? "已打卡" : "未打卡";
-
-    if (todayEntry) {
-      $("#checkinHeadline").textContent = "今天已经留下背诵快照";
-      $("#todayCheckinButton").textContent = "更新今日打卡";
-    } else {
-      $("#checkinHeadline").textContent = "今天还没有背诵打卡";
-      $("#todayCheckinButton").textContent = "今日完成打卡";
-    }
-
+    const stats = shortAnswerStats();
+    $("#dashboardMasteredBadge").textContent = `${stats.mastered} / ${stats.total} 已掌握`;
+    $("#dashboardMasteredCount").textContent = stats.mastered;
+    $("#dashboardWeakCount").textContent = stats.weak;
+    $("#dashboardReciteAverage").textContent = formatPercent(roundValue);
     chapters.forEach((chapter) => {
-      ["big", "key"].forEach((kind) => {
-        const value = Math.round((kind === "big" ? state.r4 : state.r4Key)[chapter.id] || 0);
-        const range = $(`[data-recite-chapter="${chapter.id}"][data-recite-kind="${kind}"]`);
-        if (range) {
-          range.value = value;
-          updateRangeFill(range);
-        }
-        $(`[data-recite-card-value="${kind}-${chapter.id}"]`)?.replaceChildren(document.createTextNode(`${value}%`));
-        const todayLabel = $(`[data-recite-today="${kind}-${chapter.id}"]`);
-        if (todayLabel) todayLabel.textContent = todayEntry ? "今日已记录" : "尚未记录今日进度";
-      });
       $(`[data-recite-value="${chapter.id}"]`)?.replaceChildren(document.createTextNode(`${Math.round(chapterRecitationProgress(chapter))}%`));
     });
-
-    renderDashboardWeek();
-    renderHistory();
-  }
-
-  function renderDashboardWeek() {
-    $("#dashboardWeekStrip").innerHTML = Array.from({ length: 7 }, (_, index) => {
-      const date = offsetDate(index - 6);
-      const key = dateKey(date);
-      const checked = Boolean(state.history[key]);
-      const isToday = index === 6;
-      const label = new Intl.DateTimeFormat("zh-CN", { weekday: "narrow" }).format(date);
-      return `
-        <div class="week-day ${checked ? "is-checked" : ""} ${isToday ? "is-today" : ""}" title="${key}${checked ? " 已打卡" : ""}">
-          <i></i><span>${label}</span>
-        </div>
-      `;
-    }).join("");
-  }
-
-  function renderHistory() {
-    const rows = historyEntriesDescending().slice(0, 10);
-    const list = $("#historyList");
-    if (!rows.length) {
-      list.innerHTML = '<div class="empty-state">还没有打卡记录。调整九章进度条后，点“今日完成打卡”生成第一条记录。</div>';
-      return;
-    }
-
-    list.innerHTML = rows.map(([date, entry]) => {
-      const checkedChapters = Object.values(entry.values || {}).filter((value) => Number(value) > 0).length;
-      const checkedBig = Object.values(entry.bigValues || {}).filter((value) => Number(value) > 0).length;
-      const checkedKey = Object.values(entry.keyValues || {}).filter((value) => Number(value) > 0).length;
-      return `
-        <div class="history-row">
-          <span class="history-date">${escapeHtml(date)}</span>
-          <div>
-            <div class="thin-track"><div class="thin-fill" style="width:${entry.average}%;background:#4e8470"></div></div>
-          </div>
-          <strong>${formatPercent(entry.average)}</strong>
-        </div>
-        <div class="micro-note" style="margin:-6px 0 5px 99px">${checkedBig || checkedKey ? `大题 ${checkedBig} / 9 章 · 老师勾画重点 ${checkedKey} / 9 章有记录` : `${checkedChapters} / 9 章有背诵记录`}</div>
-      `;
-    }).join("");
-  }
-
-  function recordCheckin() {
-    const today = dateKey();
-    const values = {};
-    const bigValues = {};
-    const keyValues = {};
-    chapters.forEach((chapter) => {
-      bigValues[chapter.id] = Number(state.r4[chapter.id] || 0);
-      keyValues[chapter.id] = Number(state.r4Key[chapter.id] || 0);
-      values[chapter.id] = chapterRecitationProgress(chapter);
-    });
-
-    state.history[today] = {
-      values,
-      bigValues,
-      keyValues,
-      average: round4Progress(),
-      at: new Date().toISOString()
-    };
-
-    saveState(true);
-    refreshComputedViews();
-    showToast("今日背诵状态已记录。");
   }
 
   function switchPanel(panelName, updateHash = true) {
@@ -1167,6 +1051,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     if (panelName === "quiz") renderQuizPanel();
+    if (panelName === "recite") renderRecitePanel();
     closeAccountMenu();
   }
 
@@ -1866,7 +1751,394 @@
     }
   }
 
+  function shortAnswerQuestionPoints(question) {
+    return shortAnswerPoints(question);
+  }
+
+  function shortAnswerChapterName(question) {
+    return chapters.find((chapter) => chapter.id === question.chapterId)?.name || question.chapterId;
+  }
+
+  function shortAnswerSlotTitle(question, index) {
+    const block = question.solutionBlocks[index];
+    if (block.label) return block.label;
+    if (block.number) return `要点 ${block.number}`;
+    if (/易混提醒/.test(block.html)) return "易混提醒";
+    return `要点 ${index + 1}`;
+  }
+
+  function normaliseReciteChapter() {
+    if (ui.recite.chapter !== "all" && !shortAnswerQuestions.some((question) => question.chapterId === ui.recite.chapter)) {
+      ui.recite.chapter = "all";
+    }
+  }
+
+  function shortAnswerQuestionsForChapter(chapterId) {
+    return shortAnswerQuestions.filter((question) => chapterId === "all" || question.chapterId === chapterId);
+  }
+
+  function shuffledIndexes(length) {
+    const indexes = Array.from({ length }, (_, index) => index);
+    for (let index = indexes.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [indexes[index], indexes[swapIndex]] = [indexes[swapIndex], indexes[index]];
+    }
+    return indexes;
+  }
+
+  function pickShortAnswerQuestions(questions, retryMode) {
+    const ordered = shuffleQuestions(questions).sort((left, right) => {
+      const leftRecord = quizRecordFor(left.id);
+      const rightRecord = quizRecordFor(right.id);
+      if (retryMode) {
+        const streakDifference = (rightRecord?.retryStreak || 0) - (leftRecord?.retryStreak || 0);
+        if (streakDifference) return streakDifference;
+      } else {
+        const leftSeen = leftRecord?.attempts ? 1 : 0;
+        const rightSeen = rightRecord?.attempts ? 1 : 0;
+        if (leftSeen !== rightSeen) return leftSeen - rightSeen;
+      }
+      return String(leftRecord?.lastAttemptAt || "").localeCompare(String(rightRecord?.lastAttemptAt || ""));
+    });
+    return shuffleQuestions(ordered.slice(0, 5));
+  }
+
+  function startReciteSession(retryMode = false) {
+    normaliseReciteChapter();
+    const scoped = shortAnswerQuestionsForChapter(ui.recite.chapter);
+    const eligible = retryMode
+      ? scoped.filter((question) => quizRecordFor(question.id)?.weak)
+      : scoped.filter((question) => !quizRecordFor(question.id)?.weak);
+    if (!eligible.length) {
+      showToast(retryMode ? "当前章节没有待销账的简答错题。" : "当前章节没有可抽的新题；请改用错题重刷。");
+      return;
+    }
+    const selected = pickShortAnswerQuestions(eligible, retryMode);
+    const responses = {};
+    selected.forEach((question) => {
+      const points = shortAnswerQuestionPoints(question);
+      responses[question.id] = {
+        maxPoints: points,
+        remainingPoints: points,
+        mistakes: 0,
+        mistakesBySlot: {},
+        filled: [],
+        activeSlot: 0,
+        bankOrder: shuffledIndexes(question.solutionBlocks.length),
+        lastWrong: null,
+        status: "active",
+        score: points,
+        outcome: null
+      };
+    });
+    ui.recite.mode = "session";
+    ui.recite.session = {
+      retryMode,
+      chapter: ui.recite.chapter,
+      ids: selected.map((question) => question.id),
+      currentIndex: 0,
+      responses,
+      startedAt: new Date().toISOString(),
+      finished: false
+    };
+    renderRecitePanel();
+  }
+
+  function finishReciteQuestion(question, response) {
+    const perfect = response.mistakes === 0 && response.filled.length === question.solutionBlocks.length;
+    response.score = Math.max(0, response.remainingPoints);
+    response.status = perfect ? "passed" : response.filled.length === question.solutionBlocks.length ? "partial" : "failed";
+    response.outcome = applyQuizOutcome(question, perfect, ui.recite.session.retryMode);
+    response.finishedAt = new Date().toISOString();
+    saveState(true);
+    refreshComputedViews();
+  }
+
+  function chooseReciteAnswer(choiceIndex) {
+    const session = ui.recite.session;
+    if (!session || session.finished) return;
+    const question = quizQuestionById.get(session.ids[session.currentIndex]);
+    const response = question && session.responses[question.id];
+    if (!response || response.status !== "active") return;
+    const activeSlot = response.activeSlot;
+    if (choiceIndex === activeSlot) {
+      response.filled.push(choiceIndex);
+      response.activeSlot += 1;
+      response.lastWrong = null;
+      if (response.filled.length === question.solutionBlocks.length) {
+        finishReciteQuestion(question, response);
+      }
+    } else {
+      response.mistakes += 1;
+      response.remainingPoints = Math.max(0, response.remainingPoints - 1);
+      response.mistakesBySlot[activeSlot] = (response.mistakesBySlot[activeSlot] || 0) + 1;
+      response.lastWrong = { slot: activeSlot, choice: choiceIndex, at: Date.now() };
+      if (response.remainingPoints === 0) {
+        finishReciteQuestion(question, response);
+      }
+    }
+    renderRecitePanel();
+  }
+
+  function renderReciteSetup() {
+    normaliseReciteChapter();
+    const stats = shortAnswerStats();
+    const chapterCounts = chapters.map((chapter) => ({
+      chapter,
+      count: shortAnswerQuestions.filter((question) => question.chapterId === chapter.id).length
+    })).filter((item) => item.count > 0);
+    const scoped = shortAnswerQuestionsForChapter(ui.recite.chapter);
+    const eligible = scoped.filter((question) => !quizRecordFor(question.id)?.weak);
+    const weak = scoped.filter((question) => quizRecordFor(question.id)?.weak);
+    const chapterOptions = chapterCounts.map(({ chapter, count }) => `
+      <option value="${chapter.id}" ${ui.recite.chapter === chapter.id ? "selected" : ""}>${chapter.number} · ${escapeHtml(chapter.name)}（${count} 题）</option>
+    `).join("");
+    return `
+      <div class="sa-hero">
+        <div>
+          <span class="section-kicker">FILL IN THE ANSWER BLOCKS</span>
+          <h2>选答案块，把参考答案一块一块拼完整</h2>
+          <p>每轮最多随机抽 5 题；当前章节不足 5 题时全抽。每个空只有选对才填入，选错立刻显示红叉并扣 1 分，空位不变，可以继续选。</p>
+        </div>
+        <div class="sa-hero-score">
+          <strong>${formatPercent(stats.progress)}</strong>
+          <span>简答掌握度</span>
+        </div>
+      </div>
+      <div class="sa-overall-grid">
+        <div><span>简答汇总</span><strong>${stats.total} 题</strong></div>
+        <div><span>答案块</span><strong>${shortAnswerQuestions.reduce((sum, question) => sum + question.solutionBlocks.length, 0)} 块</strong></div>
+        <div><span>已掌握</span><strong>${stats.mastered} 题</strong></div>
+        <div><span>错题待销账</span><strong>${stats.weak} 题</strong></div>
+      </div>
+      <section class="sa-setup-card">
+        <div class="sa-setup-heading">
+          <div><span class="section-kicker">CHAPTER & DRAW</span><h2>选择章节，开始抽背</h2></div>
+          <span class="sa-rule-chip">每错扣 1 分</span>
+        </div>
+        <div class="sa-filter-row">
+          <label for="reciteChapterSelect"><span>背诵章节</span>
+            <select id="reciteChapterSelect">
+              <option value="all" ${ui.recite.chapter === "all" ? "selected" : ""}>全部有题章节（${shortAnswerQuestions.length} 题）</option>
+              ${chapterOptions}
+            </select>
+          </label>
+          <div class="sa-draw-summary">
+            <span>本轮可抽 <strong>${Math.min(5, eligible.length)}</strong> / 5 题</span>
+            <span>待销账 <strong>${weak.length}</strong> 题</span>
+          </div>
+        </div>
+        <div class="sa-start-actions">
+          <button class="primary-button" type="button" data-recite-start ${eligible.length ? "" : "disabled"}>随机抽题 <span>${eligible.length ? `${Math.min(5, eligible.length)} 题` : "暂无可抽题"}</span></button>
+          <button class="ghost-button sa-wrong-button" type="button" data-recite-start-wrong ${weak.length ? "" : "disabled"}>错题重刷 <span>${weak.length ? `${Math.min(5, weak.length)} 题待销账` : "暂无错题"}</span></button>
+        </div>
+        <div class="sa-rules">
+          <div><b>01</b><span><strong>先看题干</strong>每题开始时只展示题干与答案结构。</span></div>
+          <div><b>02</b><span><strong>选块填空</strong>选中答案块后自动填入当前空；选错标红叉并扣 1 分。</span></div>
+          <div><b>03</b><span><strong>结算规则</strong>填完所有空或分值归零即结束；只有满分才算本次答对。</span></div>
+        </div>
+      </section>
+      <div class="sa-weak-note"><strong>错题规则与选择题一致</strong><span>非满分进入错题本；必须在“错题重刷”中连续 3 次满分，才会销账并重新计入掌握度。</span></div>
+    `;
+  }
+
+  function renderReciteAnswerSlot(question, response, index) {
+    const block = question.solutionBlocks[index];
+    const title = shortAnswerSlotTitle(question, index);
+    const isFilled = index < response.filled.length;
+    const isActive = response.status === "active" && index === response.activeSlot;
+    const wrongHere = response.lastWrong?.slot === index ? response.lastWrong : null;
+    const mistakeCount = response.mistakesBySlot[index] || 0;
+    let body = "";
+    if (isFilled) {
+      body = `<div class="sa-slot-filled">${block.html}</div>`;
+    } else if (wrongHere) {
+      const wrongBlock = question.solutionBlocks[wrongHere.choice];
+      body = `
+        <div class="sa-slot-wrong" role="status">
+          <span class="sa-red-x" aria-label="填错">×</span>
+          <div><strong>填错了，扣 1 分</strong><p>${wrongBlock.html}</p><small>这个空还没有填上，请继续选择。</small></div>
+        </div>
+      `;
+    } else if (isActive) {
+      body = '<div class="sa-slot-waiting"><span></span>从下方选择答案块填入这里</div>';
+    } else {
+      body = '<div class="sa-slot-locked">按顺序继续填写</div>';
+    }
+    return `
+      <li class="sa-answer-slot ${isFilled ? "is-filled" : ""} ${isActive ? "is-active" : ""} ${wrongHere ? "is-wrong" : ""}" data-recite-slot="${index}">
+        <div class="sa-slot-label">
+          <span>${escapeHtml(title)}</span>
+          ${isFilled ? `<em>${mistakeCount ? `<b class="sa-slot-x">×</b> 曾错 ${mistakeCount} 次` : "<b>✓</b> 已填入"}</em>` : isActive ? "<em>当前空</em>" : ""}
+        </div>
+        ${body}
+      </li>
+    `;
+  }
+
+  function renderReciteReference(question) {
+    return `
+      <div class="sa-reference">
+        <span class="section-kicker">COMPLETE REFERENCE</span>
+        <div class="sa-reference-list">${question.solutionBlocks.map((block, index) => `
+          <div><strong>${escapeHtml(shortAnswerSlotTitle(question, index))}</strong><p>${block.html}</p></div>
+        `).join("")}</div>
+      </div>
+    `;
+  }
+
+  function renderReciteQuestion(session) {
+    const question = quizQuestionById.get(session.ids[session.currentIndex]);
+    const response = session.responses[question.id];
+    const total = session.ids.length;
+    const resolved = response.status !== "active";
+    const availableChoices = response.bankOrder.filter((choice) => !response.filled.includes(choice));
+    const feedback = response.status === "passed"
+      ? `<div class="sa-feedback is-passed"><b>✓</b><div><strong>全部填对，本题得分 ${formatPoints(response.score)} / ${formatPoints(response.maxPoints)}</strong><span>${escapeHtml(response.outcome.message)}</span></div></div>`
+      : response.status === "partial"
+        ? `<div class="sa-feedback is-wrong"><b>×</b><div><strong>答案已填完，但扣了 ${response.mistakes} 分：本题得分 ${formatPoints(response.score)} / ${formatPoints(response.maxPoints)}</strong><span>${escapeHtml(response.outcome.message)}</span></div></div>`
+        : response.status === "failed"
+          ? `<div class="sa-feedback is-wrong"><b>×</b><div><strong>本题 ${formatPoints(response.maxPoints)} 分已扣完</strong><span>${escapeHtml(response.outcome.message)}</span></div></div>`
+          : `<div class="sa-feedback ${response.lastWrong ? "is-wrong" : ""}"><b>${response.lastWrong ? "×" : "−"}</b><div><strong>${response.lastWrong ? `刚才填错，已扣 1 分；本题还剩 ${response.remainingPoints} 分` : `本题还有 ${response.remainingPoints} 分，当前填第 ${response.activeSlot + 1} 空`}</strong><span>${response.lastWrong ? "当前空保持不变，从下方换一个答案块继续。" : "选中答案块后会立即判定并自动填入当前空。"}</span></div></div>`;
+    return `
+      <div class="sa-session-top">
+        <button class="text-button" type="button" data-recite-exit>← 退出本组</button>
+        <div>
+          <span class="section-kicker">${session.retryMode ? "WRONG-ANSWER RETRY · 连续满分 3 次销账" : "SHORT-ANSWER RECITATION"}</span>
+          <h2>${ui.recite.chapter === "all" ? "全部有题章节" : shortAnswerChapterName(question)} · ${session.retryMode ? "错题重刷" : "简答抽背"}</h2>
+          <p>本组随机抽到 ${total} 题 · 当前第 ${session.currentIndex + 1} / ${total} 题 · 每错扣 1 分</p>
+        </div>
+        <div class="sa-session-count"><strong>${session.currentIndex + 1}</strong><span>/ ${total} 题</span></div>
+      </div>
+      <div class="sa-step-strip" aria-label="本组答题进度">
+        ${session.ids.map((id, index) => {
+          const stateName = session.responses[id].status === "active" ? index === session.currentIndex ? "current" : "pending" : session.responses[id].status;
+          return `<i class="${stateName}"></i>`;
+        }).join("")}
+      </div>
+      <article class="sa-question-card ${resolved ? `is-${response.status}` : ""}" data-recite-question="${question.id}">
+        <div class="sa-question-meta">
+          <div><span class="sa-question-no">${String(session.currentIndex + 1).padStart(2, "0")}</span><span>${escapeHtml(shortAnswerChapterName(question))} · 简答题</span></div>
+          <div class="sa-points"><span>本题</span><strong>${formatPoints(response.remainingPoints)}</strong><small>/ ${formatPoints(response.maxPoints)} 分</small></div>
+        </div>
+        <div class="sa-stem"><span>题干</span><div>${question.promptHtml}</div></div>
+        <div class="sa-board-heading"><div><span class="section-kicker">ANSWER BLOCKS</span><h3>参考答案填空</h3></div><span>共 ${question.solutionBlocks.length} 个空</span></div>
+        <ol class="sa-answer-board">
+          ${question.solutionBlocks.map((_, index) => renderReciteAnswerSlot(question, response, index)).join("")}
+        </ol>
+        ${feedback}
+        ${resolved
+          ? `<div class="sa-next-row">${response.status === "failed" ? '<span>分值已扣完，先对照完整答案复习一遍。</span>' : `<span>${session.currentIndex + 1 === total ? "本组题目已全部完成。" : "结算已写入错题系统，继续下一题。"}</span>`}<button class="primary-button" type="button" data-recite-next>${session.currentIndex + 1 === total ? "查看本组结果" : "下一题"} <span>→</span></button></div>${response.status === "failed" ? renderReciteReference(question) : ""}`
+          : `<div class="sa-bank-wrap">
+              <div class="sa-bank-heading"><div><span class="section-kicker">CHOOSE A BLOCK</span><h3>选择答案块</h3></div><span>已打乱顺序 · 选对自动填入</span></div>
+              <div class="sa-answer-bank">
+                ${availableChoices.map((choice) => {
+                  const wrong = response.lastWrong?.choice === choice && response.lastWrong?.slot === response.activeSlot;
+                  return `<button type="button" class="sa-answer-choice ${wrong ? "is-wrong" : ""}" data-recite-choice="${choice}" aria-label="${wrong ? "刚才选错的答案块：" : "选择这个答案块："}${escapeHtml(question.solutionBlocks[choice].html.replace(/<[^>]+>/g, ""))}">${wrong ? '<span class="sa-choice-x">×</span>' : '<span class="sa-choice-mark">选</span>'}<span class="sa-choice-copy">${question.solutionBlocks[choice].html}</span></button>`;
+                }).join("")}
+              </div>
+            </div>`}
+      </article>
+    `;
+  }
+
+  function renderReciteResult(session) {
+    const questions = session.ids.map((id) => quizQuestionById.get(id)).filter(Boolean);
+    const responses = questions.map((question) => session.responses[question.id]);
+    const perfect = responses.filter((response) => response.status === "passed").length;
+    const score = responses.reduce((sum, response) => sum + response.score, 0);
+    const maxScore = responses.reduce((sum, response) => sum + response.maxPoints, 0);
+    const weakNow = shortAnswerQuestions.filter((question) => quizRecordFor(question.id)?.weak).length;
+    return `
+      <div class="sa-result-hero">
+        <div>
+          <span class="section-kicker">${session.retryMode ? "RETRY RESULT" : "RECITATION COMPLETE"}</span>
+          <h2>本组简答完成：全对 ${perfect} / ${questions.length} 题</h2>
+          <p>${session.chapter === "all" ? "全部有题章节" : chapters.find((chapter) => chapter.id === session.chapter)?.name} · 本组得分 <strong>${formatPoints(score)} / ${formatPoints(maxScore)} 分</strong>。全站还有 <strong>${weakNow}</strong> 道简答错题待销账。</p>
+        </div>
+        <div class="sa-result-score"><strong>${formatPoints(score)}</strong><span>/ ${formatPoints(maxScore)} 分</span></div>
+      </div>
+      <div class="sa-result-actions">
+        <button class="primary-button" type="button" data-recite-again>${session.retryMode ? "再刷一组错题" : "再抽一组"} <span>→</span></button>
+        <button class="ghost-button" type="button" data-recite-home>返回抽背设置</button>
+      </div>
+      <div class="sa-result-list">
+        ${questions.map((question, index) => {
+          const response = session.responses[question.id];
+          return `
+            <article class="sa-result-card ${response.status === "passed" ? "is-passed" : "is-wrong"}">
+              <div class="sa-result-card-head"><span>第 ${index + 1} 题 · ${escapeHtml(shortAnswerChapterName(question))}</span><strong>${response.status === "passed" ? "全对" : response.status === "partial" ? "已填完 · 有扣分" : "分值扣完"} · ${formatPoints(response.score)} / ${formatPoints(response.maxPoints)} 分</strong></div>
+              <div class="sa-result-prompt">${question.promptHtml}</div>
+              <div class="sa-result-message">${escapeHtml(response.outcome.message)}</div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderRecitePanel() {
+    const root = $("#reciteApp");
+    if (!root || !state) return;
+    if (!shortAnswerQuestions.length) {
+      root.innerHTML = '<div class="empty-state">简答题库没有可用的分块答案，请检查 quiz-data.js。</div>';
+      return;
+    }
+    if (ui.recite.mode === "session" && ui.recite.session) {
+      root.innerHTML = ui.recite.session.finished ? renderReciteResult(ui.recite.session) : renderReciteQuestion(ui.recite.session);
+    } else {
+      root.innerHTML = renderReciteSetup();
+    }
+  }
+
+  function handleReciteClick(event) {
+    if (!event.target.closest("#reciteApp")) return false;
+    if (event.target.closest("[data-recite-start]")) {
+      startReciteSession(false);
+      return true;
+    }
+    if (event.target.closest("[data-recite-start-wrong]")) {
+      startReciteSession(true);
+      return true;
+    }
+    const choice = event.target.closest("[data-recite-choice]");
+    if (choice) {
+      chooseReciteAnswer(Number(choice.dataset.reciteChoice));
+      return true;
+    }
+    if (event.target.closest("[data-recite-exit], [data-recite-home]")) {
+      ui.recite.mode = "setup";
+      ui.recite.session = null;
+      renderRecitePanel();
+      return true;
+    }
+    if (event.target.closest("[data-recite-next]")) {
+      const session = ui.recite.session;
+      if (!session) return true;
+      if (session.currentIndex + 1 >= session.ids.length) session.finished = true;
+      else session.currentIndex += 1;
+      renderRecitePanel();
+      return true;
+    }
+    if (event.target.closest("[data-recite-again]")) {
+      startReciteSession(Boolean(ui.recite.session?.retryMode));
+      return true;
+    }
+    return false;
+  }
+
+  function handleReciteChange(event) {
+    if (event.target.matches("#reciteChapterSelect")) {
+      ui.recite.chapter = event.target.value;
+      normaliseReciteChapter();
+      renderRecitePanel();
+      return true;
+    }
+    return false;
+  }
+
   function handleDocumentClick(event) {
+    if (handleReciteClick(event)) return;
     if (handleQuizClick(event)) return;
     const navItem = event.target.closest("[data-panel]");
     if (navItem) {
@@ -1903,16 +2175,6 @@
       const value = Math.round(clamp(Number(target.value) || 0, 0, total));
       if (String(value) !== target.value) target.value = String(value);
       state.r2[chapterId][typeId] = value;
-      saveState();
-      refreshComputedViews();
-      return;
-    }
-
-    if (target.matches("[data-recite-chapter]")) {
-      const value = Math.round(clamp(Number(target.value) || 0, 0, 100));
-      const track = target.dataset.reciteKind === "key" ? state.r4Key : state.r4;
-      track[target.dataset.reciteChapter] = value;
-      updateRangeFill(target);
       saveState();
       refreshComputedViews();
       return;
@@ -1957,8 +2219,6 @@
     $("#nicknameForm").addEventListener("submit", saveNickname);
     $("#closeNicknameDialog").addEventListener("click", () => $("#nicknameDialog").close());
     $("#cancelNicknameButton").addEventListener("click", () => $("#nicknameDialog").close());
-    $("#todayCheckinButton").addEventListener("click", recordCheckin);
-
     $("#chapterSearch").addEventListener("input", (event) => {
       const query = event.target.value.trim().toLowerCase();
       $$("[data-chapter-card]").forEach((card) => {
@@ -1984,6 +2244,7 @@
     document.addEventListener("click", handleDocumentClick);
     document.addEventListener("input", handleDocumentInput);
     document.addEventListener("change", handleQuizChange);
+    document.addEventListener("change", handleReciteChange);
     document.addEventListener("input", handleQuizInput);
 
     const savedSession = localStorage.getItem(ACTIVE_ACCOUNT_KEY);

@@ -26,7 +26,7 @@
         <div class="gate-copy">
           <p class="eyebrow">期末复习 · 四轮推进</p>
           <h1 id="accountGateTitle">把零散笔记，<br>锻造成完整知识链。</h1>
-          <p>九章重点、内置刷题、两套真题与双轨背诵进度，统一收进你的专属复习工作台。</p>
+          <p>九章重点、内置刷题、两套真题与简答抽背进度，统一收进你的专属复习工作台。</p>
         </div>
 
         <div class="gate-metrics" aria-label="复习结构">
@@ -143,14 +143,14 @@
           </button>
           <button class="nav-item" type="button" data-panel="recite">
             <span class="nav-index">04</span>
-            <span><b>四轮 · 双轨背诵</b><small>大题 / 老师勾画重点</small></span>
+            <span><b>四轮 · 简答抽背</b><small>分块选答 / 错题重刷</small></span>
             <em>20%</em>
           </button>
         </nav>
 
         <div class="sidebar-rule">
           <span>PROGRESS MODEL</span>
-          <p>总进度 = 一轮 40% + 刷题 30% + 两套真题 10% + 双轨背诵 20%</p>
+          <p>总进度 = 一轮 40% + 刷题 30% + 两套真题 10% + 简答抽背 20%</p>
         </div>
       </aside>
 
@@ -178,7 +178,7 @@
                 <p id="progressDetail">完成每章重点笔记与题目后，系统会按四轮权重自动计算。</p>
                 <div class="hero-actions">
                   <button class="primary-button" type="button" data-go-panel="chapters">进入分章复习 <span>→</span></button>
-                  <button class="ghost-button" type="button" data-go-panel="recite">今日背诵打卡</button>
+                  <button class="ghost-button" type="button" data-go-panel="recite">简答抽背</button>
                   <button class="quiz-home-button is-quiz" type="button" data-quiz-launch="quiz">刷小测题 <span>10 题 / 组</span></button>
                   <button class="quiz-home-button is-key" type="button" data-quiz-launch="key">刷重点题 <span>5 题大题 · 10 题小题</span></button>
                 </div>
@@ -215,7 +215,7 @@
                       <th>笔记</th>
                       <th>分类题</th>
                       <th>真题</th>
-                      <th>背诵</th>
+                        <th>简答</th>
                       <th>综合</th>
                     </tr>
                   </thead>
@@ -226,16 +226,16 @@
 
             <article class="card daily-card">
               <div class="card-heading">
-                <div><span class="section-kicker">DAILY RHYTHM</span><h2>背诵节奏</h2></div>
-                <span class="streak-badge" id="dashboardStreak">0 天</span>
+                <div><span class="section-kicker">SHORT-ANSWER STATUS</span><h2>简答抽背状态</h2></div>
+                <span class="streak-badge" id="dashboardMasteredBadge">0 / 0 已掌握</span>
               </div>
               <div class="daily-stats">
-                <div><strong id="dashboardCheckinCount">0</strong><span>累计打卡</span></div>
-                <div><strong id="dashboardReciteAverage">0%</strong><span>平均背诵</span></div>
-                <div><strong id="dashboardTodayStatus">未打卡</strong><span>今日状态</span></div>
+                <div><strong id="dashboardMasteredCount">0</strong><span>已掌握</span></div>
+                <div><strong id="dashboardWeakCount">0</strong><span>错题待销账</span></div>
+                <div><strong id="dashboardReciteAverage">0%</strong><span>简答进度</span></div>
               </div>
-              <div class="week-strip" id="dashboardWeekStrip" aria-label="最近七天打卡记录"></div>
-              <button class="wide-soft-button" type="button" data-go-panel="recite">打开背诵进度条 →</button>
+              <div class="daily-rule-note"><span>规则</span><strong>逐空选答 · 每错扣 1 分 · 非满分进入错题本</strong></div>
+              <button class="wide-soft-button" type="button" data-go-panel="recite">打开简答抽背 →</button>
             </article>
           </div>
         </section>
@@ -297,7 +297,7 @@
             <div class="score-primary">
               <span class="section-kicker">QUESTION BANK VALUE</span>
               <div><strong id="questionMaxPoints">0</strong><span>分</span></div>
-              <p>当前已收录老师重点题的理论总分</p>
+              <p>当前已收录题库的理论总分</p>
             </div>
             <div class="score-metrics">
               <div><span>已完成分值</span><strong id="questionEarnedPoints">0 分</strong></div>
@@ -329,7 +329,7 @@
             <span class="guide-symbol">TeX</span>
             <div>
               <b>题库骨架已就绪</b>
-              <p>把老师重点题发来后，我会按“章节 → 选择 / 判断 / 简答”整理成 LaTeX，并在这里生成题目入口与完成计数。</p>
+              <p>后续题目会按“章节 → 选择 / 判断 / 简答”归档，并在这里生成题目入口与完成计数。</p>
             </div>
           </div>
           <div class="question-grid" id="questionGrid"></div>
@@ -360,45 +360,13 @@
         <section class="panel" id="panel-recite" data-panel-view="recite" hidden>
           <div class="panel-heading">
             <div>
-              <p class="eyebrow">ROUND 04 · DUAL RECITATION LOG</p>
-              <h1>四轮复习 · 双轨背诵打卡</h1>
-              <p>大题背诵与老师勾画重点题背诵各占本轮一半；分别拖动九章进度条，再统一打卡。</p>
+              <p class="eyebrow">ROUND 04 · SHORT-ANSWER RECITATION</p>
+              <h1>四轮复习 · 简答汇总抽背</h1>
+              <p>按章节随机抽题。每题的参考答案已经拆成答案块，选中后自动填入当前空；填错立刻显示红叉并扣 1 分。</p>
             </div>
             <div class="heading-stat"><strong>20%</strong><span>轮次权重</span></div>
           </div>
-
-          <div class="checkin-panel">
-            <div class="checkin-copy">
-              <span class="section-kicker">TODAY · <span id="checkinTodayLabel">—</span></span>
-              <h2 id="checkinHeadline">今天还没有背诵打卡</h2>
-              <p>两组进度条都会自动保存；打卡同时记录大题背诵和老师勾画重点题的九章状态。</p>
-            </div>
-            <div class="checkin-primary">
-              <div class="checkin-ring" id="todayAverageDial" style="--progress:0">
-                <div><strong id="todayAverageValue">0%</strong><span>今日平均</span></div>
-              </div>
-              <button class="primary-button" id="todayCheckinButton" type="button">今日完成打卡</button>
-            </div>
-            <div class="checkin-secondary">
-              <div><strong id="reciteStreak">0 天</strong><span>连续打卡</span></div>
-              <div><strong id="reciteDays">0</strong><span>累计天数</span></div>
-              <div><strong id="reciteRoundValue">0%</strong><span>四轮进度</span></div>
-            </div>
-          </div>
-
-          <div class="recite-section-heading">
-            <div><span class="section-kicker">NINE-CHAPTER RECITATION</span><h2>双轨背诵进度</h2></div>
-            <span class="micro-note">拖动后自动保存</span>
-          </div>
-          <div class="recite-tracks" id="reciteGrid"></div>
-
-          <div class="card history-card">
-            <div class="card-heading">
-              <div><span class="section-kicker">CHECK-IN HISTORY</span><h2>最近打卡</h2></div>
-              <span class="micro-note">最多显示最近 10 天</span>
-            </div>
-            <div class="history-list" id="historyList"></div>
-          </div>
+          <div id="reciteApp" class="recite-app"></div>
         </section>
       </main>
     </div>
