@@ -1,4 +1,4 @@
-const CACHE_NAME = "six-course-review-shell-v20261220-thermo-ch05-notes-engineering-ch12-r2-r3-r4-exam-intel-v2-engineering-ch14-r3-r4";
+const CACHE_NAME = "six-course-review-shell-v20261220-thermo-ch05-notes-engineering-ch12-r2-r3-r4-exam-intel-v2-engineering-ch14-r3-r4-ch14-r1-r2";
 const CORE_FILES = [
   "./",
   "./index.html",

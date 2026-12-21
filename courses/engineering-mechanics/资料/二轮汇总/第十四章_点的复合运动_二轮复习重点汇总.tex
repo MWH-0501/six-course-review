@@ -1,0 +1,159 @@
+\documentclass[10pt,a4paper]{ctexart}
+
+\usepackage[margin=1.55cm,top=1.5cm,bottom=1.35cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{deepgreen}{HTML}{183A37}
+\definecolor{softgreen}{HTML}{F2F7F5}
+\definecolor{accent}{HTML}{B34B2E}
+\definecolor{rulergray}{HTML}{D8D3C8}
+\definecolor{headgray}{HTML}{E8ECEA}
+\definecolor{bluevec}{HTML}{2F65A7}
+\definecolor{ambervec}{HTML}{D27A22}
+\definecolor{greenvec}{HTML}{2B7A69}
+
+\setlength{\headheight}{22pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{deepgreen}工程力学\quad 第十四章\quad 点的复合运动}
+\rhead{\small\color{deepgreen}二轮复习重点 · 速度合成与卷面规范}
+\cfoot{\small 第 \thepage 页}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulergray}\leaders\hrule height \headrulewidth\hfill}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.4pt}
+\setlength{\fboxsep}{5pt}
+\renewcommand{\arraystretch}{1.22}
+
+\newcommand{\sectionband}[1]{%
+  \vspace{1.3mm}%
+  \noindent\colorbox{deepgreen}{\color{white}\bfseries\strut #1}\par
+  \vspace{1.1mm}%
+}
+
+\begin{document}
+
+\begin{center}
+  {\color{deepgreen}\zihao{2}\bfseries 第十四章\quad 点的复合运动}\par
+  \vspace{1pt}
+  {\zihao{4}\bfseries 二轮复习重点 · 公式、三个对象、速度图与方向}\par
+\end{center}
+
+\vspace{0.3mm}
+{\color{deepgreen}\hrule height 0.7pt}
+
+\sectionband{01\quad 研究对象：三个要素要在卷面上写清楚}
+
+\begin{center}
+\fcolorbox{deepgreen}{softgreen}{%
+  \begin{minipage}{0.94\linewidth}
+    \centering
+    \textbf{\textcolor{deepgreen}{研究对象}}\qquad
+    \fcolorbox{deepgreen}{white}{\textbf{1. 动点}}\qquad
+    \fcolorbox{deepgreen}{white}{\textbf{2. 动系}}\qquad
+    \fcolorbox{deepgreen}{white}{\textbf{3. 定系（静系）}}
+  \end{minipage}%
+}
+\end{center}
+
+{\small\color{accent}\textbf{笔记给分提醒：}解题时要把这三个要素列出来，笔记标注这部分占 3 分。\par}
+
+\sectionband{02\quad 三种运动与对应的三个速度}
+
+\begin{center}
+\begin{tabularx}{0.96\linewidth}{>{\bfseries\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{0.18\linewidth}}
+\rowcolor{deepgreen}
+\color{white}\bfseries 运动 & \color{white}\bfseries 是谁相对谁的运动 & \color{white}\bfseries 对应速度 \\
+\rowcolor{softgreen}
+绝对运动 & 动点相对定系（静系）的运动 & \(\overrightarrow{v}_a\) \\
+相对运动 & 动点相对动系的运动 & \(\overrightarrow{v}_r\) \\
+\rowcolor{softgreen}
+牵连运动 & 动系相对定系（静系）的运动 & \(\overrightarrow{v}_e\) \\
+\arrayrulecolor{rulergray}\hline
+\end{tabularx}
+\end{center}
+
+\sectionband{03\quad 核心公式：写公式，也必须画速度矢量合成图}
+
+\begin{minipage}[c]{0.43\linewidth}
+  \centering
+  \fcolorbox{accent}{softgreen}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+      \centering
+      {\small\bfseries 任一瞬时，绝对速度为相对速度与牵连速度的矢量和}\par
+      \vspace{0.8mm}
+      \[
+        \boxed{\displaystyle \overrightarrow{v}_a
+        =\overrightarrow{v}_e+\overrightarrow{v}_r}
+      \]
+      \textcolor{accent}{\textbf{核心公式，考卷上必写。}}
+    \end{minipage}%
+  }
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.54\linewidth}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+    \coordinate (O) at (0,0);
+    \coordinate (E) at (3.2,0);
+    \coordinate (R) at (3.2,1.55);
+    \draw[->,very thick,bluevec] (O) -- node[below=2pt] {\(\overrightarrow{v}_e\)} (E);
+    \draw[->,very thick,ambervec] (E) -- node[right=2pt] {\(\overrightarrow{v}_r\)} (R);
+    \draw[->,very thick,greenvec] (O) -- node[above left=1pt] {\(\overrightarrow{v}_a\)} (R);
+    \fill[deepgreen] (O) circle (1.6pt);
+    \node[below left=1pt] at (O) {共同起点};
+    \node[align=center,text width=4.6cm] at (1.65,-1.35)
+      {\small 示意图：\(\overrightarrow{v}_e\) 与 \(\overrightarrow{v}_r\) 首尾相接；\\按题设真实方向画图并标注箭头。};
+  \end{tikzpicture}
+\end{minipage}
+
+\sectionband{04\quad 方向要求：求速度或角速度，不能只报大小}
+
+\begin{center}
+\fcolorbox{accent}{softgreen}{%
+  \begin{minipage}{0.95\linewidth}
+    \setlength{\parskip}{2pt}
+    \textbf{\textcolor{accent}{1. 求速度时：}}既要算出大小，也要把速度方向写出来；速度合成图中要画清三个速度的箭头。\par
+    \textbf{\textcolor{accent}{2. 求角速度时：}}必须注明顺时针或逆时针；只要题目涉及角速度，一般还要在卷面的机构图上把角速度的转向画出来。\par
+    \textbf{\textcolor{accent}{3. 图上对应：}}速度箭头与角速度转向箭头都要和计算结论一致，不能只写数值而没有方向。
+  \end{minipage}%
+}
+\end{center}
+
+\sectionband{05\quad 考卷作答顺序：按这五步检查，避免漏掉给分点}
+
+\begin{center}
+\fcolorbox{deepgreen}{softgreen}{%
+  \begin{minipage}{0.95\linewidth}
+    \centering
+    \textbf{1. 写出动点、动系、定系}\quad
+    \textcolor{deepgreen}{\(\longrightarrow\)}\quad
+    \textbf{2. 对应三种运动与三个速度}\\[1.2mm]
+    \textbf{3. 写出 \(\overrightarrow{v}_a=\overrightarrow{v}_e+\overrightarrow{v}_r\)}\quad
+    \textcolor{deepgreen}{\(\longrightarrow\)}\quad
+    \textbf{4. 画三个速度的矢量合成图}\\[1.2mm]
+    \textbf{5. 求大小并明确方向；涉及角速度时画出转向}
+  \end{minipage}%
+}
+\end{center}
+
+\vfill
+\begin{center}
+\fcolorbox{deepgreen}{headgray}{%
+  \begin{minipage}{0.94\linewidth}
+    \centering
+    \small
+    \textbf{本章计算题只考速度计算。}二轮过关标准：对象写全、公式必写、速度图必画、速度与角速度方向必标。
+  \end{minipage}%
+}
+\end{center}
+
+\end{document}

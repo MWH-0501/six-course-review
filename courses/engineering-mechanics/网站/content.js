@@ -509,8 +509,16 @@ window.ENGINEERING_MECHANICS_CONTENT = {
       keyProblems: [],
       highlighted: [],
       tasks: {
-        r1: { noteLabel: "点的复合运动 · 我的笔记", notePdfFile: "" },
-        r2: { summaryLabel: "点的复合运动 · 我的二轮汇总", notePdfFile: "" },
+        r1: {
+          noteLabel: "点的复合运动 · 我的笔记",
+          notePdfFile: "../资料/核心笔记/第十四章 点的复合运动核心笔记.pdf",
+          notePdfLabel: "查看我的电子笔记 PDF"
+        },
+        r2: {
+          summaryLabel: "点的复合运动 · 我的二轮汇总",
+          notePdfFile: "../资料/二轮汇总/第十四章_点的复合运动_二轮复习重点汇总.pdf",
+          notePdfLabel: "查看二轮复习重点汇总 PDF"
+        },
         r3: {
           total: 3,
           note: "已归档 3 道三轮复习题；原题 PDF 可查看，手写解析待上传。",
