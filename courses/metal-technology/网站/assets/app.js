@@ -10,9 +10,11 @@
   const chapters = content.chapters;
   const exams = content.exams;
   const questionTypes = content.round2Types;
+  const smallQuestionTypes = questionTypes.filter((type) => type.id !== "short");
   const quizBank = window.METAL_REVIEW_QUIZ || { questions: [], pools: {}, families: {}, types: {}, meta: {} };
   const quizQuestions = Array.isArray(quizBank.questions) ? quizBank.questions : [];
-  const shortAnswerQuestions = quizQuestions.filter((question) => question.type === "short" && Array.isArray(question.solutionBlocks) && question.solutionBlocks.length > 1);
+  const smallQuestions = quizQuestions.filter((question) => question.family === "objective" && question.type !== "short");
+  const shortAnswerQuestions = quizQuestions.filter((question) => question.pool === "key" && question.type === "short" && Array.isArray(question.solutionBlocks) && question.solutionBlocks.length > 1);
   const quizQuestionById = new Map(quizQuestions.map((question) => [question.id, question]));
   const COLLECTION_NAME = "metalworking-review-2026";
   const ACCOUNTS_KEY = `${COLLECTION_NAME}-accounts-v1`;
@@ -20,10 +22,10 @@
   const STATE_VERSION = 2;
   const EXAM_DATE = parseCalendarDate(content.examDate);
   const ROUND_INFO = {
-    r1: { label: "一轮", detail: "重点知识", weight: 0.4, tone: "r1" },
-    r2: { label: "二轮", detail: "内置刷题", weight: 0.3, tone: "r2" },
-    r3: { label: "三轮", detail: "两套真题", weight: 0.1, tone: "r3" },
-    r4: { label: "四轮", detail: "简答抽背", weight: 0.2, tone: "r4" }
+    r1: { label: "一轮", detail: "重点知识", weight: 0.3, tone: "r1" },
+    r2: { label: "二轮", detail: "小题刷题", weight: 0.2, tone: "r2" },
+    r3: { label: "三轮", detail: "两套真题", weight: 0.2, tone: "r3" },
+    r4: { label: "四轮", detail: "重点简答", weight: 0.3, tone: "r4" }
   };
 
   const ui = {
@@ -398,6 +400,11 @@
     const total = Number(typeConfig.total) || 0;
     const solved = quizMasteredCount(chapter.id, type.id);
     const pointConfig = questionPointConfig(typeConfig, type.id, total);
+    const earnedPoints = type.id === "short"
+      ? shortAnswerQuestions
+        .filter((question) => question.chapterId === chapter.id && isQuizMastered(question.id))
+        .reduce((sum, question) => sum + shortAnswerPoints(question), 0)
+      : total ? pointConfig.maxPoints * solved / total : 0;
     return {
       total,
       solved,
@@ -405,7 +412,7 @@
       pointsByQuestion: pointConfig.pointsByQuestion,
       pointsConfigured: pointConfig.configured,
       maxPoints: pointConfig.maxPoints,
-      earnedPoints: total ? pointConfig.maxPoints * solved / total : 0
+      earnedPoints
     };
   }
 
@@ -427,17 +434,36 @@
     return promptPoints > 0 ? promptPoints : 5;
   }
 
-  function shortAnswerStats() {
-    const stats = shortAnswerQuestions.reduce((result, question) => {
+  function shortAnswerStats(chapterId = "all") {
+    const scoped = chapterId === "all"
+      ? shortAnswerQuestions
+      : shortAnswerQuestions.filter((question) => question.chapterId === chapterId);
+    const stats = scoped.reduce((result, question) => {
       const record = quizRecordFor(question.id);
-      if (!record || record.attempts === 0) result.unseen += 1;
-      else if (record.weak) result.weak += 1;
-      else result.mastered += 1;
+      const points = shortAnswerPoints(question);
+      result.maxPoints += points;
+      if (!record || record.attempts === 0) {
+        result.unseen += 1;
+      } else if (record.weak) {
+        result.weak += 1;
+      } else {
+        result.mastered += 1;
+        result.earnedPoints += points;
+      }
       result.total += 1;
       return result;
-    }, { total: 0, mastered: 0, weak: 0, unseen: 0 });
+    }, { total: 0, mastered: 0, weak: 0, unseen: 0, maxPoints: 0, earnedPoints: 0 });
     stats.progress = stats.total ? stats.mastered / stats.total * 100 : 0;
     return stats;
+  }
+
+  function smallQuestionPoints(question) {
+    const chapter = chapters.find((item) => item.id === question.chapterId);
+    const typeId = quizCatalogType(question.type);
+    const typeConfig = chapter?.r2?.[typeId];
+    const raw = typeConfig?.pointsEach ?? content.round2Scoring?.[typeId];
+    const points = Number(raw);
+    return Number.isFinite(points) && points >= 0 ? points : 0;
   }
 
   function quizCatalogType(typeId) {
@@ -458,7 +484,7 @@
     let maxPoints = 0;
     let earnedPoints = 0;
     let hasUnconfiguredPoints = false;
-    questionTypes.forEach((type) => {
+    smallQuestionTypes.forEach((type) => {
       const stats = questionStatsForType(chapter, type);
       total += stats.total;
       solved += stats.solved;
@@ -666,7 +692,7 @@
   function renderChapterList() {
     const grid = $("#chapterGrid");
     grid.innerHTML = chapters.map((chapter, index) => {
-      const typeCards = questionTypes.map((type) => {
+      const typeCards = smallQuestionTypes.map((type) => {
         const total = chapter.r2[type.id].total;
         const typeStats = questionStatsForType(chapter, type);
         const current = typeStats.solved;
@@ -714,6 +740,7 @@
           </div>
         `;
       }).join("");
+      const recitationStats = shortAnswerStats(chapter.id);
 
       return `
         <details class="chapter-card" data-chapter-card="${chapter.id}" data-search="${escapeHtml(`${chapter.number} ${chapter.name} ${chapter.focus.join(" ")}`.toLowerCase())}" ${index === 0 ? "open" : ""}>
@@ -741,7 +768,7 @@
             <section class="chapter-round">
               <div class="chapter-round-head">
                 <h3>一轮 · 重点知识总结</h3>
-                <span>权重 40%</span>
+                <span>权重 30%</span>
               </div>
               <div class="note-task">
                 <div class="note-task-copy">
@@ -760,20 +787,21 @@
 
             <section class="chapter-round">
               <div class="chapter-round-head">
-                <h3>二轮 · 内置刷题掌握度</h3>
-                <span>权重 30% · 已掌握题数 / 本章题数</span>
+                <h3>二轮 · 小题刷题掌握度</h3>
+                <span>权重 20% · 选择题 / 判断题掌握数 ÷ 本章小题数</span>
               </div>
               <div class="type-progress-grid">${typeCards}</div>
             </section>
 
             <section class="chapter-round">
               <div class="chapter-round-head">
-                <h3>四轮 · 本章简答抽背</h3>
-                <span>权重 20% · 已掌握题数 / 本章简答题数</span>
+                <h3>四轮 · 本章简答大题</h3>
+                <span>权重 30% · 仅重点题，按已掌握简答累计分值</span>
               </div>
               <div class="chapter-dual-recite">
-                <div><span>本章简答题</span><strong>${shortAnswerQuestions.filter((question) => question.chapterId === chapter.id).length} 道</strong></div>
-                <div><span>已掌握</span><strong>${shortAnswerQuestions.filter((question) => question.chapterId === chapter.id && isQuizMastered(question.id)).length} 道</strong></div>
+                <div><span>重点简答题</span><strong>${recitationStats.total} 道</strong></div>
+                <div><span>已积累分值</span><strong>${formatPoints(recitationStats.earnedPoints)} / ${formatPoints(recitationStats.maxPoints)} 分</strong></div>
+                <div><span>已掌握</span><strong>${recitationStats.mastered} 道</strong></div>
                 <div><span>本章抽背进度</span><strong data-recite-value="${chapter.id}">${Math.round(chapterRecitationProgress(chapter))}%</strong></div>
               </div>
             </section>
@@ -793,7 +821,7 @@
     select.value = ui.questionChapter;
 
     $("#questionGrid").innerHTML = chapters.map((chapter) => {
-      const rows = questionTypes.map((type) => {
+      const rows = smallQuestionTypes.map((type) => {
         const total = chapter.r2[type.id].total;
         const typeStats = questionStatsForType(chapter, type);
         const current = typeStats.solved;
@@ -961,6 +989,8 @@
 
   function refreshQuestionViews() {
     const allStats = questionTotals();
+    const quizPoolStats = quizStats(smallQuestions.filter((question) => question.pool === "quiz"));
+    const keyPoolStats = quizStats(smallQuestions.filter((question) => question.pool === "key"));
     const r2 = round2Progress();
     $("#questionTotalCount").textContent = allStats.total;
     $("#questionSolvedCount").textContent = allStats.solved;
@@ -974,6 +1004,12 @@
         ? "分值待补齐"
         : "全部已配置";
     $("#questionEmptyGuide").hidden = allStats.total > 0;
+    $("#dashboardSmallEarned").textContent = `${formatPoints(allStats.earnedPoints)} / ${formatPoints(allStats.maxPoints)} 分`;
+    $("#dashboardSmallMastered").textContent = `已掌握 ${allStats.solved} / ${allStats.total} 题`;
+    $("#dashboardQuizPoolEarned").textContent = `${formatPoints(quizPoolStats.earnedPoints)} / ${formatPoints(quizPoolStats.maxPoints)} 分`;
+    $("#dashboardQuizPoolMastered").textContent = `已掌握 ${quizPoolStats.mastered} / ${quizPoolStats.total} 题`;
+    $("#dashboardKeyPoolEarned").textContent = `${formatPoints(keyPoolStats.earnedPoints)} / ${formatPoints(keyPoolStats.maxPoints)} 分`;
+    $("#dashboardKeyPoolMastered").textContent = `已掌握 ${keyPoolStats.mastered} / ${keyPoolStats.total} 题`;
 
     chapters.forEach((chapter) => {
       const chapterStats = questionTotalsForChapter(chapter);
@@ -1030,7 +1066,11 @@
     $("#dashboardMasteredBadge").textContent = `${stats.mastered} / ${stats.total} 已掌握`;
     $("#dashboardMasteredCount").textContent = stats.mastered;
     $("#dashboardWeakCount").textContent = stats.weak;
-    $("#dashboardReciteAverage").textContent = formatPercent(roundValue);
+    $("#dashboardReciteAverage").textContent = `${formatPoints(stats.earnedPoints)} / ${formatPoints(stats.maxPoints)} 分`;
+    $("#dashboardShortEarned").textContent = `${formatPoints(stats.earnedPoints)} / ${formatPoints(stats.maxPoints)} 分`;
+    $("#dashboardShortMastered").textContent = `${stats.mastered} / ${stats.total} 题`;
+    $("#dashboardShortWeak").textContent = `${stats.weak} 题`;
+    $("#dashboardShortScope").textContent = `重点题 ${stats.total} 道 · 小测题 0 道`;
     chapters.forEach((chapter) => {
       $(`[data-recite-value="${chapter.id}"]`)?.replaceChildren(document.createTextNode(`${Math.round(chapterRecitationProgress(chapter))}%`));
     });
@@ -1160,6 +1200,7 @@
 
   function quizQuestionsFor(filters, onlyWeak = false) {
     return quizQuestions.filter((question) => {
+      if (question.family !== "objective" || question.type === "short") return false;
       if (filters.pool && question.pool !== filters.pool) return false;
       if (filters.family && question.family !== filters.family) return false;
       if (filters.chapter && filters.chapter !== "all" && question.chapterId !== filters.chapter) return false;
@@ -1191,12 +1232,19 @@
   function quizStats(questions) {
     return questions.reduce((stats, question) => {
       const record = quizRecordFor(question.id);
-      if (!record || record.attempts === 0) stats.unseen += 1;
-      else if (record.weak) stats.weak += 1;
-      else stats.mastered += 1;
+      const points = question.type === "short" ? shortAnswerPoints(question) : smallQuestionPoints(question);
+      stats.maxPoints += points;
+      if (!record || record.attempts === 0) {
+        stats.unseen += 1;
+      } else if (record.weak) {
+        stats.weak += 1;
+      } else {
+        stats.mastered += 1;
+        stats.earnedPoints += points;
+      }
       stats.total += 1;
       return stats;
-    }, { total: 0, mastered: 0, weak: 0, unseen: 0 });
+    }, { total: 0, mastered: 0, weak: 0, unseen: 0, maxPoints: 0, earnedPoints: 0 });
   }
 
   function shuffleQuestions(items) {
@@ -1559,7 +1607,7 @@
 
   function renderQuizSetup() {
     normaliseQuizFilters();
-    const allStats = quizStats(quizQuestions);
+    const allStats = quizStats(smallQuestions);
     const poolQuestions = quizQuestionsFor({ pool: ui.quiz.pool });
     const poolStats = quizStats(poolQuestions);
     const familyQuestions = quizQuestionsFor({ pool: ui.quiz.pool, family: ui.quiz.family });
@@ -1574,17 +1622,7 @@
       return `
         <button type="button" class="${ui.quiz.pool === poolId ? "is-active" : ""} is-${poolId}" data-quiz-pool="${poolId}" aria-pressed="${ui.quiz.pool === poolId}">
           <span>${pool.label}</span><strong>${stats.mastered} / ${stats.total}</strong><small>${poolId === "key" ? "红色标识 · 与小测题不重合" : "小测专用 · 不与重点题重合"}</small>
-        </button>
-      `;
-    }).join("");
-    const familyTabs = Object.entries(quizBank.families).map(([familyId, family]) => {
-      const count = quizQuestionsFor({ pool: ui.quiz.pool, family: familyId }).length;
-      const size = familyId === "subjective" ? 5 : 10;
-      return `
-        <button type="button" class="${ui.quiz.family === familyId ? "is-active" : ""}" data-quiz-family="${familyId}" aria-pressed="${ui.quiz.family === familyId}" ${count ? "" : "disabled"}>
-          <span><strong>${familyId === "subjective" ? "大题" : "小题"}</strong><em>${size} 题 / 组</em></span>
-          <small>${family.description}</small>
-          <b>${count ? `${count} 道可用` : "本池暂无此类题"}</b>
+          <b>已积累 ${formatPoints(stats.earnedPoints)} / ${formatPoints(stats.maxPoints)} 分</b>
         </button>
       `;
     }).join("");
@@ -1599,12 +1637,15 @@
     return `
       <div class="quiz-pool-switch" aria-label="选择题池">${poolTabs}</div>
       <div class="quiz-overall-strip">
-        <div><span>全站已掌握</span><strong>${allStats.mastered} / ${allStats.total}</strong></div>
+        <div><span>二轮小题已掌握</span><strong>${allStats.mastered} / ${allStats.total}</strong></div>
+        <div><span>二轮已积累分值</span><strong>${formatPoints(allStats.earnedPoints)} / ${formatPoints(allStats.maxPoints)} 分</strong></div>
+        <div><span>${escapeHtml(QUIZ_POOL_LABELS[ui.quiz.pool])}已积累</span><strong>${formatPoints(poolStats.earnedPoints)} / ${formatPoints(poolStats.maxPoints)} 分</strong></div>
         <div><span>错题待销账</span><strong>${allStats.weak}</strong></div>
-        <div><span>当前题池掌握度</span><strong>${poolStats.total ? formatPercent(poolStats.mastered / poolStats.total * 100) : "0%"}</strong></div>
-        <div><span>销账规则</span><strong>连续答对 3 次</strong></div>
       </div>
-      <div class="quiz-family-grid">${familyTabs}</div>
+      <div class="quiz-scope-banner">
+        <div><span class="section-kicker">ROUND 02 SCOPE</span><strong>二轮只练选择、判断小题</strong><p>小测题与重点小题分开统计分值，每组 10 题；简答大题不计入二轮，统一在四轮按重点题抽背。</p></div>
+        <button class="ghost-button" type="button" data-go-panel="recite">前往四轮 · 重点简答 →</button>
+      </div>
       <div class="quiz-config-card">
         <div class="quiz-config-heading"><div><span class="section-kicker">FILTER & START</span><h2>${availableTypes.length > 1 ? "选择章节与题型" : "当前题型"}</h2></div><span class="micro-note">随机抽题，优先安排未练题</span></div>
         <div class="quiz-filter-row">
@@ -1625,7 +1666,7 @@
           <p class="quiz-start-rule">${ui.quiz.family === "subjective" ? "大题每轮 5 道，提交前先对照参考答案逐题自评。标记“没掌握”的题会进入错题重刷。" : "小题每轮 10 道，必须完成整组后统一交卷。答错会进入错题重刷，并暂时退出本章已掌握数量。"}${wrongCount ? " 本组错题完成销账后才算重新掌握。" : ""}</p>
         </div>
       </div>
-      <div class="quiz-archive-link"><span>TeX / PDF 原始题目仍完整保留。</span><button class="text-button" type="button" data-go-panel="questions">查看题目汇总与附件 →</button></div>
+      <div class="quiz-archive-link"><span>二轮题库附件仅列选择、判断小题；简答大题统一在四轮。</span><button class="text-button" type="button" data-go-panel="questions">查看二轮小题汇总与附件 →</button></div>
     `;
   }
 
@@ -1898,16 +1939,16 @@
         <div>
           <span class="section-kicker">FILL IN THE ANSWER BLOCKS</span>
           <h2>选答案块，把参考答案一块一块拼完整</h2>
-          <p>每轮最多随机抽 5 题；当前章节不足 5 题时全抽。每个空只有选对才填入，选错立刻显示红叉并扣 1 分，空位不变，可以继续选。</p>
+          <p>四轮只练简答大题，全部归入重点题，小测题不含大题。每轮最多随机抽 5 题；当前章节不足 5 题时全抽。每个空只有选对才填入，选错立刻显示红叉并扣 1 分。</p>
         </div>
         <div class="sa-hero-score">
-          <strong>${formatPercent(stats.progress)}</strong>
-          <span>简答掌握度</span>
+          <strong>${formatPoints(stats.earnedPoints)} / ${formatPoints(stats.maxPoints)}</strong>
+          <span>简答已积累分值</span>
         </div>
       </div>
       <div class="sa-overall-grid">
-        <div><span>简答汇总</span><strong>${stats.total} 题</strong></div>
-        <div><span>答案块</span><strong>${shortAnswerQuestions.reduce((sum, question) => sum + question.solutionBlocks.length, 0)} 块</strong></div>
+        <div><span>重点简答</span><strong>${stats.total} 题</strong></div>
+        <div><span>已积累分值</span><strong>${formatPoints(stats.earnedPoints)} / ${formatPoints(stats.maxPoints)} 分</strong></div>
         <div><span>已掌握</span><strong>${stats.mastered} 题</strong></div>
         <div><span>错题待销账</span><strong>${stats.weak} 题</strong></div>
       </div>
@@ -1938,7 +1979,7 @@
           <div><b>03</b><span><strong>结算规则</strong>填完所有空或分值归零即结束；只有满分才算本次答对。</span></div>
         </div>
       </section>
-      <div class="sa-weak-note"><strong>错题规则与选择题一致</strong><span>非满分进入错题本；必须在“错题重刷”中连续 3 次满分，才会销账并重新计入掌握度。</span></div>
+      <div class="sa-weak-note"><strong>仅重点简答大题 · 小测题 0 道</strong><span>只有已掌握的简答题才累计对应分值；非满分进入错题本，必须在“错题重刷”中连续 3 次满分销账后才重新计分。</span></div>
     `;
   }
 

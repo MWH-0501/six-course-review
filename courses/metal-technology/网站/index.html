@@ -30,10 +30,10 @@
         </div>
 
         <div class="gate-metrics" aria-label="复习结构">
-          <div><strong>40%</strong><span>一轮 · 重点知识</span></div>
-          <div><strong>30%</strong><span>二轮 · 内置刷题</span></div>
-          <div><strong>10%</strong><span>三轮 · 真题</span></div>
-          <div><strong>20%</strong><span>四轮 · 背诵</span></div>
+          <div><strong>30%</strong><span>一轮 · 重点知识</span></div>
+          <div><strong>20%</strong><span>二轮 · 小题刷题</span></div>
+          <div><strong>20%</strong><span>三轮 · 真题</span></div>
+          <div><strong>30%</strong><span>四轮 · 简答抽背</span></div>
         </div>
 
         <div class="gate-note">
@@ -129,28 +129,28 @@
           <button class="nav-item" type="button" data-panel="chapters">
             <span class="nav-index">01</span>
             <span><b>一轮 · 重点知识</b><small>九章笔记</small></span>
-            <em>40%</em>
+            <em>30%</em>
           </button>
           <button class="nav-item" type="button" data-panel="quiz">
             <span class="nav-index">02</span>
-            <span><b>二轮 · 内置刷题</b><small>小测 / 重点 · 错题重刷</small></span>
-            <em>30%</em>
+            <span><b>二轮 · 小题刷题</b><small>小测 / 重点 · 选择判断</small></span>
+            <em>20%</em>
           </button>
           <button class="nav-item" type="button" data-panel="exams">
             <span class="nav-index">03</span>
             <span><b>三轮 · 真题</b><small>两套练习</small></span>
-            <em>10%</em>
+            <em>20%</em>
           </button>
           <button class="nav-item" type="button" data-panel="recite">
             <span class="nav-index">04</span>
-            <span><b>四轮 · 简答抽背</b><small>分块选答 / 错题重刷</small></span>
-            <em>20%</em>
+            <span><b>四轮 · 简答抽背</b><small>重点大题 / 累计分值</small></span>
+            <em>30%</em>
           </button>
         </nav>
 
         <div class="sidebar-rule">
           <span>PROGRESS MODEL</span>
-          <p>总进度 = 一轮 40% + 刷题 30% + 两套真题 10% + 简答抽背 20%</p>
+          <p>总进度 = 一轮 30% + 二轮小题 20% + 三轮真题 20% + 四轮简答 30%</p>
         </div>
       </aside>
 
@@ -178,9 +178,9 @@
                 <p id="progressDetail">完成每章重点笔记与题目后，系统会按四轮权重自动计算。</p>
                 <div class="hero-actions">
                   <button class="primary-button" type="button" data-go-panel="chapters">进入分章复习 <span>→</span></button>
-                  <button class="ghost-button" type="button" data-go-panel="recite">简答抽背</button>
+                  <button class="ghost-button" type="button" data-go-panel="recite">四轮 · 简答抽背</button>
                   <button class="quiz-home-button is-quiz" type="button" data-quiz-launch="quiz">刷小测题 <span>10 题 / 组</span></button>
-                  <button class="quiz-home-button is-key" type="button" data-quiz-launch="key">刷重点题 <span>5 题大题 · 10 题小题</span></button>
+                  <button class="quiz-home-button is-key" type="button" data-quiz-launch="key">刷重点小题 <span>10 题 / 组</span></button>
                 </div>
               </div>
               <div class="progress-dial" id="overallDial" style="--progress:0" aria-label="总进度 0%">
@@ -201,6 +201,46 @@
             </article>
           </div>
 
+          <section class="assessment-scoreboard" aria-label="二轮小题与四轮简答分值">
+            <article class="assessment-panel is-small">
+              <div class="assessment-head">
+                <div><span class="section-kicker">ROUND 02 · OBJECTIVE</span><h2>二轮 · 小题分值</h2></div>
+                <span class="assessment-weight">权重 20%</span>
+              </div>
+              <div class="assessment-total">
+                <div><span>二轮已积累分值</span><strong id="dashboardSmallEarned">0 / 75 分</strong></div>
+                <small id="dashboardSmallMastered">已掌握 0 / 75 题</small>
+              </div>
+              <div class="pool-score-grid">
+                <div class="pool-score is-quiz">
+                  <span>小测题</span><small>选择题 · 判断题</small>
+                  <strong id="dashboardQuizPoolEarned">0 / 44 分</strong><em id="dashboardQuizPoolMastered">已掌握 0 / 44 题</em>
+                </div>
+                <div class="pool-score is-key">
+                  <span>重点小题</span><small>选择题 · 判断题</small>
+                  <strong id="dashboardKeyPoolEarned">0 / 31 分</strong><em id="dashboardKeyPoolMastered">已掌握 0 / 31 题</em>
+                </div>
+              </div>
+              <p class="assessment-rule">二轮只统计选择题、判断题的分值；简答大题不进入二轮。</p>
+            </article>
+            <article class="assessment-panel is-short">
+              <div class="assessment-head">
+                <div><span class="section-kicker">ROUND 04 · KEY SHORT ANSWER</span><h2>四轮 · 简答已积累分值</h2></div>
+                <span class="assessment-weight">权重 30%</span>
+              </div>
+              <div class="assessment-total">
+                <div><span>简答已积累分值</span><strong id="dashboardShortEarned">0 / 58 分</strong></div>
+                <small id="dashboardShortScope">重点题 13 道 · 小测题 0 道</small>
+              </div>
+              <div class="short-score-grid">
+                <div><span>已掌握简答</span><strong id="dashboardShortMastered">0 / 13 题</strong></div>
+                <div><span>错题待销账</span><strong id="dashboardShortWeak">0 题</strong></div>
+                <div><span>大题题池</span><strong>仅重点题</strong></div>
+              </div>
+              <p class="assessment-rule">四轮只累计已掌握简答题的题分；答题扣分或待销账期间不计入已积累分值。</p>
+            </article>
+          </section>
+
           <div class="dashboard-lower-grid">
             <article class="card chapter-matrix-card">
               <div class="card-heading">
@@ -213,7 +253,7 @@
                     <tr>
                       <th>章节</th>
                       <th>笔记</th>
-                      <th>分类题</th>
+                      <th>二轮小题</th>
                       <th>真题</th>
                         <th>简答</th>
                       <th>综合</th>
@@ -232,7 +272,7 @@
               <div class="daily-stats">
                 <div><strong id="dashboardMasteredCount">0</strong><span>已掌握</span></div>
                 <div><strong id="dashboardWeakCount">0</strong><span>错题待销账</span></div>
-                <div><strong id="dashboardReciteAverage">0%</strong><span>简答进度</span></div>
+                <div><strong id="dashboardReciteAverage">0 / 58 分</strong><span>已积累分值</span></div>
               </div>
               <div class="daily-rule-note"><span>规则</span><strong>逐空选答 · 每错扣 1 分 · 非满分进入错题本</strong></div>
               <button class="wide-soft-button" type="button" data-go-panel="recite">打开简答抽背 →</button>
@@ -247,7 +287,7 @@
               <h1>一轮复习 · 重点知识</h1>
               <p>九章重点总结与手写笔记集中归档。收到新笔记后，会附进对应章的资源入口。</p>
             </div>
-            <div class="heading-stat"><strong>40%</strong><span>轮次权重</span></div>
+            <div class="heading-stat"><strong>30%</strong><span>轮次权重</span></div>
           </div>
 
           <div class="toolbar">
@@ -265,10 +305,10 @@
           <div class="panel-heading quiz-heading">
             <div>
               <p class="eyebrow">ROUND 02 · BUILT-IN PRACTICE</p>
-              <h1>二轮复习 · 内置刷题</h1>
-              <p>小测题与重点题互不重合。小题每轮 10 题自动判分，大题每轮 5 题对照参考答案自评。</p>
+              <h1>二轮复习 · 小题刷题</h1>
+              <p>二轮只练选择题、判断题小题，小测题与重点小题分开统计已积累分值；简答大题统一在四轮抽背。</p>
             </div>
-            <div class="heading-stat"><strong>30%</strong><span>刷题权重</span></div>
+            <div class="heading-stat"><strong>20%</strong><span>小题权重</span></div>
           </div>
           <div id="quizApp" class="quiz-app"></div>
         </section>
@@ -276,39 +316,39 @@
         <section class="panel" id="panel-questions" data-panel-view="questions" hidden>
           <div class="panel-heading">
             <div>
-              <p class="eyebrow">ROUND 02 · QUESTION ARCHIVE</p>
-              <h1>二轮题库 · 题目汇总</h1>
-              <p>核对每章题量、分值与原始讲义。返回内置刷题后，系统按“已掌握题数 ÷ 本章题数”自动计算二轮进度。</p>
+              <p class="eyebrow">ROUND 02 · SMALL-QUESTION ARCHIVE</p>
+              <h1>二轮小题题库 · 题目汇总</h1>
+              <p>这里只核对选择题、判断题小题的题量与分值。返回二轮刷题后，系统按“已掌握小题数 ÷ 本章小题数”自动计算进度。</p>
             </div>
-            <div class="heading-stat"><strong>30%</strong><span>轮次权重</span></div>
+            <div class="heading-stat"><strong>20%</strong><span>小题权重</span></div>
           </div>
 
           <div class="question-summary-bar">
-            <div><span>已录题数</span><strong id="questionTotalCount">0</strong></div>
-            <div><span>已掌握</span><strong id="questionSolvedCount">0</strong></div>
-            <div><span>二轮进度</span><strong id="questionRoundPercent">0%</strong></div>
+            <div><span>二轮小题总数</span><strong id="questionTotalCount">0</strong></div>
+            <div><span>已掌握小题</span><strong id="questionSolvedCount">0</strong></div>
+            <div><span>二轮小题进度</span><strong id="questionRoundPercent">0%</strong></div>
             <div class="question-summary-copy">
-              <b>题型结构</b>
-              <span>选择题 · 判断题 · 简答题</span>
+              <b>二轮仅计小题</b>
+              <span>选择题 · 判断题；简答大题在四轮按重点题累计</span>
             </div>
           </div>
 
           <div class="score-banner">
             <div class="score-primary">
-              <span class="section-kicker">QUESTION BANK VALUE</span>
+              <span class="section-kicker">ROUND 02 · SMALL-QUESTION VALUE</span>
               <div><strong id="questionMaxPoints">0</strong><span>分</span></div>
-              <p>当前已收录题库的理论总分</p>
+              <p>二轮选择、判断小题的理论总分</p>
             </div>
             <div class="score-metrics">
-              <div><span>已完成分值</span><strong id="questionEarnedPoints">0 分</strong></div>
-              <div><span>未完成分值</span><strong id="questionPendingPoints">0 分</strong></div>
+              <div><span>二轮已积累分值</span><strong id="questionEarnedPoints">0 分</strong></div>
+              <div><span>二轮待完成分值</span><strong id="questionPendingPoints">0 分</strong></div>
               <div><span>计分状态</span><strong id="questionScoreStatus">待配置</strong></div>
             </div>
             <div class="score-rule">
               <b>计分规则</b>
               <span>选择 1 分/题</span>
               <span>判断 1 分/题</span>
-              <span>简答按题设置</span>
+              <span>简答大题不计入二轮</span>
             </div>
           </div>
 
@@ -321,7 +361,6 @@
               <button type="button" class="is-active" data-type-filter="all">全部</button>
               <button type="button" data-type-filter="choice">选择</button>
               <button type="button" data-type-filter="judgment">判断</button>
-              <button type="button" data-type-filter="short">简答</button>
             </div>
           </div>
 
@@ -342,7 +381,7 @@
               <h1>三轮复习 · 两套真题</h1>
               <p>两套真题分别记录完成状态、得分与日期；每完成一套，本轮进度增加 50%。</p>
             </div>
-            <div class="heading-stat"><strong>10%</strong><span>轮次权重</span></div>
+            <div class="heading-stat"><strong>20%</strong><span>轮次权重</span></div>
           </div>
 
           <div class="exam-progress-banner">
@@ -361,10 +400,10 @@
           <div class="panel-heading">
             <div>
               <p class="eyebrow">ROUND 04 · SHORT-ANSWER RECITATION</p>
-              <h1>四轮复习 · 简答汇总抽背</h1>
-              <p>按章节随机抽题。每题的参考答案已经拆成答案块，选中后自动填入当前空；填错立刻显示红叉并扣 1 分。</p>
+              <h1>四轮复习 · 简答大题抽背</h1>
+              <p>四轮只练简答大题，全部属于重点题，不含小测题。按章节随机抽题，参考答案拆成答案块；只累计已掌握简答题的题分。</p>
             </div>
-            <div class="heading-stat"><strong>20%</strong><span>轮次权重</span></div>
+            <div class="heading-stat"><strong>30%</strong><span>简答权重</span></div>
           </div>
           <div id="reciteApp" class="recite-app"></div>
         </section>

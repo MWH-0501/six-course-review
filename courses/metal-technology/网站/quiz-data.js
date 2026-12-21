@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-22.1",
+  "version": "2026-12-22.2",
   "generatedFrom": "资料/二轮重点题 TeX 维护源",
   "pools": {
     "quiz": {

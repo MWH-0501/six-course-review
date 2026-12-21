@@ -1104,6 +1104,7 @@ svg {
 
 .chapter-matrix-card,
 .daily-card {
+  min-width: 0;
   padding: 23px 24px;
 }
 
@@ -2481,7 +2482,7 @@ input[type="range"]::-moz-range-thumb {
 
   .dashboard-grid,
   .dashboard-lower-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .round-overview {
@@ -2847,6 +2848,193 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 
+/* Round score panels: R2 objective questions only, R4 key short answers only */
+.assessment-scoreboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.assessment-panel {
+  min-width: 0;
+  padding: 23px 24px 21px;
+  border: 1px solid rgba(217, 216, 208, .85);
+  border-radius: var(--radius);
+  background: rgba(255, 254, 250, .93);
+  box-shadow: var(--shadow-small);
+}
+
+.assessment-panel.is-small {
+  border-top: 3px solid var(--steel);
+  background: linear-gradient(145deg, rgba(255, 254, 250, .98), rgba(232, 243, 247, .72));
+}
+
+.assessment-panel.is-short {
+  border-top: 3px solid #84667f;
+  background: linear-gradient(145deg, rgba(255, 254, 250, .98), rgba(244, 235, 241, .72));
+}
+
+.assessment-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.assessment-head h2 {
+  margin: 4px 0 0;
+  font-family: "STSong", "SimSun", serif;
+  font-size: 22px;
+}
+
+.assessment-weight {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid var(--line-soft);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.assessment-total {
+  margin-top: 17px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.assessment-total span,
+.assessment-total strong,
+.assessment-total small {
+  display: block;
+}
+
+.assessment-total span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.assessment-total strong {
+  margin-top: 3px;
+  color: var(--navy);
+  font-family: "Georgia", "STSong", serif;
+  font-size: 31px;
+  line-height: 1.05;
+}
+
+.assessment-panel.is-short .assessment-total strong {
+  color: #75536f;
+}
+
+.assessment-total small {
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.pool-score-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pool-score {
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid rgba(53, 107, 130, .16);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .62);
+}
+
+.pool-score.is-key {
+  border-color: rgba(184, 76, 68, .19);
+  background: rgba(255, 246, 244, .74);
+}
+
+.pool-score > span,
+.pool-score > small,
+.pool-score > strong,
+.pool-score > em {
+  display: block;
+}
+
+.pool-score > span {
+  color: var(--steel);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.pool-score.is-key > span,
+.pool-score.is-key > strong {
+  color: #a54840;
+}
+
+.pool-score > small {
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.pool-score > strong {
+  margin-top: 8px;
+  color: var(--navy);
+  font-family: "Georgia", serif;
+  font-size: 18px;
+}
+
+.pool-score > em {
+  margin-top: 2px;
+  color: var(--ink-soft);
+  font-size: 9px;
+  font-style: normal;
+}
+
+.short-score-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid rgba(132, 102, 127, .16);
+  border-radius: 13px;
+  background: rgba(132, 102, 127, .13);
+}
+
+.short-score-grid > div {
+  min-width: 0;
+  padding: 12px 13px;
+  background: rgba(255, 253, 250, .82);
+}
+
+.short-score-grid span,
+.short-score-grid strong {
+  display: block;
+}
+
+.short-score-grid span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.short-score-grid strong {
+  margin-top: 3px;
+  color: #75536f;
+  font-size: 13px;
+}
+
+.assessment-rule {
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.65;
+}
+
 /* Built-in practice */
 .quiz-home-button {
   min-height: 46px;
@@ -2884,7 +3072,7 @@ input[type="range"]::-moz-range-thumb {
 
 .chapter-dual-recite {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 9px;
 }
 
@@ -2993,6 +3181,55 @@ input[type="range"]::-moz-range-thumb {
   grid-column: 1 / -1;
   color: var(--muted);
   font-size: 12px;
+}
+
+.quiz-pool-switch > button > b {
+  grid-column: 1 / -1;
+  margin-top: 5px;
+  color: var(--steel);
+  font-size: 12px;
+}
+
+.quiz-pool-switch > button.is-key > b {
+  color: #a54840;
+}
+
+.quiz-scope-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 17px 19px;
+  border: 1px solid rgba(53, 107, 130, .18);
+  border-radius: var(--radius-small);
+  background: linear-gradient(120deg, rgba(236, 246, 249, .92), rgba(255, 252, 246, .94));
+}
+
+.quiz-scope-banner > div {
+  min-width: 0;
+}
+
+.quiz-scope-banner strong,
+.quiz-scope-banner p {
+  display: block;
+}
+
+.quiz-scope-banner strong {
+  margin-top: 3px;
+  color: var(--navy);
+  font-family: "STSong", "SimSun", serif;
+  font-size: 17px;
+}
+
+.quiz-scope-banner p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.quiz-scope-banner .ghost-button {
+  flex: 0 0 auto;
 }
 
 .quiz-pool-switch > button.is-active.is-quiz {
@@ -4914,6 +5151,50 @@ input[type="range"]::-moz-range-thumb {
 
   .sa-result-card {
     padding: 15px;
+  }
+}
+
+@media (max-width: 860px) {
+  .assessment-scoreboard {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-dual-recite {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .assessment-panel {
+    padding: 19px 16px 17px;
+  }
+
+  .assessment-head h2 {
+    font-size: 20px;
+  }
+
+  .assessment-total {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .assessment-total small {
+    text-align: left;
+  }
+
+  .pool-score-grid,
+  .short-score-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-scope-banner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .quiz-scope-banner .ghost-button {
+    width: 100%;
   }
 }
 

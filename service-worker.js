@@ -1,4 +1,4 @@
-const CACHE_NAME = "six-course-review-shell-v20261222-metal-q9-q10-v1";
+const CACHE_NAME = "six-course-review-shell-v20261222-metal-score-pools-v1";
 const CORE_FILES = [
   "./",
   "./index.html",
