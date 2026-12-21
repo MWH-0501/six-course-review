@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-21.9",
+  "version": "2026-12-22.1",
   "generatedFrom": "资料/二轮重点题 TeX 维护源",
   "pools": {
     "quiz": {
@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 86,
+    "total": 88,
     "byPool": {
       "quiz": 44,
-      "key": 42
+      "key": 44
     },
     "byFamily": {
       "objective": 75,
-      "subjective": 11
+      "subjective": 13
     },
     "byType": {
       "single": 31,
       "multiple": 29,
       "judgment": 15,
-      "short": 11
+      "short": 13
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -68,7 +68,7 @@ window.METAL_REVIEW_QUIZ = {
       "第04章_焊接/选择题/选择题.tex": "6bea8d6e66a344c50db218a7ae5e88563506ab55ada17099794066a2bfe49cce",
       "第05章_切削加工基础/选择题/选择题.tex": "4ddd26dd7bc6f2ad739194a5baec0668bd263eafe53fe0d2e19f1b2cf6eef9ee",
       "第05章_切削加工基础/判断题/判断题.tex": "daf4ec4755ca8e2b245a63dcde19b0b9ee099e09bd6840319bc849deefd83804",
-      "第05章_切削加工基础/简答题/简答题.tex": "ab9d87cf7d0e4cbaf6430a2000cd7f2663a00080ab319a31b84a640adb9c35b7"
+      "第05章_切削加工基础/简答题/简答题.tex": "01b056680bf4f6c6ae770c75e7c480ed0dbebed7a08fc09059da71ccde0530d1"
     }
   },
   "questions": [
@@ -2925,6 +2925,90 @@ window.METAL_REVIEW_QUIZ = {
       "source": {
         "file": "第05章_切削加工基础/简答题/简答题.tex",
         "number": 8
+      }
+    },
+    {
+      "id": "ch05-short-09",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch05",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "简述刃倾角的作用以及选择原则。 （4 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "刃倾角的作用",
+          "html": "影响切屑流出方向，影响刀头强度及切削分力。"
+        },
+        {
+          "label": "负刃倾角的有利影响",
+          "html": "可增加刀头强度、增大散热体积，有利于提高刀具耐用度。"
+        },
+        {
+          "label": "可能引起振动",
+          "html": "负刃倾角会使切深抗力 <span class=\"math\">F<sub>y</sub></span> 增加，可能引起振动。"
+        },
+        {
+          "label": "可能划伤已加工表面",
+          "html": "负刃倾角使切屑排向已加工表面，会划伤、拉毛已加工表面。"
+        },
+        {
+          "label": "选择原则",
+          "html": "应在保证加工质量的前提下，取中值。"
+        }
+      ],
+      "source": {
+        "file": "第05章_切削加工基础/简答题/简答题.tex",
+        "number": 9
+      }
+    },
+    {
+      "id": "ch05-short-10",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch05",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "简述主、副偏角的作用以及选择原则。 （6 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "主偏角的作用",
+          "html": "影响切削层截面形状的几何参数，影响切削分力的变化，并与副偏角共同影响已加工表面粗糙度。"
+        },
+        {
+          "label": "副偏角的作用",
+          "html": "减少副切削刃、副后刀面与已加工表面之间的摩擦。"
+        },
+        {
+          "label": "主偏角较小的有利影响",
+          "html": "当切深和进给量一定时，主偏角越小，切削宽度越大而切削厚度越小，主切削刃单位长度上的负荷较轻，散热条件较好，有利于提高刀具耐用度。"
+        },
+        {
+          "label": "主偏角较小的不利影响",
+          "html": "切深抗力 <span class=\"math\">F<sub>y</sub></span> 增大，会使刚性不好的工件产生弯曲变形。"
+        },
+        {
+          "label": "副偏角较小的表面质量影响",
+          "html": "副偏角小时，已加工表面残留面积的高度小，表面粗糙度数值减小。"
+        },
+        {
+          "label": "副偏角较小的刀具耐用度影响",
+          "html": "刀尖强度和散热条件较好，可提高刀具耐用度。"
+        },
+        {
+          "label": "选择原则",
+          "html": "应在不产生振动的条件下，取较小值。"
+        }
+      ],
+      "source": {
+        "file": "第05章_切削加工基础/简答题/简答题.tex",
+        "number": 10
       }
     }
   ]
