@@ -1,5 +1,5 @@
 window.METAL_REVIEW_CONTENT = {
-  version: "2026-12-21.1",
+  version: "2026-12-21.3",
   course: "金属工艺学",
   semester: "2026 秋季学期",
   examDate: "2027-01-04",
@@ -113,13 +113,13 @@ window.METAL_REVIEW_CONTENT = {
           pdfFile: "../资料/二轮重点题/第05章_切削加工基础/选择题/选择题.pdf"
         },
         judgment: {
-          total: 1,
+          total: 2,
           texFile: "../资料/二轮重点题/第05章_切削加工基础/判断题/判断题.tex",
           pdfFile: "../资料/二轮重点题/第05章_切削加工基础/判断题/判断题.pdf"
         },
         short: {
-          total: 4,
-          pointsByQuestion: [3, 6, 3, 5],
+          total: 5,
+          pointsByQuestion: [3, 6, 3, 5, 8],
           texFile: "../资料/二轮重点题/第05章_切削加工基础/简答题/简答题.tex",
           pdfFile: "../资料/二轮重点题/第05章_切削加工基础/简答题/简答题.pdf"
         }

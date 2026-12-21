@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-20.1",
+  "version": "2026-12-21.3",
   "generatedFrom": "资料/二轮重点题 TeX 维护源",
   "pools": {
     "quiz": {
@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 77,
+    "total": 79,
     "byPool": {
       "quiz": 44,
-      "key": 33
+      "key": 35
     },
     "byFamily": {
-      "objective": 70,
-      "subjective": 7
+      "objective": 71,
+      "subjective": 8
     },
     "byType": {
       "single": 31,
       "multiple": 29,
-      "judgment": 10,
-      "short": 7
+      "judgment": 11,
+      "short": 8
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -67,8 +67,8 @@ window.METAL_REVIEW_QUIZ = {
       "第03章_压力加工/选择题/选择题.tex": "4c3e6e8649bc8e48cc99cd172383ed60f88c1b36248d333dfe155e0340225006",
       "第04章_焊接/选择题/选择题.tex": "6bea8d6e66a344c50db218a7ae5e88563506ab55ada17099794066a2bfe49cce",
       "第05章_切削加工基础/选择题/选择题.tex": "4ddd26dd7bc6f2ad739194a5baec0668bd263eafe53fe0d2e19f1b2cf6eef9ee",
-      "第05章_切削加工基础/判断题/判断题.tex": "761050bd279522f7bd81e95abed73af5e2aa063fea948dd84513c2580a39ff52",
-      "第05章_切削加工基础/简答题/简答题.tex": "dbeef89c9256120ee4b2b89e06d5f91763a0e1b4210a0597c854eb6887ed5b87"
+      "第05章_切削加工基础/判断题/判断题.tex": "41277f0cb37acf7e1cd9192b7a639ceb5dfbf84611203291661c3f27b66f5fc6",
+      "第05章_切削加工基础/简答题/简答题.tex": "a605a333cf4f298b449f59fec8edbd811b3f7544a84be6cbcadbc685f39018dc"
     }
   },
   "questions": [
@@ -2598,6 +2598,24 @@ window.METAL_REVIEW_QUIZ = {
       }
     },
     {
+      "id": "ch05-judgment-02",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "刀具材料要求硬度在 HRC 60 以上。",
+      "options": [],
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "正确。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第05章_切削加工基础/判断题/判断题.tex",
+        "number": 2
+      }
+    },
+    {
       "id": "ch05-short-01",
       "pool": "key",
       "family": "subjective",
@@ -2723,6 +2741,32 @@ window.METAL_REVIEW_QUIZ = {
       "source": {
         "file": "第05章_切削加工基础/简答题/简答题.tex",
         "number": 4
+      }
+    },
+    {
+      "id": "ch05-short-05",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch05",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "对刀具材料的性能有哪些基本要求？常用刀具材料有哪些？各适合于制作什么刀具？ （8 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "1. 刀具材料性能要求",
+          "html": "（1）较高的硬度，刀具硬度应大于工件硬度，且往往满足 HRC60 以上；（2）较高的强度和韧性；（3）较高的耐磨性；（4）良好的耐热性（又称热硬性、红硬性）；（5）良好的工艺性；（6）经济性。"
+        },
+        {
+          "label": "2. 常用刀具材料",
+          "html": "（1）碳素工具钢，如 T10A、T12A 等，常用于制作锉刀、手工锯条等；（2）合金工具钢，如 9SiCr，常用于制作丝锥、板牙、铰刀等；（3）高速钢，如 W18Cr4V，常用于制作麻花钻、铣刀、拉刀、齿轮刀具等；（4）硬质合金，YG 类、YT 类等，常制成各种形式的刀片；（5）人造金刚石，制成一般切削工具或砂轮；（6）立方氮化硼（CBN）；（7）陶瓷材料，主要成分为 <span class=\"math\">Al<sub>2</sub>O<sub>3</sub></span>。"
+        }
+      ],
+      "source": {
+        "file": "第05章_切削加工基础/简答题/简答题.tex",
+        "number": 5
       }
     }
   ]
