@@ -1,6 +1,6 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-22.3",
-  "generatedFrom": "资料/二轮重点题 TeX 维护源",
+  "version": "2026-12-22.5",
+  "generatedFrom": "离线题库数据（TeX 维护源已按下架要求删除）",
   "pools": {
     "quiz": {
       "label": "小测题",
@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 89,
+    "total": 90,
     "byPool": {
       "quiz": 44,
-      "key": 45
+      "key": 46
     },
     "byFamily": {
       "objective": 75,
-      "subjective": 14
+      "subjective": 15
     },
     "byType": {
       "single": 31,
       "multiple": 29,
       "judgment": 15,
-      "short": 14
+      "short": 15
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -68,7 +68,7 @@ window.METAL_REVIEW_QUIZ = {
       "第04章_焊接/选择题/选择题.tex": "6bea8d6e66a344c50db218a7ae5e88563506ab55ada17099794066a2bfe49cce",
       "第05章_切削加工基础/选择题/选择题.tex": "4ddd26dd7bc6f2ad739194a5baec0668bd263eafe53fe0d2e19f1b2cf6eef9ee",
       "第05章_切削加工基础/判断题/判断题.tex": "daf4ec4755ca8e2b245a63dcde19b0b9ee099e09bd6840319bc849deefd83804",
-      "第05章_切削加工基础/简答题/简答题.tex": "96bed50c3df5926656ba37b3d2acced8c789f72ddc5b71542e7ad95debf90cb5"
+      "第05章_切削加工基础/简答题/简答题.tex": "2b3a60f2888b5490dd5a7ea0d7cfbb1a1ee8f31db35dd32a5dab87d9be2cac99"
     }
   },
   "questions": [
@@ -3043,6 +3043,80 @@ window.METAL_REVIEW_QUIZ = {
       "source": {
         "file": "第05章_切削加工基础/简答题/简答题.tex",
         "number": 11
+      }
+    },
+    {
+      "id": "ch05-short-12",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch05",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "简述切屑的种类及各自的形态、形成条件、常见材料以及影响。 （9 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "带状切屑的形态",
+          "html": "呈带状，底面光滑，背面呈毛茸状。"
+        },
+        {
+          "label": "带状切屑的形成条件",
+          "html": "切削速度较高、切削厚度较小、刀具前角较大时容易形成。"
+        },
+        {
+          "label": "带状切屑的常见材料",
+          "html": "常见于塑性材料。"
+        },
+        {
+          "label": "带状切屑的有利影响",
+          "html": "产生该切屑的切削过程平稳，已加工表面粗糙度小。"
+        },
+        {
+          "label": "带状切屑的不利影响与处理",
+          "html": "带状切屑会妨碍切削加工，应设法进行断屑处理。"
+        },
+        {
+          "label": "节状切屑的形态",
+          "html": "呈节状，底面光滑有裂纹，背面呈锯齿状。"
+        },
+        {
+          "label": "节状切屑的形成条件",
+          "html": "切削速度较低、进给量较大时容易形成。"
+        },
+        {
+          "label": "节状切屑的常见材料",
+          "html": "常见于中等硬度材料。"
+        },
+        {
+          "label": "节状切屑的影响",
+          "html": "产生该切屑的切削过程欠平稳，已加工表面粗糙度欠佳。"
+        },
+        {
+          "label": "崩碎切屑的形态",
+          "html": "呈不规则碎块状颗粒。"
+        },
+        {
+          "label": "崩碎切屑的形成条件",
+          "html": "刀具前角较小、切削厚度较大时容易形成。"
+        },
+        {
+          "label": "崩碎切屑的常见材料",
+          "html": "常见于硬脆材料。"
+        },
+        {
+          "label": "崩碎切屑对切削力和冲击的影响",
+          "html": "切削过程中切削力波动大，切削过程有冲击。"
+        },
+        {
+          "label": "崩碎切屑对表面质量和刀具的影响",
+          "html": "已加工表面粗糙度恶劣，易崩刃。"
+        }
+      ],
+      "source": {
+        "file": "第05章_切削加工基础/简答题/简答题.tex",
+        "number": 12
       }
     }
   ]

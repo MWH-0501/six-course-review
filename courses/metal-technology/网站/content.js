@@ -1,5 +1,5 @@
 window.METAL_REVIEW_CONTENT = {
-  version: "2026-12-22.3",
+  version: "2026-12-22.5",
   course: "金属工艺学",
   semester: "2026 秋季学期",
   examDate: "2027-01-04",
@@ -40,18 +40,18 @@ window.METAL_REVIEW_CONTENT = {
         choice: {
           total: 29,
           pointsEach: 1,
-          texFile: "../资料/二轮重点题/第02章_铸造/选择题/选择题.tex",
+          texFile: null,
           pdfFile: "../资料/二轮重点题/第02章_铸造/选择题/选择题.pdf"
         },
         judgment: {
           total: 9,
-          texFile: "../资料/二轮重点题/第02章_铸造/判断题/判断题.tex",
+          texFile: null,
           pdfFile: "../资料/二轮重点题/第02章_铸造/判断题/判断题.pdf"
         },
         short: {
           total: 3,
           pointsByQuestion: [5, 5, 2],
-          texFile: "../资料/二轮重点题/第02章_铸造/简答题/简答题.tex",
+          texFile: null,
           pdfFile: "../资料/二轮重点题/第02章_铸造/简答题/简答题.pdf"
         }
       }
@@ -68,7 +68,7 @@ window.METAL_REVIEW_CONTENT = {
         choice: {
           total: 15,
           pointsEach: 1,
-          texFile: "../资料/二轮重点题/第03章_压力加工/选择题/选择题.tex",
+          texFile: null,
           pdfFile: "../资料/二轮重点题/第03章_压力加工/选择题/选择题.pdf"
         },
         judgment: { total: 0, texFile: null, pdfFile: null },
@@ -87,7 +87,7 @@ window.METAL_REVIEW_CONTENT = {
         choice: {
           total: 15,
           pointsEach: 1,
-          texFile: "../资料/二轮重点题/第04章_焊接/选择题/选择题.tex",
+          texFile: null,
           pdfFile: "../资料/二轮重点题/第04章_焊接/选择题/选择题.pdf"
         },
         judgment: { total: 0, texFile: null, pdfFile: null },
@@ -109,18 +109,18 @@ window.METAL_REVIEW_CONTENT = {
       r2: {
         choice: {
           total: 1,
-          texFile: "../资料/二轮重点题/第05章_切削加工基础/选择题/选择题.tex",
+          texFile: null,
           pdfFile: "../资料/二轮重点题/第05章_切削加工基础/选择题/选择题.pdf"
         },
         judgment: {
           total: 6,
-          texFile: "../资料/二轮重点题/第05章_切削加工基础/判断题/判断题.tex",
+          texFile: null,
           pdfFile: "../资料/二轮重点题/第05章_切削加工基础/判断题/判断题.pdf"
         },
         short: {
-          total: 11,
-          pointsByQuestion: [3, 6, 3, 5, 8, 5, 2, 4, 4, 6, 8],
-          texFile: "../资料/二轮重点题/第05章_切削加工基础/简答题/简答题.tex",
+          total: 12,
+          pointsByQuestion: [3, 6, 3, 5, 8, 5, 2, 4, 4, 6, 8, 9],
+          texFile: null,
           pdfFile: "../资料/二轮重点题/第05章_切削加工基础/简答题/简答题.pdf"
         }
       }
