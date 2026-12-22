@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-22.5",
+  "version": "2026-12-22.6",
   "generatedFrom": "离线题库数据（TeX 维护源已按下架要求删除）",
   "pools": {
     "quiz": {

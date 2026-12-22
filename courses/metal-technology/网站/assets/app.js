@@ -1931,6 +1931,11 @@
     const scoped = shortAnswerQuestionsForChapter(ui.recite.chapter);
     const eligible = scoped.filter((question) => !quizRecordFor(question.id)?.weak);
     const weak = scoped.filter((question) => quizRecordFor(question.id)?.weak);
+    const printDocs = chapters.map((chapter) => ({
+      chapter,
+      pdfFile: chapter.r2.short.pdfFile,
+      stats: shortAnswerStats(chapter.id)
+    })).filter((item) => item.pdfFile && item.stats.total > 0);
     const chapterOptions = chapterCounts.map(({ chapter, count }) => `
       <option value="${chapter.id}" ${ui.recite.chapter === chapter.id ? "selected" : ""}>${chapter.number} · ${escapeHtml(chapter.name)}（${count} 题）</option>
     `).join("");
@@ -1952,6 +1957,22 @@
         <div><span>已掌握</span><strong>${stats.mastered} 题</strong></div>
         <div><span>错题待销账</span><strong>${stats.weak} 题</strong></div>
       </div>
+      <section class="sa-print-library" aria-labelledby="recitePrintTitle">
+        <div class="sa-print-heading">
+          <div><span class="section-kicker">DOWNLOAD · PRINT · RECITE</span><h2 id="recitePrintTitle">简答题 PDF · 下载打印背诵</h2><p>四轮全部简答重点题按章成册，题干与参考答案均已排版为 A4 打印版。</p></div>
+          <span class="sa-print-pill">${printDocs.length} 份 PDF · ${stats.total} 题 · ${formatPoints(stats.maxPoints)} 分</span>
+        </div>
+        <div class="sa-print-grid">
+          ${printDocs.map(({ chapter, pdfFile, stats: chapterStats }) => `
+            <a class="sa-print-card is-${chapter.id}" href="${escapeHtml(pdfFile)}" download="${escapeHtml(`金属工艺学_第${chapter.number}章_${chapter.name}_简答题_下载打印版.pdf`)}" target="_blank" rel="noopener">
+              <span class="sa-print-index">${chapter.number}</span>
+              <span class="sa-print-copy"><small>第${chapter.number}章 · 重点简答</small><strong>${escapeHtml(chapter.name)} · 简答题</strong><em>${chapterStats.total} 道题 · 共 ${formatPoints(chapterStats.maxPoints)} 分 · 含参考答案</em></span>
+              <b>下载 / 打印 PDF <i>↗</i></b>
+            </a>
+          `).join("")}
+        </div>
+        <p class="sa-print-note">点击章节卡片即可下载或打开 PDF；A4 版式可直接打印，建议打印后配合上方抽背与错题重刷使用。</p>
+      </section>
       <section class="sa-setup-card">
         <div class="sa-setup-heading">
           <div><span class="section-kicker">CHAPTER & DRAW</span><h2>选择章节，开始抽背</h2></div>
