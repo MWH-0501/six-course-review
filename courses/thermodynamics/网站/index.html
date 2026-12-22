@@ -287,18 +287,20 @@
     .stepper input { width: 100%; min-width: 0; height: 36px; border: 0; text-align: center; color: var(--ink); background: transparent; font-variant-numeric: tabular-nums; }
     .task-value { min-width: 68px; text-align: right; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 
-    .cohort-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .cohort-card { padding: 20px; }
+    .cohort-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .cohort-card { padding: 20px 22px; }
     .cohort-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; margin-bottom: 14px; }
     .cohort-head h3 { margin: 0; font-size: 23px; }
     .cohort-head p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
     .weight-pill { padding: 5px 9px; border-radius: 999px; color: #fff; background: var(--navy); font-size: 12px; font-weight: 800; }
     .cohort-card.secondary .weight-pill { background: #7a6a56; }
     .set-list { display: grid; gap: 10px; }
-    .set-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) 62px; gap: 10px; align-items: center; }
+    .set-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) 62px auto; gap: 10px; align-items: center; }
     .set-row label { font-weight: 700; font-size: 13px; }
     .set-row input { width: 100%; accent-color: var(--navy); }
     .set-row b { text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .set-pdf { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 6px 11px; border: 1px solid var(--navy); border-radius: 10px; color: var(--navy); background: #fff; font-size: 12px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .set-pdf:hover { color: #fff; background: var(--navy); }
 
     .formula-note {
       margin-top: 16px;
@@ -801,7 +803,8 @@
       .round-row .track { grid-column: 1 / -1; grid-row: 2; }
       .chapter-summary { grid-template-columns: minmax(0, 1fr) 62px 32px; padding: 17px 15px; }
       .chapter-body { padding: 0 12px 14px; }
-      .set-row { grid-template-columns: 72px minmax(0, 1fr) 50px; }
+      .set-row { grid-template-columns: 72px minmax(0, 1fr) 50px; row-gap: 6px; }
+      .set-pdf { grid-column: 2 / -1; justify-self: start; min-height: 30px; padding: 5px 10px; }
       .section-head { align-items: start; flex-direction: column; }
       .prediction-banner { padding: 24px 22px; border-radius: 22px; }
       .prediction-card { padding: 20px 17px 21px; }
@@ -1012,7 +1015,7 @@
           <span class="inventory-feature">五轮加权进度</span>
           <span class="inventory-feature">章节笔记与题库 PDF</span>
           <span class="inventory-feature">五轮押题题面与解析原图</span>
-          <span class="inventory-feature">26 / 24 届三套题组</span>
+          <span class="inventory-feature">三轮 20+20+23 小题 PDF</span>
           <span class="inventory-feature">本地备份与恢复</span>
           <span class="inventory-feature">公告与每日更新</span>
         </div>
@@ -1052,44 +1055,29 @@
     <section class="panel" id="panel-round3" role="tabpanel" aria-labelledby="tab-round3" hidden>
       <div class="section-head">
         <div>
-          <h2>三轮考前题组</h2>
-          <p>26 届当前题组占主要权重，24 届历史题组用于交叉排查</p>
+          <h2>2026 秋三轮题组</h2>
+          <p>老师提供版已拆为判断、选择、简答三册；按实际完成题数打卡</p>
         </div>
       </div>
       <div class="cohort-grid">
         <article class="card cohort-card">
           <div class="cohort-head">
             <div>
-              <h3>26 届题组</h3>
-              <p>当前课程材料 · 默认内部权重 70%</p>
+              <h3>三轮小题 · 三套题册</h3>
+              <p>20 判断 + 20 选择 + 23 简答 · 三套等权</p>
             </div>
-            <span class="weight-pill">70%</span>
+            <span class="weight-pill">已上线</span>
           </div>
           <div class="set-list">
-            <div class="set-row"><label for="j26">判断题</label><input id="j26" data-test-id="j26" type="range" min="0" max="20" step="1" value="0"><b id="j26Value">0/20</b></div>
-            <div class="set-row"><label for="c26">选择题</label><input id="c26" data-test-id="c26" type="range" min="0" max="20" step="1" value="0"><b id="c26Value">0/20</b></div>
-            <div class="set-row"><label for="s26">简答题</label><input id="s26" data-test-id="s26" type="range" min="0" max="20" step="1" value="0"><b id="s26Value">0/20</b></div>
-          </div>
-        </article>
-
-        <article class="card cohort-card secondary">
-          <div class="cohort-head">
-            <div>
-              <h3>24 届题组</h3>
-              <p>历史备考材料 · 默认内部权重 30%</p>
-            </div>
-            <span class="weight-pill">30%</span>
-          </div>
-          <div class="set-list">
-            <div class="set-row"><label for="j24">判断题</label><input id="j24" data-test-id="j24" type="range" min="0" max="20" step="1" value="0"><b id="j24Value">0/20</b></div>
-            <div class="set-row"><label for="c24">选择题</label><input id="c24" data-test-id="c24" type="range" min="0" max="20" step="1" value="0"><b id="c24Value">0/20</b></div>
-            <div class="set-row"><label for="s24">简答题</label><input id="s24" data-test-id="s24" type="range" min="0" max="20" step="1" value="0"><b id="s24Value">0/20</b></div>
+            <div class="set-row"><label for="j2026">判断题</label><input id="j2026" data-test-id="j2026" type="range" min="0" max="20" step="1" value="0"><b id="j2026Value">0/20</b><a class="set-pdf" href="../题库/三轮小题/工程热力学_三轮小题_判断题.pdf" target="_blank" rel="noopener">题册 PDF</a></div>
+            <div class="set-row"><label for="c2026">选择题</label><input id="c2026" data-test-id="c2026" type="range" min="0" max="20" step="1" value="0"><b id="c2026Value">0/20</b><a class="set-pdf" href="../题库/三轮小题/工程热力学_三轮小题_选择题.pdf" target="_blank" rel="noopener">题册 PDF</a></div>
+            <div class="set-row"><label for="s2026">简答题</label><input id="s2026" data-test-id="s2026" type="range" min="0" max="23" step="1" value="0"><b id="s2026Value">0/23</b><a class="set-pdf" href="../题库/三轮小题/工程热力学_三轮小题_简答题.pdf" target="_blank" rel="noopener">题册 PDF</a></div>
           </div>
         </article>
       </div>
 
       <div class="formula-note">
-        三轮计算：章节“考前重点留心题”合计占 40%；20 判断 + 20 选择 + 20 简答合计占 60%。题组部分再按 26 届 70%、24 届 30% 折算。26 届与 24 届已完全拆开记录，不会因为一套没做而把另一套误算成已完成。
+        三轮计算：章节“考前重点留心题”合计占 40%；20 判断 + 20 选择 + 23 简答合计占 60%。三套题册等权，分别按完成比例折算；24 届题组及旧权重已移除。
       </div>
 
       <div class="section-head">
@@ -1117,7 +1105,7 @@
             <li>一轮占 20%：各章笔记完成打卡即记 100%。</li>
             <li>二轮占 20%：老师留的作业完成题数。</li>
             <li>三轮占 30%：重点留心题 40%，判断/选择/简答题组 60%。</li>
-            <li>三轮题组内部：26 届占 70%，24 届占 30%。</li>
+            <li>三轮题组内部：判断题 20 道、选择题 20 道、简答题 23 道，三套等权。</li>
             <li>四轮占 10%：各章 PPT 重点题完成题数。</li>
             <li>五轮占 20%：各章重点思考题与简答题的完成度。</li>
           </ul>
@@ -1126,7 +1114,7 @@
 
         <article class="card settings-card">
           <h3>备份与恢复</h3>
-          <p>每个学号使用独立空间。导出的 JSON 只包含当前学号的百分比、题数和 26/24 届题组计数。</p>
+          <p>每个学号使用独立空间。导出的 JSON 只包含当前学号的百分比、题数和 2026 秋三轮三套题组计数。</p>
           <div class="button-row">
             <button class="btn primary" id="exportBtn" type="button">导出进度备份</button>
             <label class="btn" for="importFile">导入备份</label>
@@ -1433,12 +1421,9 @@
     };
 
     const testDefs = [
-      { id: "j26", label: "判断题" },
-      { id: "c26", label: "选择题" },
-      { id: "s26", label: "简答题" },
-      { id: "j24", label: "判断题" },
-      { id: "c24", label: "选择题" },
-      { id: "s24", label: "简答题" }
+      { id: "j2026", label: "判断题", total: 20, href: "../题库/三轮小题/工程热力学_三轮小题_判断题.pdf" },
+      { id: "c2026", label: "选择题", total: 20, href: "../题库/三轮小题/工程热力学_三轮小题_选择题.pdf" },
+      { id: "s2026", label: "简答题", total: 23, href: "../题库/三轮小题/工程热力学_三轮小题_简答题.pdf" }
     ];
 
     let accounts = loadAccounts();
@@ -1578,9 +1563,9 @@
         });
       });
       return {
-        version: 2,
+        version: 3,
         values,
-        tests: { j26: 0, c26: 0, s26: 0, j24: 0, c24: 0, s24: 0 },
+        tests: Object.fromEntries(testDefs.map(test => [test.id, 0])),
         updatedAt: ""
       };
     }
@@ -1597,10 +1582,13 @@
         if (sourceVersion < 2) {
           values["ch8-r1-notes"] = 1;
         }
+        const tests = sourceVersion < 3
+          ? { ...fallback.tests }
+          : { ...fallback.tests, ...(parsed.tests || {}) };
         return {
-          version: Math.max(2, sourceVersion),
+          version: Math.max(3, sourceVersion),
           values,
-          tests: { ...fallback.tests, ...(parsed.tests || {}) },
+          tests,
           updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : ""
         };
       } catch (error) {
@@ -1650,20 +1638,18 @@
       return average(allTasks.map(taskPercent));
     }
 
-    function testsProgress(prefix) {
-      return average([
-        state.tests[`j${prefix}`],
-        state.tests[`c${prefix}`],
-        state.tests[`s${prefix}`]
-      ].map(value => (clamp(value, 0, 20) / 20) * 100));
+    function testsProgress() {
+      return average(testDefs.map(test => {
+        const value = clamp(state.tests[test.id], 0, test.total);
+        return (value / test.total) * 100;
+      }));
     }
 
     function roundProgress(round) {
       if (round !== "r3") return globalRound(round);
       const watchTasks = chapters.flatMap(chapter => chapterTasks(chapter, "r3"));
       const watch = average(watchTasks.map(taskPercent));
-      const cohortMix = testsProgress("26") * 0.70 + testsProgress("24") * 0.30;
-      return watch * 0.40 + cohortMix * 0.60;
+      return watch * 0.40 + testsProgress() * 0.60;
     }
 
     function overallProgress() {
@@ -2010,11 +1996,12 @@
     }
 
     function renderTests() {
-      Object.entries(state.tests).forEach(([id, value]) => {
-        const input = document.querySelector(`[data-test-id="${id}"]`);
-        const label = document.getElementById(id + "Value");
-        if (input) input.value = clamp(value, 0, 20);
-        if (label) label.textContent = `${clamp(value, 0, 20)}/20`;
+      testDefs.forEach(test => {
+        const value = clamp(state.tests[test.id], 0, test.total);
+        const input = document.querySelector(`[data-test-id="${test.id}"]`);
+        const label = document.getElementById(test.id + "Value");
+        if (input) input.value = value;
+        if (label) label.textContent = `${value}/${test.total}`;
       });
     }
 
@@ -2037,9 +2024,11 @@
     document.addEventListener("input", event => {
       const testId = event.target.dataset.testId;
       if (testId) {
-        state.tests[testId] = clamp(event.target.value, 0, 20);
+        const test = testDefs.find(item => item.id === testId);
+        if (!test) return;
+        state.tests[testId] = clamp(event.target.value, 0, test.total);
         const label = document.getElementById(testId + "Value");
-        if (label) label.textContent = `${state.tests[testId]}/20`;
+        if (label) label.textContent = `${state.tests[testId]}/${test.total}`;
         saveState();
         return;
       }
@@ -2153,10 +2142,13 @@
         if (sourceVersion < 2) {
           values["ch8-r1-notes"] = 1;
         }
+        const tests = sourceVersion < 3
+          ? { ...fallback.tests }
+          : { ...fallback.tests, ...(parsed.tests || {}) };
         state = {
-          version: Math.max(2, sourceVersion),
+          version: Math.max(3, sourceVersion),
           values,
-          tests: { ...fallback.tests, ...(parsed.tests || {}) },
+          tests,
           updatedAt: new Date().toISOString()
         };
         saveState(true);
