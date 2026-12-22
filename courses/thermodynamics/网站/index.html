@@ -302,6 +302,63 @@
     .set-pdf { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 6px 11px; border: 1px solid var(--navy); border-radius: 10px; color: var(--navy); background: #fff; font-size: 12px; font-weight: 800; text-decoration: none; white-space: nowrap; }
     .set-pdf:hover { color: #fff; background: var(--navy); }
 
+    .bigq-shell {
+      overflow: hidden;
+      margin: 5px 0 24px;
+      border: 1px solid #e2d5ca;
+      border-radius: 26px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .bigq-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px 24px;
+      align-items: center;
+      padding: 27px 30px 25px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 88% 0%, rgba(255, 191, 135, .24), transparent 16rem),
+        linear-gradient(125deg, #41272f 0%, #8b3f36 100%);
+    }
+    .bigq-kicker { margin: 0 0 4px; color: #ffe0c8; font-size: 12px; font-weight: 850; letter-spacing: .12em; }
+    .bigq-top h3 { margin: 0; font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif; font-size: 29px; line-height: 1.28; }
+    .bigq-top p { max-width: 68ch; margin: 8px 0 0; color: #f8e8df; font-size: 13px; }
+    .bigq-count {
+      min-width: 132px;
+      padding: 15px 19px 14px;
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 19px;
+      background: rgba(255, 255, 255, .11);
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+    .bigq-count > span { display: block; color: #ffd9c1; font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+    .bigq-count div { margin-top: 2px; white-space: nowrap; }
+    .bigq-count strong { font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .bigq-count small { margin-left: 3px; color: #ffe6d6; font-size: 14px; font-weight: 750; }
+    .bigq-progress { grid-column: 1 / -1; height: 7px; overflow: hidden; border-radius: 99px; background: rgba(255, 255, 255, .18); }
+    .bigq-progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ffd0a8, #fff4df); transition: width .25s ease; }
+    .bigq-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 13px; padding: 14px 21px; border-bottom: 1px solid #ebe3dc; background: #fffaf4; }
+    .bigq-weight { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 10px; border-radius: 999px; color: #fff; background: #9b493d; font-size: 11px; font-weight: 850; }
+    .bigq-rule { color: var(--muted); font-size: 12px; }
+    .bigq-pdf { display: inline-flex; align-items: center; min-height: 34px; margin-left: auto; padding: 6px 13px; border: 1px solid #8b3f36; border-radius: 10px; color: #7f352f; background: #fff; font-size: 12px; font-weight: 850; text-decoration: none; white-space: nowrap; }
+    .bigq-pdf:hover { color: #fff; background: #8b3f36; }
+    .bigq-list { display: grid; }
+    .bigq-item { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 15px; align-items: center; padding: 18px 22px; border-top: 1px solid #eee8e1; background: #fff; transition: background .2s ease; }
+    .bigq-item:first-child { border-top: 0; }
+    .bigq-item.is-done { background: #f2faf5; }
+    .bigq-index { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 15px; color: #9b493d; background: #fff0e8; font-size: 16px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .bigq-item.is-done .bigq-index { color: #246448; background: #daf0e2; }
+    .bigq-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+    .bigq-tag { padding: 2px 8px; border-radius: 999px; color: #7b3c34; background: #fbe6dc; font-size: 10px; font-weight: 800; }
+    .bigq-tag.light { color: #52616c; background: #eef2f4; }
+    .bigq-copy h4 { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.4; }
+    .bigq-copy p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.58; }
+    .bigq-check { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 8px 12px; border: 1px solid #d8c9bf; border-radius: 12px; color: #6d4039; background: #fff; font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+    .bigq-check input { width: 17px; height: 17px; margin: 0; accent-color: #2f7a5b; }
+    .bigq-item.is-done .bigq-check { color: #246448; border-color: #acd4bb; background: #fff; }
+
     .formula-note {
       margin-top: 16px;
       padding: 18px 20px;
@@ -517,7 +574,7 @@
     .inventory-head h3 { margin: 0; font-size: 23px; }
     .inventory-head p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
     .inventory-live { padding: 5px 10px; border-radius: 999px; color: var(--green); background: #e5f3ed; font-size: 11px; font-weight: 800; white-space: nowrap; }
-    .inventory-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .inventory-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
     .inventory-stat { padding: 15px 13px; border-radius: 15px; background: #f7f9f8; border: 1px solid #e2e7e4; text-align: center; }
     .inventory-stat strong { display: block; color: var(--navy); font-size: 28px; line-height: 1.05; font-variant-numeric: tabular-nums; }
     .inventory-stat span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
@@ -785,6 +842,10 @@
       .announcement-stamp { justify-self: start; grid-template-columns: auto auto; align-items: center; gap: 10px; }
       .announcement-stamp span { margin-top: 0; }
       .inventory-chapter-grid { grid-template-columns: 1fr; }
+      .bigq-top { grid-template-columns: 1fr; }
+      .bigq-count { justify-self: start; display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px 15px; }
+      .bigq-count div { margin-top: 0; }
+      .bigq-count strong { font-size: 27px; }
     }
 
     @media (max-width: 560px) {
@@ -820,6 +881,14 @@
       .inventory-panel { padding: 19px 15px 18px; }
       .inventory-head { align-items: start; flex-direction: column; }
       .inventory-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bigq-shell { border-radius: 22px; }
+      .bigq-top { padding: 24px 20px 22px; }
+      .bigq-top h3 { font-size: 25px; }
+      .bigq-tools { padding: 13px 15px; }
+      .bigq-pdf { width: 100%; justify-content: center; margin-left: 0; }
+      .bigq-item { grid-template-columns: 45px minmax(0, 1fr); gap: 12px; padding: 17px 15px; }
+      .bigq-index { width: 42px; height: 42px; border-radius: 13px; font-size: 15px; }
+      .bigq-check { grid-column: 2; justify-self: start; min-height: 36px; padding: 6px 11px; }
     }
   </style>
 </head>
@@ -1015,7 +1084,7 @@
           <span class="inventory-feature">五轮加权进度</span>
           <span class="inventory-feature">章节笔记与题库 PDF</span>
           <span class="inventory-feature">五轮押题题面与解析原图</span>
-          <span class="inventory-feature">三轮 20+20+23 小题 PDF</span>
+          <span class="inventory-feature">三轮 5 道重点大题 + 20+20+23 小题 PDF</span>
           <span class="inventory-feature">本地备份与恢复</span>
           <span class="inventory-feature">公告与每日更新</span>
         </div>
@@ -1055,18 +1124,40 @@
     <section class="panel" id="panel-round3" role="tabpanel" aria-labelledby="tab-round3" hidden>
       <div class="section-head">
         <div>
-          <h2>2026 秋三轮题组</h2>
-          <p>老师提供版已拆为判断、选择、简答三册；按实际完成题数打卡</p>
+          <h2>2026 秋三轮复习</h2>
+          <p>老师指定重点大题、三套小题与章节重点留心题均按实际打卡题数折算</p>
         </div>
       </div>
+
+      <div class="bigq-shell" id="bigQuestionSection" data-test-id="big-question-section">
+        <div class="bigq-top">
+          <div>
+            <p class="bigq-kicker">TEACHER-DESIGNATED KEY PROBLEMS</p>
+            <h3>老师指定重点大题</h3>
+            <p>首批 5 道已接入。逐题完成后打卡，后续补充的题目会继续追加到同一板块。</p>
+          </div>
+          <div class="bigq-count" aria-live="polite">
+            <span>已完成打卡</span>
+            <div><strong id="bigDoneCount">0</strong><small>/ <span id="bigTotalCount">5</span> 道</small></div>
+          </div>
+          <div class="bigq-progress" id="bigProgress" role="progressbar" aria-label="老师指定重点大题完成度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bigq-progress-fill" id="bigProgressFill"></div></div>
+        </div>
+        <div class="bigq-tools">
+          <span class="bigq-weight">三轮内部权重 30%</span>
+          <span class="bigq-rule">完成度 = 已打卡题数 ÷ 当前总题数</span>
+          <a class="bigq-pdf" href="../题库/三轮老师指定重点大题/工程热力学_三轮老师指定重点大题.pdf" target="_blank" rel="noopener">查看 LaTeX 汇总题册 · 5 道</a>
+        </div>
+        <div class="bigq-list" id="bigQuestionList"></div>
+      </div>
+
       <div class="cohort-grid">
         <article class="card cohort-card">
           <div class="cohort-head">
             <div>
               <h3>三轮小题 · 三套题册</h3>
-              <p>20 判断 + 20 选择 + 23 简答 · 三套等权</p>
+              <p>20 判断 + 20 选择 + 23 简答 · 三套等权 · 三轮内部合计 60%</p>
             </div>
-            <span class="weight-pill">已上线</span>
+            <span class="weight-pill">三轮内部 60%</span>
           </div>
           <div class="set-list">
             <div class="set-row"><label for="j2026">判断题</label><input id="j2026" data-test-id="j2026" type="range" min="0" max="20" step="1" value="0"><b id="j2026Value">0/20</b><a class="set-pdf" href="../题库/三轮小题/工程热力学_三轮小题_判断题.pdf" target="_blank" rel="noopener">题册 PDF</a></div>
@@ -1077,7 +1168,7 @@
       </div>
 
       <div class="formula-note">
-        三轮计算：章节“考前重点留心题”合计占 40%；20 判断 + 20 选择 + 23 简答合计占 60%。三套题册等权，分别按完成比例折算；24 届题组及旧权重已移除。
+        三轮计算：三轮整体仍占全站总进度 30%。三轮内部，老师指定重点大题占 30%，20 判断 + 20 选择 + 23 简答合计占 60%，章节“考前重点留心题”合计占 10%。重点大题按逐题打卡数量折算；三套小题等权，分别按完成比例折算。
       </div>
 
       <div class="section-head">
@@ -1087,7 +1178,7 @@
         </div>
       </div>
       <div class="card settings-card">
-        <p>第六章已补入 8 道 PPT 课堂重点题。其余章节的“考前重点留心题”保留百分比入口，收到老师题源后可直接开始记录，不需要改网站。</p>
+        <p>“老师指定重点大题”在全站总进度中占 9%（三轮整体 30% × 三轮内部 30%），与章节中的“考前重点留心题”分开记录。后续题目继续上传后，板块总数与打卡分母会自动更新。</p>
       </div>
     </section>
 
@@ -1104,7 +1195,8 @@
           <ul>
             <li>一轮占 20%：各章笔记完成打卡即记 100%。</li>
             <li>二轮占 20%：老师留的作业完成题数。</li>
-            <li>三轮占 30%：重点留心题 40%，判断/选择/简答题组 60%。</li>
+            <li>三轮占 30%：三轮内部，老师指定重点大题 30%，判断/选择/简答题组 60%，章节重点留心题 10%。</li>
+            <li>老师指定重点大题按逐题打卡计算：完成度 = 已打卡题数 ÷ 当前总题数；当前 5 道，每完成 1 道，三轮完成度增加 6 个百分点，全站总进度增加 1.8 个百分点。</li>
             <li>三轮题组内部：判断题 20 道、选择题 20 道、简答题 23 道，三套等权。</li>
             <li>四轮占 10%：各章 PPT 重点题完成题数。</li>
             <li>五轮占 20%：各章重点思考题与简答题的完成度。</li>
@@ -1114,7 +1206,7 @@
 
         <article class="card settings-card">
           <h3>备份与恢复</h3>
-          <p>每个学号使用独立空间。导出的 JSON 只包含当前学号的百分比、题数和 2026 秋三轮三套题组计数。</p>
+          <p>每个学号使用独立空间。导出的 JSON 包含当前学号的百分比、题数、2026 秋三轮三套题组计数及老师指定重点大题逐题打卡记录。</p>
           <div class="button-row">
             <button class="btn primary" id="exportBtn" type="button">导出进度备份</button>
             <label class="btn" for="importFile">导入备份</label>
@@ -1426,6 +1518,39 @@
       { id: "s2026", label: "简答题", total: 23, href: "../题库/三轮小题/工程热力学_三轮小题_简答题.pdf" }
     ];
 
+    const bigQuestionDefs = Object.freeze([
+      {
+        id: "big-q01",
+        type: "开口系能量方程",
+        title: "飞机弹射装置的能量变化",
+        summary: "压缩空气由 0.28 m³ 膨胀到 0.99 m³，推动总质量 2722 kg 的飞机以 61 m/s 发射，求压缩空气的热力学能变化。"
+      },
+      {
+        id: "big-q02",
+        type: "稳定流动能量方程",
+        title: "蒸汽轮机的能量方程与输出功率",
+        summary: "由进、出口蒸汽参数、流速、高度差与散热损失，分析各次要项对输出功的影响，并求蒸汽流量为 220 t/h 时的功率。"
+      },
+      {
+        id: "big-q03",
+        type: "熵与 T–s 图",
+        title: "理想气体在 T–s 图上的线间距离",
+        summary: "证明理想气体在 T–s 图上的任意两条定压线（或定容线）之间的水平距离相等。"
+      },
+      {
+        id: "big-q04",
+        type: "绝热膨胀与工程评价",
+        title: "氮气绝热膨胀应急发电装置",
+        summary: "由氮气初、终参数及 75 W、1 h 的输出要求求容器最小容积，并从工程实用角度评价装置设计。"
+      },
+      {
+        id: "big-q05",
+        type: "湿蒸汽 · 绝热节流",
+        title: "湿蒸汽的绝热节流",
+        summary: "由节流后的压力和温度、题给状态参数与饱和参数表，求原湿蒸汽的温度、干度及过程的熵变。"
+      }
+    ]);
+
     let accounts = loadAccounts();
     let activeStudentId = "";
     let state = null;
@@ -1563,9 +1688,10 @@
         });
       });
       return {
-        version: 3,
+        version: 4,
         values,
         tests: Object.fromEntries(testDefs.map(test => [test.id, 0])),
+        bigQuestions: Object.fromEntries(bigQuestionDefs.map(question => [question.id, false])),
         updatedAt: ""
       };
     }
@@ -1585,10 +1711,14 @@
         const tests = sourceVersion < 3
           ? { ...fallback.tests }
           : { ...fallback.tests, ...(parsed.tests || {}) };
+        const bigQuestions = sourceVersion < 4
+          ? { ...fallback.bigQuestions }
+          : { ...fallback.bigQuestions, ...(parsed.bigQuestions || {}) };
         return {
-          version: Math.max(3, sourceVersion),
+          version: Math.max(4, sourceVersion),
           values,
           tests,
+          bigQuestions,
           updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : ""
         };
       } catch (error) {
@@ -1645,11 +1775,17 @@
       }));
     }
 
+    function bigQuestionsProgress() {
+      if (!bigQuestionDefs.length) return 0;
+      const completed = bigQuestionDefs.filter(question => state.bigQuestions?.[question.id] === true).length;
+      return (completed / bigQuestionDefs.length) * 100;
+    }
+
     function roundProgress(round) {
       if (round !== "r3") return globalRound(round);
       const watchTasks = chapters.flatMap(chapter => chapterTasks(chapter, "r3"));
       const watch = average(watchTasks.map(taskPercent));
-      return watch * 0.40 + testsProgress() * 0.60;
+      return watch * 0.10 + testsProgress() * 0.60 + bigQuestionsProgress() * 0.30;
     }
 
     function overallProgress() {
@@ -1785,7 +1921,8 @@
         [chapters.length, "章已上线"],
         [notePdfCount, "份一轮核心笔记 PDF"],
         [recordedQuestions, "道已录题目 / 重点题"],
-        [predictionCount, "道五轮押题"]
+        [predictionCount, "道五轮押题"],
+        [bigQuestionDefs.length, "道三轮重点大题"]
       ];
       stats.innerHTML = inventoryStats.map(([value, label]) => `
         <div class="inventory-stat">
@@ -1995,6 +2132,40 @@
       }).join("");
     }
 
+    function renderBigQuestions() {
+      const list = document.getElementById("bigQuestionList");
+      if (!list) return;
+      const total = bigQuestionDefs.length;
+      const completed = bigQuestionDefs.filter(question => state.bigQuestions?.[question.id] === true).length;
+      const percent = bigQuestionsProgress();
+      list.innerHTML = bigQuestionDefs.map((question, index) => {
+        const done = state.bigQuestions?.[question.id] === true;
+        const number = String(index + 1).padStart(2, "0");
+        return `
+          <article class="bigq-item ${done ? "is-done" : ""}" data-big-question-id="${escapeAnnouncementHtml(question.id)}">
+            <div class="bigq-index" aria-hidden="true">${number}</div>
+            <div class="bigq-copy">
+              <div class="bigq-tags">
+                <span class="bigq-tag">${escapeAnnouncementHtml(question.type)}</span>
+                <span class="bigq-tag light">老师指定重点大题</span>
+              </div>
+              <h4>${escapeAnnouncementHtml(question.title)}</h4>
+              <p>${escapeAnnouncementHtml(question.summary)}</p>
+            </div>
+            <label class="bigq-check">
+              <input type="checkbox" data-big-question-id="${escapeAnnouncementHtml(question.id)}" ${done ? "checked" : ""} aria-label="${escapeAnnouncementHtml(question.title)} 完成打卡">
+              <span>${done ? "已完成" : "完成打卡"}</span>
+            </label>
+          </article>`;
+      }).join("");
+      document.getElementById("bigDoneCount").textContent = String(completed);
+      document.getElementById("bigTotalCount").textContent = String(total);
+      document.getElementById("bigProgressFill").style.width = percent + "%";
+      const progress = document.getElementById("bigProgress");
+      progress.setAttribute("aria-valuenow", String(Math.round(percent)));
+      progress.setAttribute("aria-valuetext", `已完成 ${completed} / ${total} 道`);
+    }
+
     function renderTests() {
       testDefs.forEach(test => {
         const value = clamp(state.tests[test.id], 0, test.total);
@@ -2011,6 +2182,7 @@
       renderMatrix();
       renderChapters();
       renderTests();
+      renderBigQuestions();
     }
 
     function setTaskValue(id, value) {
@@ -2022,6 +2194,14 @@
     }
 
     document.addEventListener("input", event => {
+      const bigQuestionId = event.target.dataset.bigQuestionId;
+      if (bigQuestionId) {
+        if (!bigQuestionDefs.some(question => question.id === bigQuestionId)) return;
+        state.bigQuestions[bigQuestionId] = event.target.checked === true;
+        saveState();
+        return;
+      }
+
       const testId = event.target.dataset.testId;
       if (testId) {
         const test = testDefs.find(item => item.id === testId);
@@ -2145,10 +2325,14 @@
         const tests = sourceVersion < 3
           ? { ...fallback.tests }
           : { ...fallback.tests, ...(parsed.tests || {}) };
+        const bigQuestions = sourceVersion < 4
+          ? { ...fallback.bigQuestions }
+          : { ...fallback.bigQuestions, ...(parsed.bigQuestions || {}) };
         state = {
-          version: Math.max(3, sourceVersion),
+          version: Math.max(4, sourceVersion),
           values,
           tests,
+          bigQuestions,
           updatedAt: new Date().toISOString()
         };
         saveState(true);
