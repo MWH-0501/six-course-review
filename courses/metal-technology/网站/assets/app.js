@@ -19,7 +19,7 @@
   const COLLECTION_NAME = "metalworking-review-2026";
   const ACCOUNTS_KEY = `${COLLECTION_NAME}-accounts-v1`;
   const ACTIVE_ACCOUNT_KEY = `${COLLECTION_NAME}-active-account-v1`;
-  const STATE_VERSION = 2;
+  const STATE_VERSION = 3;
   const QUIZ_RECORD_KEY_VERSION = 2;
   const EXAM_DATE = parseCalendarDate(content.examDate);
   const ROUND_INFO = {
@@ -310,9 +310,9 @@
     const sourceVersion = Number(raw.version) || 1;
     chapters.forEach((chapter) => {
       const wasCompleted = Boolean(raw.r1 && raw.r1[chapter.id]);
-      merged.r1[chapter.id] = sourceVersion < STATE_VERSION
-        ? wasCompleted || Boolean(chapter.r1.completed)
-        : wasCompleted;
+      // 只应用旧存档尚未经历过的默认勾选，保留其余章节的手动选择。
+      const completedSince = Number(chapter.r1.completedSince) || 2;
+      merged.r1[chapter.id] = wasCompleted || (sourceVersion < completedSince && Boolean(chapter.r1.completed));
       merged.r4[chapter.id] = clamp(Number(raw.r4 && raw.r4[chapter.id]) || 0, 0, 100);
       merged.r4Key[chapter.id] = clamp(Number(raw.r4Key && raw.r4Key[chapter.id]) || 0, 0, 100);
 

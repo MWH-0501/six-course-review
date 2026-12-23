@@ -1,5 +1,5 @@
 window.METAL_REVIEW_CONTENT = {
-  version: "2026-12-23.1",
+  version: "2026-12-23.2",
   course: "金属工艺学",
   semester: "2026 秋季学期",
   examDate: "2027-01-04",
@@ -63,7 +63,12 @@ window.METAL_REVIEW_CONTENT = {
       kicker: "塑性变形 · 锻造 · 板料成形",
       guide: "围绕塑性变形规律、锻造和常用压力加工方法的工艺特点进行整理。",
       focus: ["塑性变形", "锻造", "冲压", "工艺选择"],
-      r1: { noteFile: null, noteLabel: null },
+      r1: {
+        noteFile: "../资料/一轮笔记/第03章_压力加工/金属工艺学压力加工笔记_第03章_一轮复习.pdf",
+        noteLabel: "打开第三章手写笔记",
+        completed: true,
+        completedSince: 3
+      },
       r2: {
         choice: {
           total: 15,
