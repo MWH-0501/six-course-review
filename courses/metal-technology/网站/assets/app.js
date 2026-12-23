@@ -20,6 +20,7 @@
   const ACCOUNTS_KEY = `${COLLECTION_NAME}-accounts-v1`;
   const ACTIVE_ACCOUNT_KEY = `${COLLECTION_NAME}-active-account-v1`;
   const STATE_VERSION = 2;
+  const QUIZ_RECORD_KEY_VERSION = 2;
   const EXAM_DATE = parseCalendarDate(content.examDate);
   const ROUND_INFO = {
     r1: { label: "一轮", detail: "重点知识", weight: 0.3, tone: "r1" },
@@ -64,6 +65,58 @@
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+  function quizIdentityText(html) {
+    return String(html || "")
+      .replace(/<[^>]*>/g, "")
+      .replace(/&nbsp;|&#160;/gi, " ")
+      .replace(/&[a-z]+;|&#\d+;/gi, "")
+      .replace(/[（(]\s*\d+(?:\.\d+)?\s*分\s*[）)]/g, "")
+      .replace(/[\s\u3000]+/g, "")
+      .replace(/[，。；：、？！,.!?;:'"“”‘’（）()【】\[\]—\-]/g, "")
+      .toLowerCase();
+  }
+
+  function stableQuizTextHash(text) {
+    let left = 0x811c9dc5;
+    let right = 0x9e3779b9;
+    for (let index = 0; index < text.length; index += 1) {
+      const code = text.charCodeAt(index);
+      left = Math.imul(left ^ code, 0x01000193);
+      right ^= code + Math.imul(right << 6, 0x9e3779b1) + (right >>> 2);
+      right = Math.imul(right, 0x85ebca6b);
+      right ^= right >>> 13;
+    }
+    return `${(left >>> 0).toString(36).padStart(7, "0")}${(right >>> 0).toString(36).padStart(7, "0")}`;
+  }
+
+  function quizRecordKey(questionOrId) {
+    const question = typeof questionOrId === "string" ? quizQuestionById.get(questionOrId) : questionOrId;
+    if (!question) return String(questionOrId || "");
+    if (typeof question.progressKey === "string" && question.progressKey) return question.progressKey;
+    if (question.type === "short") {
+      return `short-v1:${question.chapterId}:${stableQuizTextHash(quizIdentityText(question.promptHtml))}`;
+    }
+    return question.id;
+  }
+
+  function normaliseQuizRecord(record) {
+    const attempts = Math.max(0, Math.round(Number(record.attempts) || 0));
+    const correct = clamp(Math.round(Number(record.correct) || 0), 0, attempts);
+    const wrong = clamp(Math.round(Number(record.wrong) || 0), 0, attempts);
+    const weak = Boolean(record.weak) && attempts > 0;
+    return {
+      attempts,
+      correct,
+      wrong,
+      weak,
+      retryStreak: weak ? clamp(Math.round(Number(record.retryStreak) || 0), 0, 2) : 0,
+      lastCorrect: typeof record.lastCorrect === "boolean" ? record.lastCorrect : null,
+      lastAttemptAt: typeof record.lastAttemptAt === "string" ? record.lastAttemptAt : "",
+      masteredAt: typeof record.masteredAt === "string" ? record.masteredAt : "",
+      clearedAt: typeof record.clearedAt === "string" ? record.clearedAt : ""
+    };
+  }
 
   function stateKey(studentId) {
     return `${COLLECTION_NAME}-progress-v1-${studentId}`;
@@ -225,7 +278,7 @@
       r3,
       r4,
       r4Key,
-      quiz: { records: {} },
+      quiz: { records: {}, recordKeyVersion: QUIZ_RECORD_KEY_VERSION },
       history: {},
       updatedAt: ""
     };
@@ -236,7 +289,15 @@
     try {
       const raw = localStorage.getItem(stateKey(activeStudentId));
       if (!raw) return fallback;
-      return mergeProgressState(JSON.parse(raw), fallback);
+      const parsed = JSON.parse(raw);
+      const merged = mergeProgressState(parsed, fallback);
+      if (!(Number(parsed && parsed.quiz && parsed.quiz.recordKeyVersion) >= QUIZ_RECORD_KEY_VERSION)) {
+        // Persist the one-time key migration immediately. Otherwise closing before
+        // any other edit would leave only legacy keys and a later bank update
+        // could not connect them to the renamed questions.
+        localStorage.setItem(stateKey(activeStudentId), JSON.stringify(merged));
+      }
+      return merged;
     } catch {
       return fallback;
     }
@@ -296,23 +357,25 @@
     }
 
     if (raw.quiz && raw.quiz.records && typeof raw.quiz.records === "object") {
-      Object.entries(raw.quiz.records).forEach(([questionId, record]) => {
-        if (!quizQuestionById.has(questionId) || !record || typeof record !== "object") return;
-        const attempts = Math.max(0, Math.round(Number(record.attempts) || 0));
-        const correct = clamp(Math.round(Number(record.correct) || 0), 0, attempts);
-        const wrong = clamp(Math.round(Number(record.wrong) || 0), 0, attempts);
-        const weak = Boolean(record.weak) && attempts > 0;
-        merged.quiz.records[questionId] = {
-          attempts,
-          correct,
-          wrong,
-          weak,
-          retryStreak: weak ? clamp(Math.round(Number(record.retryStreak) || 0), 0, 2) : 0,
-          lastCorrect: typeof record.lastCorrect === "boolean" ? record.lastCorrect : null,
-          lastAttemptAt: typeof record.lastAttemptAt === "string" ? record.lastAttemptAt : "",
-          masteredAt: typeof record.masteredAt === "string" ? record.masteredAt : "",
-          clearedAt: typeof record.clearedAt === "string" ? record.clearedAt : ""
-        };
+      Object.entries(raw.quiz.records).forEach(([recordKey, record]) => {
+        if (!recordKey || !record || typeof record !== "object") return;
+        // Keep records even when the current bank no longer contains that question.
+        merged.quiz.records[recordKey] = normaliseQuizRecord(record);
+      });
+    }
+    merged.quiz.recordKeyVersion = QUIZ_RECORD_KEY_VERSION;
+
+    // One-time migration from ordinal IDs to content-based keys. Later bank edits
+    // use the stable key directly, so an old ordinal alias can never be reassigned.
+    if (!(Number(raw.quiz && raw.quiz.recordKeyVersion) >= QUIZ_RECORD_KEY_VERSION)) {
+      shortAnswerQuestions.forEach((question) => {
+        const legacyRecord = merged.quiz.records[question.id];
+        if (!legacyRecord) return;
+        const stableKey = quizRecordKey(question);
+        const currentRecord = merged.quiz.records[stableKey];
+        if (!currentRecord || String(legacyRecord.lastAttemptAt || "") > String(currentRecord.lastAttemptAt || "")) {
+          merged.quiz.records[stableKey] = { ...legacyRecord };
+        }
       });
     }
 
@@ -417,7 +480,7 @@
   }
 
   function quizRecordFor(questionId) {
-    return state.quiz.records[questionId] || null;
+    return state.quiz.records[quizRecordKey(questionId)] || null;
   }
 
   function isQuizMastered(questionId) {
@@ -1467,7 +1530,8 @@
   function applyQuizOutcome(question, correct, retryMode) {
     const now = new Date().toISOString();
     const records = state.quiz.records;
-    const record = records[question.id] || {
+    const recordKey = quizRecordKey(question);
+    const record = records[recordKey] || {
       attempts: 0,
       correct: 0,
       wrong: 0,
@@ -1518,7 +1582,10 @@
         message = "本题已掌握，已计入本章掌握度。";
       }
     }
-    records[question.id] = record;
+    records[recordKey] = record;
+    // Keep the current ordinal alias for backup/older-site compatibility. Reads
+    // always use recordKey, so reusing this ordinal for another question is safe.
+    if (recordKey !== question.id) records[question.id] = record;
     return {
       correct,
       retryMode,
