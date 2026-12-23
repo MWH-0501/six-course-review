@@ -1,4 +1,4 @@
-const CACHE_NAME = "six-course-review-shell-v20261223-metal-recitation-persistence-v1-thermo-ch4-r2-homework03-metal-ch3-r1-notes01-thermo-big12-v1-thermo-r2-ch2-ch6-v2";
+const CACHE_NAME = "six-course-review-shell-v20261223-metal-recitation-persistence-v1-thermo-ch4-r2-homework03-metal-ch3-r1-notes01-thermo-big12-v1-thermo-r2-ch2-ch6-v3";
 const CORE_FILES = [
   "./",
   "./index.html",
