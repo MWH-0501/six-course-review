@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-22.6",
+  "version": "2026-12-23.3",
   "generatedFrom": "离线题库数据（TeX 维护源已按下架要求删除）",
   "pools": {
     "quiz": {
@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 90,
+    "total": 94,
     "byPool": {
       "quiz": 44,
-      "key": 46
+      "key": 50
     },
     "byFamily": {
       "objective": 75,
-      "subjective": 15
+      "subjective": 19
     },
     "byType": {
       "single": 31,
       "multiple": 29,
       "judgment": 15,
-      "short": 15
+      "short": 19
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -68,7 +68,8 @@ window.METAL_REVIEW_QUIZ = {
       "第04章_焊接/选择题/选择题.tex": "6bea8d6e66a344c50db218a7ae5e88563506ab55ada17099794066a2bfe49cce",
       "第05章_切削加工基础/选择题/选择题.tex": "4ddd26dd7bc6f2ad739194a5baec0668bd263eafe53fe0d2e19f1b2cf6eef9ee",
       "第05章_切削加工基础/判断题/判断题.tex": "daf4ec4755ca8e2b245a63dcde19b0b9ee099e09bd6840319bc849deefd83804",
-      "第05章_切削加工基础/简答题/简答题.tex": "2b3a60f2888b5490dd5a7ea0d7cfbb1a1ee8f31db35dd32a5dab87d9be2cac99"
+      "第05章_切削加工基础/简答题/简答题.tex": "2b3a60f2888b5490dd5a7ea0d7cfbb1a1ee8f31db35dd32a5dab87d9be2cac99",
+      "第08章_特种加工/简答题/简答题.pdf": "0a07163ba6de84ef6aeb835443fb6bcdc55d9490a48271ee29868bc512ad41bc"
     }
   },
   "questions": [
@@ -3117,6 +3118,174 @@ window.METAL_REVIEW_QUIZ = {
       "source": {
         "file": "第05章_切削加工基础/简答题/简答题.tex",
         "number": 12
+      }
+    },
+    {
+      "id": "ch08-short-01",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch08",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "简述电火花加工的原理、特点及适用范围。 （6 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "加工原理",
+          "html": "通过工具电极与工件电极之间脉冲放电的电腐蚀作用，去除工件材料。"
+        },
+        {
+          "label": "特点 · 工件与工具材料",
+          "html": "可以加工各种导电材料，不受硬度、强度等力学性能的限制。工具材料硬度无要求。"
+        },
+        {
+          "label": "特点 · 受力与受热",
+          "html": "工件无宏观机械力，无受力变形，易于加工细长、薄片等工件。工件热影响区小，工件无热变形。"
+        },
+        {
+          "label": "特点 · 加工质量与自动化",
+          "html": "加工精度高、表面质量好、耐磨。机床结构简单，易于实现自动化。"
+        },
+        {
+          "label": "适用范围 · 穿孔",
+          "html": "可用于加工各种型孔、小孔和微孔等。"
+        },
+        {
+          "label": "适用范围 · 成形",
+          "html": "主要用于各种截面的直壁盲孔、三维立体型腔及型面的加工。"
+        }
+      ],
+      "source": {
+        "file": "第08章_特种加工/简答题/简答题.pdf",
+        "number": 1
+      }
+    },
+    {
+      "id": "ch08-short-02",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch08",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "简述超声加工的原理、特点及适用范围。 （6 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "加工原理",
+          "html": "利用刀具端面在磨料悬浮液中的超声频振动，迫使磨粒高速撞击、抛磨被加工表面，使工件材料破碎成细微颗粒。"
+        },
+        {
+          "label": "特点 · 材料",
+          "html": "适宜加工各种脆硬材料，可以加工不导电的材料。"
+        },
+        {
+          "label": "特点 · 工具与受力",
+          "html": "采用成形工具加工，机床结构简单。工件所受宏观作用力小、热量少。"
+        },
+        {
+          "label": "特点 · 精度与效率",
+          "html": "加工精度为0.01～0.02 mm，表面粗糙度 <i>R</i><sub>a</sub>＝0.8～0.08 μm。加工效率低。"
+        },
+        {
+          "label": "适用范围 · 型孔与型腔",
+          "html": "主要用于加工玻璃、石英、陶瓷、宝石及金刚石等硬脆材料上的圆孔、型孔、型腔、套料及微细孔等。"
+        },
+        {
+          "label": "适用范围 · 切割与抛磨",
+          "html": "切割半导体、陶瓷等硬脆材料。采用超声抛磨去除电火花加工后工件表面的硬脆变质层。"
+        }
+      ],
+      "source": {
+        "file": "第08章_特种加工/简答题/简答题.pdf",
+        "number": 2
+      }
+    },
+    {
+      "id": "ch08-short-03",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch08",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "简述激光加工的原理、特点及适用范围。 （6 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "加工原理",
+          "html": "利用功率密度极高的激光束照射工件的被加工部位，使其材料瞬间熔化或蒸发，并在冲击波作用下将熔融物质喷射出去。"
+        },
+        {
+          "label": "特点 · 加工工具",
+          "html": "直接利用激光光束去除工件多余材料，不需要加工工具。"
+        },
+        {
+          "label": "特点 · 光点大小",
+          "html": "激光光束可以聚焦成极小光点，能方便地进行精细加工。"
+        },
+        {
+          "label": "特点 · 能量密度",
+          "html": "激光能量密度高，能加工其他方法难以加工的材料。"
+        },
+        {
+          "label": "适用范围 · 打孔",
+          "html": "陶瓷、玻璃、宝石及金刚石等非金属材料和硬质合金、不锈钢等金属材料的小孔、微孔加工。"
+        },
+        {
+          "label": "适用范围 · 其他加工",
+          "html": "多种材料成形切割及焊接、表面处理等。"
+        }
+      ],
+      "source": {
+        "file": "第08章_特种加工/简答题/简答题.pdf",
+        "number": 3
+      }
+    },
+    {
+      "id": "ch08-short-04",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch08",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "简述电解加工的原理、特点及适用范围。 （6 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "加工原理",
+          "html": "工件接直流电源正极，工具接电源负极。利用金属材料在电解液中的电化学反应所产生的阳极溶解作用进行加工。"
+        },
+        {
+          "label": "特点 · 加工材料",
+          "html": "凡导电的材料都可以加工，不受材料力学性能的影响和限制。"
+        },
+        {
+          "label": "特点 · 表面质量",
+          "html": "加工表面质量好，表面无残余应力、加工硬化、刀痕和毛刺。"
+        },
+        {
+          "label": "特点 · 生产率",
+          "html": "生产率高，加工可以在大面积上同时进行，无须划分粗精加工。"
+        },
+        {
+          "label": "特点 · 环境与设备",
+          "html": "对环境有污染，电解液对设备有腐蚀。"
+        },
+        {
+          "label": "适用范围",
+          "html": "主要用于深孔、叶片、锻模型腔、整体叶轮等的加工，以及管件内孔抛光、各种型孔的倒圆和去毛刺等，适用于大批量生产。"
+        }
+      ],
+      "source": {
+        "file": "第08章_特种加工/简答题/简答题.pdf",
+        "number": 4
       }
     }
   ]

@@ -5205,6 +5205,10 @@ input[type="range"]::-moz-range-thumb {
     flex-direction: column;
   }
 
+  .sa-filter-row label {
+    flex-basis: auto;
+  }
+
   .sa-draw-summary {
     justify-content: space-between;
     padding-bottom: 0;

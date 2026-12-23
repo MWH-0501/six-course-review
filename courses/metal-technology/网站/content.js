@@ -1,5 +1,5 @@
 window.METAL_REVIEW_CONTENT = {
-  version: "2026-12-23.2",
+  version: "2026-12-23.3",
   course: "金属工艺学",
   semester: "2026 秋季学期",
   examDate: "2027-01-04",
@@ -162,14 +162,22 @@ window.METAL_REVIEW_CONTENT = {
       id: "ch08",
       number: "08",
       name: "特种加工",
-      kicker: "电火花 · 线切割 · 激光 · 超声",
-      guide: "比较常用特种加工方法的能量形式、加工原理、特点与适用材料。",
-      focus: ["电火花加工", "线切割", "激光加工", "超声加工"],
-      r1: { noteFile: null, noteLabel: null },
+      kicker: "电火花 · 超声 · 激光 · 电解",
+      guide: "掌握电火花加工、超声加工、激光加工和电解加工的原理、特点及适用范围。",
+      focus: ["电火花加工", "超声加工", "激光加工", "电解加工"],
+      r1: {
+        noteFile: "../资料/一轮笔记/第08章_特种加工/金属工艺学特种加工笔记_第08章_一轮复习.pdf",
+        noteLabel: "打开第八章一轮复习笔记"
+      },
       r2: {
         choice: { total: 0, texFile: null, pdfFile: null },
         judgment: { total: 0, texFile: null, pdfFile: null },
-        short: { total: 0, texFile: null, pdfFile: null }
+        short: {
+          total: 4,
+          pointsByQuestion: [6, 6, 6, 6],
+          texFile: null,
+          pdfFile: "../资料/二轮重点题/第08章_特种加工/简答题/简答题.pdf"
+        }
       }
     },
     {
