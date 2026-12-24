@@ -12,6 +12,7 @@
   <link rel="icon" href="assets/icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   <link rel="stylesheet" href="assets/portal.css">
+  <link rel="stylesheet" href="assets/announcements.css">
 </head>
 <body>
   <section class="login-view" id="loginView" aria-labelledby="loginTitle">
@@ -93,12 +94,16 @@
           <span class="nav-index">00</span>
           <span><strong>总览</strong><small>总进度与今日安排</small></span>
         </button>
-        <button class="nav-item" type="button" data-view="courses">
+        <button class="nav-item" type="button" data-view="announcements">
           <span class="nav-index">01</span>
+          <span><strong>公告<span data-notice-count hidden></span></strong><small>今天和昨天的更新</small></span>
+        </button>
+        <button class="nav-item" type="button" data-view="courses">
+          <span class="nav-index">02</span>
           <span><strong>六科复习</strong><small>进入各科复习网站</small></span>
         </button>
         <button class="nav-item" type="button" data-view="rules">
-          <span class="nav-index">02</span>
+          <span class="nav-index">03</span>
           <span><strong>学分与规则</strong><small>加权算法与考试日程</small></span>
         </button>
       </nav>
@@ -142,6 +147,7 @@
             <div class="hero-actions">
               <button class="light-button" type="button" data-open-next>继续复习</button>
               <button class="ghost-light-button" type="button" data-view-jump="courses">查看六科</button>
+              <button class="ghost-light-button" type="button" data-view-jump="announcements">公告<span data-notice-count hidden></span></button>
             </div>
           </div>
           <div class="overall-score" id="overallRing" aria-label="期末复习总进度 0%">
@@ -213,6 +219,10 @@
           <button class="text-button" type="button" data-view-jump="courses">展开六科 →</button>
         </div>
         <div class="course-grid" id="dashboardCourseGrid"></div>
+      </section>
+
+      <section class="view-section" id="announcementsView" aria-label="全站公告" hidden>
+        <div data-announcements="hub" aria-live="polite"></div>
       </section>
 
       <section class="view-section" id="coursesView" hidden>
@@ -298,6 +308,9 @@
 
   <div class="frame-bay" id="frameBay" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="courses/thermodynamics/网站/announcements.js"></script>
+  <script src="assets/announcement-data.js"></script>
+  <script src="assets/announcements.js"></script>
   <script src="assets/portal.js"></script>
   <script>
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {

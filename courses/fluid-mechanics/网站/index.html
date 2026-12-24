@@ -517,6 +517,7 @@
       .section-head { align-items: start; flex-direction: column; gap: 4px; }
     }
   </style>
+  <link rel="stylesheet" href="../../../assets/announcements.css">
 </head>
 <body>
   <main class="shell">
@@ -540,9 +541,14 @@
 
     <nav class="tabs" aria-label="页面导航" role="tablist">
       <button class="tab" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview">总览</button>
+      <button class="tab" type="button" id="tab-announcements" role="tab" aria-selected="false" aria-controls="panel-announcements">公告</button>
       <button class="tab" id="tab-chapters" role="tab" aria-selected="false" aria-controls="panel-chapters">分章进度</button>
       <button class="tab" id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide">计分说明</button>
     </nav>
+
+    <section class="panel" id="panel-announcements" role="tabpanel" aria-labelledby="tab-announcements" hidden>
+      <div data-announcements="fluid-mechanics" aria-live="polite"></div>
+    </section>
 
     <section class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
       <div class="section-head">
@@ -1287,5 +1293,7 @@
 
     render();
   </script>
+  <script src="../../../assets/announcement-data.js"></script>
+  <script src="../../../assets/announcements.js"></script>
 </body>
 </html>

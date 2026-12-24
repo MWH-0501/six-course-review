@@ -1,10 +1,14 @@
-const CACHE_NAME = "six-course-review-shell-v20261224-la-round4-121-v1";
+const CACHE_NAME = "six-course-review-shell-v20261224-two-day-announcements-01";
 const CORE_FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./assets/portal.css",
   "./assets/portal.js",
+  "./assets/announcements.css",
+  "./assets/announcement-data.js",
+  "./assets/announcements.js",
+  "./courses/thermodynamics/网站/announcements.js",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
   "./assets/icons/icon-maskable-512.png"

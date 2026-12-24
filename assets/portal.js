@@ -7,6 +7,7 @@
   const TOTAL_CREDITS = 22;
   const views = {
     dashboard: { eyebrow: "REVIEW OVERVIEW", title: "期末复习总览" },
+    announcements: { eyebrow: "LATEST UPDATES", title: "全站公告" },
     courses: { eyebrow: "COURSE WORKSPACES", title: "六科复习入口" },
     rules: { eyebrow: "CREDIT-WEIGHTED MODEL", title: "学分与计分规则" }
   };
@@ -84,6 +85,7 @@
       path: "courses/engineering-mechanics/网站/index.html"
     }
   ];
+  document.addEventListener("DOMContentLoaded", () => window.mountReviewAnnouncements?.(courses));
   const quotes = [
     ["把今天该做的事，做到比昨天更清楚。", "先完成一个最小闭环，再开始下一章。"],
     ["复习不是把书再看一遍，而是把不会的题变少。", "打开题库前，先挑出今天最想解决的一类问题。"],
@@ -302,7 +304,7 @@
     $("#sideAvatar").textContent = Array.from(state.nickname)[0] || "复";
     $("#dashboardNickname").textContent = state.nickname;
     $("#sidebar").classList.remove("is-open");
-    showView("dashboard");
+    showView(location.hash === "#announcements" ? "announcements" : "dashboard");
     buildCourseFrames();
     renderAll();
     startLiveTimer();
@@ -560,10 +562,12 @@
     $("#viewEyebrow").textContent = meta.eyebrow;
     $("#viewTitle").textContent = meta.title;
     $("#dashboardView").hidden = viewId !== "dashboard";
+    $("#announcementsView").hidden = viewId !== "announcements";
     $("#coursesView").hidden = viewId !== "courses";
     $("#rulesView").hidden = viewId !== "rules";
     $$(".nav-item").forEach((button) => button.classList.toggle("is-active", button.dataset.view === viewId));
     $("#sidebar").classList.remove("is-open");
+    $("#mobileMenuButton").setAttribute("aria-expanded", "false");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 

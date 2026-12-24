@@ -234,7 +234,7 @@
     renderApplication();
 
     const requestedPanel = location.hash.replace("#", "");
-    switchPanel(Object.prototype.hasOwnProperty.call(ROUND_INFO, requestedPanel) || requestedPanel === "dashboard" || requestedPanel === "chapters" || requestedPanel === "quiz" || requestedPanel === "questions" || requestedPanel === "exams" || requestedPanel === "recite"
+    switchPanel(Object.prototype.hasOwnProperty.call(ROUND_INFO, requestedPanel) || requestedPanel === "dashboard" || requestedPanel === "announcements" || requestedPanel === "chapters" || requestedPanel === "quiz" || requestedPanel === "questions" || requestedPanel === "exams" || requestedPanel === "recite"
       ? requestedPanel
       : "dashboard", false);
   }

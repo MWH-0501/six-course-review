@@ -8,6 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2312252d'/%3E%3Cpath d='M14 44h8V20h-8zm14 0h8V20h-8zm14 0h8V20h-8z' fill='%23e0a84a'/%3E%3C/svg%3E">
   <title>金属工艺学 · 期末复习工作台</title>
   <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="../../../assets/announcements.css">
 </head>
 <body>
   <section class="account-gate" id="accountGate" aria-labelledby="accountGateTitle">
@@ -126,6 +127,10 @@
             <span class="nav-index">00</span>
             <span><b>总览</b><small>今日看板</small></span>
           </button>
+          <button class="nav-item" type="button" data-panel="announcements">
+            <span class="nav-index" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20a2.5 2.5 0 0 0 4 0M12 2v1"/></svg></span>
+            <span><b>公告</b><small>近两日更新</small></span>
+          </button>
           <button class="nav-item" type="button" data-panel="chapters">
             <span class="nav-index">01</span>
             <span><b>一轮 · 重点知识</b><small>九章笔记</small></span>
@@ -171,7 +176,7 @@
           </div>
 
           <aside class="review-announcement" aria-labelledby="reviewAnnouncementTitle">
-            <div class="announcement-badge"><span>NEW</span><strong>复习公告</strong></div>
+            <div class="announcement-badge"><span>TIP</span><strong>备考提示</strong></div>
             <div class="announcement-copy">
               <h2 id="reviewAnnouncementTitle">大题优先背，判断题持续补充</h2>
               <p>一轮笔记整理完成后，会第一时间收录大题，同学们主要背大题。</p>
@@ -287,6 +292,10 @@
               <button class="wide-soft-button" type="button" data-go-panel="recite">打开简答抽背 →</button>
             </article>
           </div>
+        </section>
+
+        <section class="panel" id="panel-announcements" data-panel-view="announcements" aria-label="金属工艺学公告" hidden>
+          <div data-announcements="metal-technology" aria-live="polite"></div>
         </section>
 
         <section class="panel" id="panel-chapters" data-panel-view="chapters" hidden>
@@ -449,5 +458,7 @@
           <script src="quiz-data.js"></script>
   <script src="assets/hub-bridge.js" data-course="metal-technology"></script>
   <script src="assets/app.js"></script>
+  <script src="../../../assets/announcement-data.js"></script>
+  <script src="../../../assets/announcements.js"></script>
 </body>
 </html>

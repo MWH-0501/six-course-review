@@ -7,6 +7,7 @@
   <meta name="description" content="线性代数期末复习五轮加权进度网站">
   <title>线性代数 · 期末复习进度</title>
   <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="../../../assets/announcements.css">
 </head>
 <body>
   <div class="paper-grid" aria-hidden="true"></div>
@@ -156,13 +157,18 @@
       <button class="tab" type="button" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview">
         <span>01</span> 总览
       </button>
+      <button class="tab" type="button" id="tab-announcements" role="tab" aria-selected="false" aria-controls="panel-announcements"><span>02</span> 公告</button>
       <button class="tab" type="button" id="tab-chapters" role="tab" aria-selected="false" aria-controls="panel-chapters">
-        <span>02</span> 六章进度
+        <span>03</span> 六章进度
       </button>
       <button class="tab" type="button" id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide">
-        <span>03</span> 计分规则
+        <span>04</span> 计分规则
       </button>
     </nav>
+
+    <section class="panel" id="panel-announcements" role="tabpanel" aria-labelledby="tab-announcements" hidden>
+      <div data-announcements="linear-algebra" aria-live="polite"></div>
+    </section>
 
     <section class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
       <div class="section-heading">
@@ -327,5 +333,7 @@
   <script src="content.js"></script>
   <script src="assets/hub-bridge.js" data-course="linear-algebra"></script>
   <script src="assets/app.js"></script>
+  <script src="../../../assets/announcement-data.js"></script>
+  <script src="../../../assets/announcements.js"></script>
 </body>
 </html>

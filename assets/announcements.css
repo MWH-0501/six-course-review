@@ -1,0 +1,129 @@
+/* 总站与各科共用。沿用所在页面的纸张底色、标题色和字体。 */
+[data-announcements] {
+  --notice-border: rgba(35, 46, 61, .12);
+  --notice-ink: var(--ink, #182033);
+  --notice-navy: var(--navy, #172440);
+  min-width: 0;
+  color: var(--notice-ink);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.notice-day + .notice-day { margin-top: clamp(24px, 3.5vw, 38px); }
+.notice-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 2px 13px;
+}
+.notice-heading::after {
+  content: "";
+  flex: 1;
+  align-self: center;
+  border-top: 1px solid var(--notice-border);
+}
+.notice-label {
+  margin: 0;
+  color: var(--notice-navy);
+  font: 800 clamp(21px, 2.5vw, 27px)/1.35 var(--serif, "Songti SC", "SimSun", serif);
+}
+.notice-date, .notice-total { color: #626d79; font-size: 13px; font-weight: 600; }
+.notice-total { order: 1; white-space: nowrap; }
+.notice-sheet, .notice-empty {
+  background: #fffdf8;
+  border: 1px solid var(--notice-border);
+  border-radius: 20px;
+  padding: 0 clamp(18px, 2.6vw, 32px);
+  box-shadow: 0 8px 24px rgba(21, 30, 46, .045);
+}
+.notice-empty { padding: 52px 16px; text-align: center; }
+.notice-empty .notice-label { font-size: 19px; color: #556370; }
+.notice-group { padding: 21px 0; min-width: 0; }
+.notice-group + .notice-group { border-top: 1px solid var(--notice-border); }
+[data-announcements="hub"] .notice-group {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+.notice-course {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--notice-navy);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+button.notice-course { cursor: pointer; }
+button.notice-course:hover, button.notice-course:focus-visible { color: var(--course-color); }
+.notice-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-family: var(--serif, serif);
+  font-size: 17px;
+  color: var(--course-color);
+  background: color-mix(in srgb, var(--course-color) 12%, #fffdf8);
+}
+.notice-arrow { color: var(--course-color); font-size: 17px; }
+.notice-items { min-width: 0; margin: 0; padding: 0; list-style: none; }
+.notice-item + .notice-item {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--notice-border);
+}
+.notice-title {
+  text-wrap: balance;
+  margin: 0;
+  color: var(--notice-ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.7;
+}
+.notice-tag {
+  display: inline-block;
+  vertical-align: 2px;
+  margin-right: 9px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  color: #315878;
+  background: #e7eff7;
+  font: 700 12px/1.55 system-ui, sans-serif;
+}
+.notice-tag[data-kind="新增"] { color: #1b674e; background: #e2f2ea; }
+.notice-tag[data-kind="订正"], .notice-tag[data-kind="下线"] { color: #8c480c; background: #faebd8; }
+.notice-detail { text-wrap: pretty; margin: 5px 0 0; color: #566371; font-size: 14px; line-height: 1.8; }
+[data-notice-count]:not([hidden]) {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  margin-left: 5px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: #ffdfbe;
+  color: #673914;
+  font: 800 11px/1 system-ui, sans-serif;
+  vertical-align: 1px;
+}
+@media (max-width: 780px) {
+  [data-announcements="hub"] .notice-group { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .notice-heading { gap: 8px; margin-bottom: 10px; }
+  .notice-sheet { padding: 0 16px; border-radius: 16px; }
+  .notice-group { padding: 16px 0; }
+  .notice-date, .notice-total { font-size: 12px; }
+  .notice-title { font-size: 15px; }
+  .notice-course { min-height: 38px; font-size: 14px; }
+  .notice-mark { width: 30px; height: 30px; border-radius: 9px; }
+  .notice-detail { font-size: 13px; }
+  .nav-item[data-panel="announcements"] { min-width: 116px; }
+  .hero-actions button[data-view-jump="announcements"] { padding-inline: 12px; }
+}

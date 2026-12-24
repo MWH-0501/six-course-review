@@ -7,6 +7,7 @@
   <meta name="description" content="工程力学期末复习：十五章目录、考试情报、四轮加权进度、个人电子笔记与章节题库">
   <title>工程力学 · 期末复习控制台</title>
   <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="../../../assets/announcements.css">
 </head>
 <body>
   <div class="paper-grid" aria-hidden="true"></div>
@@ -156,16 +157,21 @@
       <button class="tab" type="button" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview">
         <span>01</span> 总览
       </button>
+      <button class="tab" type="button" id="tab-announcements" role="tab" aria-selected="false" aria-controls="panel-announcements"><span>02</span> 公告</button>
       <button class="tab" type="button" id="tab-intel" role="tab" aria-selected="false" aria-controls="panel-intel">
-        <span>02</span> 考试情报
+        <span>03</span> 考试情报
       </button>
       <button class="tab" type="button" id="tab-chapters" role="tab" aria-selected="false" aria-controls="panel-chapters">
-        <span>03</span> 章节进度
+        <span>04</span> 章节进度
       </button>
       <button class="tab" type="button" id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide">
-        <span>04</span> 计分规则
+        <span>05</span> 计分规则
       </button>
     </nav>
+
+    <section class="panel" id="panel-announcements" role="tabpanel" aria-labelledby="tab-announcements" hidden>
+      <div data-announcements="engineering-mechanics" aria-live="polite"></div>
+    </section>
 
     <section class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
       <div class="section-heading">
@@ -401,5 +407,7 @@
   <script src="content.js"></script>
   <script src="assets/hub-bridge.js" data-course="engineering-mechanics"></script>
   <script src="assets/app.js"></script>
+  <script src="../../../assets/announcement-data.js"></script>
+  <script src="../../../assets/announcements.js"></script>
 </body>
 </html>

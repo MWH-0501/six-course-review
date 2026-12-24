@@ -7,6 +7,7 @@
   <meta name="description" content="大学物理 IB 期末复习进度，涵盖电磁学、相对论和近代物理">
   <title>大学物理 IB · 期末复习进度</title>
   <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="../../../assets/announcements.css">
 </head>
 <body>
   <div class="paper-grid" aria-hidden="true"></div>
@@ -155,19 +156,24 @@
       <button class="tab" type="button" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview">
         <span>01</span> 总览
       </button>
+      <button class="tab" type="button" id="tab-announcements" role="tab" aria-selected="false" aria-controls="panel-announcements"><span>02</span> 公告</button>
       <button class="tab" type="button" id="tab-chapters" role="tab" aria-selected="false" aria-controls="panel-chapters">
-        <span>02</span> 五部分进度
+        <span>03</span> 五部分进度
       </button>
       <button class="tab" type="button" id="tab-bank" role="tab" aria-selected="false" aria-controls="panel-bank">
-        <span>03</span> 题库与资料
+        <span>04</span> 题库与资料
       </button>
       <button class="tab" type="button" id="tab-exam" role="tab" aria-selected="false" aria-controls="panel-exam">
-        <span>04</span> 考试情报
+        <span>05</span> 考试情报
       </button>
       <button class="tab" type="button" id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide">
-        <span>05</span> 计分规则
+        <span>06</span> 计分规则
       </button>
     </nav>
+
+    <section class="panel" id="panel-announcements" role="tabpanel" aria-labelledby="tab-announcements" hidden>
+      <div data-announcements="physics-ib" aria-live="polite"></div>
+    </section>
 
     <section class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
       <div class="section-heading">
@@ -455,5 +461,7 @@
   <script src="content.js?v=20261224-3r"></script>
   <script src="assets/hub-bridge.js" data-course="physics-ib"></script>
   <script src="assets/app.js?v=20261224-3r"></script>
+  <script src="../../../assets/announcement-data.js"></script>
+  <script src="../../../assets/announcements.js"></script>
 </body>
 </html>
