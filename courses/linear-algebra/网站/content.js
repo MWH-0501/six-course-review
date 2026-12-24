@@ -1,7 +1,7 @@
 window.LINEAR_ALGEBRA_CONTENT = {
   course: "线性代数",
   examLabel: "期末考试",
-  updatedAt: "2026-12-19",
+  updatedAt: "2026-12-24",
   explanation:
     "先计算每章在该轮的完成率，再对六章等权平均；最后按 15%、20%、25%、30%、10% 汇总。题库总题数以实际归档的题目为准。",
   rounds: [
@@ -76,10 +76,10 @@ window.LINEAR_ALGEBRA_CONTENT = {
           note: "题库尚未录入。归档后在此登记实际题数与文件入口。"
         },
         r4: {
-          total: 0,
+          total: 10,
           texFile: "",
-          pdfFile: "",
-          note: "题库尚未录入。归档后在此登记实际题数与文件入口。"
+          pdfFile: "../题库/第01章_行列式/四轮_没咋了强化网课题/第01章_行列式_四轮题册.pdf",
+          note: "10 题 · 2 页。行列变换、代数余子式、特殊行列式与抽象行列式。"
         },
         r5: {
           total: 10,
@@ -118,10 +118,10 @@ window.LINEAR_ALGEBRA_CONTENT = {
           note: "已录入 15 道三轮题：选择题 5、填空题 4、计算与证明题 6。"
         },
         r4: {
-          total: 0,
+          total: 26,
           texFile: "",
-          pdfFile: "",
-          note: "题库尚未录入。归档后在此登记实际题数与文件入口。"
+          pdfFile: "../题库/第02章_矩阵代数/四轮_没咋了强化网课题/第02章_矩阵代数_四轮题册.pdf",
+          note: "26 题 · 6 页。矩阵的幂与逆、初等变换、秩和分块矩阵。"
         },
         r5: {
           total: 17,
@@ -160,10 +160,10 @@ window.LINEAR_ALGEBRA_CONTENT = {
           note: "已录入 10 道三轮题：选择题 3、计算与讨论题 7，最终只提供 PDF。"
         },
         r4: {
-          total: 0,
+          total: 21,
           texFile: "",
-          pdfFile: "",
-          note: "题库尚未录入。归档后在此登记实际题数与文件入口。"
+          pdfFile: "../题库/第03章_线性方程组的解法/四轮_没咋了强化网课题/第03章_线性方程组的解法_四轮题册.pdf",
+          note: "21 题 · 5 页。求解与判定、基础解系、通解、公共解与同解。"
         },
         r5: {
           total: 0,
@@ -197,10 +197,10 @@ window.LINEAR_ALGEBRA_CONTENT = {
           note: "题库尚未录入。归档后在此登记实际题数与文件入口。"
         },
         r4: {
-          total: 0,
+          total: 19,
           texFile: "",
-          pdfFile: "",
-          note: "题库尚未录入。归档后在此登记实际题数与文件入口。"
+          pdfFile: "../题库/第04章_向量/四轮_没咋了强化网课题/第04章_向量_四轮题册.pdf",
+          note: "19 题 · 5 页。线性相关与表出、极大无关组、向量组等价。"
         },
         r5: {
           total: 0,
@@ -234,10 +234,10 @@ window.LINEAR_ALGEBRA_CONTENT = {
           note: "题库尚未录入。归档后在此登记实际题数与文件入口。"
         },
         r4: {
-          total: 0,
+          total: 21,
           texFile: "",
-          pdfFile: "",
-          note: "题库尚未录入。归档后在此登记实际题数与文件入口。"
+          pdfFile: "../题库/第05章_矩阵相似/四轮_没咋了强化网课题/第05章_矩阵相似_四轮题册.pdf",
+          note: "21 题 · 6 页。特征值与特征向量、相似对角化、实对称矩阵与正交矩阵。"
         },
         r5: {
           total: 0,
@@ -271,10 +271,10 @@ window.LINEAR_ALGEBRA_CONTENT = {
           note: "题库尚未录入。归档后在此登记实际题数与文件入口。"
         },
         r4: {
-          total: 0,
+          total: 24,
           texFile: "",
-          pdfFile: "",
-          note: "题库尚未录入。归档后在此登记实际题数与文件入口。"
+          pdfFile: "../题库/第06章_二次型/四轮_没咋了强化网课题/第06章_二次型_四轮题册.pdf",
+          note: "24 题 · 6 页。矩阵表示、标准形与规范形、惯性指数、正定性与合同。"
         },
         r5: {
           total: 0,
