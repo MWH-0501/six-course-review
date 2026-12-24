@@ -151,7 +151,7 @@
   function defaultState() {
     const values = {};
     chapters.forEach(chapter => {
-      rounds.forEach(round => {
+      roundsFor(chapter).forEach(round => {
         values[`${chapter.id}-${round.id}`] = 0;
       });
       noteUnitsFor(chapter).forEach(unit => {
@@ -255,6 +255,19 @@
     return roundData(chapter, round).applicable !== false;
   }
 
+  function roundsFor(chapter) {
+    return rounds.filter(round => isApplicable(chapter, round));
+  }
+
+  function totalWeightFor(chapter) {
+    return roundsFor(chapter).reduce((sum, round) => sum + round.weight, 0);
+  }
+
+  function taskKicker(chapter, round) {
+    const share = round.weight * 100 / totalWeightFor(chapter);
+    return escapeHtml(round.name) + " · 占本部分 " + Number(share.toFixed(1)) + "%";
+  }
+
   function totalFor(chapter, round) {
     const id = taskId(chapter, round);
     if (isNotesRound(round)) {
@@ -312,10 +325,9 @@
   }
 
   function chapterProgress(chapter) {
-    const applicableRounds = rounds.filter(round => isApplicable(chapter, round));
-    const applicableWeight = applicableRounds.reduce((sum, round) => sum + round.weight, 0);
+    const applicableWeight = totalWeightFor(chapter);
     if (applicableWeight <= 0) return 0;
-    const weighted = applicableRounds.reduce(
+    const weighted = roundsFor(chapter).reduce(
       (sum, round) => sum + taskPercent(chapter, round) * round.weight,
       0
     );
@@ -553,7 +565,7 @@
         <article class="task-card notes-task single-note-task ${complete ? "is-complete" : ""}">
           <div class="task-card-head">
             <div>
-              <span class="task-kicker">${escapeHtml(round.name)} · ${round.weight}% 权重</span>
+              <span class="task-kicker">${taskKicker(chapter, round)}</span>
               <h4>${escapeHtml(data.noteLabel || `${chapter.name}笔记整理`)}</h4>
             </div>
             <label class="check-control">
@@ -588,7 +600,7 @@
       <article class="task-card notes-task ${complete ? "is-complete" : ""}">
         <div class="task-card-head">
           <div>
-            <span class="task-kicker">${escapeHtml(round.name)} · ${round.weight}% 权重</span>
+            <span class="task-kicker">${taskKicker(chapter, round)}</span>
             <h4>${escapeHtml(data.noteLabel || `${chapter.name}手写笔记`)}</h4>
           </div>
           <strong class="task-percent">${formatPercent(progress)}</strong>
@@ -609,27 +621,6 @@
   function renderQuestionTask(chapter, round) {
     const data = roundData(chapter, round);
     const id = taskId(chapter, round);
-    if (!isApplicable(chapter, round)) {
-      return `
-        <article class="task-card is-not-applicable">
-          <div class="task-card-head">
-            <div>
-              <span class="task-kicker">${escapeHtml(round.name)} · ${round.weight}% 权重</span>
-              <h4>${escapeHtml(round.label)}</h4>
-            </div>
-            <strong class="task-percent">—</strong>
-          </div>
-          <p>${escapeHtml(data.note)}</p>
-          <div class="task-progress-line">
-            <span>本部分不参加第四轮平均</span>
-            <div class="mini-track"><i style="width:0%"></i></div>
-          </div>
-          <div class="task-footer">
-            <div class="task-resources"><span class="resource-missing">无需录入题数</span></div>
-            <span class="empty-bank">不适用</span>
-          </div>
-        </article>`;
-    }
     const total = totalFor(chapter, round);
     const completed = completedFor(chapter, round);
     const progress = taskPercent(chapter, round);
@@ -658,7 +649,7 @@
       <article class="task-card ${hasBank ? "" : "is-manual"}">
         <div class="task-card-head">
           <div>
-            <span class="task-kicker">${escapeHtml(round.name)} · ${round.weight}% 权重</span>
+            <span class="task-kicker">${taskKicker(chapter, round)}</span>
             <h4>${escapeHtml(round.label)}</h4>
           </div>
           <strong class="task-percent">${formatPercent(progress)}</strong>
@@ -679,7 +670,8 @@
     const grid = document.getElementById("chapterGrid");
     grid.innerHTML = chapters.map((chapter, index) => {
       const progress = chapterProgress(chapter);
-      const roundCards = rounds.map(round => (
+      const chapterRounds = roundsFor(chapter);
+      const roundCards = chapterRounds.map(round => (
         isNotesRound(round)
           ? renderNotesTask(chapter, round)
           : renderQuestionTask(chapter, round)
@@ -689,7 +681,7 @@
           <summary>
             <span class="chapter-number">${String(index + 1).padStart(2, "0")}</span>
             <div class="chapter-heading">
-              <span>${escapeHtml(chapter.number)}</span>
+              <span>${escapeHtml(chapter.number)} · 共 ${chapterRounds.length} 轮</span>
               <h3>${escapeHtml(chapter.name)}</h3>
               <p>${escapeHtml(chapter.scope)}</p>
             </div>
@@ -716,7 +708,7 @@
       const cells = questionRounds.map(round => {
         const id = taskId(chapter, round);
         if (!isApplicable(chapter, round)) {
-          return `<td class="not-applicable-cell"><span>本部分不适用</span></td>`;
+          return `<td>—</td>`;
         }
         const total = totalFor(chapter, round);
         const completed = completedFor(chapter, round);
@@ -744,22 +736,12 @@
   }
 
   function renderResources() {
-    const questionRounds = rounds.filter(round => !isNotesRound(round));
     const grid = document.getElementById("resourceGrid");
     grid.innerHTML = chapters.map(chapter => {
+      const questionRounds = roundsFor(chapter).filter(round => !isNotesRound(round));
       const rows = questionRounds.map(round => {
         const data = roundData(chapter, round);
         const total = totalFor(chapter, round);
-        if (!isApplicable(chapter, round)) {
-          return `
-            <div class="resource-row is-not-applicable">
-              <div>
-                <strong>${escapeHtml(round.name)} · ${escapeHtml(round.label)}</strong>
-                <span>本部分不适用</span>
-              </div>
-              <div class="resource-actions"><span class="resource-missing">无需归档</span></div>
-            </div>`;
-        }
         return `
           <div class="resource-row">
             <div>
@@ -856,7 +838,7 @@
 
     if (chapterOrder.length) {
       const target = chapterOrder[0].chapter;
-      const round = rounds.find(item => isApplicable(target, item) && taskPercent(target, item) < 99.999) || rounds[0];
+      const round = roundsFor(target).find(item => taskPercent(target, item) < 99.999) || rounds[0];
       return {
         chapter: target,
         round,
@@ -873,7 +855,7 @@
     return {
       chapter: chapters[0],
       round: rounds[0],
-      message: "五部分四轮均已标记完成，进入公式回顾、限时整卷与错题二刷。"
+      message: "五个部分的复习任务已全部完成，可以回顾公式、做限时整卷和重练错题。"
     };
   }
 

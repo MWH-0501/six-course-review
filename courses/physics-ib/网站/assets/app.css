@@ -2305,17 +2305,6 @@ footer {
     #fff;
 }
 
-.task-card.is-not-applicable {
-  border-style: dashed;
-  background: rgba(247, 244, 236, .72);
-  box-shadow: none;
-}
-
-.task-card.is-not-applicable .task-percent,
-.task-card.is-not-applicable p {
-  color: var(--muted);
-}
-
 .percent-editor {
   display: flex;
   align-items: center;
@@ -2351,12 +2340,6 @@ footer {
 }
 
 .percent-editor label span {
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.not-applicable-cell span,
-.resource-row.is-not-applicable > div > span {
   color: var(--muted);
   font-size: 10px;
 }

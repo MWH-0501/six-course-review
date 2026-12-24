@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#243358">
-  <meta name="description" content="大学物理 IB 期末复习四轮加权进度网站">
+  <meta name="description" content="大学物理 IB 期末复习进度，涵盖电磁学、相对论和近代物理">
   <title>大学物理 IB · 期末复习进度</title>
   <link rel="stylesheet" href="assets/app.css">
 </head>
@@ -25,7 +25,7 @@
         </div>
         <p class="eyebrow">PERSONAL REVIEW SPACE</p>
         <h1 id="accountGateTitle">你的大物 IB<br>专属复习空间</h1>
-        <p>输入学号即可创建独立空间。昵称、四轮进度、五部分完成度、笔记状态和备份都只属于这个学号。</p>
+        <p>输入学号即可创建独立空间。昵称、各轮进度、五部分完成度、笔记状态和备份都只属于这个学号。</p>
         <div class="account-features">
           <div class="account-feature">每个学号独立保存复习进度</div>
           <div class="account-feature">可按百分比或真实题数记录</div>
@@ -97,11 +97,10 @@
 
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">四轮复习 · 五部分闭环 · 加权推进</p>
+          <p class="eyebrow">五部分复习 · 分轮记录</p>
           <h1>大学物理 IB<br><span>期末复习进度</span></h1>
           <p class="lead">
-            把五个部分拆成四轮可执行闭环。总进度严格按
-            <b>25% · 35% · 30% · 10%</b> 加权，笔记、作业、工大物理题和课本题分别推进。
+            五个部分都复习<b>笔记、作业题和工大物理题</b>。相对论和近代物理完成这三轮即可。电磁学的三个部分另做课本题。
           </p>
         </div>
 
@@ -239,7 +238,7 @@
             <p class="eyebrow">MODULE MATRIX</p>
             <h3>五部分完成矩阵</h3>
           </div>
-          <span class="small-note">第四轮只统计电磁学与相对论对应部分</span>
+          <span class="small-note">相对论和近代物理只计前三轮</span>
         </div>
         <div class="table-scroll">
           <table class="chapter-table">
@@ -294,7 +293,7 @@
                 <th>部分</th>
                 <th>二轮 作业题</th>
                 <th>三轮 工大物理题</th>
-                <th>四轮 电磁学 / 相对论课本题</th>
+                <th>四轮 电磁学课本题</th>
               </tr>
             </thead>
             <tbody id="bankTableBody"></tbody>
@@ -402,8 +401,8 @@
             <b>+ 四轮 × 10%</b>
           </div>
           <p>
-            某一轮先计算各适用部分的完成率，再等权平均。第四轮只适用于
-            静电学、恒定磁场、电磁感应和相对论，量子物理不参与第四轮平均。
+            前三轮各取五个部分的平均完成率。第四轮只取静电学、恒定磁场和电磁感应的平均完成率。
+            相对论和近代物理的部分进度按 25∶35∶30 加权，三轮完成即为 100%。
           </p>
         </article>
       </div>
@@ -413,7 +412,7 @@
         <div class="rule-list">
           <div><span>01</span><p><b>只记真实进度。</b>看过答案、收藏题源或只做浏览，不等于已经弄懂。</p></div>
           <div><span>02</span><p><b>题库优先。</b>登记真实总题数后，任务切换为“已完成题数 ÷ 总题数”。</p></div>
-          <div><span>03</span><p><b>各轮对应各内容。</b>一轮看笔记，二轮看作业，三轮看工大物理题，四轮看指定课本题。</p></div>
+          <div><span>03</span><p><b>各轮对应各内容。</b>一轮整理笔记，二轮重做作业题，三轮练习工大物理题。电磁学第四轮做指定课本题。</p></div>
           <div><span>04</span><p><b>定期备份。</b>数据保存在当前浏览器，换设备或清理站点数据前先导出 JSON。</p></div>
         </div>
         <div class="danger-zone">
@@ -453,8 +452,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="content.js"></script>
+  <script src="content.js?v=20261224-3r"></script>
   <script src="assets/hub-bridge.js" data-course="physics-ib"></script>
-  <script src="assets/app.js"></script>
+  <script src="assets/app.js?v=20261224-3r"></script>
 </body>
 </html>
