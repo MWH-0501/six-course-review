@@ -1086,7 +1086,7 @@
           <span class="inventory-feature">五轮加权进度</span>
           <span class="inventory-feature">章节笔记与题库 PDF</span>
           <span class="inventory-feature">五轮押题题面与解析原图</span>
-          <span class="inventory-feature">三轮 12 道重点大题 + 20+20+23 小题 PDF</span>
+          <span class="inventory-feature">三轮 23 道重点大题 + 20+20+23 小题 PDF</span>
           <span class="inventory-feature">本地备份与恢复</span>
           <span class="inventory-feature">公告与每日更新</span>
         </div>
@@ -1136,18 +1136,18 @@
           <div>
             <p class="bigq-kicker">TEACHER-DESIGNATED KEY PROBLEMS</p>
             <h3>老师指定重点大题</h3>
-            <p>当前 12 道已接入。逐题完成后打卡，后续补充的题目会继续追加到同一板块。</p>
+            <p>全册 23 道。原 01–12 题编号不变，13–17 题为作图与定性分析，18–23 题为循环计算与自由膨胀。</p>
           </div>
           <div class="bigq-count" aria-live="polite">
             <span>已完成打卡</span>
-            <div><strong id="bigDoneCount">0</strong><small>/ <span id="bigTotalCount">12</span> 道</small></div>
+            <div><strong id="bigDoneCount">0</strong><small>/ <span id="bigTotalCount">23</span> 道</small></div>
           </div>
           <div class="bigq-progress" id="bigProgress" role="progressbar" aria-label="老师指定重点大题完成度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bigq-progress-fill" id="bigProgressFill"></div></div>
         </div>
         <div class="bigq-tools">
           <span class="bigq-weight">三轮内部权重 30%</span>
-          <span class="bigq-rule">完成度 = 已打卡题数 ÷ 当前总题数</span>
-          <a class="bigq-pdf" href="../题库/三轮老师指定重点大题/工程热力学_三轮老师指定重点大题.pdf" target="_blank" rel="noopener">查看 LaTeX 汇总题册 · 12 道</a>
+          <span class="bigq-rule">完成度 = 已打卡题数 ÷ 23</span>
+          <a class="bigq-pdf" href="../题库/三轮老师指定重点大题/工程热力学_三轮老师指定重点大题.pdf" target="_blank" rel="noopener">查看完整题册 · 23 道 PDF</a>
         </div>
         <div class="bigq-list" id="bigQuestionList"></div>
       </div>
@@ -1170,7 +1170,7 @@
       </div>
 
       <div class="formula-note">
-        三轮计算：三轮整体仍占全站总进度 30%。三轮内部，老师指定重点大题占 30%，20 判断 + 20 选择 + 23 简答合计占 60%，章节“考前重点留心题”合计占 10%。重点大题按逐题打卡数量折算；三套小题等权，分别按完成比例折算。
+        三轮复习占工热总进度的 30%。三轮内部，老师指定重点大题占 30%，20 判断 + 20 选择 + 23 简答合计占 60%，章节“考前重点留心题”合计占 10%。重点大题按逐题打卡数量折算；三套小题等权，分别按完成比例折算。
       </div>
 
       <div class="section-head">
@@ -1180,7 +1180,7 @@
         </div>
       </div>
       <div class="card settings-card">
-        <p>“老师指定重点大题”在全站总进度中占 9%（三轮整体 30% × 三轮内部 30%），与章节中的“考前重点留心题”分开记录。后续题目继续上传后，板块总数与打卡分母会自动更新。</p>
+        <p>“老师指定重点大题”占工热总进度的 9%（三轮整体 30% × 三轮内部 30%），与各章的“考前重点留心题”分开记录。</p>
       </div>
     </section>
 
@@ -1198,7 +1198,7 @@
             <li>一轮占 20%：各章笔记完成打卡即记 100%。</li>
             <li>二轮占 20%：老师留的作业完成题数。</li>
             <li>三轮占 30%：三轮内部，老师指定重点大题 30%，判断/选择/简答题组 60%，章节重点留心题 10%。</li>
-            <li>老师指定重点大题按逐题打卡计算：完成度 = 已打卡题数 ÷ 当前总题数；当前 12 道，每完成 1 道，三轮完成度增加 2.5 个百分点，全站总进度增加 0.75 个百分点。</li>
+            <li>老师指定重点大题共 23 道，按已打卡题数计算完成度。每完成 1 道，三轮完成度增加约 1.30 个百分点，工热总进度增加约 0.39 个百分点。</li>
             <li>三轮题组内部：判断题 20 道、选择题 20 道、简答题 23 道，三套等权。</li>
             <li>四轮占 10%：各章 PPT 重点题完成题数。</li>
             <li>五轮占 20%：各章重点思考题与简答题的完成度。</li>
@@ -1592,6 +1592,72 @@
         type: "孤立系统熵增原理",
         title: "孤立系统熵增原理与循环发动机",
         summary: "根据热源与冷源温度、吸放热量及输出净功，利用孤立系统熵增原理证明该循环发动机不可能制成。"
+      },
+      {
+        id: "big-q13",
+        type: "多变过程 · 作图",
+        title: "空气多变过程的作图",
+        summary: "给定多变比热容或热力学能增量占加热量的比例，在 p–v 图和 T–s 图上画出两个空气多变过程。"
+      },
+      {
+        id: "big-q14",
+        type: "水蒸气 · 作图",
+        title: "水蒸气基本热力过程的图示转换",
+        summary: "依据 p–v 图中的饱和线、等压线、等温线和等熵线，在 T–s 图和 h–s 图上标出相应的状态点和过程线。"
+      },
+      {
+        id: "big-q15",
+        type: "不可逆循环 · 面积法",
+        title: "不可逆循环的热量、净功与做功能力损失",
+        summary: "已知 2–3 为绝热过程，用 T–s 图中的面积表示吸热量、放热量、净功量和黏性摩阻造成的做功能力损失。"
+      },
+      {
+        id: "big-q16",
+        type: "气体循环 · 定性分析",
+        title: "定容加热与定压加热循环的效率比较",
+        summary: "两种循环使用同种理想气体，且加热终温相同。根据给定的 p–v 图，结合 T–s 图比较热效率。"
+      },
+      {
+        id: "big-q17",
+        type: "理想气体 · 定性分析",
+        title: "两种膨胀过程的循环效率比较",
+        summary: "从 p–v 图中辨认 A、B 两个循环的过程，画出相应的 T–s 图并比较热效率。"
+      },
+      {
+        id: "big-q18",
+        type: "奥托循环 · 㶲分析",
+        title: "内可逆奥托循环的热效率与㶲效率",
+        summary: "已知压缩比为 8，求各状态点的压力和温度、热效率、吸放热过程的做功能力损失及循环㶲效率。"
+      },
+      {
+        id: "big-q19",
+        type: "燃气轮机 · 定压加热",
+        title: "定压加热燃气轮机理想循环",
+        summary: "给定压比 6 和循环温度等参数，求吸热量、放热量、循环净功、热效率及㶲效率。"
+      },
+      {
+        id: "big-q20",
+        type: "蒸汽动力 · 再热",
+        title: "再热蒸汽动力循环",
+        summary: "保持原循环总加热量不变，将 0.5 MPa 的蒸汽再热至 500 ℃，求排汽干度、加热量、总功率、热效率和不可逆损失。"
+      },
+      {
+        id: "big-q21",
+        type: "蒸汽动力 · 回热与再热",
+        title: "抽汽回热与再热蒸汽循环",
+        summary: "在 0.8 MPa 处抽汽回热，其余蒸汽再热至 400 ℃。利用题给状态参数和饱和参数表求循环热效率。"
+      },
+      {
+        id: "big-q22",
+        type: "制冷循环 · R134a",
+        title: "汽车空调的制冷剂流量与送风量",
+        summary: "压缩机输入功率为 2 kW，车外空气由 33 ℃ 冷却至 15 ℃，求制冷剂质量流量和送风体积流量。"
+      },
+      {
+        id: "big-q23",
+        type: "实际气体 · 自由膨胀",
+        title: "范德瓦尔斯气体向真空自由膨胀",
+        summary: "绝热容器内 1 mol 范德瓦尔斯气体向另一半真空空间自由膨胀，求充满容器后的温度。"
       }
     ]);
 
