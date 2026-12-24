@@ -222,10 +222,10 @@ window.LINEAR_ALGEBRA_CONTENT = {
           noteLabel: "第五章手写笔记"
         },
         r2: {
-          total: 0,
+          total: 9,
           texFile: "",
-          pdfFile: "",
-          note: "题库尚未录入。归档后在此登记实际题数与文件入口。"
+          pdfFile: "../题库/第05章_矩阵相似/二轮_所有作业题/矩阵相似_二轮作业题.pdf",
+          note: "9 题 · 填空题 4 道、选择题 2 道、计算题 3 道。"
         },
         r3: {
           total: 0,
