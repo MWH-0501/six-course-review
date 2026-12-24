@@ -278,6 +278,7 @@
       r3,
       r4,
       r4Key,
+      reviews: {},
       quiz: { records: {}, recordKeyVersion: QUIZ_RECORD_KEY_VERSION },
       history: {},
       updatedAt: ""
@@ -318,6 +319,9 @@
 
       questionTypes.forEach((type) => {
         const total = chapter.r2[type.id].total;
+        const key = chapter.id + "-" + type.id;
+        const count = raw.reviews?.[key];
+        if (Number.isSafeInteger(count) && count > 0) merged.reviews[key] = count;
         const rawValue = raw.r2 && raw.r2[chapter.id] && raw.r2[chapter.id][type.id];
         merged.r2[chapter.id][type.id] = Math.round(clamp(Number(rawValue) || 0, 0, total));
       });
@@ -607,6 +611,66 @@
     const stats = questionTotalsForChapter(chapter);
     return stats.total ? stats.solved / stats.total * 100 : 0;
   }
+
+  function reviewRows() {
+    const rows = [];
+    for (const chapter of chapters) for (const type of questionTypes) {
+      const big = type.id === "short";
+      const questions = (big ? shortAnswerQuestions : smallQuestions).filter(q =>
+        q.chapterId === chapter.id && quizCatalogType(q.type) === type.id);
+      if (!questions.length) continue;
+      const key = chapter.id + "-" + type.id;
+      const floor = Number(questions.every(q => isQuizMastered(q.id)));
+      const count = Math.max(floor, state.reviews[key] || 0);
+      const bonus = Math.max(0, count - 1) * (big ? 1 : 0.5);
+      rows.push({ key, big, floor, count, bonus, size: questions.length,
+        label: chapter.id.slice(2) + " " + chapter.name + " · " + type.label });
+    }
+    return rows;
+  }
+
+  function renderReviews(rows, base, bonus) {
+    let line = $("#repeatSummary");
+    if (!line) {
+      line = document.createElement("div");
+      line.id = "repeatSummary";
+      $("#progressDetail").after(line);
+      $(".sidebar-rule p").textContent = "总进度 = 一轮 30% + 二轮 20% + 三轮 20% + 四轮 30% + 复刷奖励";
+    }
+    line.textContent = "基础 " + base + "%　复刷 +" + bonus + "%" + (base + bonus > 100 ? "　超出目标 " + Number((base + bonus - 100).toFixed(1)) + "%" : "");
+    for (const big of [false, true]) {
+      const root = $(big ? "#reciteApp" : "#quizApp");
+      let box = $("#" + root.id + "Reviews");
+      if (!box) {
+        box = document.createElement("details");
+        box.className = "repeat-log";
+        box.id = root.id + "Reviews";
+        box.innerHTML = '<summary>资料回顾 · 复刷打卡 <strong></strong></summary><p></p><div aria-live="polite"></div>';
+        root.before(box);
+        box.addEventListener("click", event => {
+          const btn = event.target.closest("button[data-repeat]");
+          if (!btn || !state) return;
+          const row = reviewRows().find(r => r.key === btn.dataset.repeat);
+          if (!row) return;
+          state.reviews[row.key] = Math.max(row.floor, row.count + Number(btn.value));
+          saveState(true);
+          refreshComputedViews();
+          const buttons = box.querySelectorAll('[data-repeat="' + row.key + '"]');
+          (btn.value === "-1" && !buttons[0].disabled ? buttons[0] : buttons[1]).focus({preventScroll:true});
+        });
+      }
+      const list = rows.filter(r => r.big === big);
+      box.hidden = !list.length;
+      $("strong", box).textContent = "本轮已加 " + list.reduce((sum,r) => sum+r.bonus,0) + "%";
+      $("p", box).textContent = "按章、按题型记录。全部掌握算首刷，纸质练习可手动记。此后每刷完一遍，点“再刷一次”，总进度加 " + (big ? 1 : 0.5) + " 个百分点。总进度可超过 100%，每遍都加，不影响原题得分。";
+      $("div", box).innerHTML = list.map(r =>
+        '<div class="repeat-row"><div><b>' + r.label + '</b><small>' + r.size + ' 题 · 已刷 ' + r.count + ' 遍 · +' + r.bonus +
+        '%</small></div><button type="button" data-repeat="'+r.key+'" value="-1" aria-label="撤销一次 '+r.label+'" '+(r.count<=r.floor?'disabled':'')+'>撤销</button><button type="button" data-repeat="'+r.key+'" value="1" aria-label="'+r.label+' 打卡">'+(r.count?'再刷一次':'记首刷')+'</button></div>'
+      ).join("");
+    }
+  }
+
+
 
   function overallProgress() {
     return (
@@ -974,7 +1038,11 @@
   function refreshComputedViews() {
     if (!state) return;
 
-    const overall = overallProgress();
+    const rows = reviewRows();
+    const base = Math.round(overallProgress() * 10) / 10;
+    const bonus = rows.reduce((sum, row) => sum + row.bonus, 0);
+    const overall = Math.round((base + bonus) * 10) / 10;
+    renderReviews(rows, base, bonus);
     const roundValues = {
       r1: round1Progress(),
       r2: round2Progress(),
@@ -982,9 +1050,11 @@
       r4: round4Progress()
     };
 
-    $("#overallDial").style.setProperty("--progress", Math.round(overall));
-    $("#overallDial").setAttribute("aria-label", `总进度 ${Math.round(overall)}%`);
-    $("#overallPercent").textContent = formatPercent(overall);
+    $("#overallDial").style.setProperty("--progress", Math.min(100, overall));
+    $("#overallDial").setAttribute("aria-label", `总进度 ${overall}%`);
+    $("#overallPercent").textContent = overall + "%";
+    document.documentElement.dataset.hubProgress = String(overall);
+    $("#overallPercent").style.fontSize = overall >= 100 ? "22px" : "";
 
     Object.entries(roundValues).forEach(([round, value]) => {
       const fill = $(`[data-round-fill="${round}"]`);

@@ -178,13 +178,13 @@
   function readProgress() {
     const exact = Number(document.documentElement.dataset.hubProgress);
     if (Number.isFinite(exact)) {
-      return Math.max(0, Math.min(100, exact));
+      return Math.max(0, Math.min(course === "metal-technology" ? Infinity : 100, exact));
     }
     const element = document.querySelector(config.progressSelector || "#overallPercent");
     if (!element) return null;
     const match = element.textContent.match(/(\d+(?:\.\d+)?)\s*%/);
     if (!match) return null;
-    return Math.max(0, Math.min(100, Number(match[1])));
+    return Math.max(0, Math.min(course === "metal-technology" ? Infinity : 100, Number(match[1])));
   }
 
   function reportProgress(force = false) {

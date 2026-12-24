@@ -2713,7 +2713,7 @@ input[type="range"]::-moz-range-thumb {
     width: 108px;
     height: 108px;
     align-self: flex-end;
-    margin-top: -55px;
+    margin-top: 0;
   }
 
   .progress-dial-inner strong {
@@ -5448,3 +5448,18 @@ input[type="range"]::-moz-range-thumb {
     animation: none;
   }
 }
+
+#repeatSummary {font-size:13px;margin-top:8px;font-weight:600;font-variant-numeric:tabular-nums}
+#overallPercent {font-size:clamp(22px,3vw,36px)}
+.repeat-log {background:#fffdf8;border:1px solid #deded4;border-radius:16px;margin:0 0 18px;padding:0 clamp(12px,2vw,22px);color:#203740;box-shadow:0 5px 18px #223a4210}
+.repeat-log summary {cursor:pointer;padding:17px 0;font-size:14px;font-weight:700}
+.repeat-log strong {float:right;color:#286854;font-size:12px;background:#e2f1e9;border-radius:18px;padding:3px 9px}
+.repeat-log p {color:#566971;font-size:13px;line-height:1.7;margin:0 0 12px}
+.repeat-row {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;border-top:1px solid #e8e5db;padding:12px 0;font-size:13px}
+.repeat-row small {display:block;color:#536a72;font-size:12px;margin-top:5px}
+.repeat-row button {background:#235568;border:0;color:white;padding:0 11px;min-height:40px;border-radius:10px;font-size:13px;cursor:pointer}
+.repeat-row button[value="-1"] {color:#52656a;background:transparent;padding:0 6px}
+.repeat-row button:disabled {opacity:.4;cursor:default}
+.repeat-row button:enabled:hover {box-shadow:0 0 0 2px #8eb9ae}
+
+@media(max-width:620px){.hero-card{gap:14px}.hero-card .progress-dial{align-self:center}.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero-actions button{padding-inline:6px}}

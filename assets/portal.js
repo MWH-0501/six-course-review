@@ -347,7 +347,7 @@
 
   function progressFor(courseId) {
     const value = Number(state?.progress?.[courseId] || 0);
-    return Math.max(0, Math.min(100, Number.isFinite(value) ? value : 0));
+    return Math.max(0, Math.min(courseId === "metal-technology" ? Infinity : 100, Number.isFinite(value) ? value : 0));
   }
 
   function weightedProgress() {
@@ -433,9 +433,9 @@
         <div class="course-progress">
           <div class="course-progress-label">
             <span>单科总进度 · 贡献 ${formatPercent(contribution, 2)}</span>
-            <strong>${formatPercent(progress)}</strong>
+            <strong>${formatPercent(progress, course.id === "metal-technology" && !Number.isInteger(progress) ? 1 : 0)}</strong>
           </div>
-          <div class="course-track"><span style="width:${progress}%"></span></div>
+          <div class="course-track"><span style="width:${Math.min(100, progress)}%"></span></div>
           <div class="course-card-footer">
             <span>${examText}</span>
             <button class="course-open" type="button" data-open-course="${course.id}">进入复习 →</button>
@@ -446,8 +446,8 @@
 
   function renderProgress() {
     const overall = weightedProgress();
-    const rounded = Math.round(overall);
-    $("#overallRing").style.setProperty("--progress", rounded);
+    const rounded = Math.round(overall * 100) / 100;
+    $("#overallRing").style.setProperty("--progress", Math.min(100, rounded));
     $("#overallRing").setAttribute("aria-label", `期末复习总进度 ${rounded}%`);
     $("#overallPercent").textContent = `${rounded}%`;
     $("#weightedPoints").textContent = `${weightedPoints().toFixed(2)} / 22`;
@@ -470,7 +470,7 @@
           : rounded > 0
             ? "进度已经启动。接下来只做一件事：让最低的那一科先向前移动。"
             : "六科复习正在等待第一步。先打开任意一科，今天的进度就会开始累积。";
-    $("#progressNarrative").textContent = narrative;
+    $("#progressNarrative").textContent = rounded > 100 ? "已超出目标 " + Number((rounded - 100).toFixed(2)) + "% · 复刷继续累计" : narrative;
 
     const next = courses
       .filter((course) => progressFor(course.id) < 100)
@@ -511,7 +511,7 @@
           <td><span class="table-course"><i class="table-dot"></i>${course.name}</span></td>
           <td>${course.credits}</td>
           <td>${course.examLabel}</td>
-          <td>${formatPercent(progress)}</td>
+          <td>${formatPercent(progress, course.id === "metal-technology" && !Number.isInteger(progress) ? 1 : 0)}</td>
           <td>${formatPercent(progress * course.credits / TOTAL_CREDITS, 2)}</td>
         </tr>`;
     }).join("");
@@ -653,7 +653,8 @@
     if (data.studentId !== activeStudentId || !state) return;
     const course = courses.find((item) => item.id === data.course);
     if (!course) return;
-    const value = Math.max(0, Math.min(100, Number(data.progress) || 0));
+    if (!Number.isFinite(Number(data.progress))) return;
+    const value = Math.max(0, Math.min(course.id === "metal-technology" ? Infinity : 100, Number(data.progress)));
     if (Math.abs(progressFor(course.id) - value) < 0.01 && state.lastSyncAt) return;
     state.progress[course.id] = Math.round(value * 100) / 100;
     state.updatedAt[course.id] = data.reportedAt || new Date().toISOString();
