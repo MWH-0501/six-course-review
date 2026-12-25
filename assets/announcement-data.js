@@ -44,6 +44,16 @@ window.REVIEW_UPDATES = {
   ],
   "fluid-mechanics": [
     {
+      date: "2026-12-25",
+      items: [
+        {
+          tag: "新增",
+          title: "第八章二轮新增 2 道 PPT 例题",
+          detail: "练习涡通量与切向速度、速度势与流函数。总览可打开题册，在「分章进度」展开第 8 章可查看解析并按题数打卡。"
+        }
+      ]
+    },
+    {
       date: "2026-12-24",
       items: [
         {

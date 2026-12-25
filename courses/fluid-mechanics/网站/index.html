@@ -248,6 +248,7 @@
     }
 
     .example-links { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 14px; }
+    .example-links + .example-links { margin-top: 8px; }
     .example-links strong { font-size: 12px; color: var(--teal); }
     .example-links a {
       padding: 7px 10px; border-radius: 9px; border: 1px solid #b6d6d2;
@@ -568,13 +569,15 @@
             </div>
           </div>
           <div class="overall-copy">
-            <h2 id="overallMessage">从课本例题开始</h2>
+            <h2 id="overallMessage">从分章题册开始</h2>
             <p id="overallDetail">打开分章题册练习，在「分章进度」记录完成题数。</p>
             <div class="mini-stats">
               <span class="chip">8 个章节</span>
               <span class="chip"><span id="questionCount"></span></span>
+              <span class="chip"><span id="pptCount"></span></span>
               <span class="chip"><span id="exampleCount"></span></span>
             </div>
+            <div class="example-links" id="pptLinks" role="group" aria-label="二轮 PPT 题册 PDF"></div>
             <div class="example-links" id="exampleLinks" role="group" aria-label="四轮课本例题 PDF"></div>
             <div class="inline-actions">
               <button class="button primary" type="button" id="exportBtn">导出进度备份</button>
@@ -641,7 +644,7 @@
           <p class="eyebrow" style="color:var(--amber)">逐章记录</p>
           <h2>八章复习明细</h2>
         </div>
-        <p>展开章节可打开题册并记录完成题数。第 2、4、5 章已收录四轮课本例题。</p>
+        <p>展开章节可打开题册并记录完成题数。第 8 章二轮另附 PPT 解析。</p>
       </div>
       <div class="chapter-grid" id="chapterGrid"></div>
     </section>
@@ -657,7 +660,7 @@
 
       <div class="guide-grid">
         <article class="card guide-card"><strong>一轮 · 20%</strong><p>读完并学会本章笔记后打卡。每章一个打卡，不再用百分比记录。</p></article>
-        <article class="card guide-card"><strong>二轮 · 10%</strong><p>完成并整理老师 PPT 中的对应题目。</p></article>
+        <article class="card guide-card"><strong>二轮 · 10%</strong><p>第 4、5、8 章按题数记录。第 5 章附手写解析，第 8 章附 PPT 解析。</p></article>
         <article class="card guide-card"><strong>三轮 · 25%</strong><p>完成并整理老师布置的作业题。</p></article>
         <article class="card guide-card"><strong>四轮 · 25%</strong><p>已收录的章节按完成题数计，其他章节可手动记录百分比。每章等权，原有百分比保留到首次调整题数。</p></article>
         <article class="card guide-card"><strong>五轮 · 20%</strong><p>完成课后题中未被老师布置的其余题目。</p></article>
@@ -675,7 +678,7 @@
       </article>
     </section>
 
-    <footer>工程流体力学期末复习 · 2026-12-24 更新</footer>
+    <footer>工程流体力学期末复习 · 2026-12-25 更新</footer>
   </main>
 
   <script src="assets/hub-bridge.js" data-course="fluid-mechanics"></script>
@@ -852,13 +855,15 @@
         id: "ch8",
         number: "第 8 章",
         name: "不可压缩流体动力学基础",
-        scope: "连续性方程、运动微分方程与不可压缩流体动力学基本关系",
+        scope: "连续性方程、运动微分方程、涡通量与平面势流",
         tasks: {
           r1: [
             { id: "ch8-r1-checkin", label: "读了且学会了", note: "确认已经读懂并学会本章笔记后再打卡，不再记录百分比。", type: "checkin" }
           ],
           r2: [
-            { id: "ch8-ppt", label: "PPT 题", note: "对应题册当前尚未录入", type: "percent" }
+            { id: "ch8-ppt", label: "PPT 题", note: "共 2 题 · 涡通量与切向速度、速度势与流函数", total: 2, storePercent: true,
+              pdf: "../题库/二轮_PPT题/chapter-08.pdf",
+              solutionPdf: "../题库/二轮_PPT题/解析/chapter-08-PPT解析.pdf", solutionLabel: "打开 PPT 解析 PDF" }
           ],
           r3: [
             { id: "ch8-hw", label: "老师布置作业", note: "对应题册当前尚未录入", type: "percent" }
@@ -882,14 +887,18 @@
     };
 
     const countQuestions = tasks => tasks.reduce((sum, task) => sum + (task.total || 0), 0);
-    const examples = chapters.flatMap(chapter => chapter.tasks.r4.filter(task => task.pdf)
-      .map(task => ({ ...task, chapter: chapter.number })));
+    function showBooks(round, prefix, label) {
+      const books = chapters.flatMap(chapter => chapter.tasks[round].filter(task => task.pdf)
+        .map(task => ({ ...task, chapter: chapter.number })));
+      document.getElementById(prefix + "Count").textContent = `${label} ${countQuestions(books)} 题`;
+      document.getElementById(prefix + "Links").innerHTML = `<strong>${label}题册 PDF</strong>` + books.map(task =>
+        `<a href="${task.pdf}" target="_blank" rel="noopener" title="${task.note}" aria-label="${label}${task.chapter}题册 PDF">${task.chapter} ↗</a>`
+      ).join("");
+    }
     const questionCount = countQuestions(chapters.flatMap(chapter => Object.values(chapter.tasks).flat()));
     document.getElementById("questionCount").textContent = `共收录 ${questionCount} 题`;
-    document.getElementById("exampleCount").textContent = `四轮 ${countQuestions(examples)} 题`;
-    document.getElementById("exampleLinks").innerHTML = "<strong>四轮题册 PDF</strong>" + examples.map(task =>
-      `<a href="${task.pdf}" target="_blank" rel="noopener" title="${task.note}">${task.chapter} ↗</a>`
-    ).join("");
+    showBooks("r2", "ppt", "二轮");
+    showBooks("r4", "example", "四轮");
 
     let state = loadState();
     let saveTimer = null;
@@ -1035,7 +1044,7 @@
       dial.setAttribute("aria-label", "总进度 " + rounded + "%");
       document.getElementById("overallPercent").textContent = rounded + "%";
 
-      let message = "从课本例题开始";
+      let message = "从分章题册开始";
       let detail = "打开分章题册练习，在「分章进度」记录完成题数。";
       if (rounded >= 90) {
         message = "进入最后查漏补缺";
@@ -1152,7 +1161,7 @@
           ? `<a class="button file-button" data-file-kind="pdf" href="${task.pdf}" target="_blank" rel="noopener">打开本章 PDF ↗</a>`
           : "",
         task.solutionPdf
-          ? `<a class="button file-button" data-file-kind="solution-pdf" href="${task.solutionPdf}" target="_blank" rel="noopener">打开手写解析 PDF ↗</a>`
+          ? `<a class="button file-button" data-file-kind="solution-pdf" href="${task.solutionPdf}" target="_blank" rel="noopener">${task.solutionLabel || "打开手写解析 PDF"} ↗</a>`
           : ""
       ].filter(Boolean).join("");
       return `
