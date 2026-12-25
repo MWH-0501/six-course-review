@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-25.2",
+  "version": "2026-12-25.3",
   "generatedFrom": "离线题库数据（TeX 维护源已按下架要求删除）",
   "pools": {
     "quiz": {
@@ -45,18 +45,18 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 109,
+    "total": 124,
     "byPool": {
-      "quiz": 59,
+      "quiz": 74,
       "key": 50
     },
     "byFamily": {
-      "objective": 90,
+      "objective": 105,
       "subjective": 19
     },
     "byType": {
       "single": 46,
-      "multiple": 29,
+      "multiple": 44,
       "judgment": 15,
       "short": 19
     },
@@ -3812,6 +3812,690 @@ window.METAL_REVIEW_QUIZ = {
         "file": "第四章焊接小测截图",
         "number": 15,
         "points": 6
+      }
+    },
+    {
+      "id": "ch03-multiple-01",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于金属塑性变形说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "单晶体的塑性变形较多晶体的简单"
+        },
+        {
+          "label": "B",
+          "html": "多晶体的塑性变形既有晶内变形又有晶间变形"
+        },
+        {
+          "label": "C",
+          "html": "多晶体的变形抗力较单晶体的大"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answerHtml": "A、B、C",
+      "explanationHtml": "单晶体没有晶界约束。多晶体中各晶粒取向不同，变形时彼此制约，还要在晶界处协调变形，因此变形更复杂，抗力通常更大。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第三章压力加工小测截图",
+        "number": 1,
+        "points": 6
+      }
+    },
+    {
+      "id": "ch03-multiple-02",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于塑性变形对金属材料组织的影响说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "塑性变形过程中金属材料内部会产生碎晶"
+        },
+        {
+          "label": "B",
+          "html": "塑性变形过程中金属材料内部会产生晶格畸变"
+        },
+        {
+          "label": "C",
+          "html": "塑性变形过程中金属材料内部会产生内应力"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answerHtml": "A、B、C",
+      "explanationHtml": "冷塑性变形时晶粒被拉长，内部可分割成取向略有差异的碎晶。位错增殖引起晶格畸变，各部分变形不均又会产生内应力。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第三章压力加工小测截图",
+        "number": 2,
+        "points": 6
+      }
+    },
+    {
+      "id": "ch03-multiple-03",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于塑性变形对金属材料性能的影响说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "塑性变形后金属材料的强度和硬度会升高"
+        },
+        {
+          "label": "B",
+          "html": "塑性变形后金属材料的塑性和韧性会下降"
+        },
+        {
+          "label": "C",
+          "html": "塑性变形后的金属材料会产生加工硬化现象"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answerHtml": "A、B、C",
+      "explanationHtml": "按冷塑性变形理解。位错相互阻碍，继续滑移更困难，强度和硬度上升，塑性和韧性下降。这组变化称为加工硬化。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第三章压力加工小测截图",
+        "number": 3,
+        "points": 6
+      }
+    },
+    {
+      "id": "ch03-multiple-04",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "下列说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "回复可以部分消除塑性变形后产生的加工硬化现象"
+        },
+        {
+          "label": "B",
+          "html": "再结晶可以完全消除塑性变形后产生的加工硬化现象"
+        },
+        {
+          "label": "C",
+          "html": "以回复温度确立了冷变形和热变形概念"
+        },
+        {
+          "label": "D",
+          "html": "以再结晶温度确立了冷变形和热变形概念"
+        },
+        {
+          "label": "E",
+          "html": "以再温度确立了冷变形和热变形概念"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "D"
+      ],
+      "answerHtml": "A、B、D",
+      "explanationHtml": "回复只能部分消除加工硬化，完全再结晶后新晶粒取代变形晶粒。冷、热变形以再结晶温度区分。D 原作“在结晶温度”，按“再结晶温度”理解。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第三章压力加工小测截图",
+        "number": 4,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch03-multiple-05",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "下列关于冷变形说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "在结晶温度以下进行的塑性变形为冷变形"
+        },
+        {
+          "label": "B",
+          "html": "在再结晶温度以下进行的塑性变形为冷变形"
+        },
+        {
+          "label": "C",
+          "html": "冷变形过程中无再结晶现象"
+        },
+        {
+          "label": "D",
+          "html": "冷变形后的坯料组织为加工硬化组织"
+        },
+        {
+          "label": "E",
+          "html": "冷变形后的坯料进一步变形的难度增大，易产生裂纹"
+        },
+        {
+          "label": "F",
+          "html": "冷变形后的坯料可通过加热到再结晶温度而进行热变形防止坯料产生裂纹"
+        }
+      ],
+      "correct": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "answerHtml": "B、C、D、E、F",
+      "explanationHtml": "冷变形低于再结晶温度，加工硬化逐渐累积。F 指加热到能充分再结晶的热加工温度范围再变形，可降低开裂风险。A 混淆了结晶与再结晶。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第三章压力加工小测截图",
+        "number": 5,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch03-multiple-06",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "下列关于热变形说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "在结晶温度以上进行的塑性变形为热变形"
+        },
+        {
+          "label": "B",
+          "html": "在再结晶温度以上进行的塑性变形为热变形"
+        },
+        {
+          "label": "C",
+          "html": "热变形过程中无再结晶现象"
+        },
+        {
+          "label": "D",
+          "html": "热变形后的坯料组织为再结晶组织"
+        },
+        {
+          "label": "E",
+          "html": "热变形后的坯料进一步变形的难度不大"
+        },
+        {
+          "label": "F",
+          "html": "热变形过程中坯料不产生加工硬化现象"
+        },
+        {
+          "label": "G",
+          "html": "热变形后坯料组织中无加工硬化痕迹"
+        }
+      ],
+      "correct": [
+        "B",
+        "D",
+        "E",
+        "G"
+      ],
+      "answerHtml": "B、D、E、G",
+      "explanationHtml": "热变形过程中仍会发生加工硬化，故 F 错。回复和再结晶能及时软化材料，便于继续变形。按充分再结晶的情况，变形后不保留明显硬化痕迹，故 G 对。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第三章压力加工小测截图",
+        "number": 6,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch03-multiple-07",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于纤维组织的说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "纤维组织使金属材料的力学性能出现了方向性"
+        },
+        {
+          "label": "B",
+          "html": "金属材料平行纤维组织方向的塑性和韧性高于垂直方向的"
+        },
+        {
+          "label": "C",
+          "html": "纤维组织不能被破坏"
+        },
+        {
+          "label": "D",
+          "html": "纤维组织分布应与零件轮廓相符"
+        },
+        {
+          "label": "E",
+          "html": "零件工作时的最大正应力应和纤维组织的方向平行"
+        },
+        {
+          "label": "F",
+          "html": "零件工作时的最大切应力应和纤维组织的方向平行"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "answerHtml": "A、B、D、E",
+      "explanationHtml": "纵向塑性和韧性通常较好。应使纤维沿轮廓连续分布，与最大正应力平行、与最大切应力垂直。切削能切断纤维，C 的说法过于绝对。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第三章压力加工小测截图",
+        "number": 7,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch03-multiple-08",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于锻造性能影响因素的描述正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "化学成分和组织结构是影响锻造性能的因素"
+        },
+        {
+          "label": "B",
+          "html": "变形温度不是锻造性能的影响因素"
+        },
+        {
+          "label": "C",
+          "html": "变形速度越大锻造性能越好"
+        },
+        {
+          "label": "D",
+          "html": "压应力提高金属材料的锻造性能"
+        },
+        {
+          "label": "E",
+          "html": "拉应力有利于提高金属材料的锻造性能"
+        }
+      ],
+      "correct": [
+        "A",
+        "D"
+      ],
+      "answerHtml": "A、D",
+      "explanationHtml": "成分和组织是材料因素，温度、速度和应力状态是工艺因素。压应力有助于抑制裂纹扩展，拉应力促使裂纹张开。变形速度并非越快越好。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第三章压力加工小测截图",
+        "number": 8,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch03-multiple-09",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于坯料加热说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "始锻温度应控制在不产生过热和过烧的温度"
+        },
+        {
+          "label": "B",
+          "html": "终锻温度确定原则是结束锻造前金属具有足够的塑性和锻后获得再结晶组织"
+        },
+        {
+          "label": "C",
+          "html": "坯料的锻造温度在始锻温度和终锻温度之间"
+        },
+        {
+          "label": "D",
+          "html": "始锻温度不宜过高或过低"
+        },
+        {
+          "label": "E",
+          "html": "终锻温度越低越好"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answerHtml": "A、B、C、D",
+      "explanationHtml": "始锻温度过高易过热或过烧，过低则可锻时间短。终锻时仍需有足够塑性并能再结晶。C 原作“终端温度”，按“终锻温度”理解。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第三章压力加工小测截图",
+        "number": 9,
+        "points": 6
+      }
+    },
+    {
+      "id": "ch03-multiple-10",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于自由锻说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "自由锻是锻造大型或特大型锻件的方法"
+        },
+        {
+          "label": "B",
+          "html": "自由锻件图增加余块的目的是为了美化锻件形状"
+        },
+        {
+          "label": "C",
+          "html": "自由锻件结构应避免锥体或斜面"
+        },
+        {
+          "label": "D",
+          "html": "自由锻件不同部位的连接处避免出现空间曲线"
+        },
+        {
+          "label": "E",
+          "html": "自由锻件不应设计出凸台、加强筋等结构"
+        },
+        {
+          "label": "F",
+          "html": "自由锻件的横截面有急剧变化时应设计成几个简单件的组合体"
+        }
+      ],
+      "correct": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "answerHtml": "A、C、D、E、F",
+      "explanationHtml": "自由锻用通用工具局部成形，适于大型锻件。余块用来简化形状，便于锻造。复杂局部结构难成形，截面突变时可分件锻造再组合。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第三章压力加工小测截图",
+        "number": 10,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch03-multiple-11",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "模锻与自由锻相比，说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "模锻是锻造大型或特大型锻件的方法"
+        },
+        {
+          "label": "B",
+          "html": "模锻件的形状更复杂"
+        },
+        {
+          "label": "C",
+          "html": "模锻件的力学性能更高"
+        },
+        {
+          "label": "D",
+          "html": "模锻件的表面粗糙度低、尺寸精度高"
+        },
+        {
+          "label": "E",
+          "html": "模锻生产效率高"
+        },
+        {
+          "label": "F",
+          "html": "模锻适应中、小型锻件的生产"
+        }
+      ],
+      "correct": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "answerHtml": "B、C、D、E、F",
+      "explanationHtml": "模膛约束金属流动，能形成复杂轮廓，精度和生产率较高。合理模锻可使流线更贴合轮廓，改善力学性能。典型应用是中小型锻件批量生产。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第三章压力加工小测截图",
+        "number": 11,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch03-multiple-12",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "锤上模锻的模膛说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "模膛包括预锻模膛、终锻模膛、制坯模膛"
+        },
+        {
+          "label": "B",
+          "html": "终锻模膛结构中设有飞边槽"
+        },
+        {
+          "label": "C",
+          "html": "预锻和制坯模膛中设有飞边槽"
+        },
+        {
+          "label": "D",
+          "html": "终锻模膛的模锻斜度和圆角比预锻模膛的大"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "answerHtml": "A、B",
+      "explanationHtml": "制坯分配金属，预锻初步成形，终锻确定最终轮廓。普通开式终锻模膛设飞边槽，预锻和制坯一般不设。预锻的圆角和斜度通常较大。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第三章压力加工小测截图",
+        "number": 12,
+        "points": 6
+      }
+    },
+    {
+      "id": "ch03-multiple-13",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于冲裁工序说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "冲裁是板料冲压加工中的分离工序"
+        },
+        {
+          "label": "B",
+          "html": "冲裁包括落料和冲孔"
+        },
+        {
+          "label": "C",
+          "html": "冲裁是使板料沿任意轮廓的分离工序"
+        },
+        {
+          "label": "D",
+          "html": "冲裁凸凹模的边缘带有锋利的刃口，且凸凹模有合适的间隙"
+        },
+        {
+          "label": "E",
+          "html": "设计落料模时应以凹模为设计基准，且取落料件公差范围下限"
+        },
+        {
+          "label": "F",
+          "html": "设计落料模时应以凸模为设计基准，且取落料件公差范围下限"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "answerHtml": "A、B、D、E",
+      "explanationHtml": "按落料、冲孔沿封闭轮廓分离的定义，C 的“任意”不准确。凹模决定落料件外形，磨损后尺寸增大，故初始尺寸靠近公差下限。冲孔才以凸模为基准。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第三章压力加工小测截图",
+        "number": 13,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch03-multiple-14",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于拉深工序说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "拉深是板料冲压加工中的分离工序"
+        },
+        {
+          "label": "B",
+          "html": "拉深是板料冲压加工中的变形工序"
+        },
+        {
+          "label": "C",
+          "html": "拉深凸凹模工作部分是圆角，且凸凹模具有合适的间隙"
+        },
+        {
+          "label": "D",
+          "html": "拉深凸凹模的间隙较冲裁模的大"
+        },
+        {
+          "label": "E",
+          "html": "拉深件的底部厚度不变，侧壁上部变厚，侧壁下部变薄"
+        },
+        {
+          "label": "F",
+          "html": "拉深系数m值越小，拉深变形越严重"
+        }
+      ],
+      "correct": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "answerHtml": "B、C、D、E、F",
+      "explanationHtml": "拉深靠板料流动成形，模具需要圆角和容纳板厚的间隙。普通拉深时底部厚度近似不变，口部增厚，底部圆角附近变薄。拉深系数 m 越小，变形程度越大。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第三章压力加工小测截图",
+        "number": 14,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch03-multiple-15",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "multiple",
+      "typeLabel": "多项选择题",
+      "promptHtml": "关于弯曲说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "弯曲是板料冲压加工中的变形工序"
+        },
+        {
+          "label": "B",
+          "html": "弯曲是板料冲压加工中的分离工序"
+        },
+        {
+          "label": "C",
+          "html": "弯曲过程中坯料内侧受压缩而外侧受拉伸"
+        },
+        {
+          "label": "D",
+          "html": "弯曲件的弯曲半径不小于最小弯曲半径"
+        },
+        {
+          "label": "E",
+          "html": "弯曲模角度小于弯曲件的角度"
+        },
+        {
+          "label": "F",
+          "html": "弯曲线应与板料的纤维组织方向平行"
+        },
+        {
+          "label": "G",
+          "html": "弯曲线应与板料的纤维组织方向垂直"
+        }
+      ],
+      "correct": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "G"
+      ],
+      "answerHtml": "A、C、D、E、G",
+      "explanationHtml": "C 原作“受拉深”，按“受拉伸”理解。外层受拉易开裂，需保证最小弯曲半径，弯曲线宜垂直纤维方向。卸载回弹使夹角变大，模具夹角应预先做小。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第三章压力加工小测截图",
+        "number": 15,
+        "points": 7
       }
     }
   ]

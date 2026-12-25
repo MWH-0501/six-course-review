@@ -788,6 +788,11 @@
 
   function miniResource(path, label) {
     if (!path) return "";
+    if (path.endsWith("/第03章_压力加工/选择题/选择题.pdf")) {
+      const folder = path.slice(0, path.lastIndexOf("/") + 1);
+      return [["多选15题.pdf", "多选 PDF"], ["单选15题.pdf", "单选 PDF"], ["选择题.pdf?v=press15", "合订 PDF"]]
+        .map(([file, title]) => miniResource(folder + file, title)).join(" ");
+    }
     if (path.endsWith("/第04章_焊接/选择题/选择题.pdf")) {
       const folder = path.slice(0, path.lastIndexOf("/") + 1);
       return [["单选15题.pdf", "单选 PDF"], ["多选15题.pdf", "多选 PDF"], ["选择题.pdf?v=a5c429f", "合订 PDF"]]
