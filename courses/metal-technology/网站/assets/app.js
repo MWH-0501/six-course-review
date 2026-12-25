@@ -9,6 +9,12 @@
 
   const chapters = content.chapters;
   const exams = content.exams;
+  for (const exam of exams) {
+    exam.keys = exam.groups.flatMap(([label,n],i)=>Array.from({length:n},(_,j)=>i+"-"+(j+1)));
+  }
+  function restoreQuestions(exam,source) {
+    return exam.keys.filter(key => Array.isArray(source.questions) ? source.questions.includes(key) : source.done);
+  }
   const questionTypes = content.round2Types;
   const smallQuestionTypes = questionTypes.filter((type) => type.id !== "short");
   const quizBank = window.METAL_REVIEW_QUIZ || { questions: [], pools: {}, families: {}, types: {}, meta: {} };
@@ -268,7 +274,7 @@
 
     const r3 = {};
     exams.forEach((exam) => {
-      r3[exam.id] = { done: false, score: "", total: "", completedAt: "" };
+      r3[exam.id] = { questions: [], done: false, score: "", total: "", completedAt: "" };
     });
 
     return {
@@ -329,8 +335,9 @@
 
     exams.forEach((exam) => {
       const source = raw.r3 && raw.r3[exam.id] ? raw.r3[exam.id] : {};
-      merged.r3[exam.id] = {
-        done: Boolean(source.done),
+      const questions = restoreQuestions(exam,source);
+      merged.r3[exam.id] = { questions,
+        done: questions.length === exam.keys.length,
         score: source.score === 0 || source.score ? String(source.score) : "",
         total: source.total === 0 || source.total ? String(source.total) : "",
         completedAt: typeof source.completedAt === "string" ? source.completedAt : ""
@@ -580,7 +587,7 @@
   }
 
   function round3Progress() {
-    return average(exams.map((exam) => state.r3[exam.id].done ? 100 : 0));
+    return average(exams.map((exam) => 100 * state.r3[exam.id].questions.length / exam.keys.length));
   }
 
   function round4BigProgress() {
@@ -1013,6 +1020,13 @@
           <h3>${escapeHtml(exam.title)}</h3>
           <p>${escapeHtml(exam.subtitle)}</p>
           <div class="exam-file-row">${paperLink}${answerLink}</div>
+          <div style="margin:16px 0">
+            ${exam.groups.map(([label,n],i)=>`<div style="margin:12px 0"><strong>${label}</strong>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+              ${Array.from({length:n},(_,j)=>`<label style="display:flex;align-items:center;gap:4px;padding:8px;border:1px solid #819aab66;border-radius:8px;cursor:pointer">
+              <input type="checkbox" aria-label="${label}第${j+1}题" data-paper="${exam.id}" value="${i}-${j+1}" style="width:17px;height:17px;accent-color:#08796c" ${examState.questions.includes(i+"-"+(j+1))?"checked":""}>${j+1}</label>`).join("")}
+              </div></div>`).join("")}
+          </div>
           <div class="exam-fields">
             <div class="exam-field">
               <label for="score-${exam.id}">得分</label>
@@ -1024,7 +1038,7 @@
             </div>
           </div>
           <div class="exam-done-row">
-            <span data-exam-date="${exam.id}">${examState.completedAt ? `完成于 ${examState.completedAt}` : "完成后计入三轮进度"}</span>
+            <span data-exam-date="${exam.id}">${examState.completedAt ? `完成于 ${examState.completedAt}` : "勾选即保存，再点可取消"}</span>
             <label class="check-label">
               <input type="checkbox" data-exam-done="${exam.id}" ${examState.done ? "checked" : ""}>
               标记完成
@@ -1175,9 +1189,7 @@
     const r3 = round3Progress();
     const doneCount = exams.filter((exam) => state.r3[exam.id].done).length;
     $("#examProgressPercent").textContent = formatPercent(r3);
-    $("#examProgressTitle").textContent = doneCount
-      ? `已完成 ${doneCount} / ${exams.length} 套真题`
-      : "两套真题等待录入";
+    $("#examProgressTitle").textContent = `已打卡 ${exams.reduce((n,e)=>n+state.r3[e.id].questions.length,0)} / 60 题 · 完成 ${doneCount} 套`;
 
     exams.forEach((exam) => {
       const card = $(`[data-exam-card="${exam.id}"]`);
@@ -1185,11 +1197,11 @@
       const date = $(`[data-exam-date="${exam.id}"]`);
       const examState = state.r3[exam.id];
       if (card) card.classList.toggle("is-done", examState.done);
-      if (status) status.textContent = examState.done ? "已完成" : "未完成";
+      if (status) status.textContent = `${examState.questions.length} / ${exam.keys.length} 题 · ${formatPercent(100*examState.questions.length/exam.keys.length)}`;
       if (date) {
         date.textContent = examState.done
           ? `完成于 ${examState.completedAt || dateKey()}`
-          : "完成后计入三轮进度";
+          : "勾选即保存，再点可取消";
       }
     });
   }
@@ -2391,10 +2403,16 @@
       return;
     }
 
-    if (target.matches("[data-exam-done]")) {
-      const examId = target.dataset.examDone;
-      state.r3[examId].done = target.checked;
-      state.r3[examId].completedAt = target.checked ? dateKey() : "";
+    if (target.matches("[data-paper], [data-exam-done]")) {
+      const id = target.dataset.paper || target.dataset.examDone;
+      const rec = state.r3[id];
+      const boxes = Array.from(document.querySelectorAll(`[data-paper="${id}"]`));
+      if (target.dataset.examDone) boxes.forEach(box=>box.checked=target.checked);
+      rec.questions = boxes.filter(box=>box.checked).map(box=>box.value);
+      rec.done = rec.questions.length === boxes.length;
+      document.querySelector(`[data-exam-done="${id}"]`).checked = rec.done;
+      rec.completedAt = rec.done ? dateKey() : "";
+      
       saveState();
       refreshComputedViews();
     }

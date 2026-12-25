@@ -199,17 +199,13 @@ window.METAL_REVIEW_CONTENT = {
     {
       id: "exam01",
       number: "01",
-      title: "真题练习一",
-      subtitle: "待录入完整试卷与参考答案",
-      file: null,
+      title: "冷加工 · 金属工艺学Ⅱ（材料）", subtitle: "2022 年秋季学期 A 卷 · 开卷", groups: [["一、是非题",10],["二、简述题",7],["三、分析设计题",2]], file: "assets/exam-2022-0.pdf",
       answerFile: null
     },
     {
       id: "exam02",
       number: "02",
-      title: "真题练习二",
-      subtitle: "待录入完整试卷与参考答案",
-      file: null,
+      title: "综合 · 金属工艺学Ⅰ", subtitle: "2022 年秋季学期 A 卷 · 闭卷", groups: [["一、热加工选择题",10],["二、热加工是非题",10],["三、热加工简答题",5],["四、冷加工是非题",10],["五、冷加工简答题",6]], file: "assets/exam-2022-1.pdf",
       answerFile: null
     }
   ]
