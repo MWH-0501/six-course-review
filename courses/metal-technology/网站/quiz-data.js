@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-23.3",
+  "version": "2026-12-25.2",
   "generatedFrom": "离线题库数据（TeX 维护源已按下架要求删除）",
   "pools": {
     "quiz": {
@@ -45,17 +45,17 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 94,
+    "total": 109,
     "byPool": {
-      "quiz": 44,
+      "quiz": 59,
       "key": 50
     },
     "byFamily": {
-      "objective": 75,
+      "objective": 90,
       "subjective": 19
     },
     "byType": {
-      "single": 31,
+      "single": 46,
       "multiple": 29,
       "judgment": 15,
       "short": 19
@@ -3286,6 +3286,532 @@ window.METAL_REVIEW_QUIZ = {
       "source": {
         "file": "第08章_特种加工/简答题/简答题.pdf",
         "number": 4
+      }
+    },
+    {
+      "id": "ch04-single-01",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "手弧焊与埋弧自动焊比较，其（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "焊接质量稳定"
+        },
+        {
+          "label": "B",
+          "html": "效率高"
+        },
+        {
+          "label": "C",
+          "html": "适合各种位置焊缝"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "answerHtml": "C",
+      "explanationHtml": "手弧焊能灵活调整焊条角度，适合平、立、横、仰等位置。埋弧自动焊的优势是效率高、质量稳定。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第四章焊接小测截图",
+        "number": 1,
+        "points": 6
+      }
+    },
+    {
+      "id": "ch04-single-02",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "焊接电弧的三个区中，（ ）区占电弧热量最多。",
+      "options": [
+        {
+          "label": "A",
+          "html": "阴极"
+        },
+        {
+          "label": "B",
+          "html": "阳极"
+        },
+        {
+          "label": "C",
+          "html": "弧柱"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "按常用焊条电弧焊的热量分配，阳极区占比最大。弧柱区温度最高，温度和热量占比要分清。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第四章焊接小测截图",
+        "number": 2,
+        "points": 6
+      }
+    },
+    {
+      "id": "ch04-single-03",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "CO₂气体保护焊的热源是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "电阻热"
+        },
+        {
+          "label": "B",
+          "html": "电弧热"
+        },
+        {
+          "label": "C",
+          "html": "化学热"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "焊丝与工件之间的电弧提供热量，CO₂用于保护熔池。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第四章焊接小测截图",
+        "number": 3,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch04-single-04",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "适合焊接有气密性要求的薄板件的焊接方法是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "点焊"
+        },
+        {
+          "label": "B",
+          "html": "缝焊"
+        },
+        {
+          "label": "C",
+          "html": "对焊"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "缝焊用滚轮电极形成相互重叠的熔核，构成连续密封焊缝。普通点焊的焊点之间留有间隙。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第四章焊接小测截图",
+        "number": 4,
+        "points": 6
+      }
+    },
+    {
+      "id": "ch04-single-05",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "电阻焊属于（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "熔焊"
+        },
+        {
+          "label": "B",
+          "html": "压焊"
+        },
+        {
+          "label": "C",
+          "html": "钎焊"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "电阻焊利用电阻热加热接触部位，在压力作用下形成接头。即使局部形成熔核，仍归入压焊。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第四章焊接小测截图",
+        "number": 5,
+        "points": 6
+      }
+    },
+    {
+      "id": "ch04-single-06",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "下列金属材料焊接性能较好的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "20钢"
+        },
+        {
+          "label": "B",
+          "html": "35钢"
+        },
+        {
+          "label": "C",
+          "html": "45钢"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "answerHtml": "A",
+      "explanationHtml": "三种钢的平均含碳量依次约为0.20%、0.35%、0.45%。20钢含碳量最低，淬硬和冷裂倾向较小。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第四章焊接小测截图",
+        "number": 6,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch04-single-07",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "焊接易氧化的金属材料宜采用（ ）焊接方法。",
+      "options": [
+        {
+          "label": "A",
+          "html": "氩弧焊"
+        },
+        {
+          "label": "B",
+          "html": "二氧化碳气体保护焊"
+        },
+        {
+          "label": "C",
+          "html": "焊条电弧焊"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "answerHtml": "A",
+      "explanationHtml": "氩气化学性质稳定，能隔绝空气，适于保护铝、镁等易氧化金属的熔池。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第四章焊接小测截图",
+        "number": 7,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch04-single-08",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "当钢材的碳当量（ ）时，其焊接性能良好。",
+      "options": [
+        {
+          "label": "A",
+          "html": "等于0.4%"
+        },
+        {
+          "label": "B",
+          "html": "小于1.4%"
+        },
+        {
+          "label": "C",
+          "html": "小于0.4%"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "answerHtml": "C",
+      "explanationHtml": "按本题采用的经验界限，碳当量小于0.4%时，钢的淬硬倾向较小，通常焊接性良好。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第四章焊接小测截图",
+        "number": 8,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch04-single-09",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "焊接接头的（ ）区是力学性能最差的部位。",
+      "options": [
+        {
+          "label": "A",
+          "html": "正火区和过热区"
+        },
+        {
+          "label": "B",
+          "html": "焊缝区和过热区"
+        },
+        {
+          "label": "C",
+          "html": "熔合区和过热区"
+        },
+        {
+          "label": "D",
+          "html": "焊缝区和正火区"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "answerHtml": "C",
+      "explanationHtml": "熔合区成分和组织不均匀，过热区晶粒粗大、韧性下降。正火区晶粒较细，力学性能较好。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第四章焊接小测截图",
+        "number": 9,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch04-single-10",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "二氧化碳气体保护焊适于焊接（ ）材料。",
+      "options": [
+        {
+          "label": "A",
+          "html": "铜合金和铝合金"
+        },
+        {
+          "label": "B",
+          "html": "低碳钢和部分低合金钢"
+        },
+        {
+          "label": "C",
+          "html": "不锈钢"
+        },
+        {
+          "label": "D",
+          "html": "耐热钢"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "CO₂在电弧高温下具有氧化性，配合含锰、硅等脱氧元素的焊丝，常用于低碳钢和部分低合金钢。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第四章焊接小测截图",
+        "number": 10,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch04-single-11",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "硬钎焊钎料的熔点（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "高于450℃"
+        },
+        {
+          "label": "B",
+          "html": "低于450℃"
+        },
+        {
+          "label": "C",
+          "html": "高于0℃"
+        },
+        {
+          "label": "D",
+          "html": "低于0℃"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "answerHtml": "A",
+      "explanationHtml": "软、硬钎焊以钎料的液相线温度450℃为分界。硬钎料的液相线温度高于450℃，钎焊时母材保持固态。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第四章焊接小测截图",
+        "number": 11,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch04-single-12",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "电阻对焊和闪光对焊相比，其（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "内在质量高，表面质量高"
+        },
+        {
+          "label": "B",
+          "html": "内在质量差，表面质量差"
+        },
+        {
+          "label": "C",
+          "html": "内在质量高，表面质量差"
+        },
+        {
+          "label": "D",
+          "html": "内在质量差，表面质量高"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "answerHtml": "D",
+      "explanationHtml": "题干问电阻对焊。它的接头表面较平整，但端面氧化和受热不均会影响内部质量。闪光对焊能排出氧化物，但易产生毛刺。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第四章焊接小测截图",
+        "number": 12,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch04-single-13",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "关于直流电源说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "采用直流电源时电弧有正接和反接两种极性"
+        },
+        {
+          "label": "B",
+          "html": "钨极氩弧焊一般采用直流反接"
+        },
+        {
+          "label": "C",
+          "html": "采用酸性焊条焊接时常用直流电源"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "answerHtml": "A",
+      "explanationHtml": "直流正接时工件接正极，反接时工件接负极。钨极氩弧焊用直流时通常正接。酸性焊条一般交直流两用，常用交流。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第四章焊接小测截图",
+        "number": 13,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch04-single-14",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "酸性焊条的主要缺点是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "成本低"
+        },
+        {
+          "label": "B",
+          "html": "酸性焊条焊后的焊缝力学性能差"
+        },
+        {
+          "label": "C",
+          "html": "电弧稳定性差"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "酸性焊条稳弧性好、操作方便，但与碱性焊条相比，焊缝金属的塑性和冲击韧性通常较低。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第四章焊接小测截图",
+        "number": 14,
+        "points": 7
+      }
+    },
+    {
+      "id": "ch04-single-15",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "埋弧自动焊应用说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "适用于单件生产"
+        },
+        {
+          "label": "B",
+          "html": "适用于薄小工件生产"
+        },
+        {
+          "label": "C",
+          "html": "适用于长直焊缝的焊接"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "answerHtml": "C",
+      "explanationHtml": "埋弧自动焊能连续送丝和自动行走，适于中厚板的长直焊缝，也适于可转动工件的环形焊缝。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "第四章焊接小测截图",
+        "number": 15,
+        "points": 6
       }
     }
   ]
