@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-25.3",
+  "version": "2026-12-25.4",
   "generatedFrom": "离线题库数据（TeX 维护源已按下架要求删除）",
   "pools": {
     "quiz": {
@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 124,
+    "total": 125,
     "byPool": {
       "quiz": 74,
-      "key": 50
+      "key": 51
     },
     "byFamily": {
       "objective": 105,
-      "subjective": 19
+      "subjective": 20
     },
     "byType": {
       "single": 46,
       "multiple": 44,
       "judgment": 15,
-      "short": 19
+      "short": 20
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -4496,6 +4496,48 @@ window.METAL_REVIEW_QUIZ = {
         "file": "第三章压力加工小测截图",
         "number": 15,
         "points": 7
+      }
+    },
+    {
+      "id": "ch04-short-01",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "简答题",
+      "promptHtml": "简述常用焊接方法的选用原则。（8 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "低碳钢薄板",
+          "html": "对于具有良好焊接性的低碳钢、薄板结构，可采用气焊，二氧化碳气体保护焊，缝焊；"
+        },
+        {
+          "label": "无密封要求",
+          "html": "无密封要求时，可采用点焊；"
+        },
+        {
+          "label": "中厚板短焊缝或单件生产",
+          "html": "中厚板结构的短焊缝或单件生产，可采用焊条电弧焊；"
+        },
+        {
+          "label": "长焊缝或大批量生产",
+          "html": "长焊缝或大批量生产，可采用埋弧自动焊，二氧化碳气体保护焊，前者只能进行平焊，后者可进行全位置焊接；"
+        },
+        {
+          "label": "厚板重型结构",
+          "html": "厚板重型结构，主要采用电渣焊。"
+        },
+        {
+          "label": "氩弧焊的适用材料",
+          "html": "至于氩弧焊，因成本高，一般不用于焊接低碳钢，主要用于焊接焊接性较差的不锈钢、耐热钢和有色金属等。"
+        }
+      ],
+      "source": {
+        "file": "第04章_焊接/简答题/简答题.pdf",
+        "number": 1
       }
     }
   ]
