@@ -145,8 +145,8 @@ window.PHYSICS_IB_CONTENT = {
       focus: ["库仑定律与场强叠加", "高斯定理与对称性", "电势与电势能", "导体、电介质与电容", "静电场能量"],
       tasks: {
         r1: {
-          noteFile: "",
-          noteLabel: "静电学笔记整理",
+          noteFile: "../资料/一轮笔记/01_静电学/静电学核心笔记.pdf",
+          noteLabel: "静电学核心笔记",
           units: [
             { id: "11.1", label: "电荷、电场强度与场强叠加" },
             { id: "11.2", label: "电通量与高斯定理" },
