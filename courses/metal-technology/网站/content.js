@@ -87,7 +87,7 @@ window.METAL_REVIEW_CONTENT = {
       kicker: "连接成形 · 热过程 · 焊接缺陷",
       guide: "整理常用焊接方法、焊接热过程、焊接缺陷及焊接结构工艺性。",
       focus: ["焊接方法", "焊接热过程", "焊接缺陷", "结构工艺性"],
-      r1: { noteFile: null, noteLabel: null },
+      r1: { noteFile: "../资料/一轮笔记/第04章_焊接/金属工艺学焊接笔记_第04章_一轮复习.pdf", noteLabel: "打开第四章手写笔记" },
       r2: {
         choice: {
           total: 30,
