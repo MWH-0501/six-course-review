@@ -9,7 +9,12 @@
 
   const chapters = content.chapters;
   const exams = content.exams;
+  const paperPoints = {
+    exam01: [Array(10).fill(1), [6,6,6,6,6,5,15], [20,20]],
+    exam02: [Array(10).fill(1), Array(10).fill(1), Array(5).fill(6), Array(10).fill(1), [5,5,5,5,5,15]]
+  };
   for (const exam of exams) {
+    exam.points = paperPoints[exam.id];
     exam.keys = exam.groups.flatMap(([label,n],i)=>Array.from({length:n},(_,j)=>i+"-"+(j+1)));
   }
   function restoreQuestions(exam,source) {
@@ -710,8 +715,14 @@
     return roundMetric(1);
   }
 
+  function completedPoints(exam) {
+    const checked = new Set(state.r3[exam.id].questions);
+    return exam.points.reduce((sum, group, i) =>
+      sum + group.reduce((s, points, j) => s + (checked.has(i+"-"+(j+1)) ? points : 0), 0), 0);
+  }
+  function examPercent(value) { return Number(value.toFixed(1)) + "%"; }
   function round3Progress() {
-    return average(exams.map((exam) => 100 * state.r3[exam.id].questions.length / exam.keys.length));
+    return 100 * exams.reduce((sum, exam) => sum + completedPoints(exam), 0) / 200;
   }
 
   function round4BigProgress() {
@@ -1149,7 +1160,7 @@
             ${exam.groups.map(([label,n],i)=>`<div style="margin:12px 0"><strong>${label}</strong>
               <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
               ${Array.from({length:n},(_,j)=>`<label style="display:flex;align-items:center;gap:4px;padding:8px;border:1px solid #819aab66;border-radius:8px;cursor:pointer">
-              <input type="checkbox" aria-label="${label}第${j+1}题" data-paper="${exam.id}" value="${i}-${j+1}" style="width:17px;height:17px;accent-color:#08796c" ${examState.questions.includes(i+"-"+(j+1))?"checked":""}>${j+1}</label>`).join("")}
+              <input type="checkbox" aria-label="${label}第${j+1}题，${exam.points[i][j]}分" data-paper="${exam.id}" value="${i}-${j+1}" style="width:17px;height:17px;accent-color:#08796c" ${examState.questions.includes(i+"-"+(j+1))?"checked":""}>${j+1} <small>· ${exam.points[i][j]}分</small></label>`).join("")}
               </div></div>`).join("")}
           </div>
           <div class="exam-fields">
@@ -1199,7 +1210,7 @@
       const fill = $(`[data-round-fill="${round}"]`);
       const label = $(`[data-round-value="${round}"]`);
       if (fill) fill.style.width = `${value}%`;
-      if (label) label.textContent = formatPercent(value);
+      if (label) label.textContent = round === "r3" ? examPercent(value) : formatPercent(value);
     });
 
     refreshProgressNarrative(overall, roundValues);
@@ -1252,7 +1263,7 @@
         <td class="matrix-name"><span class="matrix-chapter">${chapter.number}</span>${escapeHtml(chapter.name)} · ${weight(chapter)}%</td>
         <td>${state.r1[chapter.id] ? "已完成" : "待完成"}</td>
         <td>${metric(chapter,1)==null?"待补题":formatPercent(questionChapterProgress(chapter))}</td>
-        <td>${formatPercent(r3)}</td>
+        <td>${examPercent(r3)}</td>
         <td>${metric(chapter,3)==null&&metric(chapter,4)==null?"待补题":formatPercent(chapterRecitationProgress(chapter))}</td>
         <td class="matrix-overall">${formatPercent(chapterProgress(chapter))}</td>
       </tr>
@@ -1313,8 +1324,8 @@
   function refreshExamViews() {
     const r3 = round3Progress();
     const doneCount = exams.filter((exam) => state.r3[exam.id].done).length;
-    $("#examProgressPercent").textContent = formatPercent(r3);
-    $("#examProgressTitle").textContent = `已打卡 ${exams.reduce((n,e)=>n+state.r3[e.id].questions.length,0)} / 60 题 · 完成 ${doneCount} 套`;
+    $("#examProgressPercent").textContent = examPercent(r3);
+    $("#examProgressTitle").textContent = `已完成 ${r3*2} / 200 分 · 完成 ${doneCount} 套`;
 
     exams.forEach((exam) => {
       const card = $(`[data-exam-card="${exam.id}"]`);
@@ -1322,7 +1333,7 @@
       const date = $(`[data-exam-date="${exam.id}"]`);
       const examState = state.r3[exam.id];
       if (card) card.classList.toggle("is-done", examState.done);
-      if (status) status.textContent = `${examState.questions.length} / ${exam.keys.length} 题 · ${formatPercent(100*examState.questions.length/exam.keys.length)}`;
+      if (status) status.textContent = `${examState.questions.length} / ${exam.keys.length} 题 · ${completedPoints(exam)} / 100 分`;
       if (date) {
         date.textContent = examState.done
           ? `完成于 ${examState.completedAt || dateKey()}`
