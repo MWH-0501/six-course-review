@@ -29,10 +29,10 @@
   const QUIZ_RECORD_KEY_VERSION = 2;
   const EXAM_DATE = parseCalendarDate(content.examDate);
   const ROUND_INFO = {
-    r1: { label: "一轮", detail: "重点知识", weight: 0.3, tone: "r1" },
+    r1: { label: "一轮", detail: "重点知识", weight: 0.2, tone: "r1" },
     r2: { label: "二轮", detail: "小题刷题", weight: 0.2, tone: "r2" },
-    r3: { label: "三轮", detail: "两套真题", weight: 0.2, tone: "r3" },
-    r4: { label: "四轮", detail: "重点简答", weight: 0.3, tone: "r4" }
+    r3: { label: "三轮", detail: "两套真题", weight: 0.15, tone: "r3" },
+    r4: { label: "四轮", detail: "大题专项", weight: 0.45, tone: "r4" }
   };
 
   const ui = {
@@ -66,6 +66,130 @@
   let accounts = loadAccounts();
   let activeStudentId = "";
   let state = null;
+  const weights=[12.5,12.5,12.5,12.5,10,10,5,5,20];
+  const weight=c=>weights[chapters.indexOf(c)];
+  const hot=id=>Number(id.slice(2))<=4;
+  const examType=q=>q.type===(hot(q.chapterId)?"single":"judgment");
+  const topics=["小简答","大简答","冷加工工艺卡片","热加工工艺分析"];
+  const cases=window.METAL_CASES||[];
+  let track=0, practice="exam", currentCase="";
+  const kind=q=>q.category==="small"||/【小简答】/.test(q.promptHtml)?0:q.category==="large"||/【大简答】/.test(q.promptHtml)?1:Number(shortAnswerPoints(q)>4);
+  const subset=()=>shortAnswerQuestions.filter(q=>kind(q)===track);
+  const sum=a=>a.reduce((s,n)=>s+n,0);
+  function weighted(list,fn){
+    const pairs=list.map(c=>[weight(c),fn(c)]).filter(x=>x[1]!=null);
+    return pairs.length?sum(pairs.map(([w,v])=>w*v))/sum(pairs.map(x=>x[0])):null;
+  }
+  function metric(c,i){
+    if(i===0)return state.r1[c.id]?100:0;
+    if(i===2)return round3Progress();
+    const list=(i===1?smallQuestions.filter(examType):i===3?shortAnswerQuestions:cases).filter(q=>q.chapterId===c.id);
+    if(!list.length)return null;
+    const points=q=>i===3?shortAnswerPoints(q):i===4?sum(q.rules.map(r=>r.points)):1;
+    return 100*sum(list.map(q=>i===4?Math.min(points(q),Number(state.process?.[q.id]?.score)||0):isQuizMastered(q.id)?points(q):0))/sum(list.map(points));
+  }
+  function blend(a,b){return a==null?b:b==null?a:.75*a+.25*b}
+  function group(cs,i){return weighted(cs,c=>metric(c,i))}
+  function sideRound(h,i){const cs=chapters.filter(c=>hot(c.id)===h);return (i===3?blend(group(cs,3),group(cs,4)):group(cs,i))??0}
+  function roundMetric(i){
+    return average([true,false].map(h=>sideRound(h,i)));
+  }
+  function board(){
+    const fmt=n=>Number(n.toFixed(1));
+    let total=0,cap=0;
+    const panels=[true,false].map(h=>{
+      const cs=chapters.filter(c=>hot(c.id)===h);
+      let value=0,max=0;
+      const rows=[1,3,4].map((i,k)=>{
+        const n=[10,30,10][k],v=group(cs,i),covered=cs.filter(c=>metric(c,i)!=null);
+        const limit=n*(k===2?Number(v!=null):sum(covered.map(weight))/50);
+        value+=(v||0)*limit/100;max+=limit;
+        return `<div class="metal-row"><span>${[h?'单选':'判断','简答',h?'工艺分析':'工艺卡片'][k]} · ${n} 分</span><span class="metal-track"><i style="width:${v||0}%"></i></span><b>${v==null?'待补题':fmt(v*limit/100)+' / '+fmt(limit)}</b></div>`;
+      }).join('');
+      total+=value;cap+=max;
+      return `<article><header><strong>${h?'热':'冷'}加工 <small>50 分</small></strong><b>复习 ${fmt(sum(Object.values(ROUND_INFO).map((r,i)=>r.weight*sideRound(h,i))))}%</b></header>${rows}</article>`;
+    }).join('');
+    $("#metalBoard").innerHTML=`<header><h2>考试掌握度</h2><strong>${fmt(total)} / ${fmt(cap)} <small>已覆盖分值</small></strong></header><div class="metal-grid">${panels}</div><details><summary>题库覆盖 ${fmt(cap)} / 100 分 · 查看折算规则</summary>冷热各 50 分，暂按小题 10、简答 30、工艺 10 分。小题和简答按章节权重折算，工艺按专项评分折算。空缺不计入分母，非预测成绩。复习进度按轮次加权，三轮共用真题进度，四轮简答与工艺按 3∶1 分配，缺项时按已开放内容计算。新增题目后进度可能变化。<p>${chapters.map(c=>`${c.name} ${weight(c)}%`).join(' · ')}</p></details>`;
+  }
+  function tabs(){
+    $("#metalTabs").innerHTML=topics.map((name,i)=>{
+      const list=i<2?shortAnswerQuestions.filter(q=>kind(q)===i):cases.filter(q=>hot(q.chapterId)===(i===3));
+      return `<button type="button" data-track="${i}" aria-pressed="${i===track}"><small>0${i+1}　${list.length?list.filter(q=>i<2?isQuizMastered(q.id):state.process?.[q.id]?.score!=null).length+' / '+list.length+(i<2?' 已掌握':' 已评分'):'待补题'}</small>${name}</button>`;
+    }).join('');
+    const log=$("#reciteAppReviews");if(log)log.hidden=track>1;
+  }
+  const safe=x=>escapeHtml(String(x??""));
+  function gradeCase(q,d){
+    const rows=d.rows||[];
+    return q.rules.map(r=>{
+      const match=text=>r.groups?.every(group=>group.some(word=>text.includes(word)))&&!r.reject?.some(word=>text.includes(word));
+      if(r.field==="choice")return d.choice===q.correct;
+      if(r.field==="order"){
+        let n=-1;
+        return r.steps.every(words=>(n=rows.findIndex((row,i)=>i>n&&words.some(w=>row.join(" ").includes(w))))>=0);
+      }
+      return r.field==="row"?rows.some(row=>match(row.join(" "))&&(!r.base||r.base.some(w=>row[2].includes(w)))):match((d.text||"").replace(/\s/g,""));
+    });
+  }
+  function cardRows(rows,locked){
+    return `<div class="metal-table"><table><thead><tr><th>工序号</th><th>工种</th><th>工序内容</th><th>定位基准</th></tr></thead><tbody>${rows.map((row,i)=>`<tr><td>${i+1}</td>${[0,1,2].map(j=>`<td>${locked?safe(row[j]):`<textarea aria-label="第${i+1}行${['工种','工序内容','定位基准'][j]}" data-cell="${i},${j}">${safe(row[j])}</textarea>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+  function renderCase(root){
+    const heat=track===3;
+    const bank=cases.filter(q=>hot(q.chapterId)===heat);
+    const q=bank.find(q=>q.id===currentCase)||bank[0];
+    state.process??={};
+    const key=q?.id||"preview"+track;
+    currentCase=key;
+    const d=state.process[key]??={text:"",rows:Array.from({length:q?.lines||10},()=>["","",""]),order:heat&&q?shuffledIndexes(2):[0,1]};
+    const locked=d.score!=null;
+    const order=d.order;
+    const images=heat?order:[0];
+    const panel=q?`<select id="metalPick" aria-label="选择工艺题">${bank.map((item,i)=>`<option value="${safe(item.id)}" ${item===q?"selected":""}>${i+1} · ${safe(item.title)}</option>`).join("")}</select><p>${safe(q.prompt)}</p>`:`<h3>${topics[track]} · 作答预览</h3><p>正式题目待补充。可试填，草稿仅保存在本机，不计入进度。</p>`;
+    root.innerHTML=`<div class="metal-case">${panel}<div class="${heat?'metal-grid':''}">${images.map((n,i)=>`<div>${q?`<a href="${safe(q.images[n])}" target="_blank" rel="noopener"><img alt="${heat?'方案 '+ 'AB'[i]:'零件图'}，点击查看原图" src="${safe(q.images[n])}"></a>`:`<div class="metal-empty">${heat?'方案 '+'AB'[i]:'零件图'} · 待配图</div>`}${heat?`<label><input type="radio" name="metalChoice" value="${n}" ${d.choice===n?'checked':''} ${locked?'disabled':''}> 方案 ${'AB'[i]} 更合理</label>`:''}</div>`).join('')}</div>
+    <label>${heat?'说明选择理由':'工艺分析'}<textarea id="metalText" ${locked?'readonly':''}>${safe(d.text)}</textarea></label>
+    ${heat?'':cardRows(d.rows,locked)}<div class="metal-tools">${!heat&&!locked?'<button data-do="add">＋ 添加工序</button>':''}<button data-do="reset">重新作答</button>${!locked&&q?'<button data-do="grade">提交判分</button>':''}<small>本机自动保存</small></div>
+    ${locked?`<section class="metal-feedback"><h3>得分 ${d.score} / ${sum(q.rules.map(r=>r.points))}</h3><p>按要点初判，请对照答案勾选或取消得分点。</p>${q.rules.map((r,i)=>`<label><input type="checkbox" data-rule="${i}" ${d.checks[i]?'checked':''}> ${safe(r.label)} · ${r.points} 分</label>`).join("")}<h3>参考答案 ${heat?'· 方案 '+'AB'[order.indexOf(q.correct)]:''}</h3><p>${safe(q.answer)}</p>${heat?'':cardRows(q.card,true)}</section>`:''}</div>`;
+    root.oninput=e=>{
+      const t=e.target;
+      if(t.id==="metalText")d.text=t.value;
+      else if(t.name==="metalChoice")d.choice=Number(t.value);
+      else if(t.dataset.cell){const [i,j]=t.dataset.cell.split(",");d.rows[i][j]=t.value}
+      else return;
+      saveState(true);
+    };
+    function update(){
+      if(d.checks)d.score=sum(q.rules.map((r,i)=>d.checks[i]?r.points:0));
+      saveState(true);renderRecitePanel();refreshComputedViews();
+    }
+    root.onchange=e=>{
+      const t=e.target;
+      if(t.id==="metalPick"){currentCase=t.value;renderRecitePanel()}
+      if(t.dataset.rule!=null){d.checks[t.dataset.rule]=t.checked;update()}
+    };
+    root.onclick=e=>{
+      const action=e.target.dataset.do;
+      if(!action)return;
+      if(action==="reset"){if(!confirm("清空本次作答及评分？"))return;delete state.process[key];delete d.checks}
+      if(action==="add")d.rows.push(["","",""]);
+      if(action==="grade"){
+        if(heat&&(d.choice==null||!d.text.trim())||!heat&&!d.rows.some(row=>row.some(v=>v.trim())))return showToast("请先完成作答");
+        d.checks=gradeCase(q,d);
+      }
+      update();
+      if(action==="add")root.querySelectorAll("[data-cell]")[3*d.rows.length-3].focus();
+      if(action==="grade")$(".metal-feedback").scrollIntoView({block:"nearest"});
+    };
+  }
+  document.addEventListener("click",e=>{
+    const t=e.target.closest("[data-track],[data-practice]");
+    if(!t)return;
+    if(t.dataset.practice){practice=t.dataset.practice;ui.quiz=createQuizUi();renderQuizPanel();return}
+    if(+t.dataset.track===track)return;
+    if(ui.recite.session&&!ui.recite.session.finished&&!confirm("切换专项会结束当前抽背，继续吗？"))return;
+    track=+t.dataset.track;currentCase="";ui.recite=createReciteUi();renderRecitePanel();
+  });
+
   let saveTimer = null;
   let toastTimer = null;
 
@@ -233,7 +357,7 @@
     $("#accountError").textContent = "";
     $("#studentIdInput").value = "";
 
-    state = loadProgressState();
+    track=0;practice="exam";currentCase="";ui.recite=createReciteUi();state = loadProgressState();
     ui.quiz = createQuizUi();
     saveState(true);
     renderAccountIdentity();
@@ -263,7 +387,7 @@
     const r4Key = {};
 
     chapters.forEach((chapter) => {
-      r1[chapter.id] = Boolean(chapter.r1.completed);
+      r1[chapter.id] = false;
       r4[chapter.id] = 0;
       r4Key[chapter.id] = 0;
       r2[chapter.id] = {};
@@ -390,6 +514,7 @@
       });
     }
 
+    merged.process=raw.process && typeof raw.process==="object"?raw.process:{};
     merged.updatedAt = typeof raw.updatedAt === "string" ? raw.updatedAt : "";
     return merged;
   }
@@ -424,7 +549,7 @@
   }
 
   function round1Progress() {
-    return average(chapters.map((chapter) => state.r1[chapter.id] ? 100 : 0));
+    return roundMetric(0);
   }
 
   function questionPointConfig(typeConfig, typeId, total) {
@@ -508,10 +633,10 @@
     return promptPoints > 0 ? promptPoints : 5;
   }
 
-  function shortAnswerStats(chapterId = "all") {
+  function shortAnswerStats(chapterId = "all",source=shortAnswerQuestions) {
     const scoped = chapterId === "all"
-      ? shortAnswerQuestions
-      : shortAnswerQuestions.filter((question) => question.chapterId === chapterId);
+      ? source
+      : source.filter((question) => question.chapterId === chapterId);
     const stats = scoped.reduce((result, question) => {
       const record = quizRecordFor(question.id);
       const points = shortAnswerPoints(question);
@@ -582,8 +707,7 @@
   }
 
   function round2Progress() {
-    const stats = questionTotals();
-    return stats.total ? stats.solved / stats.total * 100 : 0;
+    return roundMetric(1);
   }
 
   function round3Progress() {
@@ -595,28 +719,19 @@
   }
 
   function round4Progress() {
-    return round4BigProgress();
+    return roundMetric(3);
   }
 
   function chapterRecitationProgress(chapter) {
-    const questions = shortAnswerQuestions.filter((question) => question.chapterId === chapter.id);
-    if (!questions.length) return 0;
-    const mastered = questions.filter((question) => isQuizMastered(question.id)).length;
-    return mastered / questions.length * 100;
+    return blend(metric(chapter,3),metric(chapter,4))??0;
   }
 
   function chapterProgress(chapter) {
-    return (
-      (state.r1[chapter.id] ? 100 : 0) * ROUND_INFO.r1.weight +
-      questionChapterProgress(chapter) * ROUND_INFO.r2.weight +
-      round3Progress() * ROUND_INFO.r3.weight +
-      chapterRecitationProgress(chapter) * ROUND_INFO.r4.weight
-    );
+    const scores=[metric(chapter,0),metric(chapter,1),metric(chapter,2),blend(metric(chapter,3),metric(chapter,4))];const w=Object.values(ROUND_INFO).map((r,i)=>scores[i]==null?0:r.weight);return sum(scores.map((s,i)=>s*w[i]))/sum(w);
   }
 
   function questionChapterProgress(chapter) {
-    const stats = questionTotalsForChapter(chapter);
-    return stats.total ? stats.solved / stats.total * 100 : 0;
+    return metric(chapter,1)??0;
   }
 
   function reviewRows() {
@@ -642,9 +757,9 @@
       line = document.createElement("div");
       line.id = "repeatSummary";
       $("#progressDetail").after(line);
-      $(".sidebar-rule p").textContent = "总进度 = 一轮 30% + 二轮 20% + 三轮 20% + 四轮 30% + 复刷奖励";
+      $(".sidebar-rule p").textContent = "总进度 = 一轮 20% + 二轮 20% + 三轮 15% + 四轮 45% · 复刷奖励另计";
     }
-    line.textContent = "基础 " + base + "%　复刷 +" + bonus + "%" + (base + bonus > 100 ? "　超出目标 " + Number((base + bonus - 100).toFixed(1)) + "%" : "");
+    line.textContent = "基础 " + base + "%　复刷 +" + bonus + "%" + "（另计）";
     for (const big of [false, true]) {
       const root = $(big ? "#reciteApp" : "#quizApp");
       let box = $("#" + root.id + "Reviews");
@@ -912,7 +1027,7 @@
             <section class="chapter-round">
               <div class="chapter-round-head">
                 <h3>一轮 · 重点知识总结</h3>
-                <span>权重 30%</span>
+                <span>权重 20%</span>
               </div>
               <div class="note-task">
                 <div class="note-task-copy">
@@ -932,7 +1047,7 @@
             <section class="chapter-round">
               <div class="chapter-round-head">
                 <h3>二轮 · 小题刷题掌握度</h3>
-                <span>权重 20% · 选择题 / 判断题掌握数 ÷ 本章小题数</span>
+                <span>权重 20% · 按本章考试题型统计</span>
               </div>
               <div class="type-progress-grid">${typeCards}</div>
             </section>
@@ -940,7 +1055,7 @@
             <section class="chapter-round">
               <div class="chapter-round-head">
                 <h3>四轮 · 本章简答题</h3>
-                <span>权重 30% · 仅重点题，按已掌握简答累计分值</span>
+                <span>权重 45% · 简答与工艺专项</span>
               </div>
               <div class="chapter-dual-recite">
                 <div><span>重点简答题</span><strong>${recitationStats.total} 道</strong></div>
@@ -1065,8 +1180,8 @@
     const rows = reviewRows();
     const base = Math.round(overallProgress() * 10) / 10;
     const bonus = rows.reduce((sum, row) => sum + row.bonus, 0);
-    const overall = Math.round((base + bonus) * 10) / 10;
-    renderReviews(rows, base, bonus);
+    const overall = base; board();
+    renderReviews(rows, base, bonus);tabs();
     const roundValues = {
       r1: round1Progress(),
       r2: round2Progress(),
@@ -1101,17 +1216,17 @@
   }
 
   function refreshProgressNarrative(overall, roundValues) {
-    let headline = "建立你的第一章知识骨架";
+    let headline = "从第一章开始复习";
     let detail = `一轮 ${formatPercent(roundValues.r1)} · 二轮 ${formatPercent(roundValues.r2)} · 三轮 ${formatPercent(roundValues.r3)} · 四轮 ${formatPercent(roundValues.r4)}`;
 
     if (overall >= 85) {
       headline = "查漏补缺，把节奏保持到考前";
     } else if (overall >= 60) {
-      headline = "真题与背诵开始合拢";
+      headline = "结合真题巩固简答";
     } else if (overall >= 30) {
       headline = "进入题型强化与真题校验";
     } else if (overall > 0) {
-      headline = "知识链正在成形";
+      headline = "继续本轮复习";
     }
 
     $("#progressHeadline").textContent = headline;
@@ -1134,11 +1249,11 @@
     const r3 = round3Progress();
     $("#chapterMatrixBody").innerHTML = chapters.map((chapter) => `
       <tr>
-        <td class="matrix-name"><span class="matrix-chapter">${chapter.number}</span>${escapeHtml(chapter.name)}</td>
+        <td class="matrix-name"><span class="matrix-chapter">${chapter.number}</span>${escapeHtml(chapter.name)} · ${weight(chapter)}%</td>
         <td>${state.r1[chapter.id] ? "已完成" : "待完成"}</td>
-        <td>${formatPercent(questionChapterProgress(chapter))}</td>
+        <td>${metric(chapter,1)==null?"待补题":formatPercent(questionChapterProgress(chapter))}</td>
         <td>${formatPercent(r3)}</td>
-        <td>${formatPercent(chapterRecitationProgress(chapter))}</td>
+        <td>${metric(chapter,3)==null&&metric(chapter,4)==null?"待补题":formatPercent(chapterRecitationProgress(chapter))}</td>
         <td class="matrix-overall">${formatPercent(chapterProgress(chapter))}</td>
       </tr>
     `).join("");
@@ -1356,6 +1471,7 @@
   function quizQuestionsFor(filters, onlyWeak = false) {
     return quizQuestions.filter((question) => {
       if (question.family !== "objective" || question.type === "short") return false;
+      if ((practice==="exam")!==examType(question)) return false;
       if (filters.pool && question.pool !== filters.pool) return false;
       if (filters.family && question.family !== filters.family) return false;
       if (filters.chapter && filters.chapter !== "all" && question.chapterId !== filters.chapter) return false;
@@ -1711,7 +1827,7 @@
   function renderQuizResult(session) {
     const questions = session.ids.map((id) => quizQuestionById.get(id)).filter(Boolean);
     const correctCount = session.ids.filter((id) => session.outcomes[id]?.correct).length;
-    const weakNow = quizQuestions.filter((question) => quizRecordFor(question.id)?.weak).length;
+    const weakNow = quizQuestionsFor({}).filter((question) => quizRecordFor(question.id)?.weak).length;
     const scope = session.chapter === "all" ? "全部章节" : chapters.find((chapter) => chapter.id === session.chapter)?.name || "指定章节";
     const resultTitle = session.retryMode
       ? `错题重刷完成：${correctCount} / ${questions.length} 题答对`
@@ -1766,7 +1882,7 @@
 
   function renderQuizSetup() {
     normaliseQuizFilters();
-    const allStats = quizStats(smallQuestions);
+    const allStats = quizStats(quizQuestionsFor({}));
     const poolQuestions = quizQuestionsFor({ pool: ui.quiz.pool });
     const poolStats = quizStats(poolQuestions);
     const familyQuestions = quizQuestionsFor({ pool: ui.quiz.pool, family: ui.quiz.family });
@@ -1794,9 +1910,9 @@
       return `<option value="${chapter.id}" ${ui.quiz.chapter === chapter.id ? "selected" : ""}>${chapter.number} · ${escapeHtml(chapter.name)}（${count} 题）</option>`;
     }).join("");
     return `
-      <div class="quiz-pool-switch" aria-label="选择题池">${poolTabs}</div>
+      <div class="metal-tabs duo"><button data-practice="exam" aria-pressed="${practice==='exam'}">考试题型 · 热单选 / 冷判断</button><button data-practice="extra" aria-pressed="${practice==='extra'}">扩展练习 · 不计考试掌握度</button></div><div class="quiz-pool-switch" aria-label="选择题池">${poolTabs}</div>
       <div class="quiz-overall-strip">
-        <div><span>二轮小题已掌握</span><strong>${allStats.mastered} / ${allStats.total}</strong></div>
+        <div><span>当前模式已掌握</span><strong>${allStats.mastered} / ${allStats.total}</strong></div>
         <div><span>二轮已积累分值</span><strong>${formatPoints(allStats.earnedPoints)} / ${formatPoints(allStats.maxPoints)} 分</strong></div>
         <div><span>${escapeHtml(QUIZ_POOL_LABELS[ui.quiz.pool])}已积累</span><strong>${formatPoints(poolStats.earnedPoints)} / ${formatPoints(poolStats.maxPoints)} 分</strong></div>
         <div><span>错题待销账</span><strong>${allStats.weak}</strong></div>
@@ -1846,6 +1962,7 @@
   function handleQuizClick(event) {
     const launch = event.target.closest("[data-quiz-launch]");
     if (launch) {
+      practice="exam";
       ui.quiz = createQuizUi();
       ui.quiz.pool = launch.dataset.quizLaunch === "key" ? "key" : "quiz";
       normaliseQuizFilters();
@@ -1968,13 +2085,13 @@
   }
 
   function normaliseReciteChapter() {
-    if (ui.recite.chapter !== "all" && !shortAnswerQuestions.some((question) => question.chapterId === ui.recite.chapter)) {
+    if (ui.recite.chapter !== "all" && !subset().some((question) => question.chapterId === ui.recite.chapter)) {
       ui.recite.chapter = "all";
     }
   }
 
   function shortAnswerQuestionsForChapter(chapterId) {
-    return shortAnswerQuestions.filter((question) => chapterId === "all" || question.chapterId === chapterId);
+    return subset().filter((question) => chapterId === "all" || question.chapterId === chapterId);
   }
 
   function shuffledIndexes(length) {
@@ -2082,10 +2199,10 @@
 
   function renderReciteSetup() {
     normaliseReciteChapter();
-    const stats = shortAnswerStats();
+    const stats = shortAnswerStats("all",subset());
     const chapterCounts = chapters.map((chapter) => ({
       chapter,
-      count: shortAnswerQuestions.filter((question) => question.chapterId === chapter.id).length
+      count: subset().filter((question) => question.chapterId === chapter.id).length
     })).filter((item) => item.count > 0);
     const scoped = shortAnswerQuestionsForChapter(ui.recite.chapter);
     const eligible = scoped.filter((question) => !quizRecordFor(question.id)?.weak);
@@ -2103,7 +2220,7 @@
         <div>
           <span class="section-kicker">FILL IN THE ANSWER BLOCKS</span>
           <h2>选答案块，把参考答案一块一块拼完整</h2>
-          <p>四轮只练简答题，全部归入重点题，小测题不含大题。每轮最多随机抽 5 题；当前章节不足 5 题时全抽。每个空只有选对才填入，选错立刻显示红叉并扣 1 分。</p>
+          <p>当前按所选简答专项抽题，打印资料包含本章全部简答。每轮最多随机抽 5 题；当前章节不足 5 题时全抽。每个空只有选对才填入，选错立刻显示红叉并扣 1 分。</p>
         </div>
         <div class="sa-hero-score">
           <strong>${formatPoints(stats.earnedPoints)} / ${formatPoints(stats.maxPoints)}</strong>
@@ -2140,7 +2257,7 @@
         <div class="sa-filter-row">
           <label for="reciteChapterSelect"><span>背诵章节</span>
             <select id="reciteChapterSelect">
-              <option value="all" ${ui.recite.chapter === "all" ? "selected" : ""}>全部有题章节（${shortAnswerQuestions.length} 题）</option>
+              <option value="all" ${ui.recite.chapter === "all" ? "selected" : ""}>全部有题章节（${subset().length} 题）</option>
               ${chapterOptions}
             </select>
           </label>
@@ -2269,7 +2386,7 @@
     const perfect = responses.filter((response) => response.status === "passed").length;
     const score = responses.reduce((sum, response) => sum + response.score, 0);
     const maxScore = responses.reduce((sum, response) => sum + response.maxPoints, 0);
-    const weakNow = shortAnswerQuestions.filter((question) => quizRecordFor(question.id)?.weak).length;
+    const weakNow = subset().filter((question) => quizRecordFor(question.id)?.weak).length;
     return `
       <div class="sa-result-hero">
         <div>
@@ -2301,8 +2418,9 @@
   function renderRecitePanel() {
     const root = $("#reciteApp");
     if (!root || !state) return;
-    if (!shortAnswerQuestions.length) {
-      root.innerHTML = '<div class="empty-state">简答题库没有可用的分块答案，请检查 quiz-data.js。</div>';
+    tabs();root.oninput=root.onclick=root.onchange=null;if(track>1)return renderCase(root);
+    if (!subset().length) {
+      root.innerHTML = '<div class="empty-state">该专项暂时没有可练习的题目。</div>';
       return;
     }
     if (ui.recite.mode === "session" && ui.recite.session) {

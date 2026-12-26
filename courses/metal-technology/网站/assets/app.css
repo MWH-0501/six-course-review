@@ -5463,3 +5463,51 @@ input[type="range"]::-moz-range-thumb {
 .repeat-row button:enabled:hover {box-shadow:0 0 0 2px #8eb9ae}
 
 @media(max-width:620px){.hero-card{gap:14px}.hero-card .progress-dial{align-self:center}.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero-actions button{padding-inline:6px}}
+
+.metal-board,.metal-case{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2vw,26px);margin:18px 0;min-width:0;color:var(--ink);box-shadow:0 6px 22px #132a3308}
+.metal-board header,.metal-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.metal-board h2,.metal-case h3{margin:0;font-size:20px}
+.metal-board small,.metal-tools small,.metal-board details{font-size:13px;font-weight:500;color:var(--ink-soft)}
+.metal-board details{line-height:1.9}.metal-board summary{cursor:pointer}
+.metal-grid,.metal-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.metal-board article{--accent:var(--forge-deep);background:linear-gradient(115deg,#fbecde,#fff9f2);padding:18px;border-radius:16px}
+.metal-board article+article{--accent:#285d74;background:linear-gradient(115deg,#dfedf2,#f3f8fa)}
+.metal-board article header{color:var(--accent);margin-bottom:12px}
+.metal-row{display:grid;grid-template-columns:8.4em 1fr 6em;align-items:center;gap:8px;font-size:13px;line-height:2.3;font-variant-numeric:tabular-nums}
+.metal-row b{text-align:right}.metal-track{background:#132a3312;height:6px;border-radius:6px;overflow:hidden}
+.metal-track i{display:block;background:var(--accent);height:100%;border-radius:inherit;transform-origin:left;animation:metal-grow .65s ease-out}
+.metal-tabs:not(.duo){grid-template-columns:repeat(4,minmax(0,1fr))}
+.metal-tabs button,.metal-tools button,.metal-case select{border-radius:15px;padding:16px;border:1px solid var(--line);background:var(--card);text-align:left;cursor:pointer;font:inherit;font-weight:700;color:var(--navy);transition:transform .2s,box-shadow .2s,background-color .2s;max-width:100%}
+.metal-tabs small{display:block;font-size:12px;letter-spacing:.04em;margin-bottom:9px;opacity:.8}
+.metal-tabs button[aria-pressed=true],.metal-tools button[data-do=grade]{background:linear-gradient(120deg,#132a33,#255562);color:white;box-shadow:inset 0 -3px #d79558,0 7px 16px #132a331c}
+@media(hover:hover){.metal-tabs button:hover,.metal-tools button:hover{transform:translateY(-3px);box-shadow:0 8px 16px #132a3320}}
+.metal-case label{display:block;margin:14px 0;font-weight:600}
+.metal-case img{display:block;width:100%;max-height:440px;object-fit:contain;cursor:zoom-in}
+.metal-empty{padding:40px 4px;text-align:center;background:repeating-linear-gradient(135deg,#356b8206 0 10px,#356b820e 10px 11px);color:var(--steel);border:1px dashed #356b8244;border-radius:12px}
+.metal-case textarea{display:block;width:100%;min-height:78px;padding:9px;resize:vertical;font:inherit;background:#fffefa;color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.metal-table{overflow:auto;margin:16px 0}.metal-table table{width:100%;table-layout:fixed;min-width:520px;border-collapse:collapse}
+.metal-table td,.metal-table th{padding:5px;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+.metal-table th{background:var(--navy);color:white;padding:10px 2px}.metal-table th:first-child{width:12%}.metal-table th:nth-child(2){width:16%}.metal-table th:last-child{width:24%}
+.metal-table textarea{min-height:58px;border:0}.metal-tools button{padding:10px 14px}
+.metal-feedback{margin-top:18px;padding:18px;background:#edf4ee;border-radius:16px}
+.metal-case p{white-space:pre-wrap;line-height:1.7}
+.metal-case,.metal-feedback,.panel:not([hidden]),#reciteApp>div:first-child{animation:metal-in .27s ease-out}
+@keyframes metal-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes metal-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:1050px){.metal-grid{grid-template-columns:1fr}.metal-tabs:not(.duo){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.metal-tabs{gap:8px}.metal-tabs button{padding:12px 9px;font-size:14px}.metal-board article{padding:12px}.metal-row{font-size:12px;gap:4px}.metal-board h2{font-size:18px}.metal-case,.metal-board{padding:12px}.metal-table{max-width:calc(100vw - 68px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:650px){
+.metal-table table,.metal-table tbody,.metal-table tr,.metal-table td{display:block;min-width:0;width:100%}
+.metal-table thead{display:none}.metal-table tr{background:#fffefa;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.metal-table td{display:grid;grid-template-columns:5em 1fr;align-items:center;border:0;border-bottom:1px solid var(--line-soft);font-size:14px}
+.metal-table td:first-child{display:block;background:var(--navy);color:white;padding:9px 12px;font-weight:bold}
+.metal-table td:before{font-weight:600;padding-left:6px}
+.metal-table td:first-child:before{content:"工序  "}
+.metal-table td:nth-child(2):before{content:"工种"}
+.metal-table td:nth-child(3):before{content:"工序内容"}
+.metal-table td:nth-child(4):before{content:"定位基准"}
+.metal-table textarea{min-height:44px;height:48px;background:#f5f3ec;font-size:16px}
+.metal-table td:nth-child(3) textarea{height:82px}
+}

@@ -1,4 +1,4 @@
-const CACHE_NAME = "six-course-review-shell-v20261225-metal-welding-02-fluid-ch8-ppt-01-weld-notes-short20";
+const CACHE_NAME = "six-course-review-shell-v20261225-metal-welding-02-fluid-ch8-ppt-01-weld-notes-short20-metal147";
 const CORE_FILES = [
   "./",
   "./index.html",

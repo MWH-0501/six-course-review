@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#12252d">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2312252d'/%3E%3Cpath d='M14 44h8V20h-8zm14 0h8V20h-8zm14 0h8V20h-8z' fill='%23e0a84a'/%3E%3C/svg%3E">
   <title>金属工艺学 · 期末复习工作台</title>
-  <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="assets/app.css?v=147">
   <link rel="stylesheet" href="../../../assets/announcements.css">
 </head>
 <body>
@@ -31,10 +31,10 @@
         </div>
 
         <div class="gate-metrics" aria-label="复习结构">
-          <div><strong>30%</strong><span>一轮 · 重点知识</span></div>
+          <div><strong>20%</strong><span>一轮 · 重点知识</span></div>
           <div><strong>20%</strong><span>二轮 · 小题刷题</span></div>
-          <div><strong>20%</strong><span>三轮 · 真题</span></div>
-          <div><strong>30%</strong><span>四轮 · 简答抽背</span></div>
+          <div><strong>15%</strong><span>三轮 · 真题</span></div>
+          <div><strong>45%</strong><span>四轮 · 大题专项</span></div>
         </div>
 
         <div class="gate-note">
@@ -134,7 +134,7 @@
           <button class="nav-item" type="button" data-panel="chapters">
             <span class="nav-index">01</span>
             <span><b>一轮 · 重点知识</b><small>九章笔记</small></span>
-            <em>30%</em>
+            <em>20%</em>
           </button>
           <button class="nav-item" type="button" data-panel="quiz">
             <span class="nav-index">02</span>
@@ -144,18 +144,18 @@
           <button class="nav-item" type="button" data-panel="exams">
             <span class="nav-index">03</span>
             <span><b>三轮 · 真题</b><small>两套练习</small></span>
-            <em>20%</em>
+            <em>15%</em>
           </button>
           <button class="nav-item" type="button" data-panel="recite">
             <span class="nav-index">04</span>
-            <span><b>四轮 · 简答抽背</b><small>重点大题 / 累计分值</small></span>
-            <em>30%</em>
+            <span><b>四轮 · 大题专项</b><small>重点大题 / 累计分值</small></span>
+            <em>45%</em>
           </button>
         </nav>
 
         <div class="sidebar-rule">
           <span>PROGRESS MODEL</span>
-          <p>总进度 = 一轮 30% + 二轮小题 20% + 三轮真题 20% + 四轮简答 30%</p>
+<p>总进度按四轮加权，复刷奖励另计</p>
         </div>
       </aside>
 
@@ -178,9 +178,7 @@
           <aside class="review-announcement" aria-labelledby="reviewAnnouncementTitle">
             <div class="announcement-badge"><span>TIP</span><strong>备考提示</strong></div>
             <div class="announcement-copy">
-              <h2 id="reviewAnnouncementTitle">大题优先背，判断题持续补充</h2>
-              <p>一轮笔记整理完成后，会第一时间收录大题，同学们主要背大题。</p>
-              <p>已知考试情报：<strong>热加工考选择，冷加工考判断</strong>。后续判断题会根据老师给的重点，并结合 AI 推测逐步补充；大家平时有空就多刷一刷，找找手感。</p>
+              <h2 id="reviewAnnouncementTitle">冷热加工各 50 分，优先练大题</h2><p>二轮练热加工单选、冷加工判断。四轮可分开抽背小简答和大简答，工艺题目前开放试填。</p>
             </div>
           </aside>
 
@@ -192,7 +190,7 @@
                 <p id="progressDetail">完成每章重点笔记与题目后，系统会按四轮权重自动计算。</p>
                 <div class="hero-actions">
                   <button class="primary-button" type="button" data-go-panel="chapters">进入分章复习 <span>→</span></button>
-                  <button class="ghost-button" type="button" data-go-panel="recite">四轮 · 简答抽背</button>
+                  <button class="ghost-button" type="button" data-go-panel="recite">四轮 · 大题专项</button>
                   <button class="quiz-home-button is-quiz" type="button" data-quiz-launch="quiz">刷小测题 <span>10 题 / 组</span></button>
                   <button class="quiz-home-button is-key" type="button" data-quiz-launch="key">刷重点小题 <span>10 题 / 组</span></button>
                 </div>
@@ -215,7 +213,7 @@
             </article>
           </div>
 
-          <section class="assessment-scoreboard" aria-label="二轮小题与四轮简答分值">
+<section class="metal-board" id="metalBoard"></section>          <section class="assessment-scoreboard" aria-label="二轮小题与四轮简答分值">
             <article class="assessment-panel is-small">
               <div class="assessment-head">
                 <div><span class="section-kicker">ROUND 02 · OBJECTIVE</span><h2>二轮 · 小题分值</h2></div>
@@ -239,8 +237,8 @@
             </article>
             <article class="assessment-panel is-short">
               <div class="assessment-head">
-                <div><span class="section-kicker">ROUND 04 · KEY SHORT ANSWER</span><h2>四轮 · 简答已积累分值</h2></div>
-                <span class="assessment-weight">权重 30%</span>
+                <div><span class="section-kicker">ROUND 04 · KEY SHORT ANSWER</span><h2>四轮 · 简答题库</h2></div>
+                <span class="assessment-weight">权重 45%</span>
               </div>
               <div class="assessment-total">
                 <div><span>简答已积累分值</span><strong id="dashboardShortEarned">0 / 99 分</strong></div>
@@ -251,7 +249,7 @@
                 <div><span>错题待销账</span><strong id="dashboardShortWeak">0 题</strong></div>
                 <div><span>大题题池</span><strong>仅重点题</strong></div>
               </div>
-              <p class="assessment-rule">四轮只累计已掌握简答题的题分；答题扣分或待销账期间不计入已积累分值。</p>
+<p class="assessment-rule">此处单列简答题库原始分值。工艺题在大题专项中评分。</p>
             </article>
           </section>
 
@@ -289,7 +287,7 @@
                 <div><strong id="dashboardReciteAverage">0 / 99 分</strong><span>已积累分值</span></div>
               </div>
               <div class="daily-rule-note"><span>规则</span><strong>逐空选答 · 每错扣 1 分 · 非满分进入错题本</strong></div>
-              <button class="wide-soft-button" type="button" data-go-panel="recite">打开简答抽背 →</button>
+              <button class="wide-soft-button" type="button" data-go-panel="recite">打开大题专项 →</button>
             </article>
           </div>
         </section>
@@ -305,7 +303,7 @@
               <h1>一轮复习 · 重点知识</h1>
               <p>九章重点总结与手写笔记集中归档。收到新笔记后，会附进对应章的资源入口。</p>
             </div>
-            <div class="heading-stat"><strong>30%</strong><span>轮次权重</span></div>
+            <div class="heading-stat"><strong>20%</strong><span>轮次权重</span></div>
           </div>
 
           <div class="toolbar">
@@ -324,7 +322,7 @@
             <div>
               <p class="eyebrow">ROUND 02 · BUILT-IN PRACTICE</p>
               <h1>二轮复习 · 小题刷题</h1>
-              <p>二轮只练选择题、判断题小题，小测题与重点小题分开统计已积累分值；简答题统一在四轮抽背。</p>
+              <p>默认练热加工单选和冷加工判断。扩展题保留历史记录，仅计入题库统计。</p>
             </div>
             <div class="heading-stat"><strong>20%</strong><span>小题权重</span></div>
           </div>
@@ -342,9 +340,9 @@
           </div>
 
           <div class="question-summary-bar">
-            <div><span>二轮小题总数</span><strong id="questionTotalCount">0</strong></div>
+            <div><span>题库小题总数</span><strong id="questionTotalCount">0</strong></div>
             <div><span>已掌握小题</span><strong id="questionSolvedCount">0</strong></div>
-            <div><span>二轮小题进度</span><strong id="questionRoundPercent">0%</strong></div>
+            <div><span>考试题型进度</span><strong id="questionRoundPercent">0%</strong></div>
             <div class="question-summary-copy">
               <b>二轮仅计小题</b>
               <span>选择题 · 判断题；简答题在四轮按重点题累计</span>
@@ -399,7 +397,7 @@
               <h1>三轮复习 · 两套真题</h1>
               <p>每卷占三轮进度的 50%，卷内每题等权。按原卷题号打卡，综合论述各小问合计为一题。</p>
             </div>
-            <div class="heading-stat"><strong>20%</strong><span>轮次权重</span></div>
+            <div class="heading-stat"><strong>15%</strong><span>轮次权重</span></div>
           </div>
 
           <div class="exam-progress-banner">
@@ -418,12 +416,12 @@
           <div class="panel-heading">
             <div>
               <p class="eyebrow">ROUND 04 · SHORT-ANSWER RECITATION</p>
-              <h1>四轮复习 · 简答题抽背</h1>
-              <p>四轮只练简答题，全部属于重点题，不含小测题。按章节随机抽题，参考答案拆成答案块；只累计已掌握简答题的题分。</p>
+              <h1>四轮 · 大题专项</h1>
+<p>按答题量抽背简答，或进入工艺专项看图作答。</p>
             </div>
-            <div class="heading-stat"><strong>30%</strong><span>简答权重</span></div>
+            <div class="heading-stat"><strong>45%</strong><span>专项权重</span></div>
           </div>
-          <div id="reciteApp" class="recite-app"></div>
+<div class="metal-tabs" id="metalTabs"></div>          <div id="reciteApp" class="recite-app"></div>
         </section>
       </main>
     </div>
@@ -457,7 +455,7 @@
           <script src="content.js?v=weld8"></script>
           <script src="quiz-data.js?v=weld8"></script>
   <script src="assets/hub-bridge.js" data-course="metal-technology"></script>
-  <script src="assets/app.js?v=press15"></script>
+<script src="cases.js?v=147"></script>  <script src="assets/app.js?v=147"></script>
   <script src="../../../assets/announcement-data.js"></script>
   <script src="../../../assets/announcements.js"></script>
 </body>
