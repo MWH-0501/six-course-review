@@ -1,9 +1,9 @@
 window.PHYSICS_IB_CONTENT = {
   course: "大学物理 IB",
   examLabel: "期末考试",
-  updatedAt: "2026-12-24",
+  updatedAt: "2026-12-26",
   explanation:
-    "五个部分都复习笔记、作业题和工大物理题。静电学、恒定磁场和电磁感应另做课本题。各轮分别占全科的 25%、35%、30%、10%。",
+    "五个部分都复习笔记、作业题和工大物理题。只有静电学和电磁感应另做课本题。各轮分别占全科的 25%、35%、30%、10%。",
   examIntel: {
     title: "期末考试考卷情报",
     totalPoints: 100,
@@ -129,10 +129,10 @@ window.PHYSICS_IB_CONTENT = {
     {
       id: "r4",
       name: "四轮",
-      label: "电磁学课本题",
+      label: "课本题",
       weight: 10,
       short: "课本题",
-      description: "仅统计静电学、恒定磁场和电磁感应的课本题。",
+      description: "只统计静电学和电磁感应，两部分各占本轮的 50%。",
       source: "以课本对应章节习题及老师指定范围为准"
     }
   ],
@@ -170,10 +170,11 @@ window.PHYSICS_IB_CONTENT = {
           note: "工大物理题目待归档；当前可直接记录本部分完成百分比。"
         },
         r4: {
+          label: "静电学课本题",
           total: 0,
           texFile: "",
           pdfFile: "",
-          note: "电磁学课本题：登记真实题数后按题计数，否则按完成百分比记录。"
+          note: "静电学课本题：登记真实题数后按题计数，否则按完成百分比记录。"
         }
       }
     },
@@ -206,12 +207,7 @@ window.PHYSICS_IB_CONTENT = {
           pdfFile: "",
           note: "工大物理题目待归档；当前可直接记录本部分完成百分比。"
         },
-        r4: {
-          total: 0,
-          texFile: "",
-          pdfFile: "",
-          note: "电磁学课本题：登记真实题数后按题计数，否则按完成百分比记录。"
-        }
+        r4: { applicable: false }
       }
     },
     {
@@ -244,10 +240,11 @@ window.PHYSICS_IB_CONTENT = {
           note: "工大物理题目待归档；当前可直接记录本部分完成百分比。"
         },
         r4: {
+          label: "电磁感应课本题",
           total: 0,
           texFile: "",
           pdfFile: "",
-          note: "电磁学课本题：登记真实题数后按题计数，否则按完成百分比记录。"
+          note: "电磁感应课本题：登记真实题数后按题计数，否则按完成百分比记录。"
         }
       }
     },

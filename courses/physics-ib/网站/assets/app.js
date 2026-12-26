@@ -247,6 +247,10 @@
     return chapter.tasks?.[round.id] || {};
   }
 
+  function taskLabel(chapter, round) {
+    return roundData(chapter, round).label || round.label;
+  }
+
   function isNotesRound(round) {
     return round.id === "r1";
   }
@@ -650,7 +654,7 @@
         <div class="task-card-head">
           <div>
             <span class="task-kicker">${taskKicker(chapter, round)}</span>
-            <h4>${escapeHtml(round.label)}</h4>
+            <h4>${escapeHtml(taskLabel(chapter, round))}</h4>
           </div>
           <strong class="task-percent">${formatPercent(progress)}</strong>
         </div>
@@ -745,7 +749,7 @@
         return `
           <div class="resource-row">
             <div>
-              <strong>${escapeHtml(round.name)} · ${escapeHtml(round.label)}</strong>
+              <strong>${escapeHtml(round.name)} · ${escapeHtml(taskLabel(chapter, round))}</strong>
               <span>${total > 0 ? `${total} 题` : `按 ${formatPercent(manualPercentFor(chapter, round))} 记录`}</span>
             </div>
             <div class="resource-actions">${resourceLinks(data, chapter, round)}</div>
@@ -848,7 +852,7 @@
             ? `本轮当前按 ${formatPercent(manualPercentFor(target, round))} 记录；登记真实题库后会改为逐题计算。`
           : totalFor(target, round) <= 0
             ? "该轮还没有登记题数，可先按完成百分比记录，或在题库中心补齐真实题数。"
-            : `继续完成本部分“${round.label}”，剩余 ${totalFor(target, round) - completedFor(target, round)} 题。`
+            : `继续完成本部分“${taskLabel(target, round)}”，剩余 ${totalFor(target, round) - completedFor(target, round)} 题。`
       };
     }
 
