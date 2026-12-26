@@ -939,7 +939,7 @@
 
             <section class="chapter-round">
               <div class="chapter-round-head">
-                <h3>四轮 · 本章简答大题</h3>
+                <h3>四轮 · 本章简答题</h3>
                 <span>权重 30% · 仅重点题，按已掌握简答累计分值</span>
               </div>
               <div class="chapter-dual-recite">
@@ -1802,7 +1802,7 @@
         <div><span>错题待销账</span><strong>${allStats.weak}</strong></div>
       </div>
       <div class="quiz-scope-banner">
-        <div><span class="section-kicker">ROUND 02 SCOPE</span><strong>二轮只练选择、判断小题</strong><p>小测题与重点小题分开统计分值，每组 10 题；简答大题不计入二轮，统一在四轮按重点题抽背。</p></div>
+        <div><span class="section-kicker">ROUND 02 SCOPE</span><strong>二轮只练选择、判断小题</strong><p>小测题与重点小题分开统计分值，每组 10 题；简答题不计入二轮，统一在四轮按重点题抽背。</p></div>
         <button class="ghost-button" type="button" data-go-panel="recite">前往四轮 · 重点简答 →</button>
       </div>
       <div class="quiz-config-card">
@@ -1825,7 +1825,7 @@
           <p class="quiz-start-rule">${ui.quiz.family === "subjective" ? "大题每轮 5 道，提交前先对照参考答案逐题自评。标记“没掌握”的题会进入错题重刷。" : "小题每轮 10 道，必须完成整组后统一交卷。答错会进入错题重刷，并暂时退出本章已掌握数量。"}${wrongCount ? " 本组错题完成销账后才算重新掌握。" : ""}</p>
         </div>
       </div>
-      <div class="quiz-archive-link"><span>二轮题库附件仅列选择、判断小题；简答大题统一在四轮。</span><button class="text-button" type="button" data-go-panel="questions">查看二轮小题汇总与附件 →</button></div>
+      <div class="quiz-archive-link"><span>二轮题库附件仅列选择、判断小题；简答题统一在四轮。</span><button class="text-button" type="button" data-go-panel="questions">查看二轮小题汇总与附件 →</button></div>
     `;
   }
 
@@ -2103,7 +2103,7 @@
         <div>
           <span class="section-kicker">FILL IN THE ANSWER BLOCKS</span>
           <h2>选答案块，把参考答案一块一块拼完整</h2>
-          <p>四轮只练简答大题，全部归入重点题，小测题不含大题。每轮最多随机抽 5 题；当前章节不足 5 题时全抽。每个空只有选对才填入，选错立刻显示红叉并扣 1 分。</p>
+          <p>四轮只练简答题，全部归入重点题，小测题不含大题。每轮最多随机抽 5 题；当前章节不足 5 题时全抽。每个空只有选对才填入，选错立刻显示红叉并扣 1 分。</p>
         </div>
         <div class="sa-hero-score">
           <strong>${formatPoints(stats.earnedPoints)} / ${formatPoints(stats.maxPoints)}</strong>
@@ -2159,7 +2159,7 @@
           <div><b>03</b><span><strong>结算规则</strong>填完所有空或分值归零即结束；只有满分才算本次答对。</span></div>
         </div>
       </section>
-      <div class="sa-weak-note"><strong>仅重点简答大题 · 小测题 0 道</strong><span>只有已掌握的简答题才累计对应分值；非满分进入错题本，必须在“错题重刷”中连续 3 次满分销账后才重新计分。</span></div>
+      <div class="sa-weak-note"><strong>仅重点简答题 · 小测题 0 道</strong><span>只有已掌握的简答题才累计对应分值；非满分进入错题本，必须在“错题重刷”中连续 3 次满分销账后才重新计分。</span></div>
     `;
   }
 

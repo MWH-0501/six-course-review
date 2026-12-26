@@ -1,5 +1,5 @@
 window.METAL_REVIEW_CONTENT = {
-  version: "2026-12-25.4",
+  version: "2026-12-26.1",
   course: "金属工艺学",
   semester: "2026 秋季学期",
   examDate: "2027-01-04",
@@ -96,7 +96,7 @@ window.METAL_REVIEW_CONTENT = {
           pdfFile: "../资料/二轮重点题/第04章_焊接/选择题/选择题.pdf"
         },
         judgment: { total: 0, texFile: null, pdfFile: null },
-        short: { total: 1, pointsByQuestion: [8], texFile: null, pdfFile: "../资料/二轮重点题/第04章_焊接/简答题/简答题.pdf" }
+        short: { total: 20, pointsByQuestion: [8,3,2,3,3,3,3,3,3,3,3,5,5,8,6,5,10,6,6,5], texFile: null, pdfFile: "../资料/二轮重点题/第04章_焊接/简答题/简答题.pdf" }
       }
     },
     {

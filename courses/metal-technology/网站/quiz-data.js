@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-25.4",
+  "version": "2026-12-26.1",
   "generatedFrom": "离线题库数据（TeX 维护源已按下架要求删除）",
   "pools": {
     "quiz": {
@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 125,
+    "total": 144,
     "byPool": {
       "quiz": 74,
-      "key": 51
+      "key": 70
     },
     "byFamily": {
       "objective": 105,
-      "subjective": 20
+      "subjective": 39
     },
     "byType": {
       "single": 46,
       "multiple": 44,
       "judgment": 15,
-      "short": 20
+      "short": 39
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -4504,8 +4504,8 @@ window.METAL_REVIEW_QUIZ = {
       "family": "subjective",
       "chapterId": "ch04",
       "type": "short",
-      "typeLabel": "简答题",
-      "promptHtml": "简述常用焊接方法的选用原则。（8 分）",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】简述常用焊接方法的选用原则。（8 分）",
       "options": [],
       "answerHtml": "",
       "explanationHtml": "",
@@ -4538,6 +4538,555 @@ window.METAL_REVIEW_QUIZ = {
       "source": {
         "file": "第04章_焊接/简答题/简答题.pdf",
         "number": 1
+      }
+    },
+    {
+      "id": "ch04-short-02",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】简述药皮的作用（3 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "工艺性",
+          "html": "改善焊接工艺性"
+        },
+        {
+          "label": "保护",
+          "html": "机械保护作用"
+        },
+        {
+          "label": "冶金",
+          "html": "冶金处理作用"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 2,
+        "originalNumber": 1
+      }
+    },
+    {
+      "id": "ch04-short-03",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】简述焊芯的作用（2 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "电极",
+          "html": "作为电极导电引弧"
+        },
+        {
+          "label": "填充",
+          "html": "熔化作为填充金属"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 3,
+        "originalNumber": 2
+      }
+    },
+    {
+      "id": "ch04-short-04",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】简述酸性焊条的优缺点（3 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "优点",
+          "html": "优点：电弧稳定，成本低，适用各种电源，可操作性好。"
+        },
+        {
+          "label": "缺点",
+          "html": "缺点：不宜焊接要求高强度的重要结构体。"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 4,
+        "originalNumber": 3
+      }
+    },
+    {
+      "id": "ch04-short-05",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】简述碱性焊条的优缺点（3 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "优点",
+          "html": "优点：焊缝塑、韧性好，抗冲击能力较强。"
+        },
+        {
+          "label": "缺点",
+          "html": "缺点：操作性差，电弧不稳定，价格较高，只适合焊接重要结构体。"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 5,
+        "originalNumber": 4
+      }
+    },
+    {
+      "id": "ch04-short-06",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】简述焊条选用原则（3 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "成分",
+          "html": "选用与母材化学成分相同或相近的焊条"
+        },
+        {
+          "label": "强度",
+          "html": "选择与母材等强度的焊条"
+        },
+        {
+          "label": "药皮",
+          "html": "根据结构的使用条件选择药皮的种类。"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 6,
+        "originalNumber": 5
+      }
+    },
+    {
+      "id": "ch04-short-07",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】钨极氩弧焊时在焊接铝镁及其合金时，焊接电流种类是什么？为什么？（3 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "电源",
+          "html": "焊接电流使用直流反接或交流电源"
+        },
+        {
+          "label": "原因",
+          "html": "原因：极间正离子撞击工件熔池表面，有“阴极破碎”作用，可使其致密的氧化膜破碎，有利于焊接熔合和保证质量。"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 7,
+        "originalNumber": 6
+      }
+    },
+    {
+      "id": "ch04-short-08",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】钨极氩弧焊一般情况采用什么焊接电流种类？为什么？（3 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "电源",
+          "html": "一般采用直流正接"
+        },
+        {
+          "label": "原因",
+          "html": "原因：若钨极做阳极，发热量大，钨极烧损严重，电弧不稳定，焊缝易产生夹钨。"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 8,
+        "originalNumber": 7
+      }
+    },
+    {
+      "id": "ch04-short-09",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】CO2气体保护焊可以用来焊接铝镁钛等易氧化的金属或合金吗？为什么？（3 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "结论",
+          "html": "不能"
+        },
+        {
+          "label": "原因",
+          "html": "原因：CO2气体在电弧高温作用下能分解，有氧化性，会氧化金属，烧损合金元素，因此不能用来焊接易氧化的有色金属。"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 9,
+        "originalNumber": 8
+      }
+    },
+    {
+      "id": "ch04-short-10",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】焊接接头中焊缝区力学性能如何？为什么？（3 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "性能",
+          "html": "与母材力学性能相差不大"
+        },
+        {
+          "label": "原因",
+          "html": "原因：既有焊芯，也有药皮的优质合金元素"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 10,
+        "originalNumber": 9
+      }
+    },
+    {
+      "id": "ch04-short-11",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】简述钎剂的作用（3 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "表面处理",
+          "html": "去除钎料和母材材料表面的氧化物和油污，防止焊件和液态钎料在钎焊过程中氧化"
+        },
+        {
+          "label": "润湿性",
+          "html": "改善液态钎料对焊件的润湿性。"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 11,
+        "originalNumber": 10
+      }
+    },
+    {
+      "id": "ch04-short-12",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】简述型号为E4303的焊条的组成以及应用场合（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "型号含义",
+          "html": "组成：E表示焊条，43表示焊缝金属抗拉强度最小值为43kgf/mm2，第三位数字0表示焊条适用于全位置焊接，03药皮为钛钙型药皮，焊接电流种类为交流或直流正、反接。"
+        },
+        {
+          "label": "应用场合",
+          "html": "应用场合：焊接低碳钢，强度较低的低合金钢结构。"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 12,
+        "originalNumber": 1
+      }
+    },
+    {
+      "id": "ch04-short-13",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】焊条药皮有破损能否进行焊接操作？为什么？（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "结论与作用",
+          "html": "焊条药皮破损后，不能用于正式焊接。因为焊条药皮具有稳弧、机械保护和冶金处理等作用。药皮破损后，会导致："
+        },
+        {
+          "label": "电弧",
+          "html": "电弧燃烧不稳定，飞溅增多，焊缝成形不良。"
+        },
+        {
+          "label": "保护",
+          "html": "保护气体和熔渣不足，空气中的氧、氮易侵入熔池，产生气孔等缺陷。"
+        },
+        {
+          "label": "冶金",
+          "html": "脱氧、去硫、去磷及渗合金作用减弱，使焊缝金属的力学性能下降。"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 13,
+        "originalNumber": 2
+      }
+    },
+    {
+      "id": "ch04-short-14",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】简述埋弧自动焊的特点以及应用场景（8 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "特点",
+          "html": "特点（1）生产效率高，焊接电流比焊条电弧焊大很多，同时因采用光焊丝，节省了更换焊条的时间。（2）焊接质量好且稳定，（i）焊接电弧和熔池都在焊剂层下形成，提供了良好的焊接保护（ii）焊接参数自动调整控制，焊接过程稳定（3）节省电能和材料。热量集中，较厚工件可不开坡口进行焊接，同时无焊条头，焊丝利用率高，焊剂用量也较小。（4）改善了劳动条件。焊接时看不到弧光，烟尘较少。（5）设备费用较高，焊前准备时间较长。"
+        },
+        {
+          "label": "应用",
+          "html": "应用：大量生产的条件下，焊接较厚焊件的长直焊缝或较大直径环形焊缝。"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 14,
+        "originalNumber": 3
+      }
+    },
+    {
+      "id": "ch04-short-15",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】简述氩弧焊特点以及应用场景（6 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "特点",
+          "html": "特点（1）机械保护效果优良（2）电弧稳定性好，飞溅小，焊缝致密（3）由于气体保护作用，明弧可见，可操作性好。（4）热量集中，熔池小，热影响较小。（5）价格高，成本高。"
+        },
+        {
+          "label": "应用",
+          "html": "应用场景：焊接铝镁钛等易氧化的有色金属及其合金。"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 15,
+        "originalNumber": 4
+      }
+    },
+    {
+      "id": "ch04-short-16",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】简述CO2气体保护焊的特点和应用场景（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "特点",
+          "html": "特点（1）成本低，采用廉价的CO2气体（2）生产率高，电流密度大，熔深大，焊接速度快，不用清理渣壳。（3）由于气体保护，明弧可见，可操作性好（4）焊缝质量较好，热量集中，热影响区较小"
+        },
+        {
+          "label": "应用",
+          "html": "应用：焊接低碳钢和普通低合金钢。"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 16,
+        "originalNumber": 5
+      }
+    },
+    {
+      "id": "ch04-short-17",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】简述焊接接头分为哪几个区域，各个区域的组织形态，力学性能如何，改善性能的措施是什么。 （曾经考过大题）（10 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "焊缝区",
+          "html": "焊缝区（i）从液体金属结晶的柱状铸态组织（ii）力学性能与母材相差不大。"
+        },
+        {
+          "label": "熔合区",
+          "html": "熔合区（i）铸态组织+粗大的过热组织＋淬硬组织（ii）力学性能是焊接接头里最差的"
+        },
+        {
+          "label": "热影响区",
+          "html": "热影响区，热影响区中还有过热区，正火区，部分相变区。（a）过热区：晶粒粗大，甚至产生过热组织，力学性能是热影响区中最差的（b）正火区：晶粒细小的正火组织，正火区力学性能最好，优于母材（c）部分相变区：晶粒粗细不均匀的相变组织，力学性能不如母材。"
+        },
+        {
+          "label": "改善措施",
+          "html": "改善力学性能的措施是正火处理，以细化晶粒。"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 17,
+        "originalNumber": 6
+      }
+    },
+    {
+      "id": "ch04-short-18",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】简述焊接应力和变形产生的根本原因以及减小/消除焊接应力的措施（6 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "根本原因",
+          "html": "根本原因：焊件不均匀的加热和冷却"
+        },
+        {
+          "label": "措施",
+          "html": "措施：（1）选用塑性好的材料，避免焊缝密集交叉，截面过大和过长（2）焊前提前对焊件预热，减小工件温差（3）确定正确的焊接次序，使焊缝能较自由的收缩（4）焊后去应力退火"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 18,
+        "originalNumber": 7
+      }
+    },
+    {
+      "id": "ch04-short-19",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】对焊有哪两种？分别叙述两种对焊的特点与应用场景（6 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "电阻对焊",
+          "html": "电阻对焊 （1）特点：（i）操作简单，接头光滑，外表面质量高（ii）高温端面易氧化，内部质量不易保证。（2）应用：用于加工截面积小，强度要求不高的焊件。"
+        },
+        {
+          "label": "闪光对焊",
+          "html": "闪光对焊（1）特点：（i）接头中夹渣少，内部质量好，强度高（ii）金属损耗较大，闪光火花易玷污其他设备与环境，焊后有毛刺，表面质量差。（2）应用：用于加工截面积大，强度要求高的焊件。"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 19,
+        "originalNumber": 8
+      }
+    },
+    {
+      "id": "ch04-short-20",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch04",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】简述钎焊的特点（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "要点 1",
+          "html": "接头光滑平整，工件尺寸精确。加热温度较低，组织和力学性能变化小，变形小。"
+        },
+        {
+          "label": "要点 2",
+          "html": "可焊性能差异较大的金属，对工件厚度差别也没有严格限制"
+        },
+        {
+          "label": "要点 3",
+          "html": "生产率高，可同时钎焊多条焊缝组成的复杂形状构件的工件整体。"
+        },
+        {
+          "label": "要点 4",
+          "html": "设备简单，投资费用少，但接头强度较低"
+        },
+        {
+          "label": "要点 5",
+          "html": "在恶劣服役过程中，承受动载荷条件下采用硬钎焊。"
+        }
+      ],
+      "source": {
+        "file": "第四章焊接简答题.txt",
+        "number": 20,
+        "originalNumber": 9
       }
     }
   ]
