@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-26.1",
+  "version": "2026-12-26.2",
   "generatedFrom": "离线题库数据（TeX 维护源已按下架要求删除）",
   "pools": {
     "quiz": {
@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 144,
+    "total": 152,
     "byPool": {
       "quiz": 74,
-      "key": 70
+      "key": 78
     },
     "byFamily": {
       "objective": 105,
-      "subjective": 39
+      "subjective": 47
     },
     "byType": {
       "single": 46,
       "multiple": 44,
       "judgment": 15,
-      "short": 39
+      "short": 47
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -5087,6 +5087,270 @@ window.METAL_REVIEW_QUIZ = {
         "file": "第四章焊接简答题.txt",
         "number": 20,
         "originalNumber": 9
+      }
+    },
+    {
+      "id": "ch03-short-01",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch03",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】金属的锻造温度应控制在什么区间？变形温度过高会产生什么影响？（2 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "温度范围",
+          "html": "控制在始锻温度和终锻温度的温度区间。"
+        },
+        {
+          "label": "过高的影响",
+          "html": "变形温度过高时，容易产生过热，过烧，脱碳和严重氧化等缺陷。"
+        }
+      ],
+      "source": {
+        "file": "第三章压力加工简答题.txt",
+        "number": 1,
+        "originalNumber": 1
+      }
+    },
+    {
+      "id": "ch03-short-02",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch03",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】终锻模膛的飞边槽的作用是什么？（2 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "充型",
+          "html": "增加金属流出模膛的阻力，促使金属充满模膛。"
+        },
+        {
+          "label": "容纳余料",
+          "html": "容纳多余的金属。"
+        }
+      ],
+      "source": {
+        "file": "第三章压力加工简答题.txt",
+        "number": 2,
+        "originalNumber": 2
+      }
+    },
+    {
+      "id": "ch03-short-03",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch03",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】简述冲裁过程中落料模和冲孔模刃口尺寸的选择原则。（4 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "落料模",
+          "html": "先按落料件确定凹模刃口尺寸，然后根据间隙确定凸模尺寸。"
+        },
+        {
+          "label": "冲孔模",
+          "html": "先按冲孔件确定凸模刃口尺寸，然后根据间隙确定凹模尺寸。"
+        }
+      ],
+      "source": {
+        "file": "第三章压力加工简答题.txt",
+        "number": 3,
+        "originalNumber": 3
+      }
+    },
+    {
+      "id": "ch03-short-04",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch03",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】简述弯曲工序的原则。（3 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "弯曲半径",
+          "html": "弯曲半径应大于最小弯曲半径。"
+        },
+        {
+          "label": "纤维方向",
+          "html": "弯曲线方向应与板料纤维组织方向垂直，否则弯曲时容易破裂。"
+        },
+        {
+          "label": "回弹补偿",
+          "html": "弯曲模的角度比弯曲件小一个回弹角。"
+        }
+      ],
+      "source": {
+        "file": "第三章压力加工简答题.txt",
+        "number": 4,
+        "originalNumber": 4
+      }
+    },
+    {
+      "id": "ch03-short-05",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch03",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】简述加工硬化的定义，形成原因，优缺点。（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "定义",
+          "html": "在冷变形时，随着变形程度的增加，金属材料的强度和硬度都有所提高，但塑性和韧性有所下降，这种现象称为加工硬化。"
+        },
+        {
+          "label": "形成原因",
+          "html": "塑性变形时金属的组织发生变化引起的。"
+        },
+        {
+          "label": "优点",
+          "html": "金属材料的强度指标和硬度都有所提高。"
+        },
+        {
+          "label": "缺点",
+          "html": "使金属材料进一步变形更加困难。"
+        }
+      ],
+      "source": {
+        "file": "第三章压力加工简答题.txt",
+        "number": 5,
+        "originalNumber": 1
+      }
+    },
+    {
+      "id": "ch03-short-06",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch03",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】简述始锻温度和终锻温度的选择原则；若终锻温度选择过高/过低，会有什么影响？（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "始锻原则",
+          "html": "始锻温度的确定原则：使坯料不发生过热和过烧现象。"
+        },
+        {
+          "label": "终锻原则",
+          "html": "终锻温度的确定原则：在结束锻造前，金属具有足够的塑性，而锻后能获得再结晶组织。"
+        },
+        {
+          "label": "终锻过低",
+          "html": "若终锻温度过低，很难保证金属再结晶的完整性，会使锻件留有残余应力，容易形成裂纹。"
+        },
+        {
+          "label": "终锻过高",
+          "html": "若终锻温度过高，停锻后金属的晶粒还会重新长大，从而降低锻件的力学性能。"
+        }
+      ],
+      "source": {
+        "file": "第三章压力加工简答题.txt",
+        "number": 6,
+        "originalNumber": 2
+      }
+    },
+    {
+      "id": "ch03-short-07",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch03",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】简述模锻的优缺点及适用范围。（7 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "形状",
+          "html": "有模膛引导金属流动，锻件的形状可以比较复杂。"
+        },
+        {
+          "label": "纤维组织",
+          "html": "锻件内部的纤维组织比较完整，从而提高了零件的力学性能和使用寿命。"
+        },
+        {
+          "label": "精度与用料",
+          "html": "锻件表面粗糙度低，尺寸精度高，节省材料和切削加工工时。"
+        },
+        {
+          "label": "生产效率",
+          "html": "生产率较高，操作简单，易于实现机械化。"
+        },
+        {
+          "label": "缺点",
+          "html": "模锻是整体成形，而且金属流动时，与模膛之间产生很大的摩擦阻力，因此所需设备吨位大，设备费用高，工艺复杂，制造周期长，造价高。"
+        },
+        {
+          "label": "适用范围",
+          "html": "中小型锻件大批量生产。"
+        }
+      ],
+      "source": {
+        "file": "第三章压力加工简答题.txt",
+        "number": 7,
+        "originalNumber": 3
+      }
+    },
+    {
+      "id": "ch03-short-08",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch03",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】简述拉深工序的特点；若拉深系数过小，可采用何种工艺？并辅以什么额外处理措施？（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "底部",
+          "html": "底部金属一般不变形。"
+        },
+        {
+          "label": "直壁",
+          "html": "直壁厚度有所减小。"
+        },
+        {
+          "label": "过渡圆角",
+          "html": "过渡圆角被拉薄最为严重，是拉深工序的危险区域。"
+        },
+        {
+          "label": "拉深次数",
+          "html": "如果拉深系数过小，可采用多次拉深工艺。"
+        },
+        {
+          "label": "辅助措施",
+          "html": "此过程中为了消除加工硬化现象，中间应穿插退火处理，同时辅以润滑剂。"
+        }
+      ],
+      "source": {
+        "file": "第三章压力加工简答题.txt",
+        "number": 8,
+        "originalNumber": 4
       }
     }
   ]
