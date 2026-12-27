@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 186,
+    "total": 192,
     "byPool": {
       "quiz": 74,
-      "key": 112
+      "key": 118
     },
     "byFamily": {
-      "objective": 124,
-      "subjective": 62
+      "objective": 127,
+      "subjective": 65
     },
     "byType": {
       "single": 46,
       "multiple": 44,
-      "judgment": 34,
-      "short": 62
+      "judgment": 37,
+      "short": 65
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -70,7 +70,8 @@ window.METAL_REVIEW_QUIZ = {
       "第05章_切削加工基础/判断题/判断题.tex": "daf4ec4755ca8e2b245a63dcde19b0b9ee099e09bd6840319bc849deefd83804",
       "第05章_切削加工基础/简答题/简答题.tex": "2b3a60f2888b5490dd5a7ea0d7cfbb1a1ee8f31db35dd32a5dab87d9be2cac99",
       "第08章_特种加工/简答题/简答题.pdf": "0a07163ba6de84ef6aeb835443fb6bcdc55d9490a48271ee29868bc512ad41bc",
-      "第七章数控加工是非题合集.txt": "42f34d5caf68cca55918bddea74936c69ad4e69f602a39dc49dd9c1d869e28f0"
+      "第七章数控加工是非题合集.txt": "42f34d5caf68cca55918bddea74936c69ad4e69f602a39dc49dd9c1d869e28f0",
+      "第九章 机械加工工艺过程.txt": "300632a374b466f5c5d2ec4988cf96e7753b250b2c88081dd26664968ce05bc8"
     }
   },
   "questions": [
@@ -6196,6 +6197,170 @@ window.METAL_REVIEW_QUIZ = {
         "number": 2
       },
       "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "工件的六个自由度都被限定的定位叫做完全定位。",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "工件有三个移动和三个转动自由度。全部被限定后，工件的位置与姿态均确定。",
+      "solutionBlocks": [],
+      "id": "ch09-judgment-01",
+      "source": {
+        "file": "第九章 机械加工工艺过程.txt",
+        "number": 1
+      },
+      "chapterId": "ch09",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "不完全定位是错误的定位",
+      "correct": false,
+      "answerHtml": "错误",
+      "explanationHtml": "如果工序不要求限制全部六个自由度，只需限制影响加工要求的自由度。例如车削光轴外圆时，可不指定绕自身轴线的初始角度。",
+      "solutionBlocks": [],
+      "id": "ch09-judgment-02",
+      "source": {
+        "file": "第九章 机械加工工艺过程.txt",
+        "number": 2
+      },
+      "chapterId": "ch09",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "欠定位是可以允许的",
+      "correct": false,
+      "answerHtml": "错误",
+      "explanationHtml": "欠定位漏掉本工序必须限定的自由度，无法可靠保证加工要求。例如钻孔时若未限定影响孔位的横向移动，孔中心就可能偏移。",
+      "solutionBlocks": [],
+      "id": "ch09-judgment-03",
+      "source": {
+        "file": "第九章 机械加工工艺过程.txt",
+        "number": 3
+      },
+      "chapterId": "ch09",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述六点定则的内容（5 分）",
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "定位方式",
+          "html": "在机械加工中，一般用支承点与工件上用作定位的基准点、线、面相接触来限定工件的自由度。"
+        },
+        {
+          "label": "单点约束",
+          "html": "一个支承点只能限定一个方向上的自由度。"
+        },
+        {
+          "label": "完全定位",
+          "html": "因此要使工件完全定位，就必须用六个支承点来限定工件的六个自由度。"
+        },
+        {
+          "label": "支承点布置",
+          "html": "而且这六个支承点必须在三个相垂直的坐标平面内按一定规则排列，这一定位原理称为工件定位的“六点定则”"
+        }
+      ],
+      "id": "ch09-short-01",
+      "source": {
+        "file": "第九章 机械加工工艺过程.txt",
+        "number": 1
+      },
+      "chapterId": "ch09",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述粗基准的定义以及选用原则（6 分）",
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "定义",
+          "html": "毛坯在开始加工时，表面都未经加工，所以第一道工序只能以毛坯表面定位，这种基准面称为粗基准。"
+        },
+        {
+          "label": "相对位置",
+          "html": "选择不加工的表面作为粗基准"
+        },
+        {
+          "label": "余量分配",
+          "html": "选择要求加工余量均匀的表面作粗基准"
+        },
+        {
+          "label": "定位与夹紧",
+          "html": "选择光洁、平整、面积足够大的表面作为粗基准，使定位准确，夹紧可靠"
+        },
+        {
+          "label": "使用次数",
+          "html": "粗基准应尽量避免重复使用。"
+        }
+      ],
+      "id": "ch09-short-02",
+      "source": {
+        "file": "第九章 机械加工工艺过程.txt",
+        "number": 2
+      },
+      "chapterId": "ch09",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述精基准的定义以及选用原则（6 分）",
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "定义",
+          "html": "在工序中使用已加工过的表面定位，这种基准面称为精基准。"
+        },
+        {
+          "label": "基准重合",
+          "html": "基准重合原则：尽可能选择设计基准为定位基准，避免因定位基准与设计基准不重合而产生的定位误差。"
+        },
+        {
+          "label": "基准统一",
+          "html": "基准统一原则：尽可能让具有相互位置精度要求的多个表面采用同一定位基准，以保证各表面间的相互位置精度。"
+        },
+        {
+          "label": "互为基准",
+          "html": "互为基准原则：当两表面间位置精度要求很高时，可能以两表面互为基准反复加工。"
+        },
+        {
+          "label": "装夹要求",
+          "html": "尽可能选择精度较高，安装稳定可靠的表面作精基准，而且所选的精基准应使夹具结构简单、安装和加工方便。"
+        }
+      ],
+      "id": "ch09-short-03",
+      "source": {
+        "file": "第九章 机械加工工艺过程.txt",
+        "number": 3
+      },
+      "chapterId": "ch09",
       "pool": "key",
       "options": []
     }

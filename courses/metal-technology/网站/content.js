@@ -430,14 +430,25 @@ window.METAL_REVIEW_CONTENT = {
           "pdfFile": null
         },
         "judgment": {
-          "total": 0,
+          "total": 3,
           "texFile": null,
-          "pdfFile": null
+          "pdfFile": "assets/process-judgment.pdf",
+          "pointsEach": 1,
+          "pointsByQuestion": [
+            1,
+            1,
+            1
+          ]
         },
         "short": {
-          "total": 0,
+          "total": 3,
           "texFile": null,
-          "pdfFile": null
+          "pdfFile": "assets/process-short.pdf",
+          "pointsByQuestion": [
+            5,
+            6,
+            6
+          ]
         }
       }
     }
