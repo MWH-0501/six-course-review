@@ -1,5 +1,5 @@
 window.METAL_REVIEW_CONTENT = {
-  "version": "2026-12-26.4",
+  "version": "2026-12-27.1",
   "course": "金属工艺学",
   "semester": "2026 秋季学期",
   "examDate": "2027-01-04",
@@ -420,8 +420,8 @@ window.METAL_REVIEW_CONTENT = {
         "工艺方案评价"
       ],
       "r1": {
-        "noteFile": null,
-        "noteLabel": null
+        "noteFile": "../资料/一轮笔记/第09章_机械加工工艺设计/金属工艺学机械加工工艺过程笔记.pdf",
+        "noteLabel": "机械加工工艺过程笔记"
       },
       "r2": {
         "choice": {
