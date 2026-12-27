@@ -86,7 +86,7 @@
     return pairs.length?sum(pairs.map(([w,v])=>w*v))/sum(pairs.map(x=>x[0])):null;
   }
   function metric(c,i){
-    if(i===0)return state.r1[c.id]?100:0;
+    if(i===0)return c.r1.excluded?null:state.r1[c.id]?100:0;
     if(i===2)return round3Progress();
     const list=(i===1?smallQuestions.filter(examType):i===3?shortAnswerQuestions:cases).filter(q=>q.chapterId===c.id);
     if(!list.length)return null;
@@ -961,7 +961,7 @@
 
   function renderChapterList() {
     const grid = $("#chapterGrid");
-    grid.innerHTML = chapters.map((chapter, index) => {
+    grid.innerHTML = chapters.filter(c=>!c.r1.excluded).map((chapter, index) => {
       const typeCards = smallQuestionTypes.map((type) => {
         const total = chapter.r2[type.id].total;
         const typeStats = questionStatsForType(chapter, type);
@@ -1262,7 +1262,7 @@
     $("#chapterMatrixBody").innerHTML = chapters.map((chapter) => `
       <tr>
         <td class="matrix-name"><span class="matrix-chapter">${chapter.number}</span>${escapeHtml(chapter.name)} · ${weight(chapter)}%</td>
-        <td>${state.r1[chapter.id] ? "已完成" : "待完成"}</td>
+        <td>${chapter.r1.excluded ? "不设一轮" : state.r1[chapter.id] ? "已完成" : "待完成"}</td>
         <td>${metric(chapter,1)==null?"待补题":formatPercent(questionChapterProgress(chapter))}</td>
         <td>${examPercent(r3)}</td>
         <td>${metric(chapter,3)==null&&metric(chapter,4)==null?"待补题":formatPercent(chapterRecitationProgress(chapter))}</td>

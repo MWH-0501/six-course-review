@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 165,
+    "total": 186,
     "byPool": {
       "quiz": 74,
-      "key": 91
+      "key": 112
     },
     "byFamily": {
-      "objective": 105,
-      "subjective": 60
+      "objective": 124,
+      "subjective": 62
     },
     "byType": {
       "single": 46,
       "multiple": 44,
-      "judgment": 15,
-      "short": 60
+      "judgment": 34,
+      "short": 62
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -69,7 +69,8 @@ window.METAL_REVIEW_QUIZ = {
       "第05章_切削加工基础/选择题/选择题.tex": "4ddd26dd7bc6f2ad739194a5baec0668bd263eafe53fe0d2e19f1b2cf6eef9ee",
       "第05章_切削加工基础/判断题/判断题.tex": "daf4ec4755ca8e2b245a63dcde19b0b9ee099e09bd6840319bc849deefd83804",
       "第05章_切削加工基础/简答题/简答题.tex": "2b3a60f2888b5490dd5a7ea0d7cfbb1a1ee8f31db35dd32a5dab87d9be2cac99",
-      "第08章_特种加工/简答题/简答题.pdf": "0a07163ba6de84ef6aeb835443fb6bcdc55d9490a48271ee29868bc512ad41bc"
+      "第08章_特种加工/简答题/简答题.pdf": "0a07163ba6de84ef6aeb835443fb6bcdc55d9490a48271ee29868bc512ad41bc",
+      "第七章数控加工是非题合集.txt": "42f34d5caf68cca55918bddea74936c69ad4e69f602a39dc49dd9c1d869e28f0"
     }
   },
   "questions": [
@@ -5787,6 +5788,416 @@ window.METAL_REVIEW_QUIZ = {
         "number": 16,
         "originalNumber": 4
       }
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "数控装置是数控机床的指挥核心",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "数控装置读入并处理程序，向各执行机构发出控制指令。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-01",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 1
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "数控机床的坐标系采用笛卡尔直角坐标系",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "直线坐标轴 X、Y、Z 按右手直角坐标系确定。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-02",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 2
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "数控机床的Z轴与主轴轴线重合",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "按本题给定答案作答。通常以主轴轴线方向确定 Z 轴，严格来说轴线平行并不要求几何重合。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-03",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 3
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "数控机床的Z轴的正方向规定为远离工件的方向",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "以刀具相对工件运动为准，退离工件的方向为正。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-04",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 4
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "数控机床的Z轴的正方向规定为靠近工件的方向",
+      "correct": false,
+      "answerHtml": "错误",
+      "explanationHtml": "靠近工件是相反方向，注意与上一条规定区分。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-05",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 5
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "机床原点和程序原点是相同的概念",
+      "correct": false,
+      "answerHtml": "错误",
+      "explanationHtml": "前者是机床坐标系而言，后者是工件坐标系而言。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-06",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 6
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "数控程序结束用M02或M30",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-07",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 7
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "模态指令又称续效指令",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "模态指令一旦执行就一直有效存在于以后的程序段中，直到程序段中出现另一个同组的指令取代它。例如G01，G02，M03等。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-08",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 8
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "非模态指令又称续效指令",
+      "correct": false,
+      "answerHtml": "错误",
+      "explanationHtml": "非模态指令只在所规定的程序段中有效，程序段结束时被注销。如G04、M02等。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-09",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 9
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "绝对编程使用绝对坐标（以工件坐标系原点为基准）读取",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "绝对坐标描述目标点相对于固定原点的位置。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-10",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 10
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "增量编程以刀具当前点的坐标相对前一点的坐标为基准读取的",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "增量用终点坐标减去起点坐标，方向由差值的正负决定。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-11",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 11
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "数控车床的横向进刀量（X轴移动量）由直径值给出时为直径编程",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "通常使用直径编程。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-12",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 12
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "数控车床的横向进刀量（X轴移动量）由半径值给出时为半径编程",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "X 按半径给出时，数值变化直接对应径向位移。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-13",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 13
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "M03/M04为主轴旋转指令",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "前者为顺时针旋转，后者为逆时针旋转。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-14",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 14
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "G00为快速定位指令",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "快速到达定位点用 G00，切削直线进给用 G01。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-15",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 15
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "G01为直线进给指令",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "G01 按给定进给速度作直线插补。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-16",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 16
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "G02/G03为圆弧进给指令",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "前者为顺时针圆弧插补，后者为逆时针圆弧插补。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-17",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 17
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "数控指令中M为辅助功能指令",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "M 指令控制主轴、冷却等辅助动作。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-18",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 18
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "family": "objective",
+      "promptHtml": "数控指令中G为准备功能指令",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "G 指令用来规定运动方式或其他准备功能。",
+      "solutionBlocks": [],
+      "id": "ch07-judgment-19",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 19
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "short",
+      "typeLabel": "小简答",
+      "family": "subjective",
+      "promptHtml": "【小简答】数控技术的定义是什么？（3 分）",
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "指令形式",
+          "html": "数控技术是指用数字、文字和符号组成的数字指令"
+        },
+        {
+          "label": "控制对象与目的",
+          "html": "来实现一台或多台机械设备动作控制的技术。"
+        }
+      ],
+      "id": "ch07-short-01",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 1
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述数控机床的应用范围和加工特点（6 分）",
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "加工范围",
+          "html": "数控机床能完成多种复杂型面的加工"
+        },
+        {
+          "label": "精度与质量",
+          "html": "数控机床的加工精度高，质量稳定"
+        },
+        {
+          "label": "生产率",
+          "html": "生产率高，比普通机床效率提高几倍到几十倍"
+        },
+        {
+          "label": "劳动强度",
+          "html": "减轻了操作者的体力劳动强度"
+        },
+        {
+          "label": "适应性",
+          "html": "更改程序灵活方便，可以适应当今世界产品市场快速多变的需求"
+        },
+        {
+          "label": "生产管理",
+          "html": "有利于实现以计算机为基础的现代化生产管理。"
+        }
+      ],
+      "id": "ch07-short-02",
+      "source": {
+        "file": "第七章数控加工是非题合集.txt",
+        "number": 2
+      },
+      "chapterId": "ch07",
+      "pool": "key",
+      "options": []
     }
   ]
 };
