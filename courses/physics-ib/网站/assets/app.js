@@ -278,12 +278,13 @@ function paperStats(chapter,round){
  let points=0,max=0,done=0
  const groups=counts.map((n,g)=>{
   const score=[3,5,10][g],name=['选择题','填空题','大题'][g]
-  max+=n*score
-  const items=Array.from({length:n},(_,i)=>{
-   const key=taskId(chapter,round)+'-pdf-'+g+'-'+(i+1)
+  const numbers=Array.isArray(n)?n:Array.from({length:n},(_,i)=>i+1)
+  max+=numbers.length*score
+  const items=numbers.map(number=>{
+   const key=taskId(chapter,round)+'-pdf-'+g+'-'+number
    const checked=state.values[key]===1
    if(checked){points+=score;done++}
-   return {key,checked}
+   return {key,checked,number}
   })
   return {items,name,score}
  })
@@ -292,8 +293,8 @@ function paperStats(chapter,round){
 function paperControls(paper,id){
  const old=state.percents[id] ?? (state.totals[id]>0 ? 100*(state.values[id]||0)/state.totals[id]:0)
  return '<p>加权进度 · '+paper.points+' / '+paper.max+' 分'+(old>0?'（原手填 '+formatPercent(old)+'，仅供参考）':'')+'</p>'+paper.groups.map(({items,name,score})=>
- '<div style="margin:12px 0"><strong>'+name+' · '+items.filter(x=>x.checked).length+'/'+items.length+' 题 · 每题 '+score+' 分</strong><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:5px;margin-top:6px">'+items.map(({key,checked},i)=>
- '<label style="display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:8px 0;border-radius:7px;background:'+(checked?'#c9efdd':'#f1f4f7')+';color:#183d38"><input type="checkbox" style="width:16px;height:16px;accent-color:#13785e" data-paper="'+key+'" aria-label="'+name+'第'+(i+1)+'题" '+(checked?'checked':'')+'>'+(i+1)+'</label>').join('')+'</div></div>').join('')
+ '<div style="margin:12px 0"><strong>'+name+' · '+items.filter(x=>x.checked).length+'/'+items.length+' 题 · 每题 '+score+' 分</strong><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:5px;margin-top:6px">'+items.map(({key,checked,number})=>
+ '<label style="display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:8px 0;border-radius:7px;background:'+(checked?'#c9efdd':'#f1f4f7')+';color:#183d38"><input type="checkbox" style="width:16px;height:16px;accent-color:#13785e" data-paper="'+key+'" aria-label="'+name+'第'+number+'题" '+(checked?'checked':'')+'>'+number+'</label>').join('')+'</div></div>').join('')
 }
   function totalFor(chapter, round) {
     if(roundData(chapter,round).paper)return roundData(chapter,round).total;
