@@ -272,7 +272,31 @@
     return escapeHtml(round.name) + " · 占本部分 " + Number(share.toFixed(1)) + "%";
   }
 
+function paperStats(chapter,round){
+ const counts=roundData(chapter,round).paper
+ if(!counts)return null
+ let points=0,max=0,done=0
+ const groups=counts.map((n,g)=>{
+  const score=[3,5,10][g],name=['选择题','填空题','大题'][g]
+  max+=n*score
+  const items=Array.from({length:n},(_,i)=>{
+   const key=taskId(chapter,round)+'-pdf-'+g+'-'+(i+1)
+   const checked=state.values[key]===1
+   if(checked){points+=score;done++}
+   return {key,checked}
+  })
+  return {items,name,score}
+ })
+ return {groups,done,points,max}
+}
+function paperControls(paper,id){
+ const old=state.percents[id] ?? (state.totals[id]>0 ? 100*(state.values[id]||0)/state.totals[id]:0)
+ return '<p>加权进度 · '+paper.points+' / '+paper.max+' 分'+(old>0?'（原手填 '+formatPercent(old)+'，仅供参考）':'')+'</p>'+paper.groups.map(({items,name,score})=>
+ '<div style="margin:12px 0"><strong>'+name+' · '+items.filter(x=>x.checked).length+'/'+items.length+' 题 · 每题 '+score+' 分</strong><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:5px;margin-top:6px">'+items.map(({key,checked},i)=>
+ '<label style="display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:8px 0;border-radius:7px;background:'+(checked?'#c9efdd':'#f1f4f7')+';color:#183d38"><input type="checkbox" style="width:16px;height:16px;accent-color:#13785e" data-paper="'+key+'" aria-label="'+name+'第'+(i+1)+'题" '+(checked?'checked':'')+'>'+(i+1)+'</label>').join('')+'</div></div>').join('')
+}
   function totalFor(chapter, round) {
+    if(roundData(chapter,round).paper)return roundData(chapter,round).total;
     const id = taskId(chapter, round);
     if (isNotesRound(round)) {
       const unitCount = noteUnitsFor(chapter).length;
@@ -286,6 +310,7 @@
   }
 
   function completedFor(chapter, round) {
+    const paper=paperStats(chapter,round); if(paper)return paper.done;
     const id = taskId(chapter, round);
     const total = totalFor(chapter, round);
     if (total <= 0) return 0;
@@ -310,6 +335,7 @@
   }
 
   function taskPercent(chapter, round) {
+    const paper=paperStats(chapter,round); if(paper)return paper.points/paper.max*100;
     if (!isApplicable(chapter, round)) return 0;
     const total = totalFor(chapter, round);
     if (total <= 0) return manualPercentFor(chapter, round);
@@ -630,7 +656,8 @@
     const progress = taskPercent(chapter, round);
     const hasBank = total > 0;
     const manualPercent = manualPercentFor(chapter, round);
-    const controls = hasBank
+    const paper=paperStats(chapter,round);
+    const controls = paper ? "" : hasBank
       ? `
         <div class="stepper">
           <button type="button" data-step="-1" data-task-id="${id}" aria-label="减少已完成题数">−</button>
@@ -667,6 +694,7 @@
           <div class="task-resources">${resourceLinks(data, chapter, round)}</div>
           ${controls}
         </div>
+        ${paper ? paperControls(paper,id) : ""}
       </article>`;
   }
 
@@ -716,6 +744,7 @@
         }
         const total = totalFor(chapter, round);
         const completed = completedFor(chapter, round);
+        if(roundData(chapter,round).paper)return `<td>${completed} / ${total} 题<br>加权 ${formatPercent(taskPercent(chapter,round))}</td>`;
         return `
           <td>
             <label class="total-editor">
@@ -897,6 +926,15 @@
   }
 
   document.addEventListener("change", event => {
+    if(event.target.dataset.paper){
+      const key=event.target.dataset.paper;
+      const opened=Array.from(document.querySelectorAll(".chapter-card"),card=>card.open);
+      state.values[key]=event.target.checked?1:0;
+      saveState({immediate:true});
+      document.querySelectorAll(".chapter-card").forEach((card,i)=>card.open=opened[i]);
+      document.querySelector('[data-paper="'+key+'"]')?.focus({preventScroll:true});
+      return;
+    }
     const noteInput = event.target.closest("[data-note-id]");
     if (noteInput) {
       state.values[noteInput.dataset.noteId] = noteInput.checked ? 1 : 0;

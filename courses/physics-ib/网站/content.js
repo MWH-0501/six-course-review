@@ -1,7 +1,7 @@
 window.PHYSICS_IB_CONTENT = {
   course: "大学物理 IB",
   examLabel: "期末考试",
-  updatedAt: "2026-12-26",
+  updatedAt: "2026-12-27",
   explanation:
     "五个部分都复习笔记、作业题和工大物理题。只有静电学和电磁感应另做课本题。各轮分别占全科的 25%、35%、30%、10%。",
   examIntel: {
@@ -164,10 +164,9 @@ window.PHYSICS_IB_CONTENT = {
           note: "作业题题库待归档；当前可直接记录本部分作业题的完成百分比。"
         },
         r3: {
-          total: 0,
-          texFile: "",
-          pdfFile: "",
-          note: "工大物理题目待归档；当前可直接记录本部分完成百分比。"
+          total: 60, paper: [30,18,12],
+          pdfFile: "assets/electric.pdf",
+          label: "工大物理题及详解", note: "按原卷各题型内的序号勾选，完成分值 ÷ 本章总分。"
         },
         r4: {
           label: "静电学课本题",
@@ -202,10 +201,9 @@ window.PHYSICS_IB_CONTENT = {
           note: "作业题题库待归档；当前可直接记录本部分作业题的完成百分比。"
         },
         r3: {
-          total: 0,
-          texFile: "",
-          pdfFile: "",
-          note: "工大物理题目待归档；当前可直接记录本部分完成百分比。"
+          total: 32, paper: [16,8,8],
+          pdfFile: "assets/magnetic.pdf",
+          label: "工大物理题及详解", note: "按原卷各题型内的序号勾选，完成分值 ÷ 本章总分。"
         },
         r4: { applicable: false }
       }
@@ -234,10 +232,9 @@ window.PHYSICS_IB_CONTENT = {
           note: "作业题题库待归档；当前可直接记录本部分作业题的完成百分比。"
         },
         r3: {
-          total: 0,
-          texFile: "",
-          pdfFile: "",
-          note: "工大物理题目待归档；当前可直接记录本部分完成百分比。"
+          total: 24, paper: [9,10,5],
+          pdfFile: "assets/induction.pdf",
+          label: "工大物理题及详解", note: "按原卷各题型内的序号勾选，完成分值 ÷ 本章总分。"
         },
         r4: {
           label: "电磁感应课本题",
