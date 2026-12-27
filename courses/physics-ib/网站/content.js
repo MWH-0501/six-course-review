@@ -261,8 +261,8 @@ window.PHYSICS_IB_CONTENT = {
         r2: {
           total: 0,
           texFile: "",
-          pdfFile: "",
-          note: "作业题题库待归档；当前可直接记录本部分作业题的完成百分比。"
+          pdfFile: "assets/relativity-r2.pdf",
+          note: "第 15 章 狭义相对论 · 5 页"
         },
         r3: {
           total: 0,
@@ -295,8 +295,8 @@ window.PHYSICS_IB_CONTENT = {
         r2: {
           total: 0,
           texFile: "",
-          pdfFile: "",
-          note: "作业题题库待归档；当前可直接记录本部分作业题的完成百分比。"
+          pdfFile: "assets/modern-r2.pdf",
+          note: "第 16 章 量子物理基础 · 7 页"
         },
         r3: {
           total: 0,
