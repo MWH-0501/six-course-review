@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-26.2",
+  "version": "2026-12-26.4",
   "generatedFrom": "离线题库数据（TeX 维护源已按下架要求删除）",
   "pools": {
     "quiz": {
@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 152,
+    "total": 165,
     "byPool": {
       "quiz": 74,
-      "key": 78
+      "key": 91
     },
     "byFamily": {
       "objective": 105,
-      "subjective": 47
+      "subjective": 60
     },
     "byType": {
       "single": 46,
       "multiple": 44,
       "judgment": 15,
-      "short": 47
+      "short": 60
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -1314,8 +1314,8 @@ window.METAL_REVIEW_QUIZ = {
       "family": "subjective",
       "chapterId": "ch02",
       "type": "short",
-      "typeLabel": "简答题",
-      "promptHtml": "缩孔、缩松的防止措施是什么？请详细说明顺序凝固的定义、作用以及适用范围。（5 分）",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】缩孔、缩松的防止措施是什么？请详细说明顺序凝固的定义、作用以及适用范围。（5 分）",
       "options": [],
       "answerHtml": "",
       "explanationHtml": "",
@@ -1348,8 +1348,8 @@ window.METAL_REVIEW_QUIZ = {
       "family": "subjective",
       "chapterId": "ch02",
       "type": "short",
-      "typeLabel": "简答题",
-      "promptHtml": "铸造热应力的防止措施是什么？请给出其定义、作用以及适用范围。（5 分）",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】铸造热应力的防止措施是什么？请给出其定义、作用以及适用范围。（5 分）",
       "options": [],
       "answerHtml": "",
       "explanationHtml": "",
@@ -1385,8 +1385,8 @@ window.METAL_REVIEW_QUIZ = {
       "family": "subjective",
       "chapterId": "ch02",
       "type": "short",
-      "typeLabel": "简答题",
-      "promptHtml": "简述壁厚均匀的实际含义。（2 分）",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】简述壁厚均匀的实际含义。（2 分）",
       "options": [],
       "answerHtml": "",
       "explanationHtml": "",
@@ -5350,6 +5350,441 @@ window.METAL_REVIEW_QUIZ = {
       "source": {
         "file": "第三章压力加工简答题.txt",
         "number": 8,
+        "originalNumber": 4
+      }
+    },
+    {
+      "id": "ch02-short-04",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch02",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】为什么铝活塞可成批用金属型铸造，而灰铸铁件采用此法要防白口？简述该法的优缺点及适用范围，有别称或简称的请写出。（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "原理与名称",
+          "html": "又称永久型铸造。金属铸型可反复使用，导热快。"
+        },
+        {
+          "label": "优点",
+          "html": "冷却快，组织致密，力学性能好。尺寸精度较高，表面粗糙度低。浇冒口小，少用或不用砂，节省金属和造型材料，便于机械化。"
+        },
+        {
+          "label": "缺点",
+          "html": "制型成本高、周期长。冷却快且铸型无退让性，易浇不足、冷隔或开裂。灰铸铁易出现白口，切削困难。"
+        },
+        {
+          "label": "适用范围",
+          "html": "大批量生产铝、铜等有色合金件，如铝活塞、气缸盖、铜轴套。黑色金属件限于形状简单的中小件。"
+        }
+      ],
+      "source": {
+        "file": "特种铸造专项.pdf",
+        "number": 4,
+        "originalNumber": 1
+      }
+    },
+    {
+      "id": "ch02-short-05",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch02",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】仪表薄壁壳体为何适合压铸？为什么压铸件不宜留很大的切削余量？简述该法的优缺点及适用范围，有别称或简称的请写出。（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "原理与名称",
+          "html": "简称压铸。金属液高速压入金属型，在压力下凝固。"
+        },
+        {
+          "label": "优点",
+          "html": "充型能力强，可铸出复杂薄壁、螺纹和细小花纹。精度高、表面光洁，表层致密，强度和表面硬度高，生产率高，易自动化。"
+        },
+        {
+          "label": "缺点",
+          "html": "高速充型易卷气，含气孔的件不宜热处理或大量切削。凝固快，浇道补缩差，厚壁易缩孔、缩松。设备投资大、准备久，压铸黑色金属时模具寿命短。"
+        },
+        {
+          "label": "适用范围",
+          "html": "大批量生产低熔点有色合金小型、薄壁、复杂件，如仪表壳、化油器。壁厚宜均匀，通常为 2～4 mm。"
+        }
+      ],
+      "source": {
+        "file": "特种铸造专项.pdf",
+        "number": 5,
+        "originalNumber": 2
+      }
+    },
+    {
+      "id": "ch02-short-06",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch02",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】低压铸造时金属液向上充型，铸件自上而下凝固对补缩有何好处？简述该法的优缺点及适用范围，有别称或简称的请写出。（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "原理与名称",
+          "html": "以 0.02～0.07 MPa 的气压使金属液沿升液管从底部平稳充型，保压凝固。"
+        },
+        {
+          "label": "优点",
+          "html": "压力和速度可调，适用多种铸型，冲刷小、轮廓清晰。铸件自上而下顺序凝固，浇道能补缩，组织致密，针孔和夹渣少。浇道小，金属利用率可达 85%～90%。"
+        },
+        {
+          "label": "缺点",
+          "html": "教材所述顶铸式设备生产效率较低，保温炉作用发挥不充分，密封和保养不便。"
+        },
+        {
+          "label": "适用范围",
+          "html": "质量要求高、形状复杂的铝合金或镁合金薄壁件，如气缸体、气缸盖和高速内燃机铝活塞。"
+        }
+      ],
+      "source": {
+        "file": "特种铸造专项.pdf",
+        "number": 6,
+        "originalNumber": 3
+      }
+    },
+    {
+      "id": "ch02-short-07",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch02",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】耐热合金涡轮叶片为何适合熔模铸造？这种方法在生产周期和铸件尺寸上有何限制？简述该法的优缺点及适用范围，有别称或简称的请写出。（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "原理与名称",
+          "html": "常用蜡质模料，又称失蜡铸造。逐层制壳后先熔出模样，再焙烧、浇注。页边笔记另标“精密铸造”。"
+        },
+        {
+          "label": "优点",
+          "html": "尺寸精度和表面质量高，少切削，省材料。合金种类广，尤其适合高熔点、难切削合金。复杂组合件可整体铸出，单件到大批量均可。"
+        },
+        {
+          "label": "缺点",
+          "html": "工序繁多，生产周期约 4～15 天。铸件不能太大、太长，质量一般不超过 25 kg。"
+        },
+        {
+          "label": "适用范围",
+          "html": "耐热合金涡轮叶片、高速钢刀具，以及汽车、机床等设备上的小型复杂精密零件。"
+        }
+      ],
+      "source": {
+        "file": "特种铸造专项.pdf",
+        "number": 7,
+        "originalNumber": 4
+      }
+    },
+    {
+      "id": "ch02-short-08",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch02",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】离心铸造长管如何不用型芯形成内孔？内表面质量如何？应选立式还是卧式？简述该法的优缺点及适用范围，有别称或简称的请写出。（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "原理与名称",
+          "html": "金属液在高速旋转的铸型内受离心力作用，贴壁充型并凝固。"
+        },
+        {
+          "label": "优点",
+          "html": "由外向内顺序凝固，组织致密，力学性能好。铸空心件可省型芯和浇注系统，节省金属。充型能力强，可铸薄壁件、流动性较差的合金及双金属件。"
+        },
+        {
+          "label": "缺点",
+          "html": "易偏析，内孔尺寸不准，内表面粗糙。气体和熔渣等轻杂质集中在内表面。"
+        },
+        {
+          "label": "适用范围",
+          "html": "管、套、环类件及双金属轴承。立式适合高度小于直径的环件，卧式适合较长的管、套，如铸铁管、气缸套。"
+        }
+      ],
+      "source": {
+        "file": "特种铸造专项.pdf",
+        "number": 8,
+        "originalNumber": 5
+      }
+    },
+    {
+      "id": "ch02-short-09",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch02",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】复杂整体铸件采用实型铸造可省去哪些工序？模样消失的时机与熔模铸造有何区别？简述该法的优缺点及适用范围，有别称或简称的请写出。（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "原理与名称",
+          "html": "又称消失模铸造。泡沫塑料模样留在型内，浇注时气化，金属液占据原来的空间。"
+        },
+        {
+          "label": "优点",
+          "html": "无需起模、分型和型芯，无飞边毛刺，减少组合误差。精度和表面质量接近熔模铸造，可做更大件。模样可拼装成复杂整体，工序少、周期短。"
+        },
+        {
+          "label": "缺点",
+          "html": "模样气化会污染环境，需通风排烟。铸钢件表面容易增碳。"
+        },
+        {
+          "label": "适用范围",
+          "html": "对合金种类、铸件大小和生产批量限制少，尤其适合形状复杂、可由多个泡沫部件拼成整体的铸件。"
+        }
+      ],
+      "source": {
+        "file": "特种铸造专项.pdf",
+        "number": 9,
+        "originalNumber": 6
+      }
+    },
+    {
+      "id": "ch02-short-10",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch02",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】铸件收缩包括哪三个阶段？缩松缩孔，铸件内应力分别是哪个阶段产生的？（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "三个阶段",
+          "html": "液态收缩、凝固收缩、固态收缩。"
+        },
+        {
+          "label": "缩孔与缩松",
+          "html": "缩孔、缩松在液态收缩和凝固收缩阶段形成。"
+        },
+        {
+          "label": "铸件内应力",
+          "html": "铸件内应力在固态收缩阶段形成。"
+        }
+      ],
+      "source": {
+        "file": "第二章铸造简答题.txt",
+        "number": 10,
+        "originalNumber": 1
+      }
+    },
+    {
+      "id": "ch02-short-11",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch02",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】简述铸件结构工艺性分析中铸件外形的原则？（3 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "避免侧凹",
+          "html": "避免外形侧凹，否则分型面不易选择，妨碍起模。"
+        },
+        {
+          "label": "平直分型",
+          "html": "分型面尽量平直，避免费时的挖砂造型或假箱造型。"
+        },
+        {
+          "label": "改进凸台与筋条",
+          "html": "改进凸台，筋条结构，可将凸台延长到分型面。"
+        }
+      ],
+      "source": {
+        "file": "第二章铸造简答题.txt",
+        "number": 11,
+        "originalNumber": 2
+      }
+    },
+    {
+      "id": "ch02-short-12",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch02",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】简述铸件结构工艺性分析中铸件内腔的原则？（2 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "减少型芯",
+          "html": "尽量不用或少用型芯。"
+        },
+        {
+          "label": "固定与清理",
+          "html": "应便于型芯的固定，排气和清理。"
+        }
+      ],
+      "source": {
+        "file": "第二章铸造简答题.txt",
+        "number": 12,
+        "originalNumber": 3
+      }
+    },
+    {
+      "id": "ch02-short-13",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch02",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】简述砂型铸造浇铸位置的选择原则？（8 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "重要加工面",
+          "html": "铸件的重要加工面应朝下，因为铸件的上表面容易产生砂眼，气孔，夹渣等缺陷，组织不如下表面致密。"
+        },
+        {
+          "label": "大平面",
+          "html": "铸件的大平面应朝下，因为浇铸过程中金属液对型腔上表面有强烈的热辐射，型砂因急剧热膨胀和强度下降而拱起和开裂。"
+        },
+        {
+          "label": "薄壁部分",
+          "html": "应有利于充填铸型，面积较大的薄壁部分置于铸型下部或使其处于垂直或倾斜放置，增加薄壁处的流动性，防止产生浇不足或冷隔。"
+        },
+        {
+          "label": "补缩条件",
+          "html": "应有利于铸件的补缩，使厚的部分放在铸型的上部或侧面，以便在铸件厚大的部位安放冒口，实现顺序凝固。"
+        },
+        {
+          "label": "型芯布置",
+          "html": "应能减少型芯的数量，便于型芯的固定和排气。"
+        }
+      ],
+      "source": {
+        "file": "第二章铸造简答题.txt",
+        "number": 13,
+        "originalNumber": 1
+      }
+    },
+    {
+      "id": "ch02-short-14",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch02",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】简述砂型铸造中分型面的选择原则？（4 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "同一半型",
+          "html": "应使铸件全部或大部分置于同一半型。"
+        },
+        {
+          "label": "减少分型面",
+          "html": "应尽量减少分型面的数量，避免不必要的活块和型芯。"
+        },
+        {
+          "label": "平面优先",
+          "html": "分型面尽量选用平面。"
+        },
+        {
+          "label": "操作与检验",
+          "html": "应便于制造，下芯，合箱和检验铸件的尺寸。"
+        }
+      ],
+      "source": {
+        "file": "第二章铸造简答题.txt",
+        "number": 14,
+        "originalNumber": 2
+      }
+    },
+    {
+      "id": "ch02-short-15",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch02",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】简述铸件壁厚的设计原则？（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "最小壁厚",
+          "html": "铸件的壁厚不应小于合金的最小壁厚，否则容易产生浇不足，冷隔等缺陷，防止合金流动性太差。"
+        },
+        {
+          "label": "避免过厚",
+          "html": "铸件的壁不应过厚，否则过厚的铸件中心部位晶粒粗大，力学性能降低，且易出现缩孔、缩松缺陷。"
+        },
+        {
+          "label": "壁厚均匀",
+          "html": "铸件壁厚要均匀，否则在铸件厚壁处易出现缩孔缩松缺陷，易形成较大热应力。"
+        }
+      ],
+      "source": {
+        "file": "第二章铸造简答题.txt",
+        "number": 15,
+        "originalNumber": 3
+      }
+    },
+    {
+      "id": "ch02-short-16",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch02",
+      "type": "short",
+      "typeLabel": "大简答",
+      "promptHtml": "【大简答】简述铸件壁连接处的设计原则？（5 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "圆角过渡",
+          "html": "铸件壁连接处要设置合适的外圆角，去除对角线处力学性能最脆弱的部分；同时铸件两壁相连的内侧必须有内圆角过渡，去除应力集中。"
+        },
+        {
+          "label": "避免交叉与锐角",
+          "html": "避免交叉和锐角连接，否则连接处会成为较大热节点，易于产生缩松缩孔。"
+        },
+        {
+          "label": "厚薄过渡",
+          "html": "厚壁与薄壁间的连接要逐步过渡。"
+        }
+      ],
+      "source": {
+        "file": "第二章铸造简答题.txt",
+        "number": 16,
         "originalNumber": 4
       }
     }

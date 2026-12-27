@@ -1,5 +1,5 @@
 window.METAL_REVIEW_CONTENT = {
-  version: "2026-12-26.2",
+  version: "2026-12-26.4",
   course: "金属工艺学",
   semester: "2026 秋季学期",
   examDate: "2027-01-04",
@@ -35,7 +35,7 @@ window.METAL_REVIEW_CONTENT = {
       kicker: "液态成形 · 砂型 · 铸造工艺",
       guide: "重点梳理铸造性能、砂型铸造、常用特种铸造方法与铸件结构工艺性。",
       focus: ["铸造性能", "砂型铸造", "特种铸造", "铸件结构"],
-      r1: { noteFile: null, noteLabel: null },
+      r1: { noteFile: "../资料/一轮笔记/第02章_铸造/金属工艺学铸造笔记.pdf", noteLabel: "铸造笔记", supplement: "../资料/一轮笔记/第02章_铸造/第二章补充笔记.pdf" },
       r2: {
         choice: {
           total: 29,
@@ -49,8 +49,8 @@ window.METAL_REVIEW_CONTENT = {
           pdfFile: "../资料/二轮重点题/第02章_铸造/判断题/判断题.pdf"
         },
         short: {
-          total: 3,
-          pointsByQuestion: [5, 5, 2],
+          total: 16,
+          pointsByQuestion: [5, 5, 2, 5, 5, 5, 5, 5, 5, 5, 3, 2, 8, 4, 5, 5],
           texFile: null,
           pdfFile: "../资料/二轮重点题/第02章_铸造/简答题/简答题.pdf"
         }
