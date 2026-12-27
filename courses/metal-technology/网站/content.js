@@ -332,7 +332,7 @@ window.METAL_REVIEW_CONTENT = {
         "judgment": {
           "total": 19,
           "texFile": null,
-          "pdfFile": null,
+          "pdfFile": "assets/cnc-judgment.pdf",
           "pointsEach": 1,
           "pointsByQuestion": [
             1,
@@ -359,7 +359,7 @@ window.METAL_REVIEW_CONTENT = {
         "short": {
           "total": 2,
           "texFile": null,
-          "pdfFile": null,
+          "pdfFile": "assets/cnc-short.pdf",
           "pointsByQuestion": [
             3,
             6
