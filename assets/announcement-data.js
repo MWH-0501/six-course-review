@@ -80,6 +80,7 @@ window.REVIEW_UPDATES = {
     }
   ],
   "metal-technology": [
+    {date:"2026-12-27",items:[{tag:"新增",title:"三轮两套真题共 60 题开放练习",detail:"客观题即时判分，主观题对照要点自评。全卷精讲含图纸和工艺卡，可下载 PDF。"}]},
     { date: "2026-12-26", items: [
       {tag:"新增",title:"第四章焊接笔记和 20 道简答题",detail:"在一轮查看焊接笔记，四轮可分开练习 10 道小简答和 10 道大简答。"},
       {tag:"优化",title:"按考试分值查看掌握度",detail:"总览新增冷热加工矩阵，复习权重调整为 20%、20%、15%、45%。原记录保留，复刷奖励单列。"},
@@ -113,3 +114,4 @@ window.REVIEW_UPDATES = {
   ],
   "engineering-mechanics": []
 };
+

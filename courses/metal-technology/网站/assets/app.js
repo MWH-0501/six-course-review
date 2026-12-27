@@ -519,7 +519,7 @@
       });
     }
 
-    merged.process=raw.process && typeof raw.process==="object"?raw.process:{};
+    merged.paper158=raw.paper158||{};merged.process=raw.process && typeof raw.process==="object"?raw.process:{};
     merged.updatedAt = typeof raw.updatedAt === "string" ? raw.updatedAt : "";
     return merged;
   }
@@ -939,7 +939,7 @@
     renderDashboard();
     renderChapterList();
     renderQuestionFiltersAndCards();
-    renderExamCards();
+    renderExamCards();mountPaper();
     renderRecitePanel();
     renderQuizPanel();
     applyQuestionFilters();
@@ -2612,5 +2612,46 @@
     }
   }
 
+const shaft=[['备料','锯切热轧圆钢，留端面及外圆余量','—'],['车','平两端，钻两中心孔','毛坯外圆'],['车','粗车台阶外圆、轴肩，留调质后余量','两中心孔'],['热','调质，检验 HRC 30～35','—'],['钳','清理并修研中心孔','原中心孔'],['车','半精车，切槽、倒角，留磨量','两中心孔'],['铣','粗、精铣两键槽，控制宽度与深度','外圆、轴肩及角向定位'],['磨','复查中心孔，粗精磨各轴颈及指定肩面','两中心孔'],['检','尺寸、粗糙度、形位及硬度复检','形位按 A–B']];
+const papers=window.paperBank.map((rows,i)=>rows.map((row,j)=>{
+ const [title,ans,detail,note,img,opts]=row.split('|'),exam=exams[i],key=exam.keys[j],[g,n]=key.split('-');
+ return {title,ans,detail,note,img,opts:opts?.split('/')||['正确','错误'],codes:opts?'ABCD':'√×',key,id:exam.id+'_'+key,points:exam.points[g][n-1],group:exam.groups[g][0],n}
+}));
+const figure=q=>q.img?`<a target="_blank" href="assets/${q.img}158.jpg"><img alt="原卷题图，点击放大" src="assets/${q.img}158.jpg"></a>`:'';
+const explain=q=>`<section class="explain"><small>参考解答　/　${q.ans?'判题依据':'作答要点'}</small><h3>${q.ans? q.ans+'　'+q.opts[q.codes.indexOf(q.ans)]:'分步解析'}</h3>${q.detail.split(/\/(?=[^/]{1,14}｜)/).map((v,i)=>{let [k,x]=v.split('｜');return x?`<p><b>0${i+1}　${k}</b>${x}</p>`:`<p>${k}</p>`}).join('')}${q.img==='shaft'?`<table><thead><tr><th>工序</th><th>工种</th><th>工序内容</th><th>定位基准</th></tr></thead><tbody>${shaft.map((r,i)=>`<tr><td>${i+1}</td>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}<aside><b>解题提醒</b>${q.note}</aside></section>`;
+function mountPaper(){
+ const root=$("#paper158"),store=state.paper158??={};
+ let p=store.p===1?1:0,book=false;
+ function draw(){
+ const list=papers[p],e=exams[p],idx=+store['i'+p]||0,q=list[idx]||list[0],d=store[q.id]??={},score=x=>store[x.id]?.score;
+ const wrong=list.filter(x=>score(x)!=null&&score(x)<x.points);
+ const total=list.reduce((n,x)=>n+(+score(x)||0),0);
+ const btn=(k,v,on=false)=>`<button type="button" data-p158="${k}" aria-pressed="${on}">${v}</button>`;
+ const options=(x,read)=>x.ans?`<div class="choices">${x.opts.map((t,j)=>read?`<span>${x.codes[j]}　${t}</span>`:btn('o'+j,x.codes[j]+'　'+t,d.text===x.codes[j])).join('')}</div>`:'';
+ const title=x=>`<small>${x.group}　/　第 ${x.n} 题　·　${x.points} 分</small><h3>${x.title}</h3>${figure(x)}`;
+ root.innerHTML=`<header><small>2022 秋　 /　 真题研习</small><h2>${e.title}</h2><div>${btn('p0','冷加工卷',!p)}${btn('p1','综合卷',!!p)}${btn('book',book?'返回作答':'全卷精讲',book)}${book?btn('print','打印解析'):btn('wrong','复练错题 · '+wrong.length)}</div></header><div class="sheet"><small>参考解析由题面推导，非官方答案。${book?'':'提交后同步打卡，主观题对照要点自评。'}</small>${book?list.map(x=>`<article>${title(x)}${options(x,true)}${explain(x)}</article>`).join(''):`<p>已评分 ${list.filter(x=>score(x)!=null).length} / ${list.length} 题　·　累计 ${total} / 100 分</p><details><summary>答题卡　·　当前第 ${idx+1} / ${list.length} 题</summary>${e.groups.map(([label],g)=>`<p>${label}</p>${list.map((x,i)=>x.key.startsWith(g+'-')?btn('j'+i,x.n+(score(x)==null?'':score(x)===x.points?' ✓':' ✕'),idx===i):'').join('')}`).join('')}</details><article>${title(q)}${d.sent?`<p class="mine">我的答案　${escapeHtml(d.text)}　·　${d.score??'待评'} / ${q.points} 分</p>${options(q,true)}${explain(q)}${q.ans?'':`<label>自评得分 <select id="mark158"><option value="">请选择</option>${Array.from({length:q.points+1},(_,i)=>`<option ${d.score===i?'selected':''}>${i}</option>`).join('')}</select></label>`}${btn('retry','重新练习')}`: (q.ans?options(q,false):`<textarea aria-label="我的答案" placeholder="按要点作答，自动保存草稿…" rows="6">${escapeHtml(d.text||'')}</textarea>`)+btn('send','提交并看解析',true)}</article>${idx?btn('prev','← 上一题'):''}${idx<list.length-1?btn('next','下一题 →'):btn('book','查看全卷精讲')}</div>`}</div>`;
+ root.oninput=ev=>{if(ev.target.tagName==='TEXTAREA'){d.text=ev.target.value;saveState(true)}};
+ root.onchange=ev=>{if(ev.target.id==='mark158'&&ev.target.value!==''){d.score=+ev.target.value;saveState(true);draw()}};
+ root.onclick=ev=>{
+ const k=ev.target.closest('[data-p158]')?.dataset.p158;if(!k)return;
+ if(k==='print'){document.body.classList.add('printing158');window.print();document.body.classList.remove('printing158');return}
+ let jump=true;
+ if(k==='book')book=!book;
+ else if(k==='p0'||k==='p1')store.p=p=+k[1];
+ else if(k==='wrong'){if(!wrong.length)return showToast('暂无已评分的错题');store['i'+p]=list.indexOf(wrong.find(x=>list.indexOf(x)>idx)||wrong[0]);store[list[store['i'+p]].id].sent=false}
+ else if(k==='retry'){d.sent=false;d.text='';}
+ else if(k[0]==='o'){d.text=q.codes[+k[1]];jump=false}
+ else if(k==='send'){
+ if(!d.text?.trim())return showToast('请先填写答案');
+ d.sent=true;d.score=q.ans?Number(q.ans===d.text):null;
+ const box=document.querySelector(`[data-paper="${e.id}"][value="${q.key}"]`);if(!box.checked)box.click();
+ }else store['i'+p]=k[0]==='j'?+k.slice(1):idx+(k==='next'?1:-1);
+ saveState(true);draw();if(jump)root.scrollIntoView({block:'start'});
+ };
+ }
+ draw()
+}
+
   initialize();
 })();
+
