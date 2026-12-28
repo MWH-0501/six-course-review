@@ -101,7 +101,7 @@
           <p class="eyebrow">五部分复习 · 分轮记录</p>
           <h1>大学物理 IB<br><span>期末复习进度</span></h1>
           <p class="lead">
-            五个部分都复习<b>笔记、作业题和工大物理题</b>。只有静电学和电磁感应需要做第四轮课本题。
+            五个部分都复习<b>笔记、作业题和工大物理题</b>。
           </p>
         </div>
 
@@ -231,7 +231,7 @@
         <div class="card-title-row">
           <div>
             <p class="eyebrow">WEIGHTED ROUNDS</p>
-            <h3>四轮权重</h3>
+            <h3>三轮权重</h3>
           </div>
           <span class="small-note">各轮按适用部分等权平均后加权</span>
         </div>
@@ -244,17 +244,16 @@
             <p class="eyebrow">MODULE MATRIX</p>
             <h3>五部分完成矩阵</h3>
           </div>
-          <span class="small-note">第四轮只计静电学和电磁感应</span>
+          <span class="small-note">每轮均计入五个部分</span>
         </div>
         <div class="table-scroll">
           <table class="chapter-table">
             <thead>
               <tr>
                 <th>部分</th>
-                <th>一轮 25%</th>
-                <th>二轮 35%</th>
-                <th>三轮 30%</th>
-                <th>四轮 10%</th>
+                <th>一轮 28.33%</th>
+                <th>二轮 38.33%</th>
+                <th>三轮 33.33%</th>
                 <th>部分总进度</th>
               </tr>
             </thead>
@@ -270,7 +269,7 @@
           <p class="eyebrow">MODULE BY MODULE</p>
           <h2>五部分复习明细</h2>
         </div>
-        <p>一轮按笔记打卡；其余轮次登记真实题数后逐题计数，尚未取得题库时按 0–100% 记录。</p>
+        <p>一轮按笔记打卡，二轮按节勾选，三轮已归档试卷按完成分值计算。</p>
       </div>
       <div class="chapter-grid" id="chapterGrid"></div>
     </section>
@@ -297,9 +296,8 @@
             <thead>
               <tr>
                 <th>部分</th>
-                <th>二轮 作业题</th>
+                <th>二轮 作业小节</th>
                 <th>三轮 工大物理题</th>
-                <th>四轮 课本题</th>
               </tr>
             </thead>
             <tbody id="bankTableBody"></tbody>
@@ -391,7 +389,7 @@
           <p class="eyebrow">RULES</p>
           <h2>进度怎样计算</h2>
         </div>
-        <p>一轮笔记按完成打卡；其余轮次优先按真实题数计算，没有题库时使用完成百分比。</p>
+        <p>一轮勾选笔记，二轮按作业小节打勾，三轮已上传的试卷按题目分值计算进度。</p>
       </div>
 
       <div class="guide-layout">
@@ -401,14 +399,12 @@
           <h3>总进度公式</h3>
           <div class="formula">
             <span>总进度 =</span>
-            <b>一轮 × 25%</b>
-            <b>+ 二轮 × 35%</b>
-            <b>+ 三轮 × 30%</b>
-            <b>+ 四轮 × 10%</b>
+            <b>一轮 × 28.33%</b>
+            <b>+ 二轮 × 38.33%</b>
+            <b>+ 三轮 × 33.33%</b>
           </div>
           <p>
-            前三轮各取五个部分的平均完成率。第四轮取静电学和电磁感应的平均完成率，各占全科总进度的 5%。
-            恒定磁场、相对论和近代物理按 25∶35∶30 加权，完成前三轮即为 100%。
+            每轮取五个部分的平均完成率，三轮按 17∶23∶20 加权。显示百分比保留两位小数。
           </p>
         </article>
       </div>
@@ -417,8 +413,8 @@
         <h3>使用规则</h3>
         <div class="rule-list">
           <div><span>01</span><p><b>只记真实进度。</b>看过答案、收藏题源或只做浏览，不等于已经弄懂。</p></div>
-          <div><span>02</span><p><b>题库优先。</b>登记真实总题数后，任务切换为“已完成题数 ÷ 总题数”。</p></div>
-          <div><span>03</span><p><b>各轮对应各内容。</b>一轮整理笔记，二轮重做作业题，三轮练习工大物理题。静电学和电磁感应第四轮做指定课本题。</p></div>
+          <div><span>02</span><p><b>题库优先。</b>二轮按各部分已完成节数计算，三轮已归档试卷按完成分值计算。</p></div>
+          <div><span>03</span><p><b>各轮对应各内容。</b>一轮整理笔记，二轮重做作业题，三轮练习工大物理题。</p></div>
           <div><span>04</span><p><b>定期备份。</b>数据保存在当前浏览器，换设备或清理站点数据前先导出 JSON。</p></div>
         </div>
         <div class="danger-zone">
@@ -458,9 +454,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="content.js?v=20261227-r2"></script>
+  <script src="content.js?v=20261227-three"></script>
   <script src="assets/hub-bridge.js" data-course="physics-ib"></script>
-  <script src="assets/app.js?v=20261227-paper2"></script>
+  <script src="assets/app.js?v=20261227-three"></script>
   <script src="../../../assets/announcement-data.js"></script>
   <script src="../../../assets/announcements.js"></script>
 </body>

@@ -269,7 +269,7 @@
 
   function taskKicker(chapter, round) {
     const share = round.weight * 100 / totalWeightFor(chapter);
-    return escapeHtml(round.name) + " · 占本部分 " + Number(share.toFixed(1)) + "%";
+    return escapeHtml(round.name) + " · 占本部分 " + Number(share.toFixed(2)) + "%";
   }
 
 function paperStats(chapter,round){
@@ -297,6 +297,7 @@ function paperControls(paper,id){
  '<label style="display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:8px 0;border-radius:7px;background:'+(checked?'#c9efdd':'#f1f4f7')+';color:#183d38"><input type="checkbox" style="width:16px;height:16px;accent-color:#13785e" data-paper="'+key+'" aria-label="'+name+'第'+number+'题" '+(checked?'checked':'')+'>'+number+'</label>').join('')+'</div></div>').join('')
 }
   function totalFor(chapter, round) {
+    if(round.id==="r2") return roundData(chapter,round).homeworkSections.length;
     if(roundData(chapter,round).paper)return roundData(chapter,round).total;
     const id = taskId(chapter, round);
     if (isNotesRound(round)) {
@@ -311,6 +312,7 @@ function paperControls(paper,id){
   }
 
   function completedFor(chapter, round) {
+    if(round.id==="r2") return roundData(chapter,round).homeworkSections.filter(s=>state.values[taskId(chapter,round)+"-section-"+s.split(" ")[0]]===1).length;
     const paper=paperStats(chapter,round); if(paper)return paper.done;
     const id = taskId(chapter, round);
     const total = totalFor(chapter, round);
@@ -455,10 +457,10 @@ function paperControls(paper,id){
 
   function renderHeaderMetrics() {
     const totalQuestions = rounds
-      .filter(round => !isNotesRound(round))
+      .filter(round => !isNotesRound(round) && round.id!=="r2")
       .reduce((sum, round) => sum + roundStats(round).total, 0);
     const solvedQuestions = rounds
-      .filter(round => !isNotesRound(round))
+      .filter(round => !isNotesRound(round) && round.id!=="r2")
       .reduce((sum, round) => sum + roundStats(round).solved, 0);
     const noteTotal = chapters.reduce((sum, chapter) => sum + totalFor(chapter, rounds[0]), 0);
     const noteCompleted = chapters.reduce((sum, chapter) => sum + completedFor(chapter, rounds[0]), 0);
@@ -511,7 +513,7 @@ function paperControls(paper,id){
     list.innerHTML = rounds.map(round => {
       const stats = roundStats(round);
       const contribution = stats.progress * round.weight / 100;
-      const countText = isNotesRound(round)
+      const countText = round.id==="r2" ? `${stats.solved} / ${stats.total} 节` : isNotesRound(round)
         ? `${stats.solved} / ${stats.total} 项 · ${chapters.filter(chapter => taskPercent(chapter, round) === 100).length} / ${chapters.length} 部分`
         : stats.total > 0
           ? `${stats.solved} / ${stats.total} 题${stats.percentTasks ? ` · ${stats.percentTasks} 部分按百分比` : ""}`
@@ -535,7 +537,7 @@ function paperControls(paper,id){
             </div>
           </div>
           <div class="round-weight">
-            <strong>${round.weight}%</strong>
+            <strong>${round.weight.toFixed(2)}%</strong>
             <span>贡献 ${contribution.toFixed(1)}%</span>
           </div>
         </div>`;
@@ -658,7 +660,24 @@ function paperControls(paper,id){
     const hasBank = total > 0;
     const manualPercent = manualPercentFor(chapter, round);
     const paper=paperStats(chapter,round);
-    const controls = paper ? "" : hasBank
+    let homework="";
+    if(data.homeworkSections){
+    const unitRows = data.homeworkSections.map(section => {
+      const [num,label]=section.split(" ");
+      const unitId = id+"-section-"+num;
+      const checked = Number(state.values[unitId]) === 1;
+      return `
+        <label class="note-unit-row ${checked ? "is-complete" : ""}">
+          <input type="checkbox" data-paper="${unitId}" ${checked ? "checked" : ""}>
+          <span class="note-unit-check" aria-hidden="true"></span>
+          <span class="note-unit-id">${num}</span>
+          <span class="note-unit-label">${escapeHtml(label)}</span>
+        </label>`;
+    }).join("");
+    const old=state.percents[id] ?? (state.totals[id]>0 ? 100*(state.values[id]||0)/state.totals[id]:0);
+    homework='<div class="note-unit-list" style="grid-template-columns:1fr">'+unitRows+'</div>'+(old>0?'<small>原手填进度 '+formatPercent(old)+'（仅供参考）</small>':"");
+    }
+    const controls = data.homeworkSections || paper ? "" : hasBank
       ? `
         <div class="stepper">
           <button type="button" data-step="-1" data-task-id="${id}" aria-label="减少已完成题数">−</button>
@@ -688,13 +707,14 @@ function paperControls(paper,id){
         </div>
         <p>${escapeHtml(data.note || round.description)}</p>
         <div class="task-progress-line">
-          <span>${hasBank ? `${completed} / ${total} 题` : `按完成度记录 · ${formatPercent(manualPercent)}`}</span>
+          <span>${data.homeworkSections ? `${completed} / ${total} 节` : hasBank ? `${completed} / ${total} 题` : `按完成度记录 · ${formatPercent(manualPercent)}`}</span>
           <div class="mini-track"><i style="width:${progress}%"></i></div>
         </div>
         <div class="task-footer">
           <div class="task-resources">${resourceLinks(data, chapter, round)}</div>
           ${controls}
         </div>
+        ${homework}
         ${paper ? paperControls(paper,id) : ""}
       </article>`;
   }
@@ -745,6 +765,7 @@ function paperControls(paper,id){
         }
         const total = totalFor(chapter, round);
         const completed = completedFor(chapter, round);
+        if(round.id==="r2")return `<td>${completed} / ${total} 节</td>`;
         if(roundData(chapter,round).paper)return `<td>${completed} / ${total} 题<br>加权 ${formatPercent(taskPercent(chapter,round))}</td>`;
         return `
           <td>
@@ -764,7 +785,7 @@ function paperControls(paper,id){
     }).join("");
 
     const total = rounds
-      .filter(round => !isNotesRound(round))
+      .filter(round => !isNotesRound(round) && round.id!=="r2")
       .reduce((sum, round) => sum + roundStats(round).total, 0);
     document.getElementById("bankSummary").textContent = `当前已登记题库：${total} 题`;
   }
@@ -780,7 +801,7 @@ function paperControls(paper,id){
           <div class="resource-row">
             <div>
               <strong>${escapeHtml(round.name)} · ${escapeHtml(taskLabel(chapter, round))}</strong>
-              <span>${total > 0 ? `${total} 题` : `按 ${formatPercent(manualPercentFor(chapter, round))} 记录`}</span>
+              <span>${round.id==="r2" ? `${total} 节` : total > 0 ? `${total} 题` : `按 ${formatPercent(manualPercentFor(chapter, round))} 记录`}</span>
             </div>
             <div class="resource-actions">${resourceLinks(data, chapter, round)}</div>
           </div>`;
@@ -800,7 +821,7 @@ function paperControls(paper,id){
     const guide = document.getElementById("roundGuide");
     guide.innerHTML = rounds.map(round => `
       <article class="card guide-card">
-        <div class="guide-weight">${round.weight}%</div>
+        <div class="guide-weight">${round.weight.toFixed(2)}%</div>
         <div>
           <span>${escapeHtml(round.name)}</span>
           <h3>${escapeHtml(round.label)}</h3>
@@ -882,7 +903,7 @@ function paperControls(paper,id){
             ? `本轮当前按 ${formatPercent(manualPercentFor(target, round))} 记录；登记真实题库后会改为逐题计算。`
           : totalFor(target, round) <= 0
             ? "该轮还没有登记题数，可先按完成百分比记录，或在题库中心补齐真实题数。"
-            : `继续完成本部分“${taskLabel(target, round)}”，剩余 ${totalFor(target, round) - completedFor(target, round)} 题。`
+            : `继续完成本部分“${taskLabel(target, round)}”，剩余 ${totalFor(target, round) - completedFor(target, round)} ${round.id==="r2"?"节":"题"}。`
       };
     }
 

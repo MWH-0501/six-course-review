@@ -3,7 +3,7 @@ window.PHYSICS_IB_CONTENT = {
   examLabel: "期末考试",
   updatedAt: "2026-12-27",
   explanation:
-    "五个部分都复习笔记、作业题和工大物理题。只有静电学和电磁感应另做课本题。各轮分别占全科的 25%、35%、30%、10%。",
+    "五个部分都复习笔记、作业题和工大物理题。三轮按 17∶23∶20 加权。",
   examIntel: {
     title: "期末考试考卷情报",
     totalPoints: 100,
@@ -103,7 +103,7 @@ window.PHYSICS_IB_CONTENT = {
       id: "r1",
       name: "一轮",
       label: "整理各部分笔记",
-      weight: 25,
+      weight: 85 / 3,
       short: "笔记",
       description: "整理并完成五个部分的笔记，形成可复习、可回查的知识框架。",
       source: "以各部分已整理笔记和课堂内容为准"
@@ -112,7 +112,7 @@ window.PHYSICS_IB_CONTENT = {
       id: "r2",
       name: "二轮",
       label: "弄懂所有作业题",
-      weight: 35,
+      weight: 115 / 3,
       short: "作业题",
       description: "收集五个部分的全部作业题，完成独立重做、订正和错误归因。",
       source: "以老师布置及实际归档的作业题为准"
@@ -121,19 +121,10 @@ window.PHYSICS_IB_CONTENT = {
       id: "r3",
       name: "三轮",
       label: "弄懂所有工大物理题目",
-      weight: 30,
+      weight: 100 / 3,
       short: "工大物理题",
       description: "覆盖工大物理题目，按题型总结入口、模型、公式和易错边界。",
       source: "以实际取得的工大物理题目为准"
-    },
-    {
-      id: "r4",
-      name: "四轮",
-      label: "课本题",
-      weight: 10,
-      short: "课本题",
-      description: "只统计静电学和电磁感应，两部分各占本轮的 50%。",
-      source: "以课本对应章节习题及老师指定范围为准"
     }
   ],
   chapters: [
@@ -158,22 +149,13 @@ window.PHYSICS_IB_CONTENT = {
           ]
         },
         r2: {
-          total: 0,
-          texFile: "",
-          pdfFile: "",
-          note: "作业题题库待归档；当前可直接记录本部分作业题的完成百分比。"
+          homeworkSections: ["11.1 库仑定律、电场强度与叠加原理","11.2 电通量与高斯定理","11.3 环路定理与电势叠加原理","11.4 电势与电场强度的关系","12.1 静电场中的导体","12.2 静电场中的电介质","12.3 电容与电场能量"],
+          pdfFile: "assets/electric-r2.pdf", note: "每完成一节作业，勾选对应节号。各节等权。"
         },
         r3: {
           total: 58, paper: [30,18,[1,2,5,6,7,8,9,10,11,12]],
           pdfFile: "assets/electric.pdf",
           label: "工大物理题及详解", note: "大题第 3、4 题题干不全，不计进度。其余按原卷题号勾选，完成分值 ÷ 本章总分。"
-        },
-        r4: {
-          label: "静电学课本题",
-          total: 0,
-          texFile: "",
-          pdfFile: "",
-          note: "静电学课本题：登记真实题数后按题计数，否则按完成百分比记录。"
         }
       }
     },
@@ -195,17 +177,14 @@ window.PHYSICS_IB_CONTENT = {
           ]
         },
         r2: {
-          total: 0,
-          texFile: "",
-          pdfFile: "",
-          note: "作业题题库待归档；当前可直接记录本部分作业题的完成百分比。"
+          homeworkSections: ["13.1 磁感应强度与毕奥–萨伐尔定律","13.2 磁通量与磁场的高斯定理","13.3 安培环路定律及其应用","13.4 磁场对运动电荷、电流及载流线圈的作用"],
+          pdfFile: "assets/magnetic-r2.pdf", note: "每完成一节作业，勾选对应节号。各节等权。"
         },
         r3: {
           total: 32, paper: [16,8,8],
           pdfFile: "assets/magnetic.pdf",
           label: "工大物理题及详解", note: "按原卷各题型内的序号勾选，完成分值 ÷ 本章总分。"
-        },
-        r4: { applicable: false }
+        }
       }
     },
     {
@@ -226,22 +205,13 @@ window.PHYSICS_IB_CONTENT = {
           ]
         },
         r2: {
-          total: 0,
-          texFile: "",
-          pdfFile: "",
-          note: "作业题题库待归档；当前可直接记录本部分作业题的完成百分比。"
+          homeworkSections: ["14.1 电动势与电磁感应基本定律","14.2 动生电动势与感生电动势","14.3 自感、互感与磁场能量","14.4 位移电流与麦克斯韦方程组"],
+          pdfFile: "assets/induction-r2.pdf", note: "每完成一节作业，勾选对应节号。各节等权。"
         },
         r3: {
           total: 24, paper: [9,10,5],
           pdfFile: "assets/induction.pdf",
           label: "工大物理题及详解", note: "按原卷各题型内的序号勾选，完成分值 ÷ 本章总分。"
-        },
-        r4: {
-          label: "电磁感应课本题",
-          total: 0,
-          texFile: "",
-          pdfFile: "",
-          note: "电磁感应课本题：登记真实题数后按题计数，否则按完成百分比记录。"
         }
       }
     },
@@ -259,18 +229,15 @@ window.PHYSICS_IB_CONTENT = {
           legacyUnitIds: ["15.1", "15.2", "15.3", "15.4"]
         },
         r2: {
-          total: 0,
-          texFile: "",
-          pdfFile: "assets/relativity-r2.pdf",
-          note: "第 15 章 狭义相对论 · 5 页"
+          homeworkSections: ["15.1 狭义相对论基本原理、洛伦兹变换与时空观","15.2 相对论动力学基础"],
+          pdfFile: "assets/relativity-r2.pdf", note: "每完成一节作业，勾选对应节号。各节等权。"
         },
         r3: {
           total: 0,
           texFile: "",
           pdfFile: "",
           note: "工大物理题目待归档；当前可直接记录本部分完成百分比。"
-        },
-        r4: { applicable: false }
+        }
       }
     },
     {
@@ -293,18 +260,10 @@ window.PHYSICS_IB_CONTENT = {
           ]
         },
         r2: {
-          total: 0,
-          texFile: "",
-          pdfFile: "assets/modern-r2.pdf",
-          note: "第 16 章 量子物理基础 · 7 页"
+          homeworkSections: ["16.1 量子假说、光电效应与康普顿效应","16.2 玻尔氢原子理论","16.3 德布罗意波、不确定关系与薛定谔方程"],
+          pdfFile: "assets/modern-r2.pdf", note: "每完成一节作业，勾选对应节号。各节等权。"
         },
-        r3: {
-          total: 0,
-          texFile: "",
-          pdfFile: "",
-          note: "工大物理题目待归档；当前可直接记录本部分完成百分比。"
-        },
-        r4: { applicable: false }
+        r3: { total: 38, paper: [18,20], pdfFile: "assets/modern-r3.pdf", note: "只计选择题和填空题，大题不计入进度。" }
       }
     }
   ]
