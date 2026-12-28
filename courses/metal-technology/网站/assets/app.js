@@ -142,6 +142,23 @@
   function renderCase(root){
     const heat=track===3;
     const bank=cases.filter(q=>hot(q.chapterId)===heat);
+    if(heat){
+      state.process??={};
+      root.innerHTML='<iframe title="热加工工艺分析" style="width:100%;min-width:0;height:85vh;border:0;border-radius:16px"></iframe>';
+      const frame=root.querySelector('iframe');
+      frame.heatRead=()=>Object.fromEntries(bank.filter(x=>state.process[x.id]?.answer!=null).map(x=>[x.id.slice(8),state.process[x.id].answer]));
+      frame.heatWrite=(values,keys)=>{
+        for(const x of bank){
+          const id=x.id.slice(8);
+          if(!keys.includes(id))continue;
+          if(values[id]==null)delete state.process[x.id];
+          else state.process[x.id]={answer:values[id],score:Number(values[id]===x.answer)};
+        }
+        saveState(true);refreshComputedViews();
+      };
+      frame.src='heat170.html';
+      return;
+    }
     const q=bank.find(q=>q.id===currentCase)||bank[0];
     state.process??={};
     const key=q?.id||"preview"+track;
