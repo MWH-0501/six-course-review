@@ -295,14 +295,58 @@ window.METAL_REVIEW_CONTENT = {
           "pdfFile": null
         },
         "judgment": {
-          "total": 0,
+          "total": 14,
           "texFile": null,
-          "pdfFile": null
+          "pdfFile": "assets/ch06-judgment.pdf",
+          "pointsEach": 1,
+          "pointsByQuestion": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
         },
         "short": {
-          "total": 0,
+          "total": 25,
           "texFile": null,
-          "pdfFile": null
+          "pdfFile": "assets/ch06-short.pdf",
+          "pointsByQuestion": [
+            3,
+            4,
+            2,
+            4,
+            2,
+            3,
+            3,
+            6,
+            6,
+            5,
+            6,
+            5,
+            5,
+            5,
+            8,
+            8,
+            8,
+            6,
+            6,
+            6,
+            4,
+            5,
+            5,
+            5,
+            5
+          ]
         }
       }
     },

@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 192,
+    "total": 231,
     "byPool": {
       "quiz": 74,
-      "key": 118
+      "key": 157
     },
     "byFamily": {
-      "objective": 127,
-      "subjective": 65
+      "objective": 141,
+      "subjective": 90
     },
     "byType": {
       "single": 46,
       "multiple": 44,
-      "judgment": 37,
-      "short": 65
+      "judgment": 51,
+      "short": 90
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -71,7 +71,8 @@ window.METAL_REVIEW_QUIZ = {
       "第05章_切削加工基础/简答题/简答题.tex": "2b3a60f2888b5490dd5a7ea0d7cfbb1a1ee8f31db35dd32a5dab87d9be2cac99",
       "第08章_特种加工/简答题/简答题.pdf": "0a07163ba6de84ef6aeb835443fb6bcdc55d9490a48271ee29868bc512ad41bc",
       "第七章数控加工是非题合集.txt": "42f34d5caf68cca55918bddea74936c69ad4e69f602a39dc49dd9c1d869e28f0",
-      "第九章 机械加工工艺过程.txt": "300632a374b466f5c5d2ec4988cf96e7753b250b2c88081dd26664968ce05bc8"
+      "第九章 机械加工工艺过程.txt": "300632a374b466f5c5d2ec4988cf96e7753b250b2c88081dd26664968ce05bc8",
+      "第六章常见表面切削加工简答题.txt": "b7002981fdba251f1e229c7fdbcddb2b99a7652a3fff14ed30c555fda2fd9aa4"
     }
   },
   "questions": [
@@ -6363,6 +6364,1119 @@ window.METAL_REVIEW_QUIZ = {
       "chapterId": "ch09",
       "pool": "key",
       "options": []
+    },
+    {
+      "family": "objective",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "有色金属的精加工可以采用磨削加工",
+      "correct": false,
+      "answerHtml": "错误",
+      "solutionBlocks": [],
+      "explanationHtml": "普通磨削时，软而塑的有色金属切屑容易堵塞砂轮。",
+      "id": "ch06-judgment-01",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 1,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 1
+      }
+    },
+    {
+      "family": "objective",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "有色金属的精加工可以采用精车",
+      "correct": true,
+      "answerHtml": "正确",
+      "solutionBlocks": [],
+      "explanationHtml": "精车可用于常见有色金属的精加工。",
+      "id": "ch06-judgment-02",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 2,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 2
+      }
+    },
+    {
+      "family": "objective",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "磨削过程不需要浇注切削液",
+      "correct": false,
+      "answerHtml": "错误",
+      "solutionBlocks": [],
+      "explanationHtml": "常规磨削发热集中，切削液有助于冷却和冲走磨屑。",
+      "id": "ch06-judgment-03",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 3,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 3
+      }
+    },
+    {
+      "family": "objective",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "研磨中研具材料的硬度一般高于工件材料硬度",
+      "correct": false,
+      "answerHtml": "错误",
+      "solutionBlocks": [],
+      "explanationHtml": "研具材料的硬度一般低于工件材料的硬度，使磨粒容易嵌入研具表面。",
+      "id": "ch06-judgment-04",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 4,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 4
+      }
+    },
+    {
+      "family": "objective",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "牛头刨床和龙门刨床上的主运动相同",
+      "correct": false,
+      "answerHtml": "错误",
+      "solutionBlocks": [],
+      "explanationHtml": "中小零件加工多在牛头刨床上进行，刀具的往复直线运动是主运动。大型零件的刨削一般再龙门刨床上进行，工件随工作台一起作往复直线运动是主运动。",
+      "id": "ch06-judgment-05",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 5,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 5
+      }
+    },
+    {
+      "family": "objective",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "铸铁加工时一般不用切削液",
+      "correct": true,
+      "answerHtml": "正确",
+      "solutionBlocks": [],
+      "explanationHtml": "铸铁本身含有大量石墨，能起润滑作用。",
+      "id": "ch06-judgment-06",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 6,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 6
+      }
+    },
+    {
+      "family": "objective",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "硬质合金刀具一般不用切削液",
+      "correct": true,
+      "answerHtml": "正确",
+      "solutionBlocks": [],
+      "explanationHtml": "硬质合金刀具耐热性和耐磨性较好。",
+      "id": "ch06-judgment-07",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 7,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 7
+      }
+    },
+    {
+      "family": "objective",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "铣削要素也和切削要素一样有三个",
+      "correct": false,
+      "answerHtml": "错误",
+      "solutionBlocks": [],
+      "explanationHtml": "铣削要素多一个铣削宽度。",
+      "id": "ch06-judgment-08",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 8,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 8
+      }
+    },
+    {
+      "family": "objective",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "平面磨削一般利用电磁吸盘安装工件",
+      "correct": true,
+      "answerHtml": "正确",
+      "solutionBlocks": [],
+      "explanationHtml": "很好地保证定位基面与加工表面之间的平行度要求。",
+      "id": "ch06-judgment-09",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 9,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 9
+      }
+    },
+    {
+      "family": "objective",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "滚压螺纹是一种无屑加工螺纹的方法。",
+      "correct": true,
+      "answerHtml": "正确",
+      "solutionBlocks": [],
+      "explanationHtml": "利用材料塑性变形形成螺纹，无需切去金属。",
+      "id": "ch06-judgment-10",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 10,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 10
+      }
+    },
+    {
+      "family": "objective",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "光整加工的主要目的是改善精度",
+      "correct": false,
+      "answerHtml": "错误",
+      "solutionBlocks": [],
+      "explanationHtml": "光整加工主要目的是获得很小的表面粗糙度，其中有些方法也能在一定程度上提高零件的精度。",
+      "id": "ch06-judgment-11",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 11,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 11
+      }
+    },
+    {
+      "family": "objective",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "扩孔钻相比麻花钻没有横刃",
+      "correct": true,
+      "answerHtml": "正确",
+      "solutionBlocks": [],
+      "explanationHtml": "扩孔钻沿已有孔加工，无需横刃钻入实心材料。",
+      "id": "ch06-judgment-12",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 12,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 12
+      }
+    },
+    {
+      "family": "objective",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "拉孔只有主运动，没有进给运动",
+      "correct": true,
+      "answerHtml": "正确",
+      "solutionBlocks": [],
+      "explanationHtml": "拉刀的直线运动为主运动，无进给运动。",
+      "id": "ch06-judgment-13",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 13,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 13
+      }
+    },
+    {
+      "family": "objective",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "镗削是加工内成形面、孔内环槽、大型零件上较大的孔的唯一加工方法",
+      "correct": true,
+      "answerHtml": "正确",
+      "solutionBlocks": [],
+      "explanationHtml": "按题源判正确。“唯一”是本题的限定表述，不宜推广到所有设备和工况。可加工钢，铸铁和有色金属零件，但不能加工淬硬工件。",
+      "id": "ch06-judgment-14",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 14,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 14
+      }
+    },
+    {
+      "type": "short",
+      "typeLabel": "小简答",
+      "family": "subjective",
+      "promptHtml": "【小简答】磨削外圆面为什么精度高？（3 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "磨床价格昂贵，比其他机床精度高，刚性好；"
+        },
+        {
+          "number": 2,
+          "html": "有微进给机构"
+        }
+      ],
+      "id": "ch06-short-01",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 1,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 1
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "小简答",
+      "family": "subjective",
+      "promptHtml": "【小简答】磨削外圆面为什么表面粗糙度小？（4 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "磨削速度高，同时进行切削的切削刃多，每个磨刃从工件上切下极小量的金属，工件表面残留面积高度很小，有利于形成光洁表面。"
+        },
+        {
+          "number": 2,
+          "html": "磨粒上的切削刃刃口半径极小，磨粒上较锋利的切削刃能加工一层很薄的金属，切削厚度可以小到数微米，这是精密加工必须具备的条件。"
+        }
+      ],
+      "id": "ch06-short-02",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 2,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 2
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "小简答",
+      "family": "subjective",
+      "promptHtml": "【小简答】为什么外圆磨削不宜加工塑性较大和硬度较低的有色金属？（2 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "磨料本身硬度高"
+        },
+        {
+          "number": 2,
+          "html": "有色金属切屑容易嵌塞砂轮，一般不宜磨削。"
+        }
+      ],
+      "id": "ch06-short-03",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 3,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 3
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "小简答",
+      "family": "subjective",
+      "promptHtml": "【小简答】成型面的加工一般有哪几种方式？（4 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "用成形刀具加工成形面。用切削刃形状与工件上成形表面的截面廓形相符合的成形刀具直接加工出成形面。"
+        },
+        {
+          "number": 2,
+          "html": "用运动轨迹法加工成形面。用简单刀具，通过刀具与工件之间作特定的相对运动加工出成形面。"
+        }
+      ],
+      "id": "ch06-short-04",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 4,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 4
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "小简答",
+      "family": "subjective",
+      "promptHtml": "【小简答】简述端铣法和周铣法的定义（2 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "用圆柱铣刀的圆周刀齿加工平面称为周铣法。"
+        },
+        {
+          "number": 2,
+          "html": "用端铣刀的端面刀齿加工平面称为端铣法。"
+        }
+      ],
+      "id": "ch06-short-05",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 5,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 5
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "小简答",
+      "family": "subjective",
+      "promptHtml": "【小简答】为什么钻孔精度低？（3 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "钻削时钻头刚性很差"
+        },
+        {
+          "number": 2,
+          "html": "钻头切削部分有横刃，给麻花钻切削力更大，容易产生孔径扩大，轴线歪斜等加工误差。"
+        }
+      ],
+      "id": "ch06-short-06",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 6,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 6
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "小简答",
+      "family": "subjective",
+      "promptHtml": "【小简答】为什么钻孔表面粗糙度大？（3 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "切削热难以散去"
+        },
+        {
+          "number": 2,
+          "html": "切屑排屑困难。"
+        }
+      ],
+      "id": "ch06-short-07",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 7,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 7
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述车削外圆面的特点和适用范围（6 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "刀具简单，制造、刃磨、安装方便。"
+        },
+        {
+          "number": 2,
+          "html": "切削过程平稳，切削力波动小，有利于采用高的切削速度，提高生产率。"
+        },
+        {
+          "number": 3,
+          "html": "机床通用性好，可以在一次装夹中加工出外圆、端面、内孔、螺纹和倒角等，各表面之间的相互位置精度易于保证。"
+        },
+        {
+          "number": 4,
+          "html": "适宜于有色金属的精加工。"
+        },
+        {
+          "number": 5,
+          "html": "适用范围：粗加工和半精加工各种外圆面的方法，但是不宜加工淬硬工件。"
+        }
+      ],
+      "id": "ch06-short-08",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 8,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 1
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述磨削外圆面的特点和适用范围（6 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "精度高，表面粗糙度小。"
+        },
+        {
+          "number": 2,
+          "html": "可加工淬硬后的材料和硬质合金材料，但不宜加工塑性较大和硬度较低的铜、铝等有色金属。"
+        },
+        {
+          "number": 3,
+          "html": "磨削径向分力大，易引起工件变形"
+        },
+        {
+          "number": 4,
+          "html": "磨削温度高，容易使工件表面产生烧伤，磨削钢件过程中，需连续浇注大量的切削液。"
+        },
+        {
+          "number": 5,
+          "html": "适用范围：适用于加工淬硬的工件和硬质合金材料，不适合加工有色金属。"
+        }
+      ],
+      "id": "ch06-short-09",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 9,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 2
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述刨削平面的特点以及适用范围。（5 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "通用性好：机床和刀具结构简单，可以加工多种零件上的平面和各种截形的直线槽。"
+        },
+        {
+          "number": 2,
+          "html": "生产率低：刨削的主运动为往复直线运动，冲击现象严重，限制了刨削速度的提高，加工不连续，回程时刨刀不切削，造成刨削生产率难以提高。"
+        },
+        {
+          "number": 3,
+          "html": "刨削多用于粗加工和半精加工，也可宽刃精刨。"
+        },
+        {
+          "number": 4,
+          "html": "适用范围：刨削狭长平面。（此时生产率高）"
+        }
+      ],
+      "id": "ch06-short-10",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 10,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 3
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】与刨削相比，铣削平面的特点是什么？（6 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "铣削生产率一般较高，但加工狭长平面时，刨削生产率比铣削高."
+        },
+        {
+          "number": 2,
+          "html": "铣削方式很多，铣刀形式多种多样，加工范围较大。"
+        },
+        {
+          "number": 3,
+          "html": "铣削加工精度和刨削基本相同。"
+        },
+        {
+          "number": 4,
+          "html": "铣床结构复杂，铣刀的制造和刃磨也比刨刀复杂，铣床设备和刀具费用比刨削高。"
+        },
+        {
+          "number": 5,
+          "html": "铣削加工适合于一定批量的生产，刨削加工适用于单件小批量的生产。"
+        }
+      ],
+      "id": "ch06-short-11",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 11,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 4
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述平面磨削的特点。（5 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "平面磨削能很好地保证定位基面与加工表面之间的平行度要求。"
+        },
+        {
+          "number": 2,
+          "html": "平面磨床结构相对比较简单，机床-砂轮-工件系统刚性好。"
+        },
+        {
+          "number": 3,
+          "html": "小型零件可以进行多件磨削。"
+        },
+        {
+          "number": 4,
+          "html": "平面磨削比外圆和内孔磨削质量好，生产率高。"
+        }
+      ],
+      "id": "ch06-short-12",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 12,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 5
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述车螺纹工艺特点，铣螺纹较其优点是什么？（5 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "车螺纹是最常用的螺纹加工方法，使用通用车床，刀具简单通用，适应性广；"
+        },
+        {
+          "number": 2,
+          "html": "车螺纹的生产率较低，对工人的技术水平要求较高，主要用于单件小批生产。"
+        },
+        {
+          "number": 3,
+          "html": "在成批生产中，为了提高生产率，常采用螺纹梳刀进行车削螺纹。"
+        },
+        {
+          "number": 4,
+          "html": "铣螺纹的优点：铣螺纹的生产率较车螺纹高。（但一般只做粗加工）"
+        }
+      ],
+      "id": "ch06-short-13",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 13,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 6
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述滚压螺纹的工艺特点。（5 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "生产率高，每分钟可加工数十件。"
+        },
+        {
+          "number": 2,
+          "html": "机床简单，但搓丝板和滚丝轮制造较复杂"
+        },
+        {
+          "number": 3,
+          "html": "节省材料，因为螺纹是挤压成形，没有切屑。"
+        },
+        {
+          "number": 4,
+          "html": "螺纹强度高，金属纤维是连续的，且有塑性变形强化。"
+        }
+      ],
+      "id": "ch06-short-14",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 14,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 7
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述铣齿的加工原理，特点和适用范围。（8 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "加工原理：用与齿槽形状相符的成型铣刀每切出一个齿槽后将工件旋转一定角度，再铣下一个齿槽，直到铣出所有齿槽。属于成形法。"
+        },
+        {
+          "number": 2,
+          "html": "铣齿精度较低，加工同组内其他齿数的齿轮时，只能获得近似齿形，分度误差会对齿形精度产生影响；"
+        },
+        {
+          "number": 3,
+          "html": "铣齿生产率低，每铣一个齿槽，都需要分度，加工不连续，辅助时间长，使生产率难以提高；"
+        },
+        {
+          "number": 4,
+          "html": "设备简单、刀具成本低，适应性较广泛。"
+        },
+        {
+          "number": 5,
+          "html": "适用范围：适用于单件、小批量生产和修配齿轮。"
+        }
+      ],
+      "id": "ch06-short-15",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 15,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 8
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述插齿的加工原理，特点和适用范围。（8 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "加工原理：插齿利用一对齿轮啮合的原理，将其中一个齿轮制成插刀进行加工，属于展成法。"
+        },
+        {
+          "number": 2,
+          "html": "齿形精度、分度精度高，插齿不存在铣齿时的齿形原理误差；"
+        },
+        {
+          "number": 3,
+          "html": "生产率高，插齿时的分度运动是在切削过程中连续进行的。"
+        },
+        {
+          "number": 4,
+          "html": "设备和刀具复杂，费用较高；"
+        },
+        {
+          "number": 5,
+          "html": "适用范围：插齿适用于批量加工各种直齿圆柱齿轮，也能加工内齿轮和斜齿圆柱齿轮。"
+        }
+      ],
+      "id": "ch06-short-16",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 16,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 9
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述滚齿的加工原理，特点（与插齿相比）和适用范围。（8 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "加工原理：滚齿是用齿轮滚刀在滚齿机上加工齿轮的方法，实质上是按一对螺旋齿轮相啮合的原理进行加工的，也属于展成法。"
+        },
+        {
+          "number": 2,
+          "html": "滚齿运动较插齿少，运动精度比插齿高，但插齿刀具的齿形精度比滚齿较高，综合起来，滚齿与插齿精度相近。"
+        },
+        {
+          "number": 3,
+          "html": "插齿时刀具作往复运动，滚齿时滚刀为连续的旋转运动，滚齿生产率一般较插齿高。"
+        },
+        {
+          "number": 4,
+          "html": "适用范围：滚齿不仅可以加工直齿和斜齿圆柱齿轮，而且可以加工蜗轮。"
+        }
+      ],
+      "id": "ch06-short-17",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 17,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 10
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述抛光的工艺特点及应用。（6 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "抛光一般不用特殊设备和工具，方法简单，生产率高，成本低，但劳动条件差；"
+        },
+        {
+          "number": 2,
+          "html": "抛光适应面广，能对平面、外圆、孔及各种成形曲面进行光整加工。"
+        },
+        {
+          "number": 3,
+          "html": "抛光不能提高工件的精度，主要用于减小表面粗糙度，还可提高工件表面的抗腐蚀性和抗疲劳性。"
+        },
+        {
+          "number": 4,
+          "html": "抛光是电镀前的预加工重要方法，也是工具、量具、仪表等产品表面的主要修饰加工方法。"
+        }
+      ],
+      "id": "ch06-short-18",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 18,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 11
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述珩磨的工艺特点及应用。（6 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "主要用于圆孔的精密加工，尤其适宜深孔的精密加工。"
+        },
+        {
+          "number": 2,
+          "html": "珩磨生产率高，适合各种批量生产。"
+        },
+        {
+          "number": 3,
+          "html": "珩磨精度高，同时可提高孔的形状精度，但不能提高孔的位置精度。"
+        },
+        {
+          "number": 4,
+          "html": "珩磨表面粗糙度小，耐磨损；"
+        },
+        {
+          "number": 5,
+          "html": "适宜加工钢、铸铁、青铜及淬火钢等材料，不适合塑性大的材料。"
+        },
+        {
+          "number": 6,
+          "html": "珩磨时要使用充足的切削液。"
+        }
+      ],
+      "id": "ch06-short-19",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 19,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 12
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述研磨的工艺特点及应用。（6 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "生产率低。"
+        },
+        {
+          "number": 2,
+          "html": "加工灵活方便，一般不需要复杂设备。"
+        },
+        {
+          "number": 3,
+          "html": "工件可以获得很高的精度和很低的表面粗糙度。"
+        },
+        {
+          "number": 4,
+          "html": "不仅可用于加工金属材料，而且广泛用于加工非金属材料。"
+        },
+        {
+          "number": 5,
+          "html": "可用于齿轮齿面，平面，圆柱面，螺纹表面等多种工件表面的精密加工。"
+        },
+        {
+          "number": 6,
+          "html": "手动研磨要求操作人员具有较高的操作技术水平。"
+        }
+      ],
+      "id": "ch06-short-20",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 20,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 13
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述钻孔的工艺特点。（4 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "钻孔精度低，表面粗糙度大，容易产生孔径扩大，轴线歪斜等加工误差。"
+        },
+        {
+          "number": 2,
+          "html": "钻孔生产率低，钻孔时摩擦严重，切削热多，又不易传出，造成切削温度高，刀具容易磨损，限制了切削速度和进给量的提高。"
+        }
+      ],
+      "id": "ch06-short-21",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 21,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 14
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述扩孔的工艺特点。（5 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "扩孔钻无横刃，避免了由横刃引起的一些不良影响，切削条件比麻花钻好。"
+        },
+        {
+          "number": 2,
+          "html": "扩孔时切削宽度较小，扩孔钻上的容屑槽可作得较浅较窄，故钻心粗大，刀具钢性较好。"
+        },
+        {
+          "number": 3,
+          "html": "扩孔钻由于容屑槽较小，可作出较多刀齿，一般有3-4个，这样使得加工时导向性好，切削平稳。"
+        }
+      ],
+      "id": "ch06-short-22",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 22,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 15
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述铰孔的工艺特点。（5 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "加工余量小，切削速度较快，铰孔质量比较高。"
+        },
+        {
+          "number": 2,
+          "html": "铰刀具有修光部分，进一步提高了加工质量。"
+        },
+        {
+          "number": 3,
+          "html": "铰刀为多刃刀具，一般有8-12个刀齿，生产率较高。"
+        },
+        {
+          "number": 4,
+          "html": "铰孔尺寸精度主要由铰刀本身制造精度保证。"
+        },
+        {
+          "number": 5,
+          "html": "铰刀适应性较差，无法加工淬硬工件孔。"
+        }
+      ],
+      "id": "ch06-short-23",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 23,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 16
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述拉孔的工艺特点。（5 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "拉削加工生产率高，一次行程即可完成粗、精加工。"
+        },
+        {
+          "number": 2,
+          "html": "拉削加工精度高，表面粗糙度小，拉刀是定尺寸刀具，加工质量稳定可靠。"
+        },
+        {
+          "number": 3,
+          "html": "拉削加工孔时，拉到为浮动装夹，因此不能纠正孔的位置误差。"
+        },
+        {
+          "number": 4,
+          "html": "拉床简单，但拉刀的制造以及刃磨复杂，成本高，且是专用刀具，一般只用于大批量生产。"
+        }
+      ],
+      "id": "ch06-short-24",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 24,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 17
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述磨孔的工艺特点。（5 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "与磨削外圆相比，磨削内孔表面粗糙度大，生产率低。"
+        },
+        {
+          "number": 2,
+          "html": "磨孔不仅能保证孔本身的尺寸精度和表面质量，还可提高孔的位置精度和轴线的直线度。"
+        },
+        {
+          "number": 3,
+          "html": "用同一个砂轮，可以磨削不同直径的孔，灵活性较大。"
+        },
+        {
+          "number": 4,
+          "html": "不能磨削韧性较好，硬度较低的有色金属。"
+        }
+      ],
+      "id": "ch06-short-25",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 25,
+        "file": "第六章常见表面切削加工简答题.txt",
+        "originalNumber": 18
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
     }
   ]
 };
