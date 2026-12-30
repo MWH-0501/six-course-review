@@ -42,14 +42,25 @@ window.METAL_REVIEW_CONTENT = {
         "材料选用"
       ],
       "r1": {
-        "noteFile": null,
-        "noteLabel": null
+        "noteFile": "assets/ch01-notes.pdf",
+        "noteLabel": "打开第一章笔记（AI生成，仅供参考）"
       },
       "r2": {
         "choice": {
-          "total": 0,
+          "total": 8,
           "texFile": null,
-          "pdfFile": null
+          "pdfFile": "assets/ch01-choice.pdf",
+          "pointsEach": 1,
+          "pointsByQuestion": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
         },
         "judgment": {
           "total": 0,
@@ -57,9 +68,18 @@ window.METAL_REVIEW_CONTENT = {
           "pdfFile": null
         },
         "short": {
-          "total": 0,
+          "total": 7,
           "texFile": null,
-          "pdfFile": null
+          "pdfFile": "assets/ch01-short.pdf",
+          "pointsByQuestion": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            6
+          ]
         }
       }
     },

@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 232,
+    "total": 247,
     "byPool": {
       "quiz": 74,
-      "key": 158
+      "key": 173
     },
     "byFamily": {
-      "objective": 142,
-      "subjective": 90
+      "objective": 150,
+      "subjective": 97
     },
     "byType": {
-      "single": 46,
+      "single": 54,
       "multiple": 44,
       "judgment": 52,
-      "short": 90
+      "short": 97
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -72,7 +72,8 @@ window.METAL_REVIEW_QUIZ = {
       "第08章_特种加工/简答题/简答题.pdf": "0a07163ba6de84ef6aeb835443fb6bcdc55d9490a48271ee29868bc512ad41bc",
       "第七章数控加工是非题合集.txt": "42f34d5caf68cca55918bddea74936c69ad4e69f602a39dc49dd9c1d869e28f0",
       "第九章 机械加工工艺过程.txt": "300632a374b466f5c5d2ec4988cf96e7753b250b2c88081dd26664968ce05bc8",
-      "第六章常见表面切削加工简答题.txt": "b7002981fdba251f1e229c7fdbcddb2b99a7652a3fff14ed30c555fda2fd9aa4"
+      "第六章常见表面切削加工简答题.txt": "b7002981fdba251f1e229c7fdbcddb2b99a7652a3fff14ed30c555fda2fd9aa4",
+      "第一章工程材料.txt": "aab34669ecb9aec0307069440cd04e8492a73609f5ef5cbbe18233ee69233f5a"
     }
   },
   "questions": [
@@ -7496,6 +7497,476 @@ window.METAL_REVIEW_QUIZ = {
         "file": "特种加工补充判断题",
         "originalNumber": 1
       }
+    },
+    {
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "options": [
+        {
+          "label": "A",
+          "html": "布氏硬度"
+        },
+        {
+          "label": "B",
+          "html": "洛氏硬度"
+        },
+        {
+          "label": "C",
+          "html": "维氏硬度"
+        }
+      ],
+      "id": "ch01-single-01",
+      "chapterId": "ch01",
+      "pool": "key",
+      "family": "objective",
+      "source": {
+        "file": "第一章工程材料.txt",
+        "number": 1
+      },
+      "answerHtml": "B",
+      "explanationHtml": "按题源选洛氏硬度。洛氏法通过压痕深度差读数，测量快捷。",
+      "solutionBlocks": [],
+      "promptHtml": "最常用的硬度测定方法是",
+      "correct": [
+        "B"
+      ]
+    },
+    {
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "options": [
+        {
+          "label": "A",
+          "html": "体心立方晶格"
+        },
+        {
+          "label": "B",
+          "html": "面心立方晶格"
+        },
+        {
+          "label": "C",
+          "html": "密排六方晶格"
+        }
+      ],
+      "id": "ch01-single-02",
+      "chapterId": "ch01",
+      "pool": "key",
+      "family": "objective",
+      "source": {
+        "file": "第一章工程材料.txt",
+        "number": 2
+      },
+      "answerHtml": "A",
+      "explanationHtml": "α-铁为体心立方晶格，碳溶入其中形成铁素体。",
+      "solutionBlocks": [],
+      "promptHtml": "α-铁的晶格类型为：",
+      "correct": [
+        "A"
+      ]
+    },
+    {
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "options": [
+        {
+          "label": "A",
+          "html": "体心立方晶格"
+        },
+        {
+          "label": "B",
+          "html": "面心立方晶格"
+        },
+        {
+          "label": "C",
+          "html": "密排六方晶格"
+        }
+      ],
+      "id": "ch01-single-03",
+      "chapterId": "ch01",
+      "pool": "key",
+      "family": "objective",
+      "source": {
+        "file": "第一章工程材料.txt",
+        "number": 3
+      },
+      "answerHtml": "B",
+      "explanationHtml": "γ-铁为面心立方晶格，碳溶入其中形成奥氏体。",
+      "solutionBlocks": [],
+      "promptHtml": "γ-铁的晶格类型为：",
+      "correct": [
+        "B"
+      ]
+    },
+    {
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "options": [
+        {
+          "label": "A",
+          "html": "Si"
+        },
+        {
+          "label": "B",
+          "html": "Mn"
+        },
+        {
+          "label": "C",
+          "html": "S"
+        },
+        {
+          "label": "D",
+          "html": "P"
+        }
+      ],
+      "id": "ch01-single-04",
+      "chapterId": "ch01",
+      "pool": "key",
+      "family": "objective",
+      "source": {
+        "file": "第一章工程材料.txt",
+        "number": 4
+      },
+      "answerHtml": "C",
+      "explanationHtml": "硫易形成低熔点共晶，高温加工时易沿晶界开裂。",
+      "solutionBlocks": [],
+      "promptHtml": "下列元素中会使碳钢容易产生热脆性的是",
+      "correct": [
+        "C"
+      ]
+    },
+    {
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "options": [
+        {
+          "label": "A",
+          "html": "Si"
+        },
+        {
+          "label": "B",
+          "html": "Mn"
+        },
+        {
+          "label": "C",
+          "html": "S"
+        },
+        {
+          "label": "D",
+          "html": "P"
+        }
+      ],
+      "id": "ch01-single-05",
+      "chapterId": "ch01",
+      "pool": "key",
+      "family": "objective",
+      "source": {
+        "file": "第一章工程材料.txt",
+        "number": 5
+      },
+      "answerHtml": "D",
+      "explanationHtml": "磷会降低钢的低温韧性，增加冷脆倾向。",
+      "solutionBlocks": [],
+      "promptHtml": "下列元素中会使碳钢容易产生冷脆性的是",
+      "correct": [
+        "D"
+      ]
+    },
+    {
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "options": [
+        {
+          "label": "A",
+          "html": "铁素体＋渗碳体"
+        },
+        {
+          "label": "B",
+          "html": "铁素体＋奥氏体"
+        },
+        {
+          "label": "C",
+          "html": "奥氏体＋渗碳体"
+        },
+        {
+          "label": "D",
+          "html": "珠光体＋渗碳体"
+        }
+      ],
+      "id": "ch01-single-06",
+      "chapterId": "ch01",
+      "pool": "key",
+      "family": "objective",
+      "source": {
+        "file": "第一章工程材料.txt",
+        "number": 6
+      },
+      "answerHtml": "A",
+      "explanationHtml": "珠光体由铁素体和渗碳体组成。",
+      "solutionBlocks": [],
+      "promptHtml": "珠光体是由下列哪两个成分组成的？",
+      "correct": [
+        "A"
+      ]
+    },
+    {
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "options": [
+        {
+          "label": "A",
+          "html": "铁素体＋渗碳体"
+        },
+        {
+          "label": "B",
+          "html": "铁素体＋奥氏体"
+        },
+        {
+          "label": "C",
+          "html": "奥氏体＋渗碳体"
+        },
+        {
+          "label": "D",
+          "html": "珠光体＋渗碳体"
+        }
+      ],
+      "id": "ch01-single-07",
+      "chapterId": "ch01",
+      "pool": "key",
+      "family": "objective",
+      "source": {
+        "file": "第一章工程材料.txt",
+        "number": 7
+      },
+      "answerHtml": "C",
+      "explanationHtml": "高温莱氏体是奥氏体与渗碳体的共晶组织。",
+      "solutionBlocks": [],
+      "promptHtml": "高温莱氏体是由下列哪两个成分组成的？",
+      "correct": [
+        "C"
+      ]
+    },
+    {
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "options": [
+        {
+          "label": "A",
+          "html": "铁素体＋渗碳体"
+        },
+        {
+          "label": "B",
+          "html": "铁素体＋奥氏体"
+        },
+        {
+          "label": "C",
+          "html": "奥氏体＋渗碳体"
+        },
+        {
+          "label": "D",
+          "html": "珠光体＋渗碳体"
+        }
+      ],
+      "id": "ch01-single-08",
+      "chapterId": "ch01",
+      "pool": "key",
+      "family": "objective",
+      "source": {
+        "file": "第一章工程材料.txt",
+        "number": 8
+      },
+      "answerHtml": "D",
+      "explanationHtml": "冷却后奥氏体发生共析转变，低温莱氏体由珠光体与渗碳体组成。",
+      "solutionBlocks": [],
+      "promptHtml": "低温莱氏体是由下列哪两个成分组成的？",
+      "correct": [
+        "D"
+      ]
+    },
+    {
+      "type": "short",
+      "typeLabel": "小简答",
+      "options": [],
+      "id": "ch01-short-01",
+      "chapterId": "ch01",
+      "pool": "key",
+      "family": "subjective",
+      "source": {
+        "file": "第一章工程材料.txt",
+        "number": 1
+      },
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "强度是材料在外力作用下，"
+        },
+        {
+          "number": 2,
+          "html": "抵抗变形和破坏的能力"
+        }
+      ],
+      "promptHtml": "【小简答】强度的定义是什么？（1 分）"
+    },
+    {
+      "type": "short",
+      "typeLabel": "小简答",
+      "options": [],
+      "id": "ch01-short-02",
+      "chapterId": "ch01",
+      "pool": "key",
+      "family": "subjective",
+      "source": {
+        "file": "第一章工程材料.txt",
+        "number": 2
+      },
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "硬度是材料抵抗"
+        },
+        {
+          "number": 2,
+          "html": "硬物压入的能力"
+        }
+      ],
+      "promptHtml": "【小简答】硬度的定义是什么？（1 分）"
+    },
+    {
+      "type": "short",
+      "typeLabel": "小简答",
+      "options": [],
+      "id": "ch01-short-03",
+      "chapterId": "ch01",
+      "pool": "key",
+      "family": "subjective",
+      "source": {
+        "file": "第一章工程材料.txt",
+        "number": 3
+      },
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "塑性是金属材料在外力作用下"
+        },
+        {
+          "number": 2,
+          "html": "产生塑性变形而不破坏的能力。"
+        }
+      ],
+      "promptHtml": "【小简答】塑性的定义是什么？（1 分）"
+    },
+    {
+      "type": "short",
+      "typeLabel": "小简答",
+      "options": [],
+      "id": "ch01-short-04",
+      "chapterId": "ch01",
+      "pool": "key",
+      "family": "subjective",
+      "source": {
+        "file": "第一章工程材料.txt",
+        "number": 4
+      },
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "冲击韧性指材料抵抗"
+        },
+        {
+          "number": 2,
+          "html": "冲击载荷的能力。"
+        }
+      ],
+      "promptHtml": "【小简答】冲击韧性的定义是什么？（1 分）"
+    },
+    {
+      "type": "short",
+      "typeLabel": "小简答",
+      "options": [],
+      "id": "ch01-short-05",
+      "chapterId": "ch01",
+      "pool": "key",
+      "family": "subjective",
+      "source": {
+        "file": "第一章工程材料.txt",
+        "number": 5
+      },
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "材料在无数次重复交变载荷作用下"
+        },
+        {
+          "number": 2,
+          "html": "而不致引起断裂的最大应力。"
+        }
+      ],
+      "promptHtml": "【小简答】疲劳强度的定义是什么？（1 分）"
+    },
+    {
+      "type": "short",
+      "typeLabel": "小简答",
+      "options": [],
+      "id": "ch01-short-06",
+      "chapterId": "ch01",
+      "pool": "key",
+      "family": "subjective",
+      "source": {
+        "file": "第一章工程材料.txt",
+        "number": 6
+      },
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "淬火后"
+        },
+        {
+          "number": 2,
+          "html": "高温回火的热处理称为调质处理。"
+        }
+      ],
+      "promptHtml": "【小简答】什么是调质处理？（2 分）"
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "options": [],
+      "id": "ch01-short-07",
+      "chapterId": "ch01",
+      "pool": "key",
+      "family": "subjective",
+      "source": {
+        "file": "第一章工程材料.txt",
+        "number": 7
+      },
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "在正火态碳钢中，随含碳量增加，硬度持续提高，伸长率和断面收缩率下降，冲击韧性下降，即塑性韧性降低。抗拉强度则先升高后降低。"
+        },
+        {
+          "number": 2,
+          "html": "含碳量低于约1%时，抗拉强度总体升高。亚共析范围内，软的铁素体减少，珠光体增多。珠光体中层片状渗碳体有强化作用，使强度硬度提高。"
+        },
+        {
+          "number": 3,
+          "html": "超过约1.0%后，沿晶界分布的网状二次渗碳体明显增多。它硬而脆，割裂基体，裂纹易沿晶界扩散，因此硬度仍升高，抗拉强度却显著下降。"
+        }
+      ],
+      "promptHtml": "【大简答】说明含碳量对正火态碳钢力学性能的影响，并从组织上解释原因。（6 分）"
     }
   ]
 };
