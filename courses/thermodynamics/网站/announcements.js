@@ -3,6 +3,11 @@ window.THERMO_ANNOUNCEMENTS = Object.freeze({
   startedAt: "2026-12-21",
   entries: [
     {
+      date: "2026-12-30",
+      summary: "第四章五轮复习新增 5 道思考题。",
+      items: [{tag: "新增", title: "第四章 · 理想气体混合物及湿空气", detail: "在第四章五轮打开两页讲义，结合焓湿图复习供暖、露点和相对湿度。"}]
+    },
+    {
       date: "2026-12-24",
       summary: "三轮老师指定重点大题新增第 13 至 23 题，现共 23 道。",
       items: [
