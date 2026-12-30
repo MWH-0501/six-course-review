@@ -87,7 +87,7 @@
   }
   function metric(c,i){
     if(i===0)return c.r1.excluded?null:state.r1[c.id]?100:0;
-    if(i===2)return round3Progress();
+    if(i===2)return null; // 真题只在全书统计
     const list=(i===1?smallQuestions.filter(examType):i===3?shortAnswerQuestions:cases).filter(q=>q.chapterId===c.id);
     if(!list.length)return null;
     const points=q=>i===3?shortAnswerPoints(q):i===4?sum(q.rules.map(r=>r.points)):1;
@@ -112,9 +112,9 @@
         return `<div class="metal-row"><span>${[h?'单选':'判断','简答',h?'工艺分析':'工艺卡片'][k]} · ${n} 分</span><span class="metal-track"><i style="width:${v||0}%"></i></span><b>${v==null?'待补题':fmt(v*limit/100)+' / '+fmt(limit)}</b></div>`;
       }).join('');
       total+=value;cap+=max;
-      return `<article><header><strong>${h?'热':'冷'}加工 <small>50 分</small></strong><b>复习 ${fmt(sum(Object.values(ROUND_INFO).map((r,i)=>r.weight*sideRound(h,i))))}%</b></header>${rows}</article>`;
+      return `<article><header><strong>${h?'热':'冷'}加工 <small>50 分</small></strong><b>复习 ${fmt(sectionProgress(i=>sideRound(h,i)))}%</b></header>${rows}</article>`;
     }).join('');
-    $("#metalBoard").innerHTML=`<header><h2>考试掌握度</h2><strong>${fmt(total)} / ${fmt(cap)} <small>已覆盖分值</small></strong></header><div class="metal-grid">${panels}</div><details><summary>题库覆盖 ${fmt(cap)} / 100 分 · 查看折算规则</summary>冷热各 50 分，暂按小题 10、简答 30、工艺 10 分。小题和简答按章节权重折算，工艺按专项评分折算。空缺不计入分母，非预测成绩。复习进度按轮次加权，三轮共用真题进度，四轮简答与工艺按 3∶1 分配，缺项时按已开放内容计算。新增题目后进度可能变化。<p>${chapters.map(c=>`${c.name} ${weight(c)}%`).join(' · ')}</p></details>`;
+    $("#metalBoard").innerHTML=`<header><h2>考试掌握度</h2><strong>${fmt(total)} / ${fmt(cap)} <small>已覆盖分值</small></strong></header><div class="metal-grid">${panels}</div><details><summary>题库覆盖 ${fmt(cap)} / 100 分 · 查看折算规则</summary>冷热各 50 分，暂按小题 10、简答 30、工艺 10 分。小题和简答按章节权重折算，工艺按专项评分折算。空缺不计入分母，非预测成绩。复习进度按轮次加权，三轮真题仅计入全书总进度（15%），章节和冷热加工分区只统计一、二、四轮。四轮简答与工艺按 3∶1 分配，缺项时按已开放内容计算。新增题目后进度可能变化。<p>${chapters.map(c=>`${c.name} ${weight(c)}%`).join(' · ')}</p></details>`;
   }
   function tabs(){
     $("#metalTabs").innerHTML=topics.map((name,i)=>{
@@ -754,8 +754,19 @@
     return blend(metric(chapter,3),metric(chapter,4))??0;
   }
 
+  function sectionProgress(getScore) {
+    let total = 0, weight = 0;
+    for (const [i, round] of [[0, ROUND_INFO.r1], [1, ROUND_INFO.r2], [3, ROUND_INFO.r4]]) {
+      const score = getScore(i);
+      if (score == null) continue;
+      total += score * round.weight;
+      weight += round.weight;
+    }
+    return weight ? total / weight : 0;
+  }
+
   function chapterProgress(chapter) {
-    const scores=[metric(chapter,0),metric(chapter,1),metric(chapter,2),blend(metric(chapter,3),metric(chapter,4))];const w=Object.values(ROUND_INFO).map((r,i)=>scores[i]==null?0:r.weight);return sum(scores.map((s,i)=>s*w[i]))/sum(w);
+    return sectionProgress(i=>i===3 ? blend(metric(chapter,3),metric(chapter,4)) : metric(chapter,i));
   }
 
   function questionChapterProgress(chapter) {
@@ -1275,13 +1286,11 @@
   }
 
   function renderChapterMatrix() {
-    const r3 = round3Progress();
     $("#chapterMatrixBody").innerHTML = chapters.map((chapter) => `
       <tr>
         <td class="matrix-name"><span class="matrix-chapter">${chapter.number}</span>${escapeHtml(chapter.name)} · ${weight(chapter)}%</td>
         <td>${chapter.r1.excluded ? "不设一轮" : state.r1[chapter.id] ? "已完成" : "待完成"}</td>
         <td>${metric(chapter,1)==null?"待补题":formatPercent(questionChapterProgress(chapter))}</td>
-        <td>${examPercent(r3)}</td>
         <td>${metric(chapter,3)==null&&metric(chapter,4)==null?"待补题":formatPercent(chapterRecitationProgress(chapter))}</td>
         <td class="matrix-overall">${formatPercent(chapterProgress(chapter))}</td>
       </tr>
