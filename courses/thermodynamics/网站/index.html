@@ -1201,7 +1201,7 @@
             { id: "ch4-ppt", label: "PPT 重点题", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
           ],
           r5: [
-            { id: "ch4-r5-qa", label: "重点思考题（5 题）", note: "4-4、4-7、4-8、4-10、4-11 · 仅题目，留有手写空间", type: "percent", href: "../题库/04_理想气体混合物及湿空气/五轮复习/第四章重点思考题.pdf?v=questions", resourceLabel: "打开思考题 PDF" }
+            { id: "ch4-r5-qa", label: "重点思考题（5 题）", note: "4-4、4-7、4-8、4-10、4-11 · 题目与手写解析", type: "percent", href: "../题库/04_理想气体混合物及湿空气/五轮复习/第四章重点思考题.pdf?v=questions", answerHref: "../题库/04_理想气体混合物及湿空气/五轮复习/第四章思考题手写解析.pdf", resourceLabel: "打开思考题 PDF" }
           ]
         }
       },
@@ -1856,7 +1856,7 @@
               ? "一轮 · 核心笔记 PDF"
               : `${roundInfo[round]?.label || round} · ${task.label}`;
             if (task.total) label += `（${task.total} 题）`;
-            resources.push({ href: task.href, label });
+            resources.push({ href: task.href, label }); if (task.answerHref) resources.push({ href: task.answerHref, label: "五轮 · 思考题手写解析" });
           } else if (task.total) {
             resources.push({
               label: `${roundInfo[round]?.label || round} · ${task.label}（${task.total} 题）`
@@ -2007,7 +2007,7 @@
           <div>
             <div class="task-title">${task.label}</div>
             <span class="task-note">${task.note}</span>
-            ${resource}
+            ${resource} ${task.answerHref ? `<a class="task-resource" href="${task.answerHref}" target="_blank" rel="noopener">打开手写解析 PDF</a>` : ""}
           </div>
           ${controls}
         </div>`;

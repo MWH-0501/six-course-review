@@ -4,8 +4,8 @@ window.THERMO_ANNOUNCEMENTS = Object.freeze({
   entries: [
     {
       date: "2026-12-30",
-      summary: "第四章五轮复习新增 5 道思考题。",
-      items: [{tag: "新增", title: "第四章 · 理想气体混合物及湿空气", detail: "在第四章五轮打开 5 道思考题，题面留有手写作答空间。"}]
+      summary: "第四章五轮复习新增 5 道思考题及手写解析。",
+      items: [{tag: "新增", title: "第四章 · 理想气体混合物及湿空气", detail: "第四章五轮已配齐 5 道思考题的手写解析。题目和解析可分别打开。"}]
     },
     {
       date: "2026-12-24",
