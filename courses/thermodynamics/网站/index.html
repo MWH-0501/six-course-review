@@ -280,7 +280,7 @@
     .task-title { font-size: 13px; font-weight: 700; }
     .task-note { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 500; }
     .task-controls { display: flex; gap: 8px; align-items: center; }
-    .task-controls input[type="range"] { width: 100%; accent-color: var(--navy); }
+    .task-controls span:only-child { grid-column: 1 / -1; text-align: right; color: var(--muted); }
     .check-control { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--navy); font-size: 12px; font-weight: 750; cursor: pointer; }
     .check-control input { width: 18px; height: 18px; accent-color: var(--navy); }
     .task-resource { display: inline-flex; margin-top: 5px; color: var(--navy); font-size: 11px; font-weight: 750; text-decoration: underline; text-underline-offset: 2px; }
@@ -299,7 +299,7 @@
     .set-list { display: grid; gap: 10px; }
     .set-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) 62px auto; gap: 10px; align-items: center; }
     .set-row label { font-weight: 700; font-size: 13px; }
-    .set-row input { width: 100%; accent-color: var(--navy); }
+    .set-row input { width: 100%; max-width: 110px; padding: 7px; border: 1px solid #bcc6ce; border-radius: 8px; font: inherit; text-align: center; }
     .set-row b { text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
     .set-pdf { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 6px 11px; border: 1px solid var(--navy); border-radius: 10px; color: var(--navy); background: #fff; font-size: 12px; font-weight: 800; text-decoration: none; white-space: nowrap; }
     .set-pdf:hover { color: #fff; background: var(--navy); }
@@ -973,7 +973,7 @@
       <div class="section-head">
         <div>
           <h2>逐章执行</h2>
-          <p>一轮笔记按章打卡；百分比项用于其余轮次，计数项按实际完成题数累计</p>
+          <p>一轮笔记按章打卡；已录入的题组按完成题数计，百分比自动换算</p>
         </div>
       </div>
       <div class="chapter-grid" id="chapterGrid"></div>
@@ -1036,9 +1036,9 @@
             <span class="weight-pill">三轮内部 60%</span>
           </div>
           <div class="set-list">
-            <div class="set-row"><label for="j2026">判断题</label><input id="j2026" data-test-id="j2026" type="range" min="0" max="20" step="1" value="0"><b id="j2026Value">0/20</b><a class="set-pdf" href="../题库/三轮小题/工程热力学_三轮小题_判断题.pdf" target="_blank" rel="noopener">题册 PDF</a></div>
-            <div class="set-row"><label for="c2026">选择题</label><input id="c2026" data-test-id="c2026" type="range" min="0" max="20" step="1" value="0"><b id="c2026Value">0/20</b><a class="set-pdf" href="../题库/三轮小题/工程热力学_三轮小题_选择题.pdf" target="_blank" rel="noopener">题册 PDF</a></div>
-            <div class="set-row"><label for="s2026">简答题</label><input id="s2026" data-test-id="s2026" type="range" min="0" max="23" step="1" value="0"><b id="s2026Value">0/23</b><a class="set-pdf" href="../题库/三轮小题/工程热力学_三轮小题_简答题.pdf" target="_blank" rel="noopener">题册 PDF</a></div>
+            <div class="set-row"><label for="j2026">判断题</label><input id="j2026" data-test-id="j2026" type="number" inputmode="numeric" min="0" max="20" step="1" value="0"><b id="j2026Value">0/20</b><a class="set-pdf" href="../题库/三轮小题/工程热力学_三轮小题_判断题.pdf" target="_blank" rel="noopener">题册 PDF</a></div>
+            <div class="set-row"><label for="c2026">选择题</label><input id="c2026" data-test-id="c2026" type="number" inputmode="numeric" min="0" max="20" step="1" value="0"><b id="c2026Value">0/20</b><a class="set-pdf" href="../题库/三轮小题/工程热力学_三轮小题_选择题.pdf" target="_blank" rel="noopener">题册 PDF</a></div>
+            <div class="set-row"><label for="s2026">简答题</label><input id="s2026" data-test-id="s2026" type="number" inputmode="numeric" min="0" max="23" step="1" value="0"><b id="s2026Value">0/23</b><a class="set-pdf" href="../题库/三轮小题/工程热力学_三轮小题_简答题.pdf" target="_blank" rel="noopener">题册 PDF</a></div>
           </div>
         </article>
       </div>
@@ -1082,7 +1082,7 @@
 
         <article class="card settings-card">
           <h3>备份与恢复</h3>
-          <p>每个学号使用独立空间。导出的 JSON 包含当前学号的百分比、题数、2026 秋三轮三套题组计数及老师指定重点大题逐题打卡记录。</p>
+          <p>每个学号使用独立空间。导出的 JSON 包含当前学号的打卡记录、题数、2026 秋三轮三套题组计数及老师指定重点大题逐题打卡记录。</p>
           <div class="button-row">
             <button class="btn primary" id="exportBtn" type="button">导出进度备份</button>
             <label class="btn" for="importFile">导入备份</label>
@@ -1132,16 +1132,16 @@
             { id: "ch1-r1-notes", label: "一轮核心笔记", note: "系统分类、状态与平衡、热力学能与焓、准静态与可逆、功和热、循环指标", type: "check", href: "../题库/01_基本概念及定义/一轮复习/工热第一章重点笔记.pdf", resourceLabel: "打开核心笔记 PDF" }
           ],
           r2: [
-            { id: "ch1-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+            { id: "ch1-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "pending" }
           ],
           r3: [
-            { id: "ch1-watch", label: "本章考前重点留心题", note: "待老师题源细分为 0/20", type: "percent" }
+            { id: "ch1-watch", label: "本章考前重点留心题", note: "待老师题源细分", type: "pending" }
           ],
           r4: [
-            { id: "ch1-ppt", label: "PPT 重点题", note: "当前材料未单列", type: "percent" }
+            { id: "ch1-ppt", label: "PPT 重点题", note: "当前材料未单列", type: "pending" }
           ],
           r5: [
-            { id: "ch1-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
+            { id: "ch1-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "pending" }
           ]
         }
       },
@@ -1155,13 +1155,13 @@
             { id: "ch2-r2-homework", label: "二轮作业题", note: "2026-12-23 新收录 4 题：氧气活塞最大速度、密闭房间温升、压气机功与功率、汽轮机功率", total: 4, href: "../题库/02_热力学第一定律/02_热力学第一定律_二轮作业题.pdf", resourceLabel: "打开本章 PDF" }
           ],
           r3: [
-            { id: "ch2-watch", label: "本章考前重点留心题", note: "待老师题源细分为 0/20", type: "percent" }
+            { id: "ch2-watch", label: "本章考前重点留心题", note: "待老师题源细分", type: "pending" }
           ],
           r4: [
-            { id: "ch2-ppt", label: "PPT 课堂重点题", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+            { id: "ch2-ppt", label: "PPT 课堂重点题", note: "2026-12-08 起重新统计，当前尚未录入", type: "pending" }
           ],
           r5: [
-            { id: "ch2-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
+            { id: "ch2-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "pending" }
           ]
         }
       },
@@ -1172,16 +1172,16 @@
             { id: "ch3-r1-notes", label: "一轮核心笔记", note: "理想气体比热与焓、熵变，水蒸气表线性插值、定压汽化、干度、“一点二线三区五态”与 h-s 图", type: "check", href: "../题库/03_气体和蒸汽的性质/一轮复习/工热第三章笔记.pdf", resourceLabel: "打开核心笔记 PDF" }
           ],
           r2: [
-            { id: "ch3-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+            { id: "ch3-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "pending" }
           ],
           r3: [
-            { id: "ch3-watch", label: "本章考前重点留心题", note: "待老师题源细分为 0/20", type: "percent" }
+            { id: "ch3-watch", label: "本章考前重点留心题", note: "待老师题源细分", type: "pending" }
           ],
           r4: [
-            { id: "ch3-ppt", label: "PPT 重点题", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+            { id: "ch3-ppt", label: "PPT 重点题", note: "2026-12-08 起重新统计，当前尚未录入", type: "pending" }
           ],
           r5: [
-            { id: "ch3-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
+            { id: "ch3-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "pending" }
           ]
         }
       },
@@ -1195,13 +1195,13 @@
             { id: "ch4-r2-homework", label: "二轮作业题", note: "2026-12-23 新收录 3 题：混合物成分、湿空气状态参数表、含湿量相对变化率", total: 3, href: "../题库/04_理想气体混合物及湿空气/04_理想气体混合物及湿空气_二轮作业题.pdf", resourceLabel: "打开本章 PDF" }
           ],
           r3: [
-            { id: "ch4-watch", label: "本章考前重点留心题", note: "待老师题源细分为 0/20", type: "percent" }
+            { id: "ch4-watch", label: "本章考前重点留心题", note: "待老师题源细分", type: "pending" }
           ],
           r4: [
-            { id: "ch4-ppt", label: "PPT 重点题", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+            { id: "ch4-ppt", label: "PPT 重点题", note: "2026-12-08 起重新统计，当前尚未录入", type: "pending" }
           ],
           r5: [
-            { id: "ch4-r5-qa", label: "重点思考题（5 题）", note: "4-4、4-7、4-8、4-10、4-11 · 题目与手写解析", type: "percent", href: "../题库/04_理想气体混合物及湿空气/五轮复习/第四章重点思考题.pdf?v=questions", answerHref: "../题库/04_理想气体混合物及湿空气/五轮复习/第四章思考题手写解析.pdf", resourceLabel: "打开思考题 PDF" }
+            { id: "ch4-r5-qa", label: "重点思考题", total: 5, note: "4-4、4-7、4-8、4-10、4-11 · 题目与手写解析", href: "../题库/04_理想气体混合物及湿空气/五轮复习/第四章重点思考题.pdf?v=questions", answerHref: "../题库/04_理想气体混合物及湿空气/五轮复习/第四章思考题手写解析.pdf", resourceLabel: "打开思考题 PDF" }
           ]
         }
       },
@@ -1212,16 +1212,16 @@
             { id: "ch5-r1-notes", label: "一轮核心笔记", note: "多变过程方程与指数、p-v/T-s 图、功/技术功/热量与热力学能符号、状态方向判读", type: "check", href: "../题库/05_基本热力过程/一轮复习/工热第五章笔记.pdf", resourceLabel: "打开核心笔记 PDF" }
           ],
           r2: [
-            { id: "ch5-homework", label: "课后作业", note: "当前未找到此章独立作业题源", type: "percent" }
+            { id: "ch5-homework", label: "课后作业", note: "当前未找到此章独立作业题源", type: "pending" }
           ],
           r3: [
-            { id: "ch5-watch", label: "本章考前重点留心题", note: "待老师题源细分为 0/20", type: "percent" }
+            { id: "ch5-watch", label: "本章考前重点留心题", note: "待老师题源细分", type: "pending" }
           ],
           r4: [
             { id: "ch5-ppt", label: "PPT 课堂重点题", note: "2026-12-08 新录基本概念理解题 2 题", total: 2, href: "../题库/05_基本热力过程/05_基本热力过程_PPT重点题.pdf", resourceLabel: "打开本章 PDF" }
           ],
           r5: [
-            { id: "ch5-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
+            { id: "ch5-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "pending" }
           ]
         }
       },
@@ -1235,14 +1235,14 @@
             { id: "ch6-r2-homework", label: "二轮作业题", note: "绝热线不相交的证明、热机循环的可逆性与最大净功、燃气轮机绝热膨胀、水放热时的能量贬值", total: 5, href: "../题库/06_热力学第二定律/06_热力学第二定律_二轮作业题.pdf", resourceLabel: "打开本章 PDF" }
           ],
           r3: [
-            { id: "ch6-watch", label: "本章考前重点留心题", note: "待老师题源细分为 0/20", type: "percent" },
-            { id: "ch6-daily1", label: "每日一练（课外练习 1）", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+            { id: "ch6-watch", label: "本章考前重点留心题", note: "待老师题源细分", type: "pending" },
+            { id: "ch6-daily1", label: "每日一练（课外练习 1）", note: "2026-12-08 起重新统计，当前尚未录入", type: "pending" }
           ],
           r4: [
             { id: "ch6-ppt", label: "PPT 课堂重点题", note: "2026-12-08 新录 8 题", total: 8, href: "../题库/06_热力学第二定律/06_热力学第二定律_PPT重点题.pdf", resourceLabel: "打开本章 PDF" }
           ],
           r5: [
-            { id: "ch6-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
+            { id: "ch6-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "pending" }
           ]
         }
       },
@@ -1253,16 +1253,16 @@
             { id: "ch7-r1-notes", label: "一轮核心笔记", note: "稳定流动基本方程与声速、马赫数，喷管计算，绝热节流与焦耳—汤姆孙效应，湿空气热力过程", type: "check", href: "../题库/07_气体与蒸汽的流动/一轮复习/工热第七章笔记.pdf", resourceLabel: "打开核心笔记 PDF" }
           ],
           r2: [
-            { id: "ch7-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+            { id: "ch7-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "pending" }
           ],
           r3: [
-            { id: "ch7-watch", label: "本章考前重点留心题", note: "待老师题源细分为 0/20", type: "percent" }
+            { id: "ch7-watch", label: "本章考前重点留心题", note: "待老师题源细分", type: "pending" }
           ],
           r4: [
-            { id: "ch7-ppt", label: "PPT 课堂重点题", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+            { id: "ch7-ppt", label: "PPT 课堂重点题", note: "2026-12-08 起重新统计，当前尚未录入", type: "pending" }
           ],
           r5: [
-            { id: "ch7-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
+            { id: "ch7-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "pending" }
           ]
         }
       },
@@ -1273,16 +1273,16 @@
             { id: "ch8-r1-notes", label: "一轮核心笔记", note: "单级与多级活塞式压气机、叶轮式压气机", type: "check", href: "../题库/08_压气机/一轮复习/工热第八章压气机核心笔记.pdf", resourceLabel: "打开核心笔记 PDF" }
           ],
           r2: [
-            { id: "ch8-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "percent" }
+            { id: "ch8-homework", label: "课后作业", note: "2026-12-08 起重新统计，当前尚未录入", type: "pending" }
           ],
           r3: [
-            { id: "ch8-watch", label: "本章考前重点留心题", note: "待老师题源细分为 0/20", type: "percent" }
+            { id: "ch8-watch", label: "本章考前重点留心题", note: "待老师题源细分", type: "pending" }
           ],
           r4: [
             { id: "ch8-ppt", label: "PPT 课堂重点题", note: "2026-12-11 累计新录 11 题", total: 11, href: "../题库/08_压气机/08_压气机_PPT重点题.pdf", resourceLabel: "打开本章 PDF" }
           ],
           r5: [
-            { id: "ch8-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
+            { id: "ch8-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "pending" }
           ]
         }
       },
@@ -1296,13 +1296,13 @@
             { id: "ch9-r2-book", label: "二轮题", note: "2026-12-16 新收录 1 题：内可逆狄塞尔循环", total: 1, href: "../题库/09_气体动力循环/09_气体动力循环_二轮题.pdf", resourceLabel: "打开本章 PDF" }
           ],
           r3: [
-            { id: "ch9-watch", label: "本章考前重点留心题", note: "初始模板；待录入老师考前重点题", type: "percent" }
+            { id: "ch9-watch", label: "本章考前重点留心题", note: "初始模板；待录入老师考前重点题", type: "pending" }
           ],
           r4: [
-            { id: "ch9-ppt", label: "PPT 课堂重点题", note: "初始模板；待录入课堂 PPT 重点题", type: "percent" }
+            { id: "ch9-ppt", label: "PPT 课堂重点题", note: "初始模板；待录入课堂 PPT 重点题", type: "pending" }
           ],
           r5: [
-            { id: "ch9-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
+            { id: "ch9-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "pending" }
           ]
         }
       },
@@ -1316,13 +1316,13 @@
             { id: "ch10-r2-homework", label: "二轮作业题", note: "2026-12-18 新收录 1 题：朗肯循环的功、热量、热效率与㶲损失", total: 1, href: "../题库/10_蒸汽动力循环/10_蒸汽动力循环_二轮作业题.pdf", resourceLabel: "打开本章 PDF" }
           ],
           r3: [
-            { id: "ch10-watch", label: "本章考前重点留心题", note: "初始模板；待录入老师考前重点题", type: "percent" }
+            { id: "ch10-watch", label: "本章考前重点留心题", note: "初始模板；待录入老师考前重点题", type: "pending" }
           ],
           r4: [
-            { id: "ch10-ppt", label: "PPT 课堂重点题", note: "初始模板；待录入课堂 PPT 重点题", type: "percent" }
+            { id: "ch10-ppt", label: "PPT 课堂重点题", note: "初始模板；待录入课堂 PPT 重点题", type: "pending" }
           ],
           r5: [
-            { id: "ch10-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
+            { id: "ch10-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "pending" }
           ]
         }
       },
@@ -1336,13 +1336,13 @@
             { id: "ch11-r1-notes", label: "一轮核心笔记", note: "逆布雷顿压缩空气制冷、回热强化、逆朗肯蒸气压缩制冷及两类循环比较", type: "check", href: "../题库/11_制冷循环/一轮复习/工热第十一章笔记.pdf", resourceLabel: "打开核心笔记 PDF" }
           ],
           r3: [
-            { id: "ch11-watch", label: "本章考前重点留心题", note: "初始模板；待录入老师考前重点题", type: "percent" }
+            { id: "ch11-watch", label: "本章考前重点留心题", note: "初始模板；待录入老师考前重点题", type: "pending" }
           ],
           r4: [
-            { id: "ch11-ppt", label: "PPT 课堂重点题", note: "初始模板；待录入课堂 PPT 重点题", type: "percent" }
+            { id: "ch11-ppt", label: "PPT 课堂重点题", note: "初始模板；待录入课堂 PPT 重点题", type: "pending" }
           ],
           r5: [
-            { id: "ch11-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
+            { id: "ch11-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "pending" }
           ]
         }
       },
@@ -1356,13 +1356,13 @@
             { id: "ch12-r1-notes", label: "手写章节笔记", note: "范德瓦耳斯方程、压缩因子与对应态原理", type: "check" }
           ],
           r3: [
-            { id: "ch12-watch", label: "本章考前重点留心题", note: "初始模板；待录入老师考前重点题", type: "percent" }
+            { id: "ch12-watch", label: "本章考前重点留心题", note: "初始模板；待录入老师考前重点题", type: "pending" }
           ],
           r4: [
-            { id: "ch12-ppt", label: "PPT 课堂重点题", note: "初始模板；待录入课堂 PPT 重点题", type: "percent" }
+            { id: "ch12-ppt", label: "PPT 课堂重点题", note: "初始模板；待录入课堂 PPT 重点题", type: "pending" }
           ],
           r5: [
-            { id: "ch12-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "percent" }
+            { id: "ch12-r5-qa", label: "重点思考/简答题", note: "初始模板；待录入本章重点思考题与简答题", type: "pending" }
           ]
         }
       }
@@ -1673,7 +1673,7 @@
         });
       });
       return {
-        version: 4,
+        version: 5,
         values,
         tests: Object.fromEntries(testDefs.map(test => [test.id, 0])),
         bigQuestions: Object.fromEntries(bigQuestionDefs.map(question => [question.id, false])),
@@ -1690,6 +1690,11 @@
         const parsed = JSON.parse(raw);
         const sourceVersion = Number(parsed.version) || 1;
         const values = { ...fallback.values, ...(parsed.values || {}) };
+        const qaKey = "ch4-r5-qa";
+        if (sourceVersion < 5) values[qaKey] = Math.round(clamp(values[qaKey],0,100)/20);
+        for (const chapter of chapters) for (const task of Object.values(chapter.tasks).flat()) {
+          if (task.total) values[task.id] = Math.round(clamp(values[task.id],0,task.total));
+        }
         if (sourceVersion < 2) {
           values["ch8-r1-notes"] = 1;
         }
@@ -1700,7 +1705,7 @@
           ? { ...fallback.bigQuestions }
           : { ...fallback.bigQuestions, ...(parsed.bigQuestions || {}) };
         return {
-          version: Math.max(4, sourceVersion),
+          version: Math.max(5, sourceVersion),
           values,
           tests,
           bigQuestions,
@@ -1995,10 +2000,7 @@
             </div>
             <span class="task-value">${valueText}</span>
           </div>`
-        : `<div class="task-controls">
-            <input type="range" min="0" max="100" step="5" value="${raw}" data-task-id="${task.id}" aria-label="${task.label} 完成百分比">
-            <span class="task-value">${valueText}</span>
-          </div>`;
+        : `<div class="task-controls"><span>待录入题量${raw ? " · 原进度 " + raw + "%" : ""}</span></div>`;
       const resource = task.href
         ? `<a class="task-resource" href="${task.href}" target="_blank" rel="noopener">${task.resourceLabel || "打开资料"}</a>`
         : "";
@@ -2108,11 +2110,15 @@
       const task = chapters.flatMap(chapter => Object.values(chapter.tasks).flat()).find(item => item.id === id);
       if (!task) return;
       const maximum = task.type === "check" ? 1 : (task.total || 100);
-      state.values[id] = clamp(value, 0, maximum);
+      if (task.type === "pending") return;
+      state.values[id] = Math.round(clamp(value, 0, maximum));
       saveState();
     }
 
-    document.addEventListener("input", event => {
+    document.addEventListener("keydown", event => {
+      if (event.key === "Enter" && event.target.type === "number") event.target.blur();
+    });
+    document.addEventListener("change", event => {
       const bigQuestionId = event.target.dataset.bigQuestionId;
       if (bigQuestionId) {
         if (!bigQuestionDefs.some(question => question.id === bigQuestionId)) return;
@@ -2125,7 +2131,7 @@
       if (testId) {
         const test = testDefs.find(item => item.id === testId);
         if (!test) return;
-        state.tests[testId] = clamp(event.target.value, 0, test.total);
+        state.tests[testId] = Math.round(clamp(event.target.value, 0, test.total));
         const label = document.getElementById(testId + "Value");
         if (label) label.textContent = `${state.tests[testId]}/${test.total}`;
         saveState();
@@ -2238,6 +2244,11 @@
         const fallback = defaultState();
         const sourceVersion = Number(parsed.version) || 1;
         const values = { ...fallback.values, ...(parsed.values || {}) };
+        const qaKey = "ch4-r5-qa";
+        if (sourceVersion < 5) values[qaKey] = Math.round(clamp(values[qaKey],0,100)/20);
+        for (const chapter of chapters) for (const task of Object.values(chapter.tasks).flat()) {
+          if (task.total) values[task.id] = Math.round(clamp(values[task.id],0,task.total));
+        }
         if (sourceVersion < 2) {
           values["ch8-r1-notes"] = 1;
         }
@@ -2248,7 +2259,7 @@
           ? { ...fallback.bigQuestions }
           : { ...fallback.bigQuestions, ...(parsed.bigQuestions || {}) };
         state = {
-          version: Math.max(4, sourceVersion),
+          version: Math.max(5, sourceVersion),
           values,
           tests,
           bigQuestions,
