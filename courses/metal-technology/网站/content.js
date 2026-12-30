@@ -456,7 +456,7 @@ window.METAL_REVIEW_CONTENT = {
         "judgment": {
           "total": 1,
           "texFile": null,
-          "pdfFile": null
+          "pdfFile": "assets/ch08-judgment.pdf"
         },
         "short": {
           "total": 5,
