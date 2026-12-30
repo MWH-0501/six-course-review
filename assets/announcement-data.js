@@ -58,6 +58,9 @@ window.REVIEW_UPDATES = {
     }
   ],
   "fluid-mechanics": [
+    { date: "2026-12-30", items: [
+      { tag: "新增", title: "开放思考题专栏", detail: "思考题与简答题将在专栏中分章收录，暂未添加题目，不影响五轮进度。" }
+    ] },
     {
       date: "2026-12-25",
       items: [
