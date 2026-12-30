@@ -1060,7 +1060,7 @@
               <div class="note-task">
                 <div class="note-task-copy">
                   <b>本章重点总结与手写笔记</b>
-                  <span>${chapter.r1.noteFile ? "笔记附件已归档，可随时打开复习。" : "附件入口已预留，收到手写笔记后会附在这里。"}</span>
+                  ${chapter.id==="ch06" ? `<span style="color:#99441b;font-weight:700">笔记不全，主要看第六章简答题部分背诵</span><a class="resource-link" href="assets/ch06-short.pdf" target="_blank" rel="noopener">第六章简答题 ↗</a>` : `<span>${chapter.r1.noteFile ? "笔记附件已归档，可随时打开复习。" : "附件入口已预留，收到手写笔记后会附在这里。"}</span>`}
                 </div>
                 <div class="task-actions">
                   ${resourceLink(chapter.r1.noteFile, chapter.r1.noteLabel || "打开笔记")}

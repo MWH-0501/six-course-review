@@ -285,8 +285,8 @@ window.METAL_REVIEW_CONTENT = {
         "孔加工"
       ],
       "r1": {
-        "noteFile": null,
-        "noteLabel": null
+        "noteFile": "assets/ch06-notes.pdf",
+        "noteLabel": "打开部分笔记 · 6 页"
       },
       "r2": {
         "choice": {
