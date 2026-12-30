@@ -459,15 +459,16 @@ window.METAL_REVIEW_CONTENT = {
           "pdfFile": null
         },
         "short": {
-          "total": 4,
+          "total": 5,
           "pointsByQuestion": [
             6,
             6,
             6,
-            6
+            6,
+            4
           ],
           "texFile": null,
-          "pdfFile": "../资料/二轮重点题/第08章_特种加工/简答题/简答题.pdf"
+          "pdfFile": "assets/ch08-short.pdf"
         }
       }
     },

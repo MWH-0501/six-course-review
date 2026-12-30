@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 247,
+    "total": 248,
     "byPool": {
       "quiz": 74,
-      "key": 173
+      "key": 174
     },
     "byFamily": {
       "objective": 150,
-      "subjective": 97
+      "subjective": 98
     },
     "byType": {
       "single": 54,
       "multiple": 44,
       "judgment": 52,
-      "short": 97
+      "short": 98
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -7967,6 +7967,32 @@ window.METAL_REVIEW_QUIZ = {
         }
       ],
       "promptHtml": "【大简答】说明含碳量对正火态碳钢力学性能的影响，并从组织上解释原因。（6 分）"
+    },
+    {
+      "id": "ch08-short-05",
+      "pool": "key",
+      "family": "subjective",
+      "chapterId": "ch08",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】什么是特种加工？列举几种常见的特种加工。（4 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "定义",
+          "html": "特种加工是相对传统切削加工而言的，是直接利用电能、光能、声能或电化学能等能量形式对工件进行加工的各种方法的总称。"
+        },
+        {
+          "label": "常见方法",
+          "html": "特种加工主要有：电火花加工，超声加工，激光加工，电解加工。"
+        }
+      ],
+      "source": {
+        "number": 5,
+        "file": "第八章特种加工补充题"
+      }
     }
   ]
 };
