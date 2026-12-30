@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-26.4",
+  "version": "2026-12-30.176",
   "generatedFrom": "离线题库数据（TeX 维护源已按下架要求删除）",
   "pools": {
     "quiz": {
@@ -45,19 +45,19 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 231,
+    "total": 232,
     "byPool": {
       "quiz": 74,
-      "key": 157
+      "key": 158
     },
     "byFamily": {
-      "objective": 141,
+      "objective": 142,
       "subjective": 90
     },
     "byType": {
       "single": 46,
       "multiple": 44,
-      "judgment": 51,
+      "judgment": 52,
       "short": 90
     },
     "sourceHashes": {
@@ -7477,6 +7477,25 @@ window.METAL_REVIEW_QUIZ = {
       },
       "answerHtml": "",
       "explanationHtml": ""
+    },
+    {
+      "family": "objective",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "激光加工不能加工真空中的工件。",
+      "correct": false,
+      "answerHtml": "错误",
+      "solutionBlocks": [],
+      "explanationHtml": "激光可以在真空中传播，聚焦后能将能量传递给工件，因此可在真空中加工。",
+      "id": "ch08-judgment-01",
+      "pool": "key",
+      "chapterId": "ch08",
+      "options": [],
+      "source": {
+        "number": 1,
+        "file": "特种加工补充判断题",
+        "originalNumber": 1
+      }
     }
   ]
 };
