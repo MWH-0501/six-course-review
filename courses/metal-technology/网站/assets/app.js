@@ -2273,19 +2273,19 @@
       </div>
       <section class="sa-print-library" aria-labelledby="recitePrintTitle">
         <div class="sa-print-heading">
-          <div><span class="section-kicker">DOWNLOAD · PRINT · RECITE</span><h2 id="recitePrintTitle">简答题 PDF · 下载打印背诵</h2><p>四轮全部简答重点题按章成册，题干与参考答案均已排版为 A4 打印版。</p></div>
+          <div><span class="section-kicker">DOWNLOAD · PRINT · RECITE</span><h2 id="recitePrintTitle">简答题 PDF · 预览与打印</h2><p>四轮全部简答重点题按章成册，题干与参考答案均已排版为 A4 打印版。</p></div>
           <span class="sa-print-pill">${printDocs.length} 份 PDF · ${stats.total} 题 · ${formatPoints(stats.maxPoints)} 分</span>
         </div>
         <div class="sa-print-grid">
           ${printDocs.map(({ chapter, pdfFile, stats: chapterStats }) => `
-            <a class="sa-print-card is-${chapter.id}" href="${escapeHtml(pdfFile)}" download="${escapeHtml(`金属工艺学_第${chapter.number}章_${chapter.name}_简答题_下载打印版.pdf`)}" target="_blank" rel="noopener">
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center"><a class="sa-print-card is-${chapter.id}" href="${escapeHtml(pdfFile)}" target="_blank" rel="noopener">
               <span class="sa-print-index">${chapter.number}</span>
               <span class="sa-print-copy"><small>第${chapter.number}章 · 重点简答</small><strong>${escapeHtml(chapter.name)} · 简答题</strong><em>${chapterStats.total} 道题 · 共 ${formatPoints(chapterStats.maxPoints)} 分 · 含参考答案</em></span>
-              <b>下载 / 打印 PDF <i>↗</i></b>
-            </a>
+              <b>预览 PDF <i>↗</i></b>
+            </a><a class="mini-resource" href="${escapeHtml(pdfFile)}" download="第${chapter.number}章_${escapeHtml(chapter.name)}_简答题.pdf">下载</a></div>
           `).join("")}
         </div>
-        <p class="sa-print-note">点击章节卡片即可下载或打开 PDF；A4 版式可直接打印，建议打印后配合上方抽背与错题重刷使用。</p>
+        <p class="sa-print-note">点击章节卡片在新标签页预览，点击右侧「下载」保存 PDF。</p>
       </section>
       <section class="sa-setup-card">
         <div class="sa-setup-heading">

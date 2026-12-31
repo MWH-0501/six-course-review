@@ -47,8 +47,8 @@ window.METAL_REVIEW_QUIZ = {
   "meta": {
     "total": 248,
     "byPool": {
-      "quiz": 74,
-      "key": 174
+      "quiz": 89,
+      "key": 159
     },
     "byFamily": {
       "objective": 150,
@@ -1410,7 +1410,7 @@ window.METAL_REVIEW_QUIZ = {
     },
     {
       "id": "ch03-single-01",
-      "pool": "key",
+      "pool": "quiz",
       "family": "objective",
       "chapterId": "ch03",
       "type": "single",
@@ -1443,7 +1443,7 @@ window.METAL_REVIEW_QUIZ = {
     },
     {
       "id": "ch03-single-02",
-      "pool": "key",
+      "pool": "quiz",
       "family": "objective",
       "chapterId": "ch03",
       "type": "single",
@@ -1480,7 +1480,7 @@ window.METAL_REVIEW_QUIZ = {
     },
     {
       "id": "ch03-single-03",
-      "pool": "key",
+      "pool": "quiz",
       "family": "objective",
       "chapterId": "ch03",
       "type": "single",
@@ -1513,7 +1513,7 @@ window.METAL_REVIEW_QUIZ = {
     },
     {
       "id": "ch03-single-04",
-      "pool": "key",
+      "pool": "quiz",
       "family": "objective",
       "chapterId": "ch03",
       "type": "single",
@@ -1546,7 +1546,7 @@ window.METAL_REVIEW_QUIZ = {
     },
     {
       "id": "ch03-single-05",
-      "pool": "key",
+      "pool": "quiz",
       "family": "objective",
       "chapterId": "ch03",
       "type": "single",
@@ -1579,7 +1579,7 @@ window.METAL_REVIEW_QUIZ = {
     },
     {
       "id": "ch03-single-06",
-      "pool": "key",
+      "pool": "quiz",
       "family": "objective",
       "chapterId": "ch03",
       "type": "single",
@@ -1612,7 +1612,7 @@ window.METAL_REVIEW_QUIZ = {
     },
     {
       "id": "ch03-single-07",
-      "pool": "key",
+      "pool": "quiz",
       "family": "objective",
       "chapterId": "ch03",
       "type": "single",
@@ -1645,7 +1645,7 @@ window.METAL_REVIEW_QUIZ = {
     },
     {
       "id": "ch03-single-08",
-      "pool": "key",
+      "pool": "quiz",
       "family": "objective",
       "chapterId": "ch03",
       "type": "single",
@@ -1678,7 +1678,7 @@ window.METAL_REVIEW_QUIZ = {
     },
     {
       "id": "ch03-single-09",
-      "pool": "key",
+      "pool": "quiz",
       "family": "objective",
       "chapterId": "ch03",
       "type": "single",
@@ -1711,7 +1711,7 @@ window.METAL_REVIEW_QUIZ = {
     },
     {
       "id": "ch03-single-10",
-      "pool": "key",
+      "pool": "quiz",
       "family": "objective",
       "chapterId": "ch03",
       "type": "single",
@@ -1748,7 +1748,7 @@ window.METAL_REVIEW_QUIZ = {
     },
     {
       "id": "ch03-single-11",
-      "pool": "key",
+      "pool": "quiz",
       "family": "objective",
       "chapterId": "ch03",
       "type": "single",
@@ -1785,7 +1785,7 @@ window.METAL_REVIEW_QUIZ = {
     },
     {
       "id": "ch03-single-12",
-      "pool": "key",
+      "pool": "quiz",
       "family": "objective",
       "chapterId": "ch03",
       "type": "single",
@@ -1822,7 +1822,7 @@ window.METAL_REVIEW_QUIZ = {
     },
     {
       "id": "ch03-single-13",
-      "pool": "key",
+      "pool": "quiz",
       "family": "objective",
       "chapterId": "ch03",
       "type": "single",
@@ -1855,7 +1855,7 @@ window.METAL_REVIEW_QUIZ = {
     },
     {
       "id": "ch03-single-14",
-      "pool": "key",
+      "pool": "quiz",
       "family": "objective",
       "chapterId": "ch03",
       "type": "single",
@@ -1892,7 +1892,7 @@ window.METAL_REVIEW_QUIZ = {
     },
     {
       "id": "ch03-single-15",
-      "pool": "key",
+      "pool": "quiz",
       "family": "objective",
       "chapterId": "ch03",
       "type": "single",
