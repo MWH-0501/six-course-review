@@ -402,8 +402,15 @@
       .sort((a, b) => new Date(a.exam) - new Date(b.exam))[0] || [...courses].sort((a, b) => new Date(b.exam) - new Date(a.exam))[0];
   }
 
-  function dailyQuote() {
-    const now = new Date();
+  const metalQuotes = [
+    "如果直面金属工艺学是天命，那我们将证明我命由我不由天",
+    "金属工艺学确实很难，但是这一次，它拦不住我们",
+    "所有的坚持与努力都将证明，我们一次次地创造着奇迹",
+    "金属工艺学，这一次，你拦不住我们"
+];
+  function dailyQuote(now = new Date()) {
+    const day = (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 11, 31)) / 86400000;
+    if (metalQuotes[day]) return [metalQuotes[day], "金属工艺学 · 考前寄语"];
     const seed = now.getFullYear() * 372 + (now.getMonth() + 1) * 31 + now.getDate();
     return quotes[seed % quotes.length];
   }
@@ -517,7 +524,12 @@
     }).join("");
   }
 
+  let quoteTimer;
   function renderDaily() {
+    clearTimeout(quoteTimer);
+    const midnight = new Date();
+    midnight.setHours(24, 0, 0, 0);
+    quoteTimer = setTimeout(renderDaily, Math.max(1, midnight.getTime() - Date.now()));
     const [text, note] = dailyQuote();
     $("#loginQuote").textContent = text;
     $("#dailyQuote").textContent = text;
