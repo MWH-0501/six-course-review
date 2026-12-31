@@ -1,7 +1,7 @@
 window.LINEAR_ALGEBRA_CONTENT = {
   course: "线性代数",
   examLabel: "期末考试",
-  updatedAt: "2026-12-24",
+  updatedAt: "2026-12-31",
   explanation:
     "先计算每章在该轮的完成率，再对六章等权平均；最后按 15%、20%、25%、30%、10% 汇总。题库总题数以实际归档的题目为准。",
   rounds: [
@@ -222,10 +222,10 @@ window.LINEAR_ALGEBRA_CONTENT = {
           noteLabel: "第五章手写笔记"
         },
         r2: {
-          total: 9,
+          total: 18,
           texFile: "",
           pdfFile: "../题库/第05章_矩阵相似/二轮_所有作业题/矩阵相似_二轮作业题.pdf",
-          note: "9 题 · 填空题 4 道、选择题 2 道、计算题 3 道。"
+          note: "18 题 · 填空题 6 道、选择题 6 道、计算题 6 道。"
         },
         r3: {
           total: 0,

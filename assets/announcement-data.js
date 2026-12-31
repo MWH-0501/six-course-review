@@ -14,6 +14,7 @@ window.REVIEW_UPDATES = {
     }
   ],
   "linear-algebra": [
+    { date: "2026-12-31", items: [{ tag: "新增", title: "矩阵相似二轮作业新增 9 题", detail: "原 1～9 题保留，第 10～18 题练习相似对角化与正交对角化。" }] },
     {
       date: "2026-12-24",
       items: [
