@@ -156,7 +156,7 @@
         }
         saveState(true);refreshComputedViews();
       };
-      frame.src='heat170.html';
+      frame.src='heat170.html?v=190';
       return;
     }
     const q=bank.find(q=>q.id===currentCase)||bank[0];

@@ -113,27 +113,20 @@ window.METAL_REVIEW_CONTENT = {
           "pdfFile": "../资料/二轮重点题/第02章_铸造/判断题/判断题.pdf"
         },
         "short": {
-          "total": 16,
+          "total": 9,
           "pointsByQuestion": [
             5,
             5,
-            2,
             5,
             5,
             5,
             5,
             5,
-            5,
-            5,
-            3,
-            2,
-            8,
-            4,
             5,
             5
           ],
           "texFile": null,
-          "pdfFile": "../资料/二轮重点题/第02章_铸造/简答题/简答题.pdf"
+          "pdfFile": "ch02-short190.pdf"
         }
       }
     },
@@ -168,19 +161,18 @@ window.METAL_REVIEW_CONTENT = {
           "pdfFile": null
         },
         "short": {
-          "total": 8,
+          "total": 7,
           "pointsByQuestion": [
             2,
             2,
             4,
-            3,
             5,
             5,
             7,
             5
           ],
           "texFile": null,
-          "pdfFile": "../资料/二轮重点题/第03章_压力加工/简答题/简答题.pdf"
+          "pdfFile": "ch03-short190.pdf"
         }
       }
     },
