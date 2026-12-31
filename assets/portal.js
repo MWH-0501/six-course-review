@@ -241,6 +241,7 @@
   }
 
   function showLogin(message = "") {
+    renderDaily();
     clearInterval(liveTimer);
     liveTimer = null;
     activeStudentId = "";

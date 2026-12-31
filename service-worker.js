@@ -1,10 +1,10 @@
-const CACHE_NAME = "six-course-review-shell-v20261226-physics-notes-01-metal-ch02-notes16-paper158-cnc159-ch09notes-cncPDF-ch09quiz-ch06bank-notes174-laser176-ch01-special177-print178-exam179-fluid-thinking180-thermo182-metal186-quote187";
+const CACHE_NAME = "six-course-review-shell-v20261226-physics-notes-01-metal-ch02-notes16-paper158-cnc159-ch09notes-cncPDF-ch09quiz-ch06bank-notes174-laser176-ch01-special177-print178-exam179-fluid-thinking180-thermo182-metal186-quote187b";
 const CORE_FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./assets/portal.css",
-  "./assets/portal.js?v=187",
+  "./assets/portal.js?v=187b",
   "./assets/announcements.css",
   "./assets/announcement-data.js",
   "./assets/announcements.js",
