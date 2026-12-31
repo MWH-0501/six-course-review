@@ -45,19 +45,19 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 248,
+    "total": 272,
     "byPool": {
       "quiz": 89,
-      "key": 159
+      "key": 183
     },
     "byFamily": {
-      "objective": 150,
+      "objective": 174,
       "subjective": 98
     },
     "byType": {
       "single": 54,
       "multiple": 44,
-      "judgment": 52,
+      "judgment": 76,
       "short": 98
     },
     "sourceHashes": {
@@ -7996,6 +7996,462 @@ window.METAL_REVIEW_QUIZ = {
       "source": {
         "number": 5,
         "file": "第八章特种加工补充题"
+      }
+    },
+    {
+      "id": "ch05-judgment-07",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "硬质合金切削速度低于高速钢",
+      "correct": false,
+      "answerHtml": "错误",
+      "explanationHtml": "硬质合金耐热性较好，允许的切削速度通常高于高速钢。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第五章是非题.txt",
+        "number": 7,
+        "originalNumber": 1
+      }
+    },
+    {
+      "id": "ch05-judgment-08",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "硬质合金切削速度远远超过高速钢",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "硬质合金在较高切削温度下仍能保持较高硬度。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第五章是非题.txt",
+        "number": 8,
+        "originalNumber": 2
+      }
+    },
+    {
+      "id": "ch05-judgment-09",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "金刚石可以加工铁族金属",
+      "correct": false,
+      "answerHtml": "错误",
+      "explanationHtml": "常规切削中，金刚石在高温下与铁发生作用，刀具磨损快。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第五章是非题.txt",
+        "number": 9,
+        "originalNumber": 3
+      }
+    },
+    {
+      "id": "ch05-judgment-10",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "立方氮化硼（CBN）可以加工铁族金属",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "立方氮化硼适于加工淬硬钢等铁族金属材料。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第五章是非题.txt",
+        "number": 10,
+        "originalNumber": 4
+      }
+    },
+    {
+      "id": "ch05-judgment-11",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "基面与切削速度方向垂直",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "基面通过切削刃选定点，垂直于该点的切削速度方向。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第五章是非题.txt",
+        "number": 11,
+        "originalNumber": 5
+      }
+    },
+    {
+      "id": "ch05-judgment-12",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "切削平面与该点加工表面相切",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "按题源判对。这里指切削过程中正在形成的过渡表面。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第五章是非题.txt",
+        "number": 12,
+        "originalNumber": 6
+      }
+    },
+    {
+      "id": "ch05-judgment-13",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "主剖面与主切削刃在基面上的投影垂直",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "主剖面垂直于主切削刃在基面上的投影。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第五章是非题.txt",
+        "number": 13,
+        "originalNumber": 7
+      }
+    },
+    {
+      "id": "ch05-judgment-14",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "车削过程中切削热主要由切屑传出",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "车削时，大部分切削热随切屑离开切削区。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第五章是非题.txt",
+        "number": 14,
+        "originalNumber": 8
+      }
+    },
+    {
+      "id": "ch05-judgment-15",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "相对加工性Kr=3的优于Kr=1的材料",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "在相同评价条件下，相对加工性指标越大，材料越易切削。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第五章是非题.txt",
+        "number": 15,
+        "originalNumber": 9
+      }
+    },
+    {
+      "id": "ch05-judgment-16",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "刨削生产率一直低于铣削",
+      "correct": false,
+      "answerHtml": "错误",
+      "explanationHtml": "加工狭长平面时，刨削生产率比铣削高。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第五章是非题.txt",
+        "number": 16,
+        "originalNumber": 10
+      }
+    },
+    {
+      "id": "ch06-judgment-15",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch06",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "磨削淬硬工件时，磨料硬度应该提高，砂轮硬度应该减小",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "磨料硬度与砂轮硬度不同。较软的砂轮便于钝化磨粒脱落，露出新的切削刃。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第六章常见表面切削加工是非题.txt",
+        "number": 15,
+        "originalNumber": 1
+      }
+    },
+    {
+      "id": "ch06-judgment-16",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch06",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "砂轮的硬度指磨料脱落的难易程度。",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "砂轮硬度反映结合剂把持磨粒的能力。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第六章常见表面切削加工是非题.txt",
+        "number": 16,
+        "originalNumber": 2
+      }
+    },
+    {
+      "id": "ch06-judgment-17",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch06",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "镗床上镗孔适合箱体和支架类大、中型复杂零件上的孔系加工。",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "镗床适合加工大中型复杂零件的孔系。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第六章常见表面切削加工是非题.txt",
+        "number": 17,
+        "originalNumber": 3
+      }
+    },
+    {
+      "id": "ch06-judgment-18",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch06",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "车床上镗孔适合镗削回转体零件的轴心孔。",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "车床上工件旋转，适合加工回转体的轴心孔。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第六章常见表面切削加工是非题.txt",
+        "number": 18,
+        "originalNumber": 4
+      }
+    },
+    {
+      "id": "ch06-judgment-19",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch06",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "镗床上镗孔有利于保证箱体、支架类零件上孔与孔，孔与基准面间的相互位置精度。",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "在同一装夹中加工多个孔，有利于保证相互位置精度。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第六章常见表面切削加工是非题.txt",
+        "number": 19,
+        "originalNumber": 5
+      }
+    },
+    {
+      "id": "ch06-judgment-20",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch06",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "铣齿法属于成形法加工齿轮齿形",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "成形铣刀的刃形与被加工齿槽的轮廓相对应。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第六章常见表面切削加工是非题.txt",
+        "number": 20,
+        "originalNumber": 6
+      }
+    },
+    {
+      "id": "ch06-judgment-21",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch06",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "插齿法属于成形法加工齿轮齿形",
+      "correct": false,
+      "answerHtml": "错误",
+      "explanationHtml": "插齿靠刀具与工件的相对展成运动形成齿廓。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第六章常见表面切削加工是非题.txt",
+        "number": 21,
+        "originalNumber": 7
+      }
+    },
+    {
+      "id": "ch06-judgment-22",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch06",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "插齿法属于展成法加工齿轮齿形",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "插齿模拟一对齿轮的啮合运动。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第六章常见表面切削加工是非题.txt",
+        "number": 22,
+        "originalNumber": 8
+      }
+    },
+    {
+      "id": "ch06-judgment-23",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch06",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "滚齿法属于展成法加工齿轮齿形",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "滚齿模拟蜗杆与齿轮的啮合运动。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第六章常见表面切削加工是非题.txt",
+        "number": 23,
+        "originalNumber": 9
+      }
+    },
+    {
+      "id": "ch06-judgment-24",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch06",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "滚齿法属于成形法加工齿轮齿形",
+      "correct": false,
+      "answerHtml": "错误",
+      "explanationHtml": "滚齿属于展成法。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第六章常见表面切削加工是非题.txt",
+        "number": 24,
+        "originalNumber": 10
+      }
+    },
+    {
+      "id": "ch06-judgment-25",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch06",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "内齿轮只能使用插齿法加工",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "按题源判对。这里限定在普通滚齿与插齿的比较中，不表示所有工艺中只有插齿能加工内齿轮。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第六章常见表面切削加工是非题.txt",
+        "number": 25,
+        "originalNumber": 11
+      }
+    },
+    {
+      "id": "ch06-judgment-26",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch06",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "拉削适用于大批量生产",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "拉削效率高，批量大时可分摊专用拉刀成本。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第六章常见表面切削加工是非题.txt",
+        "number": 26,
+        "originalNumber": 12
+      }
+    },
+    {
+      "id": "ch06-judgment-27",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch06",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "铣螺纹较车螺纹生产率高",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "按题源判对。铣螺纹可用多刃刀具加工。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第六章常见表面切削加工是非题.txt",
+        "number": 27,
+        "originalNumber": 13
+      }
+    },
+    {
+      "id": "ch06-judgment-28",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch06",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "顺铣刀齿切入容易，铣削平稳，加工表面粗糙度小，刀具耐用度高",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "顺铣时切削厚度由大变小，刀齿切入时滑擦较少。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第六章常见表面切削加工是非题.txt",
+        "number": 28,
+        "originalNumber": 14
       }
     }
   ]
