@@ -161,7 +161,7 @@ window.METAL_REVIEW_CONTENT = {
           "pdfFile": null
         },
         "short": {
-          "total": 7,
+          "total": 8,
           "pointsByQuestion": [
             2,
             2,
@@ -169,7 +169,8 @@ window.METAL_REVIEW_CONTENT = {
             5,
             5,
             7,
-            5
+            5,
+            6
           ],
           "texFile": null,
           "pdfFile": "ch03-short190.pdf"

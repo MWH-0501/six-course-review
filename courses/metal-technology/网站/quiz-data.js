@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 267,
+    "total": 268,
     "byPool": {
       "quiz": 89,
-      "key": 178
+      "key": 179
     },
     "byFamily": {
       "objective": 174,
-      "subjective": 93
+      "subjective": 94
     },
     "byType": {
       "single": 54,
       "multiple": 44,
       "judgment": 76,
-      "short": 93
+      "short": 94
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -5139,12 +5139,20 @@ window.METAL_REVIEW_QUIZ = {
       "explanationHtml": "",
       "solutionBlocks": [
         {
-          "label": "落料模",
-          "html": "先按落料件确定凹模刃口尺寸，然后根据间隙确定凸模尺寸。"
+          "label": "落料模 · 尺寸",
+          "html": "设计落料模时，应先按落料件确定凹模刃口尺寸，然后根据间隙确定凸模尺寸。"
         },
         {
-          "label": "冲孔模",
-          "html": "先按冲孔件确定凸模刃口尺寸，然后根据间隙确定凹模尺寸。"
+          "label": "落料模 · 公差",
+          "html": "落料时取凹模刃口的尺寸靠近落料件公差范围下限。"
+        },
+        {
+          "label": "冲孔模 · 尺寸",
+          "html": "设计冲孔模时，应先按冲孔件确定凸模刃口尺寸，然后根据间隙确定凹模尺寸。"
+        },
+        {
+          "label": "冲孔模 · 公差",
+          "html": "冲孔时取凸模刃口尺寸靠近孔的公差范围上限。"
         }
       ],
       "source": {
@@ -5528,16 +5536,24 @@ window.METAL_REVIEW_QUIZ = {
       "explanationHtml": "",
       "solutionBlocks": [
         {
-          "label": "三个阶段",
-          "html": "液态收缩、凝固收缩、固态收缩。"
+          "label": "液态收缩",
+          "html": "金属从浇铸温度冷却到开始凝固温度时发生的收缩。"
+        },
+        {
+          "label": "凝固收缩",
+          "html": "金属从开始凝固温度冷却到凝固终止温度时发生的收缩。"
+        },
+        {
+          "label": "固态收缩",
+          "html": "金属从凝固终止温度冷却到室温时发生的收缩。"
         },
         {
           "label": "缩孔与缩松",
-          "html": "缩孔、缩松在液态收缩和凝固收缩阶段形成。"
+          "html": "缩孔、缩松发生在液态收缩和凝固收缩阶段。"
         },
         {
           "label": "铸件内应力",
-          "html": "铸件内应力在固态收缩阶段形成。"
+          "html": "铸件内应力产生于固态收缩阶段。"
         }
       ],
       "source": {
@@ -8333,6 +8349,49 @@ window.METAL_REVIEW_QUIZ = {
       },
       "answerHtml": "",
       "explanationHtml": ""
+    },
+    {
+      "id": "ch03-short-09",
+      "chapterId": "ch03",
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "pool": "key",
+      "promptHtml": "【大简答】影响金属锻造性能的主要因素有哪些？钢的始锻温度如何控制？（6 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "label": "金属的本质 · 化学成分",
+          "html": "纯金属的锻造性能较好。"
+        },
+        {
+          "label": "金属的本质 · 组织结构",
+          "html": "固溶体具有良好的锻造性能。"
+        },
+        {
+          "label": "变形条件 · 温度",
+          "html": "高温下，金属的锻造性能显著提高。"
+        },
+        {
+          "label": "变形条件 · 速度",
+          "html": "变形速度影响金属的锻造性能。"
+        },
+        {
+          "label": "变形条件 · 应力状态",
+          "html": "三个方向中压应力的数目越多，塑性越好。"
+        },
+        {
+          "label": "钢的始锻温度",
+          "html": "确定原则是使坯料不发生过热和过烧现象。"
+        }
+      ],
+      "source": {
+        "file": "综合卷热加工简答第3题",
+        "number": 8,
+        "originalNumber": 3
+      }
     }
   ]
 };
