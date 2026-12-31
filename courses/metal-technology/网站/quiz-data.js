@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-30.176",
+  "version": "2026-12-31.surface",
   "generatedFrom": "离线题库数据（TeX 维护源已按下架要求删除）",
   "pools": {
     "quiz": {
@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 272,
+    "total": 275,
     "byPool": {
       "quiz": 89,
-      "key": 183
+      "key": 186
     },
     "byFamily": {
       "objective": 174,
-      "subjective": 98
+      "subjective": 101
     },
     "byType": {
       "single": 54,
       "multiple": 44,
       "judgment": 76,
-      "short": 98
+      "short": 101
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -8453,6 +8453,136 @@ window.METAL_REVIEW_QUIZ = {
         "number": 28,
         "originalNumber": 14
       }
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述外圆面加工方案及适用范围。（6 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "粗车。除淬硬钢以外，各种零件上精度要求低、表面粗糙度值较大的外圆面都可采用粗车。"
+        },
+        {
+          "number": 2,
+          "html": "粗车→半精车。适用于中等精度和中等表面粗糙度要求的未淬硬工件的外圆面。"
+        },
+        {
+          "number": 3,
+          "html": "粗车→半精车→磨（粗磨或半精磨）。最适合加工精度要求较高、表面粗糙度值较小且淬硬的钢件外圆面，也广泛用于未淬硬的钢件和铸铁件。"
+        },
+        {
+          "number": 4,
+          "html": "粗车→半精车→粗磨→精磨。当钢件或铸铁件外圆面要求的精度更高、表面粗糙度值更小时，须将磨削分为粗磨和精磨。"
+        },
+        {
+          "number": 5,
+          "html": "粗车→半精车→粗磨→精磨→超精加工（研磨或超级光磨）。可达到很高的精度和很小的表面粗糙度要求。"
+        },
+        {
+          "number": 6,
+          "html": "粗车→精车→精细车。主要适用于有色金属零件的精加工。"
+        }
+      ],
+      "id": "ch06-short-26",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 26,
+        "file": "常见表面加工方案.pdf · 教材第40页"
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述孔加工方案及适用范围。（6 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "IT10 以下精度的孔。一般小孔可钻孔，直径较大的孔可采用钻孔后扩孔。"
+        },
+        {
+          "number": 2,
+          "html": "IT9 精度的孔。孔径小于 30 mm，可采用钻模钻孔或钻孔后扩孔。孔径大于 30 mm，一般采用钻后镗孔。"
+        },
+        {
+          "number": 3,
+          "html": "IT8 精度的孔。孔径小于 20 mm，应采用钻→铰。孔径大于 20 mm，可选用钻→扩→铰、钻→粗镗→精镗或钻→拉。"
+        },
+        {
+          "number": 4,
+          "html": "IT7 精度的孔。孔径小于 12 mm，一般采用钻→粗铰→精铰。孔径大于 12 mm，可选用以下四种方案：①钻→扩→粗铰→精铰；②钻→拉→精拉；③钻→扩（或镗）→粗磨→精磨；④钻→粗镗→半精镗→精镗。"
+        },
+        {
+          "number": 5,
+          "html": "IT6 精度的孔。可在加工 IT7 精度孔的工序之后再进行精加工，如精细镗、研磨、珩磨等。"
+        },
+        {
+          "number": 6,
+          "html": "对于已铸出或锻出的孔，可用扩孔和粗镗代替钻孔粗加工。"
+        }
+      ],
+      "id": "ch06-short-27",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 27,
+        "file": "常见表面加工方案.pdf · 教材第48页"
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
+    },
+    {
+      "type": "short",
+      "typeLabel": "大简答",
+      "family": "subjective",
+      "promptHtml": "【大简答】简述平面加工方案及适用范围。（6 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "粗刨（或粗铣）。用于加工低精度的非结合平面。"
+        },
+        {
+          "number": 2,
+          "html": "粗刨（或粗铣）→精刨（或精铣）。用于加工有一定精度要求的表面，如箱体盖与箱体的固定连接表面等。"
+        },
+        {
+          "number": 3,
+          "html": "粗刨（铣）→精刨（铣）→磨。用于加工精度要求高且淬硬的表面，也广泛用于不淬硬钢件或铸铁件上较大平面的精加工，但不宜加工塑性大的有色金属工件。"
+        },
+        {
+          "number": 4,
+          "html": "粗铣→半精铣→高速精铣。最适宜加工高精度的有色金属工件。"
+        },
+        {
+          "number": 5,
+          "html": "粗车→精车。主要用于加工轴、套、盘等回转类工件上的端面。淬硬的端面常还需在万能外圆磨床或端面磨床上进行磨削。"
+        },
+        {
+          "number": 6,
+          "html": "粗刨→精刨→刮研（或宽刃精刨）。用于精度要求较高且有平面间贴合度要求的配合表面，如车床导轨面等。批量较大时可用宽刃精刨代替刮研，但不适于淬硬的表面。"
+        },
+        {
+          "number": 7,
+          "html": "拉削。大批量生产中，加工技术要求较高、面积不大的平面或内平面时，常采用拉削，以保证高的生产率。"
+        }
+      ],
+      "id": "ch06-short-28",
+      "pool": "key",
+      "chapterId": "ch06",
+      "options": [],
+      "source": {
+        "number": 28,
+        "file": "常见表面加工方案.pdf · 教材第54页"
+      },
+      "answerHtml": "",
+      "explanationHtml": ""
     }
   ]
 };

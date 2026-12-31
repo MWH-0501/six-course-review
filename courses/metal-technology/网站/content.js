@@ -1,5 +1,5 @@
 window.METAL_REVIEW_CONTENT = {
-  "version": "2026-12-30.176",
+  "version": "2026-12-31.surface",
   "course": "金属工艺学",
   "semester": "2026 秋季学期",
   "examDate": "2027-01-04",
@@ -370,7 +370,7 @@ window.METAL_REVIEW_CONTENT = {
           ]
         },
         "short": {
-          "total": 25,
+          "total": 28,
           "texFile": null,
           "pdfFile": "assets/ch06-short.pdf",
           "pointsByQuestion": [
@@ -398,7 +398,10 @@ window.METAL_REVIEW_CONTENT = {
             5,
             5,
             5,
-            5
+            5,
+            6,
+            6,
+            6
           ]
         }
       }
