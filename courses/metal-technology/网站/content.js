@@ -287,7 +287,7 @@ window.METAL_REVIEW_CONTENT = {
           "pointsByQuestion": [
             3,
             6,
-            3,
+            5,
             5,
             8,
             5,
