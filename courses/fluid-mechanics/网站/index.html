@@ -636,7 +636,13 @@
       .prediction-copy h3 {font-size:18px}
       .prediction-question {font-size:15px}
     }
-  </style>
+  .exam-info{padding:20px;margin-bottom:24px;border-left:4px solid var(--amber)}
+    .exam-info div,.quiz-tools{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+    .exam-info strong,.quiz-tools button[aria-pressed=true]{background:var(--navy);color:white;border-radius:10px;padding:8px 14px}
+    .exam-info p{margin:5px 0;line-height:1.7}
+    .quiz-tools button{cursor:pointer;background:white;color:var(--navy);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit}
+    .prediction-answer-body{white-space:pre-line}
+    </style>
   <link rel="stylesheet" href="../../../assets/announcements.css">
 </head>
 <body>
@@ -663,7 +669,7 @@
       <button class="tab" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview">总览</button>
       <button class="tab" type="button" id="tab-announcements" role="tab" aria-selected="false" aria-controls="panel-announcements">公告</button>
       <button class="tab" id="tab-chapters" role="tab" aria-selected="false" aria-controls="panel-chapters">分章进度</button>
-      <button class="tab" type="button" id="tab-thinking" role="tab" aria-selected="false" aria-controls="panel-thinking">思考题专栏</button>
+      <button class="tab" type="button" id="tab-thinking" role="tab" aria-selected="false" aria-controls="panel-thinking">简答与判断</button>
       <button class="tab" id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide">计分说明</button>
     </nav>
 
@@ -672,6 +678,12 @@
     </section>
 
     <section class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <article class="card exam-info">
+        <h2>考试信息差</h2>
+        <div><strong>判断题　15 × 1 分</strong><strong>简答题　8 × 5 分</strong><strong>计算题　5 道</strong></div>
+        <p>计算题预计有 1 道 U 形管测压（分值可能较低）、3 道涉及伯努利方程，最后 1 道考动量方程。各题分值待定。</p>
+        <p>第 9、10 章以概念为主，不考计算。以上按课堂信息整理，以试卷为准。</p>
+      </article>
       <div class="section-head">
         <div>
           <p class="eyebrow" style="color:var(--amber)">五轮加权</p>
@@ -692,11 +704,12 @@
             <h2 id="overallMessage">从分章题册开始</h2>
             <p id="overallDetail">打开分章题册练习，在「分章进度」记录完成题数。</p>
             <div class="mini-stats">
-              <span class="chip">8 个章节</span>
+              <span class="chip">10 个章节</span>
               <span class="chip"><span id="questionCount"></span></span>
               <span class="chip"><span id="pptCount"></span></span>
               <span class="chip"><span id="exampleCount"></span></span>
             </div>
+            <div class="example-links" id="notes10"><strong>一轮核心笔记</strong><a href="../资料/一轮核心笔记/第十章_绕流运动_核心笔记.pdf" target="_blank" rel="noopener">第 10 章 · 绕流运动 ↗</a></div>
             <div class="example-links" id="pptLinks" role="group" aria-label="二轮 PPT 题册 PDF"></div>
             <div class="example-links" id="exampleLinks" role="group" aria-label="四轮课本例题 PDF"></div>
             <div class="example-links"><strong>五轮精选题 PDF</strong><a href="../题库/五轮_非作业课后题/chapter-05.pdf" target="_blank" rel="noopener" title="第五章仅选 2 题，非全部课后题">第 5 章 · 2 题 ↗</a></div>
@@ -714,7 +727,7 @@
             <div class="round-row">
               <div class="round-label"><strong>一轮 · 笔记</strong><span>学会打卡 · 权重 20%</span></div>
               <div class="track"><div class="fill r1" id="round1Fill"></div></div>
-              <div class="round-value" id="round1Value">0 / 8 章</div>
+              <div class="round-value" id="round1Value">0 / 10 章</div>
             </div>
             <div class="round-row">
               <div class="round-label"><strong>二轮 · PPT 题</strong><span>权重 10%</span></div>
@@ -763,9 +776,9 @@
       <div class="section-head">
         <div>
           <p class="eyebrow" style="color:var(--amber)">逐章记录</p>
-          <h2>八章复习明细</h2>
+          <h2>十章复习明细</h2>
         </div>
-        <p>展开章节可打开题册并记录完成题数。第 8 章二轮另附 PPT 解析。</p>
+        <p>第 9、10 章只考查概念，笔记打卡即完成本章。第 8 章二轮另附 PPT 解析。</p>
       </div>
       <div class="chapter-grid" id="chapterGrid"></div>
     </section>
@@ -774,8 +787,8 @@
       <div class="prediction-banner">
         <div>
           <p class="eyebrow">ENGINEERING FLUID MECHANICS</p>
-          <h2>思考题专栏</h2>
-          <p>按章节整理思考题与简答题。先独立作答，再展开解析核对。</p>
+          <h2>简答与判断</h2>
+          <p>第 10 章 · 绕流运动。简答题先回忆要点再核对，判断题点选后查看结果。</p>
         </div>
         <div class="prediction-count"><strong id="thinkingCount">00</strong><span>已收录（题）</span></div>
       </div>
@@ -790,7 +803,7 @@
           <p class="eyebrow" style="color:var(--amber)">权重口径</p>
           <h2>进度怎样算</h2>
         </div>
-        <p>章节等权；一轮按章打卡，其余各轮按任务完成比例平均，再进入总进度。</p>
+        <p>一轮按十章打卡，二至五轮只统计前八章。各轮在总进度中的权重不变。</p>
       </div>
 
       <div class="guide-grid">
@@ -805,7 +818,7 @@
         <h2>使用规则</h2>
         <ul>
           <li>一轮是学习打卡：确认“读了且学会了”再勾选；取消勾选即可撤销打卡。</li>
-          <li>打卡后该章一轮记作完成，整章按 20% 进入加权；没有打卡不计入一轮。</li>
+          <li>第 1–8 章打卡计本章 20%。第 9、10 章仅需一轮，打卡即完成本章。</li>
           <li>题目任务按已完成题数记录，达到总题数即该任务 100%。</li>
           <li>总进度会随每次修改即时更新，并保存在当前浏览器。</li>
           <li>换浏览器、清理浏览器数据前，先点击“导出进度备份”。</li>
@@ -1011,6 +1024,12 @@
           ]
         }
       }
+      ,... [9,10].map(n => ({
+        id:"ch"+n,number:"第 "+n+" 章",name:n===9?"气体一维流动":"绕流运动",notesOnly:true,
+        scope:n===9?"仅一轮 · 核心笔记待补充":"边界层、附面层分离与绕流阻力",
+        tasks:{r1:[{id:"ch"+n+"-r1-checkin",label:"读了且学会了",type:"checkin",
+          note:"笔记打卡即完成本章，无二至五轮。",notePdf:n===10?"../资料/一轮核心笔记/第十章_绕流运动_核心笔记.pdf":null}]}
+      }))
     ];
 
     const roundInfo = {
@@ -1023,7 +1042,7 @@
 
     const countQuestions = tasks => tasks.reduce((sum, task) => sum + (task.total || 0), 0);
     function showBooks(round, prefix, label) {
-      const books = chapters.flatMap(chapter => chapter.tasks[round].filter(task => task.pdf)
+      const books = chapters.flatMap(chapter => chapterTasks(chapter, round).filter(task => task.pdf)
         .map(task => ({ ...task, chapter: chapter.number })));
       document.getElementById(prefix + "Count").textContent = `${label} ${countQuestions(books)} 题`;
       document.getElementById(prefix + "Links").innerHTML = `<strong>${label}题册 PDF</strong>` + books.map(task =>
@@ -1036,7 +1055,7 @@
     showBooks("r4", "example", "四轮");
 
     // 按收到的顺序追加。chapter 对应章节 id，解析、附件均可暂缺。
-    const thinkingQuestions = [];
+    const thinkingQuestions = [{"chapter": "ch10", "type": "简答题", "title": "5 分 · ★★★★★", "question": "简述边界层理论的主要内容", "answer": "（1）紧贴壁面非常薄的一层，该薄层内速度梯度很大，这一薄层称为边界层。层内流体粘性作用极为重要，不可忽略。\n（2）边界层以外的流动区域，称为主体区或外流区，该区域内流体速度变化很小，故这一区域的流体流动可近似看成是理想流体流动。"}, {"chapter": "ch10", "type": "简答题", "title": "5 分 · ★★★", "question": "附面层分离的原因和条件分别是什么？并简述卡门涡街现象。", "answer": "附面层分离的原因是黏性，分离条件是逆压梯度。\n随着雷诺数的增大，边界层首先出现分离，且分离点不断前移，当雷诺数大到一定程度时，会形成两列几乎稳定的、交替错落的，旋转方向相反的漩涡，并随主流向下运动，这就是卡门涡街。"}, {"chapter": "ch10", "type": "简答题", "title": "5 分 · ★", "question": "简述高尔夫球坑的设计减小空气阻力的原理", "answer": "高尔夫球表面的凹坑能使边界层提前转变为湍流，增强近壁气流的动量，从而延迟边界层分离、缩小尾部低压区，减小压差阻力，使总阻力降低。"}, {"chapter": "ch10", "type": "判断题", "title": "1 分", "question": "与物体长度相比，边界层的厚度很小。", "answer": "正确"}, {"chapter": "ch10", "type": "判断题", "title": "1 分", "question": "边界层内沿边界层厚度的速度梯度很大", "answer": "正确"}, {"chapter": "ch10", "type": "判断题", "title": "1 分", "question": "边界层沿着流体运动的方向逐渐增厚", "answer": "正确"}, {"chapter": "ch10", "type": "判断题", "title": "1 分", "question": "边界层中各截面上的压强等于同一截面上边界层外边界上的压强。", "answer": "正确"}, {"chapter": "ch10", "type": "判断题", "title": "1 分", "question": "在边界层内黏性力和惯性力是同一数量级的。", "answer": "正确"}, {"chapter": "ch10", "type": "判断题", "title": "1 分", "question": "边界层内流体的流动存在层流和紊流两种流动状态。", "answer": "正确"}];
     function renderThinking() {
       const filter = document.getElementById("thinkingFilter");
       const grid = document.getElementById("thinkingGrid");
@@ -1045,6 +1064,28 @@
       document.getElementById("thinkingCount").textContent = String(thinkingQuestions.length).padStart(2, "0");
       for (const [id,name] of names) if (used.has(id)) filter.add(new Option(name,id));
       filter.hidden = filter.length < 3;
+      const tools=document.createElement("div");
+      tools.className="quiz-tools";
+      grid.before(tools);
+      let kind="";
+      for(const [type,label] of [["","全部 9"],["简答题","简答 3"],["判断题","判断 6"]]){
+        const b=document.createElement("button");
+        b.textContent=label;
+        b.setAttribute("aria-pressed",String(!type));
+        b.onclick=()=>{
+          kind=type;
+          for(const el of tools.children)el.setAttribute("aria-pressed",String(el===b));
+          draw();
+        };
+        tools.append(b);
+      }
+      document.addEventListener("click",e=>{
+        if(e.target.id!=="practice10")return;
+        document.getElementById("tab-thinking").click();
+        filter.value="ch10";
+        tools.firstChild.click();
+        document.getElementById("panel-thinking").scrollIntoView();
+      });
       function draw() {
         grid.replaceChildren();
         if (!thinkingQuestions.length) {
@@ -1052,6 +1093,7 @@
           return;
         }
         thinkingQuestions.forEach((q,i) => {
+          if(kind && kind!==q.type)return;
           if (filter.value && filter.value !== q.chapter) return;
           const add = (parent,tag,cls,text="") => {
             const el = document.createElement(tag);
@@ -1076,9 +1118,20 @@
             a.rel = "noopener";
           }
           if (q.questionPdf) link(add(card,"div","prediction-actions"),q.questionPdf,"打开题目 PDF");
-          if (q.answer || q.answerImage || q.answerPdf) {
+          if(q.type==="判断题"){
+            const row=add(card,"div","quiz-tools");
+            const result=add(card,"strong","");
+            result.setAttribute("aria-live","polite");
+            for(const choice of ["正确","错误"]){
+              const b=add(row,"button","",choice);
+              b.onclick=()=>{
+                for(const el of row.children)el.setAttribute("aria-pressed",String(el===b));
+                result.textContent=choice===q.answer?"回答正确":"回答有误，参考答案为「"+q.answer+"」";
+              };
+            }
+          } else if (q.answer || q.answerImage || q.answerPdf) {
             const box = add(card,"details","prediction-answer");
-            add(box,"summary","","查看解析");
+            add(box,"summary","","查看参考答案");
             const body = add(box,"div","prediction-answer-body",q.answer);
             if (q.answerImage) {
               const img = add(body,"img","");
@@ -1180,6 +1233,7 @@
     }
 
     function chapterProgress(chapter) {
+      if(chapter.notesOnly) return chapterRound(chapter,"r1");
       return Object.entries(roundInfo).reduce((sum, [round, info]) => {
         return sum + chapterRound(chapter, round) * info.weight;
       }, 0);
@@ -1250,7 +1304,7 @@
         detail = "优先补齐最弱章节的非作业题和课本例题。";
       } else if (rounded >= 45) {
         message = "刷题阶段已经展开";
-        detail = "避免某章长期为零，先形成八章都能回忆公式的闭环。";
+        detail = "先回顾各章核心概念，前八章同时复习计算公式。";
       } else if (rounded > 0) {
         message = "已经起步";
         detail = "下一项优先完成仍为空白的轮次。";
@@ -1291,7 +1345,7 @@
               const checked = chapterRound(chapter, round) === 100;
               return `<span class="checkin-status${checked ? " is-checked" : ""}">${checked ? "已打卡" : "未打卡"}</span>`;
             }
-            return formatPercent(chapterRound(chapter, round));
+            return chapter.notesOnly ? "—" : formatPercent(chapterRound(chapter, round));
           })
           .map(cell => `<td>${cell}</td>`)
           .join("");
@@ -1319,7 +1373,7 @@
             <div>
               <div class="task-title">${task.label}</div>
               <span class="task-note">${task.note}</span>
-              ${noteButton}
+              ${noteButton} <span>${task.id==="ch10-r1-checkin"?'<button class="button note-button" type="button" id="practice10">刷题 · 3 简答 + 6 判断</button>':""}</span>
             </div>
             <label class="checkin-toggle">
               <input type="checkbox" data-checkin-id="${task.id}" ${checked ? "checked" : ""}>
@@ -1379,7 +1433,8 @@
       grid.innerHTML = chapters.map(chapter => {
         const blocks = Object.entries(roundInfo).map(([round, info]) => {
           const tasks = chapterTasks(chapter, round);
-          const roundSummary = round === "r1"
+          if (!tasks.length) return "";
+          const roundSummary = chapter.notesOnly ? "本章仅一轮 · 100% 权重" : round === "r1"
             ? `${chapterRound(chapter, round) === 100 ? "已打卡" : "未打卡"} · 权重 ${Math.round(info.weight * 100)}%`
             : `${formatPercent(chapterRound(chapter, round))} · 权重 ${Math.round(info.weight * 100)}%`;
           return `
