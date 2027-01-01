@@ -283,7 +283,7 @@ window.METAL_REVIEW_CONTENT = {
           ]
         },
         "short": {
-          "total": 12,
+          "total": 13,
           "pointsByQuestion": [
             3,
             6,
@@ -296,7 +296,8 @@ window.METAL_REVIEW_CONTENT = {
             4,
             6,
             8,
-            9
+            9,
+            3
           ],
           "texFile": null,
           "pdfFile": "../资料/二轮重点题/第05章_切削加工基础/简答题/简答题.pdf"

@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 268,
+    "total": 269,
     "byPool": {
       "quiz": 89,
-      "key": 179
+      "key": 180
     },
     "byFamily": {
       "objective": 174,
-      "subjective": 94
+      "subjective": 95
     },
     "byType": {
       "single": 54,
       "multiple": 44,
       "judgment": 76,
-      "short": 94
+      "short": 95
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -8399,6 +8399,36 @@ window.METAL_REVIEW_QUIZ = {
         "file": "综合卷热加工简答第3题",
         "number": 8,
         "originalNumber": 3
+      }
+    },
+    {
+      "id": "ch05-short-13",
+      "chapterId": "ch05",
+      "pool": "key",
+      "family": "subjective",
+      "type": "short",
+      "typeLabel": "小简答",
+      "promptHtml": "【小简答】简述避免形成积屑瘤的措施。（3 分）",
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": "",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "html": "尽量采用高速切削或低速切削。"
+        },
+        {
+          "number": 2,
+          "html": "选用适当的切削液，可有效降低切削温度，减小摩擦，减少或避免积屑瘤的形成。"
+        },
+        {
+          "number": 3,
+          "html": "对刀具进行涂层处理。"
+        }
+      ],
+      "source": {
+        "file": "第五章补充简答题",
+        "number": 13
       }
     }
   ]
