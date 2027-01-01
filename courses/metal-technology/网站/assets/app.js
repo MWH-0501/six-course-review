@@ -156,7 +156,7 @@
         }
         saveState(true);refreshComputedViews();
       };
-      frame.src='heat170.html?v=190';
+      frame.src='heat170.html?v=215';frame.style.scrollMarginTop='94px';requestAnimationFrame(()=>frame.scrollIntoView({block:'start'}));
       return;
     }
     const q=currentCase==="preview2"?null:bank.find(q=>q.id===currentCase)||bank[0];
@@ -2737,4 +2737,5 @@ function mountPaper(){
 
   initialize();
 })();
+
 
