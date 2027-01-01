@@ -159,7 +159,7 @@
       frame.src='heat170.html?v=190';
       return;
     }
-    const q=bank.find(q=>q.id===currentCase)||bank[0];
+    const q=currentCase==="preview2"?null:bank.find(q=>q.id===currentCase)||bank[0];
     state.process??={};
     const key=q?.id||"preview"+track;
     currentCase=key;
@@ -167,11 +167,67 @@
     const locked=d.score!=null;
     const order=d.order;
     const images=heat?order:[0];
-    const panel=q?`<select id="metalPick" aria-label="选择工艺题">${bank.map((item,i)=>`<option value="${safe(item.id)}" ${item===q?"selected":""}>${i+1} · ${safe(item.title)}</option>`).join("")}</select><p>${safe(q.prompt)}</p>`:`<h3>${topics[track]} · 作答预览</h3><p>正式题目待补充。可试填，草稿仅保存在本机，不计入进度。</p>`;
-    root.innerHTML=`<div class="metal-case">${panel}<div class="${heat?'metal-grid':''}">${images.map((n,i)=>`<div>${q?`<a href="${safe(q.images[n])}" target="_blank" rel="noopener"><img alt="${heat?'方案 '+ 'AB'[i]:'零件图'}，点击查看原图" src="${safe(q.images[n])}"></a>`:`<div class="metal-empty">${heat?'方案 '+'AB'[i]:'零件图'} · 待配图</div>`}${heat?`<label><input type="radio" name="metalChoice" value="${n}" ${d.choice===n?'checked':''} ${locked?'disabled':''}> 方案 ${'AB'[i]} 更合理</label>`:''}</div>`).join('')}</div>
+    const panel=q?.id==="cold211-disc"?"":q?`<select id="metalPick" aria-label="选择工艺题">${bank.map((item,i)=>`<option value="${safe(item.id)}" ${item===q?"selected":""}>${i+1} · ${safe(item.title)}</option>`).join("")}</select><p>${safe(q.prompt)}</p>`:`<h3>${topics[track]} · 作答预览</h3><p>正式题目待补充。可试填，草稿仅保存在本机，不计入进度。</p>`;
+    if(!q?.code&&q?.id!=="cold211-disc")root.innerHTML=`<div class="metal-case">${panel}<div class="${heat?'metal-grid':''}">${images.map((n,i)=>`<div>${q?`<a href="${safe(q.images[n])}" target="_blank" rel="noopener"><img alt="${heat?'方案 '+ 'AB'[i]:'零件图'}，点击查看原图" src="${safe(q.images[n])}"></a>`:`<div class="metal-empty">${heat?'方案 '+'AB'[i]:'零件图'} · 待配图</div>`}${heat?`<label><input type="radio" name="metalChoice" value="${n}" ${d.choice===n?'checked':''} ${locked?'disabled':''}> 方案 ${'AB'[i]} 更合理</label>`:''}</div>`).join('')}</div>
     <label>${heat?'说明选择理由':'工艺分析'}<textarea id="metalText" ${locked?'readonly':''}>${safe(d.text)}</textarea></label>
     ${heat?'':cardRows(d.rows,locked)}<div class="metal-tools">${!heat&&!locked?'<button data-do="add">＋ 添加工序</button>':''}<button data-do="reset">重新作答</button>${!locked&&q?'<button data-do="grade">提交判分</button>':''}<small>本机自动保存</small></div>
     ${locked?`<section class="metal-feedback"><h3>得分 ${d.score} / ${sum(q.rules.map(r=>r.points))}</h3><p>按要点初判，请对照答案勾选或取消得分点。</p>${q.rules.map((r,i)=>`<label><input type="checkbox" data-rule="${i}" ${d.checks[i]?'checked':''}> ${safe(r.label)} · ${r.points} 分</label>`).join("")}<h3>参考答案 ${heat?'· 方案 '+'AB'[order.indexOf(q.correct)]:''}</h3><p>${safe(q.answer)}</p>${heat?'':cardRows(q.card,true)}</section>`:''}</div>`;
+    if(q?.code||q?.id==="cold211-disc"){
+      const paper=papers[0].find(x=>x.img===(q.code||"disc"));
+      const steps=q.code==="shaft"?shaft:q.steps;
+      const imageUrl=paper?"assets/"+paper.img+"158.jpg":"assets/"+q.code+"214.png";
+      const caption=paper?.title||"试拟定图示零件的机械加工工艺过程。";
+      const reference=()=>paper?explain(paper):'<div class="metal-table"><table><thead><tr><th>工序</th><th>工种</th><th>工序内容</th><th>定位基准</th></tr></thead><tbody>'+steps.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+      const select='<select id="metalPick" style="max-width:100%;width:100%" aria-label="冷加工题目">'+bank.map((t,n)=>'<option value="'+t.id+'" '+(t===q?'selected':'')+'>'+(n+1)+' / '+bank.length+'　'+t.title+(state.process[t.id]?.score!=null?' · '+state.process[t.id].score+' 分':'')+'</option>').join('')+'</select>';
+      const blocks=steps?steps.map(([job,text,datum],j)=>({label:"第 "+(j+1)+" 道工序",html:"<strong>"+job+"</strong>　"+text.replace(/<br>/g,"　").replace(/\d+\. /g,"")+(datum?"<br>定位基准　"+datum.replace(/<br>/g,"　").trim():"")})):[
+        "厚 20 mm，两面 Ra 0.8 μm，右端面对基准 A 的平行度为 0.02 mm。",
+        "半精车 → 精车。先加工基准面 A，再以 A 定位加工另一端面。",
+        "φ40 mm，上偏差 +0.025 mm，下偏差 0，Ra 3.2 μm。",
+        "钻孔 → 粗镗 → 精镗。实心毛坯先钻出底孔。",
+        "4 × φ10 mm，均布在 φ66 mm 分度圆上，相邻孔间隔 90°，Ra 1.6 μm。",
+        "以端面和中心孔定位，分度加工。钻孔 → 粗铰 → 精铰。",
+        "φ90 mm，上偏差 0，下偏差 −0.033 mm，Ra 0.8 μm。",
+        "以中心孔和端面定位，半精车 → 精车外圆。"
+      ].map((html,i)=>({label:q.rules[i].label,html}));
+      const question={solutionBlocks:blocks};
+      const r=d.selection??={order:shuffledIndexes(blocks.length),filled:[],activeSlot:0,mistakesBySlot:{},errors:0,status:"active"};
+      const i=r.activeSlot;
+      const available=r.order.filter(n=>n>=i);
+      const slot=n=>renderReciteAnswerSlot(question,r,n);
+      const legacy=!d.selectionStarted&&d.score!=null;
+      root.innerHTML=`<div class="metal-case" id="disc211">${select}
+      <div class="metal-tools"><h3>${q.title} · 20 分</h3><button data-do="blank">空白工序卡</button></div>
+      <p>${caption}</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;align-items:start">
+      <a href="${imageUrl}" target="_blank" rel="noopener"><img style="width:100%;max-height:420px;object-fit:contain" src="${imageUrl}" alt="零件原图，点击放大"></a>
+      <section><div class="sa-board-heading"><h3>${locked?'本次得分':'已填 '+i+' / 8'}</h3><span>${locked?d.score:20-r.errors} / 20 分</span></div>
+      ${locked?'':'<p>选对自动填入，选错扣 1 分。按参考答案顺序填写。</p>'}
+      ${locked?'':`<ol class="sa-answer-board" aria-live="polite">${slot(i)}</ol>`}
+      ${i?`<details ${locked?'open':''}><summary style="cursor:pointer">已填答案（${i}）</summary><ol class="sa-answer-board">${r.filled.map(slot).join('')}</ol></details>`:''}
+      ${legacy?'<p>已保留此前的自评分，重新作答可使用选块填空。</p>':''}
+      </section></div>
+      ${locked?`<section class="metal-feedback">${reference()}</section>`:`<div class="sa-bank-wrap"><div class="sa-bank-heading"><h3>选择答案块</h3><span>${blocks[i].label} · 第 ${i+1} 空</span></div>
+      <div class="sa-answer-bank">${available.map(n=>{const wrong=r.lastWrong?.choice===n;return `<button type="button" class="sa-answer-choice ${wrong?'is-wrong':''}" data-disc-choice="${n}"><span class="${wrong?'sa-choice-x':'sa-choice-mark'}">${wrong?'×':'选'}</span><span class="sa-choice-copy">${blocks[n].html}</span></button>`}).join('')}</div></div>`}
+      <div class="metal-tools"><button data-do="reset">重新作答</button><small>本机自动保存</small></div></div>`;
+      root.querySelector("#metalPick").onchange=e=>{currentCase=e.target.value;renderRecitePanel()};
+      root.onclick=e=>{
+        const b=e.target.closest('button');if(!b)return;
+        if(b.dataset.do==="blank"){currentCase="preview2";renderRecitePanel();return}
+        if(b.dataset.do==="reset"){if(!confirm("重新作答并清空本题得分？"))return;delete state.process[key]}
+        else{
+          const n=Number(b.dataset.discChoice);if(locked||!available.includes(n))return;
+          d.selectionStarted=true;
+          if(n===i){r.filled.push(i);r.activeSlot++;r.lastWrong=null}
+          else{r.errors++;r.mistakesBySlot[i]=(r.mistakesBySlot[i]||0)+1;r.lastWrong={slot:i,choice:n}}
+          if(r.errors>=20||r.activeSlot===blocks.length){d.score=Math.max(0,20-r.errors);r.status=d.score?'done':'failed'}
+        }
+        saveState(true);renderRecitePanel();refreshComputedViews();
+        const focus=root.querySelector('.sa-answer-slot.is-active,.metal-feedback');
+        if(focus)focus.scrollIntoView({block:"nearest"});
+      };
+      return;
+    } else if(!heat&&!q)root.insertAdjacentHTML("afterbegin",'<div class="metal-tools"><button data-do="disc">返回圆盘真题</button></div>');
+
     root.oninput=e=>{
       const t=e.target;
       if(t.id==="metalText")d.text=t.value;
@@ -192,6 +248,7 @@
     root.onclick=e=>{
       const action=e.target.dataset.do;
       if(!action)return;
+      if(action==="blank"||action==="disc"){currentCase=action==="blank"?"preview2":"cold211-disc";renderRecitePanel();return}
       if(action==="reset"){if(!confirm("清空本次作答及评分？"))return;delete state.process[key];delete d.checks}
       if(action==="add")d.rows.push(["","",""]);
       if(action==="grade"){
@@ -2638,13 +2695,13 @@
     }
   }
 
-const shaft=[['备料','锯切热轧圆钢，留端面及外圆余量','—'],['车','平两端，钻两中心孔','毛坯外圆'],['车','粗车台阶外圆、轴肩，留调质后余量','两中心孔'],['热','调质，检验 HRC 30～35','—'],['钳','清理并修研中心孔','原中心孔'],['车','半精车，切槽、倒角，留磨量','两中心孔'],['铣','粗、精铣两键槽，控制宽度与深度','外圆、轴肩及角向定位'],['磨','复查中心孔，粗精磨各轴颈及指定肩面','两中心孔'],['检','尺寸、粗糙度、形位及硬度复检','形位按 A–B']];
+const shaft=[["车","下料",""],["热","正火",""],["车","1. 粗车端面，钻中心孔<br>2. 粗车外圆<br>3. 半精车外圆<br>4. 切槽<br>5. 倒角","轴端毛坯外圆面<br>中心孔<br><br><br>　"],["铣","1. 粗铣键槽<br>2. 精铣键槽","中心孔"],["热","调质处理 HRC 30～35",""],["钳","修研中心孔",""],["磨","1. 粗磨外圆<br>2. 精磨外圆","中心孔"],["检","按图纸要求检验",""]];
 const papers=window.paperBank.map((rows,i)=>rows.map((row,j)=>{
  const [title,ans,detail,note,img,opts]=row.split('|'),exam=exams[i],key=exam.keys[j],[g,n]=key.split('-');
  return {title,ans,detail,note,img,opts:opts?.split('/')||['正确','错误'],codes:opts?'ABCD':'√×',key,id:exam.id+'_'+key,points:exam.points[g][n-1],group:exam.groups[g][0],n}
 }));
 const figure=q=>q.img?`<a target="_blank" href="assets/${q.img}158.jpg"><img alt="原卷题图，点击放大" src="assets/${q.img}158.jpg"></a>`:'';
-const explain=q=>`<section class="explain"><small>参考解答　/　${q.ans?'判题依据':'作答要点'}</small><h3>${q.ans? q.ans+'　'+q.opts[q.codes.indexOf(q.ans)]:'分步解析'}</h3>${q.detail.split(/\/(?=[^/]{1,14}｜)/).map((v,i)=>{let [k,x]=v.split('｜');return x?`<p><b>0${i+1}　${k}</b>${x}</p>`:`<p>${k}</p>`}).join('')}${q.img==='shaft'?`<table><thead><tr><th>工序</th><th>工种</th><th>工序内容</th><th>定位基准</th></tr></thead><tbody>${shaft.map((r,i)=>`<tr><td>${i+1}</td>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}<aside><b>解题提醒</b>${q.note}</aside></section>`;
+const explain=q=>q.img==="shaft"?`<section class="explain"><h3>传动轴机械加工工艺过程</h3><table style="font-size:15px;line-height:1.65"><thead><tr><th>工序</th><th>工种</th><th>工序内容</th><th>定位基准</th></tr></thead><tbody>${shaft.map((r,i)=>`<tr><td>${i+1}</td>${r.map(x=>`<td style="vertical-align:top">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`:`<section class="explain"><small>参考解答　/　${q.ans?'判题依据':'作答要点'}</small><h3>${q.ans? q.ans+'　'+q.opts[q.codes.indexOf(q.ans)]:'分步解析'}</h3>${q.detail.split(/\/(?=[^/]{1,14}｜)/).map((v,i)=>{let [k,x]=v.split('｜');return x?`<p><b>0${i+1}　${k}</b>${x}</p>`:`<p>${k}</p>`}).join('')}<aside><b>解题提醒</b>${q.note}</aside></section>`;
 function mountPaper(){
  const root=$("#paper158"),store=state.paper158??={};
  let p=store.p===1?1:0,book=false;
