@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 269,
+    "total": 263,
     "byPool": {
       "quiz": 89,
-      "key": 180
+      "key": 174
     },
     "byFamily": {
       "objective": 174,
-      "subjective": 95
+      "subjective": 89
     },
     "byType": {
       "single": 54,
       "multiple": 44,
       "judgment": 76,
-      "short": 95
+      "short": 89
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -5322,216 +5322,6 @@ window.METAL_REVIEW_QUIZ = {
       }
     },
     {
-      "id": "ch02-short-04",
-      "pool": "key",
-      "family": "subjective",
-      "chapterId": "ch02",
-      "type": "short",
-      "typeLabel": "大简答",
-      "promptHtml": "【大简答】为什么铝活塞可成批用金属型铸造，而灰铸铁件采用此法要防白口？简述该法的优缺点及适用范围，有别称或简称的请写出。（5 分）",
-      "options": [],
-      "answerHtml": "",
-      "explanationHtml": "",
-      "solutionBlocks": [
-        {
-          "label": "原理与名称",
-          "html": "又称永久型铸造。金属铸型可反复使用，导热快。"
-        },
-        {
-          "label": "优点",
-          "html": "冷却快，组织致密，力学性能好。尺寸精度较高，表面粗糙度低。浇冒口小，少用或不用砂，节省金属和造型材料，便于机械化。"
-        },
-        {
-          "label": "缺点",
-          "html": "制型成本高、周期长。冷却快且铸型无退让性，易浇不足、冷隔或开裂。灰铸铁易出现白口，切削困难。"
-        },
-        {
-          "label": "适用范围",
-          "html": "大批量生产铝、铜等有色合金件，如铝活塞、气缸盖、铜轴套。黑色金属件限于形状简单的中小件。"
-        }
-      ],
-      "source": {
-        "file": "特种铸造专项.pdf",
-        "number": 3,
-        "originalNumber": 1
-      }
-    },
-    {
-      "id": "ch02-short-05",
-      "pool": "key",
-      "family": "subjective",
-      "chapterId": "ch02",
-      "type": "short",
-      "typeLabel": "大简答",
-      "promptHtml": "【大简答】仪表薄壁壳体为何适合压铸？为什么压铸件不宜留很大的切削余量？简述该法的优缺点及适用范围，有别称或简称的请写出。（5 分）",
-      "options": [],
-      "answerHtml": "",
-      "explanationHtml": "",
-      "solutionBlocks": [
-        {
-          "label": "原理与名称",
-          "html": "简称压铸。金属液高速压入金属型，在压力下凝固。"
-        },
-        {
-          "label": "优点",
-          "html": "充型能力强，可铸出复杂薄壁、螺纹和细小花纹。精度高、表面光洁，表层致密，强度和表面硬度高，生产率高，易自动化。"
-        },
-        {
-          "label": "缺点",
-          "html": "高速充型易卷气，含气孔的件不宜热处理或大量切削。凝固快，浇道补缩差，厚壁易缩孔、缩松。设备投资大、准备久，压铸黑色金属时模具寿命短。"
-        },
-        {
-          "label": "适用范围",
-          "html": "大批量生产低熔点有色合金小型、薄壁、复杂件，如仪表壳、化油器。壁厚宜均匀，通常为 2～4 mm。"
-        }
-      ],
-      "source": {
-        "file": "特种铸造专项.pdf",
-        "number": 4,
-        "originalNumber": 2
-      }
-    },
-    {
-      "id": "ch02-short-06",
-      "pool": "key",
-      "family": "subjective",
-      "chapterId": "ch02",
-      "type": "short",
-      "typeLabel": "大简答",
-      "promptHtml": "【大简答】低压铸造时金属液向上充型，铸件自上而下凝固对补缩有何好处？简述该法的优缺点及适用范围，有别称或简称的请写出。（5 分）",
-      "options": [],
-      "answerHtml": "",
-      "explanationHtml": "",
-      "solutionBlocks": [
-        {
-          "label": "原理与名称",
-          "html": "以 0.02～0.07 MPa 的气压使金属液沿升液管从底部平稳充型，保压凝固。"
-        },
-        {
-          "label": "优点",
-          "html": "压力和速度可调，适用多种铸型，冲刷小、轮廓清晰。铸件自上而下顺序凝固，浇道能补缩，组织致密，针孔和夹渣少。浇道小，金属利用率可达 85%～90%。"
-        },
-        {
-          "label": "缺点",
-          "html": "教材所述顶铸式设备生产效率较低，保温炉作用发挥不充分，密封和保养不便。"
-        },
-        {
-          "label": "适用范围",
-          "html": "质量要求高、形状复杂的铝合金或镁合金薄壁件，如气缸体、气缸盖和高速内燃机铝活塞。"
-        }
-      ],
-      "source": {
-        "file": "特种铸造专项.pdf",
-        "number": 5,
-        "originalNumber": 3
-      }
-    },
-    {
-      "id": "ch02-short-07",
-      "pool": "key",
-      "family": "subjective",
-      "chapterId": "ch02",
-      "type": "short",
-      "typeLabel": "大简答",
-      "promptHtml": "【大简答】耐热合金涡轮叶片为何适合熔模铸造？这种方法在生产周期和铸件尺寸上有何限制？简述该法的优缺点及适用范围，有别称或简称的请写出。（5 分）",
-      "options": [],
-      "answerHtml": "",
-      "explanationHtml": "",
-      "solutionBlocks": [
-        {
-          "label": "原理与名称",
-          "html": "常用蜡质模料，又称失蜡铸造。逐层制壳后先熔出模样，再焙烧、浇注。页边笔记另标“精密铸造”。"
-        },
-        {
-          "label": "优点",
-          "html": "尺寸精度和表面质量高，少切削，省材料。合金种类广，尤其适合高熔点、难切削合金。复杂组合件可整体铸出，单件到大批量均可。"
-        },
-        {
-          "label": "缺点",
-          "html": "工序繁多，生产周期约 4～15 天。铸件不能太大、太长，质量一般不超过 25 kg。"
-        },
-        {
-          "label": "适用范围",
-          "html": "耐热合金涡轮叶片、高速钢刀具，以及汽车、机床等设备上的小型复杂精密零件。"
-        }
-      ],
-      "source": {
-        "file": "特种铸造专项.pdf",
-        "number": 6,
-        "originalNumber": 4
-      }
-    },
-    {
-      "id": "ch02-short-08",
-      "pool": "key",
-      "family": "subjective",
-      "chapterId": "ch02",
-      "type": "short",
-      "typeLabel": "大简答",
-      "promptHtml": "【大简答】离心铸造长管如何不用型芯形成内孔？内表面质量如何？应选立式还是卧式？简述该法的优缺点及适用范围，有别称或简称的请写出。（5 分）",
-      "options": [],
-      "answerHtml": "",
-      "explanationHtml": "",
-      "solutionBlocks": [
-        {
-          "label": "原理与名称",
-          "html": "金属液在高速旋转的铸型内受离心力作用，贴壁充型并凝固。"
-        },
-        {
-          "label": "优点",
-          "html": "由外向内顺序凝固，组织致密，力学性能好。铸空心件可省型芯和浇注系统，节省金属。充型能力强，可铸薄壁件、流动性较差的合金及双金属件。"
-        },
-        {
-          "label": "缺点",
-          "html": "易偏析，内孔尺寸不准，内表面粗糙。气体和熔渣等轻杂质集中在内表面。"
-        },
-        {
-          "label": "适用范围",
-          "html": "管、套、环类件及双金属轴承。立式适合高度小于直径的环件，卧式适合较长的管、套，如铸铁管、气缸套。"
-        }
-      ],
-      "source": {
-        "file": "特种铸造专项.pdf",
-        "number": 7,
-        "originalNumber": 5
-      }
-    },
-    {
-      "id": "ch02-short-09",
-      "pool": "key",
-      "family": "subjective",
-      "chapterId": "ch02",
-      "type": "short",
-      "typeLabel": "大简答",
-      "promptHtml": "【大简答】复杂整体铸件采用实型铸造可省去哪些工序？模样消失的时机与熔模铸造有何区别？简述该法的优缺点及适用范围，有别称或简称的请写出。（5 分）",
-      "options": [],
-      "answerHtml": "",
-      "explanationHtml": "",
-      "solutionBlocks": [
-        {
-          "label": "原理与名称",
-          "html": "又称消失模铸造。泡沫塑料模样留在型内，浇注时气化，金属液占据原来的空间。"
-        },
-        {
-          "label": "优点",
-          "html": "无需起模、分型和型芯，无飞边毛刺，减少组合误差。精度和表面质量接近熔模铸造，可做更大件。模样可拼装成复杂整体，工序少、周期短。"
-        },
-        {
-          "label": "缺点",
-          "html": "模样气化会污染环境，需通风排烟。铸钢件表面容易增碳。"
-        },
-        {
-          "label": "适用范围",
-          "html": "对合金种类、铸件大小和生产批量限制少，尤其适合形状复杂、可由多个泡沫部件拼成整体的铸件。"
-        }
-      ],
-      "source": {
-        "file": "特种铸造专项.pdf",
-        "number": 8,
-        "originalNumber": 6
-      }
-    },
-    {
       "id": "ch02-short-10",
       "pool": "key",
       "family": "subjective",
@@ -5566,7 +5356,7 @@ window.METAL_REVIEW_QUIZ = {
       ],
       "source": {
         "file": "第二章铸造简答题.txt",
-        "number": 9,
+        "number": 3,
         "originalNumber": 1
       }
     },

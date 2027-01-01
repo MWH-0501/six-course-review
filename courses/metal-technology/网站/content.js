@@ -113,20 +113,14 @@ window.METAL_REVIEW_CONTENT = {
           "pdfFile": "../资料/二轮重点题/第02章_铸造/判断题/判断题.pdf"
         },
         "short": {
-          "total": 9,
+          "total": 3,
           "pointsByQuestion": [
-            5,
-            5,
-            5,
-            5,
-            5,
-            5,
             5,
             5,
             5
           ],
           "texFile": null,
-          "pdfFile": "ch02-short190.pdf"
+          "pdfFile": "ch02-short213.pdf"
         }
       }
     },
