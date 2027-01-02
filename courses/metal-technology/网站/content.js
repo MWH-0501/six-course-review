@@ -102,7 +102,7 @@ window.METAL_REVIEW_CONTENT = {
       },
       "r2": {
         "choice": {
-          "total": 29,
+          "total": 34,
           "pointsEach": 1,
           "texFile": null,
           "pdfFile": "../资料/二轮重点题/第02章_铸造/选择题/选择题.pdf"
@@ -144,7 +144,7 @@ window.METAL_REVIEW_CONTENT = {
       },
       "r2": {
         "choice": {
-          "total": 30,
+          "total": 35,
           "pointsEach": 1,
           "texFile": null,
           "pdfFile": "../资料/二轮重点题/第03章_压力加工/选择题/选择题.pdf"
@@ -189,7 +189,7 @@ window.METAL_REVIEW_CONTENT = {
       },
       "r2": {
         "choice": {
-          "total": 30,
+          "total": 35,
           "pointsEach": 1,
           "texFile": null,
           "pdfFile": "../资料/二轮重点题/第04章_焊接/选择题/选择题.pdf"
