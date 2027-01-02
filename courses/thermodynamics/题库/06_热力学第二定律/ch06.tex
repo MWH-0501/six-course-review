@@ -1,0 +1,38 @@
+\documentclass[UTF8,zihao=-4,fontset=windows]{ctexart}
+\usepackage[a4paper,margin=21mm,headheight=16pt]{geometry}
+\usepackage{amsmath,graphicx,fancyhdr,tikz}
+\usepackage[most]{tcolorbox}
+\definecolor{ink}{HTML}{18364B}
+\definecolor{rust}{HTML}{AB492A}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}工程热力学\quad / \quad 第六章\quad 热力学第二定律}
+\fancyhead[R]{\small\color{rust}二轮作业题}\fancyfoot[C]{\small\color{ink}\thepage\quad / \quad 2}
+\setlength{\parindent}{0pt}
+\newtcolorbox{q}[2]{colframe=ink!22,colback=white,colbacktitle=ink!6,coltitle=ink,fonttitle=\bfseries\large,title={\textcolor{rust}{题 #1}\quad #2},arc=3mm,boxrule=.6pt,top=4mm,bottom=4mm,left=5mm,right=5mm,toptitle=2mm,bottomtitle=2mm,after skip=5mm}
+\newCJKfontfamily\ThermoExtB{SimSun-ExtB}\begin{document}
+\section*{第六章\quad 二轮作业题}
+\begin{q}{6-7}{热机循环的可行性与可逆性}
+  某热机工作于 \(T_1=2\,000\,\mathrm{K}\)、\(T_2=300\,\mathrm{K}\) 的两个恒温热源之间。试问下列几种情况能否实现？是否是可逆循环？
+  \begin{enumerate}
+    \item \(Q_1=1\,\mathrm{kJ}\)，\(W_{\mathrm{net}}=0.9\,\mathrm{kJ}\)；
+    \item \(Q_1=2\,\mathrm{kJ}\)，\(Q_2=0.3\,\mathrm{kJ}\)；
+    \item \(Q_2=0.5\,\mathrm{kJ}\)，\(W_{\mathrm{net}}=1.5\,\mathrm{kJ}\)。
+  \end{enumerate}
+\end{q}\vfill
+\begin{q}{6-8}{双热源供热时的最大循环净功}
+  有人设计了一台热机，工质分别从温度为 \(T_1=800\,\mathrm{K}\)、\(T_2=500\,\mathrm{K}\) 的两个高温热源吸热 \(Q_1=1\,500\,\mathrm{kJ}\) 和 \(Q_2=500\,\mathrm{kJ}\)，以 \(T_0=300\,\mathrm{K}\) 的环境为冷源，向它放热 \(Q_0\)。问：
+  \begin{enumerate}
+    \item 要求热机作出循环净功 \(W_{\mathrm{net}}=1\,000\,\mathrm{kJ}\)，该循环能否实现？
+    \item 最大循环净功 \(W_{\mathrm{net,max}}\) 为多少？
+  \end{enumerate}
+\end{q}\vfill\null\newpage\section*{第六章\quad 二轮作业题（续）}
+\begin{q}{6-10}{燃气轮机的绝热膨胀}
+  燃气经过燃气轮机，由 \(0.8\,\mathrm{MPa}\)、\(420\,^\circ\mathrm C\) 绝热膨胀到 \(0.1\,\mathrm{MPa}\)、\(130\,^\circ\mathrm C\)。设比热容 \(c_p=1.01\,\mathrm{kJ/(kg\cdot K)}\)，\(c_v=0.732\,\mathrm{kJ/(kg\cdot K)}\)。问：
+  \begin{enumerate}
+    \item 该过程能否实现？过程是否可逆？
+    \item 若能实现，计算 \(1\,\mathrm{kg}\) 燃气作出的技术功 \(w_t\)，设进、出口的动能差、位能差忽略不计。
+  \end{enumerate}
+\end{q}\vfill
+\begin{q}{6-17}{水冷却放热的㶲与{\ThermoExtB 𭴊}}
+  \(m=1\times10^6\,\mathrm{kg}\)，温度 \(t=45\,^\circ\mathrm C\) 的水向环境放热，温度降低到环境温度 \(t_0=10\,^\circ\mathrm C\)，试确定其热量㶲 \(E_{x,Q}\) 和热量{\ThermoExtB 𭴊} \(A_{n,Q}\)。已知水的比热容 \(c_w=4.187\,\mathrm{kJ/(kg\cdot K)}\)。
+\end{q}\vfill\null\end{document}
+
