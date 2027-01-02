@@ -1,5 +1,5 @@
 window.METAL_REVIEW_QUIZ = {
-  "version": "2026-12-31.surface",
+  "version": "2026-12-31.surface-227",
   "generatedFrom": "离线题库数据（TeX 维护源已按下架要求删除）",
   "pools": {
     "quiz": {
@@ -45,17 +45,17 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 268,
+    "total": 283,
     "byPool": {
-      "quiz": 89,
+      "quiz": 104,
       "key": 179
     },
     "byFamily": {
-      "objective": 178,
+      "objective": 193,
       "subjective": 90
     },
     "byType": {
-      "single": 54,
+      "single": 69,
       "multiple": 44,
       "judgment": 80,
       "short": 90
@@ -8329,6 +8329,533 @@ window.METAL_REVIEW_QUIZ = {
       "options": [],
       "answerHtml": "",
       "explanationHtml": ""
+    },
+    {
+      "id": "ch02-single-16",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "形状复杂的高熔点难切削合金精密铸件的铸造应采用（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "金属型铸造"
+        },
+        {
+          "label": "B",
+          "html": "熔模铸造"
+        },
+        {
+          "label": "C",
+          "html": "压力铸造"
+        },
+        {
+          "label": "D",
+          "html": "离心铸造"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "熔模铸造用耐火型壳形成复杂型腔，尺寸精度高，可减少难切削合金的加工量。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "铸造、压力加工与焊接综合单选截图（原题 1）",
+        "number": 16
+      }
+    },
+    {
+      "id": "ch02-single-17",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "下列易产生集中缩孔的铁碳合金成分是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "0.77%C"
+        },
+        {
+          "label": "B",
+          "html": "球墨铸铁"
+        },
+        {
+          "label": "C",
+          "html": "4.3%C"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "answerHtml": "C",
+      "explanationHtml": "4.3%C 为共晶成分，恒温凝固，最后凝固处补缩不足时易形成集中缩孔。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "铸造、压力加工与焊接综合单选截图（原题 2）",
+        "number": 17
+      }
+    },
+    {
+      "id": "ch02-single-18",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "为了消除铸造热应力，在铸造工艺上应保证（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "顺序（定向）凝固"
+        },
+        {
+          "label": "B",
+          "html": "同时凝固"
+        },
+        {
+          "label": "C",
+          "html": "内浇口开在厚壁处"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "同时凝固可减小厚薄部位的温差和收缩差。定向凝固主要用于补缩。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "铸造、压力加工与焊接综合单选截图（原题 3）",
+        "number": 18
+      }
+    },
+    {
+      "id": "ch02-single-19",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "铸造合金流动性差，不易（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "产生浇不足"
+        },
+        {
+          "label": "B",
+          "html": "产生冷隔"
+        },
+        {
+          "label": "C",
+          "html": "产生气孔"
+        },
+        {
+          "label": "D",
+          "html": "铸造薄壁件"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "answerHtml": "D",
+      "explanationHtml": "薄壁型腔散热快，金属液可能在充满前凝固，容易出现浇不足或冷隔。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "铸造、压力加工与焊接综合单选截图（原题 4）",
+        "number": 19
+      }
+    },
+    {
+      "id": "ch02-single-20",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch02",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "下面对于特种铸造的描述错误的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "压力铸造容易获得薄壁铸件"
+        },
+        {
+          "label": "B",
+          "html": "熔模铸造可以没有分型面"
+        },
+        {
+          "label": "C",
+          "html": "离心铸造可以获得双金属件"
+        },
+        {
+          "label": "D",
+          "html": "压力铸造时，铸件不易产生气孔"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "answerHtml": "D",
+      "explanationHtml": "普通压铸时金属液高速充型，容易卷入气体而产生气孔，故 D 错误。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "铸造、压力加工与焊接综合单选截图（原题 5）",
+        "number": 20
+      }
+    },
+    {
+      "id": "ch03-single-16",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "下列对自由锻件结构设计说法正确的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "锻件上可以有斜面"
+        },
+        {
+          "label": "B",
+          "html": "锻件中可以出现空间曲线"
+        },
+        {
+          "label": "C",
+          "html": "锻件上不设计出凸台"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "answerHtml": "C",
+      "explanationHtml": "自由锻宜简化外形，避免斜面、空间曲线及局部凸台，必要时留余块后切削成形。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "铸造、压力加工与焊接综合单选截图（原题 6）",
+        "number": 16
+      }
+    },
+    {
+      "id": "ch03-single-17",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "飞边槽主要设在（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "预锻模膛"
+        },
+        {
+          "label": "B",
+          "html": "制坯模膛"
+        },
+        {
+          "label": "C",
+          "html": "终锻模膛"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "answerHtml": "C",
+      "explanationHtml": "终锻时飞边槽容纳多余金属，桥部增加金属外流阻力，促使模膛充满。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "铸造、压力加工与焊接综合单选截图（原题 7）",
+        "number": 17
+      }
+    },
+    {
+      "id": "ch03-single-18",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "金属材料的锻造性能与材料的化学成分有关，下面材料中（ ）锻造性能最好。",
+      "options": [
+        {
+          "label": "A",
+          "html": "15 钢"
+        },
+        {
+          "label": "B",
+          "html": "45 钢"
+        },
+        {
+          "label": "C",
+          "html": "16Mn 钢"
+        },
+        {
+          "label": "D",
+          "html": "40Cr 钢"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "answerHtml": "A",
+      "explanationHtml": "15 钢含碳量低，塑性好、变形抗力小。16Mn 钢还含有较多的合金元素锰。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "铸造、压力加工与焊接综合单选截图（原题 8）",
+        "number": 18
+      }
+    },
+    {
+      "id": "ch03-single-19",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "在板料弯曲变形过程中，弯曲线应与板料中的纤维组织（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "平行"
+        },
+        {
+          "label": "B",
+          "html": "垂直"
+        },
+        {
+          "label": "C",
+          "html": "相交成任意角度"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "弯曲线垂直于轧制纤维方向时，外层沿纤维方向受拉，较不易开裂。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "铸造、压力加工与焊接综合单选截图（原题 9）",
+        "number": 19
+      }
+    },
+    {
+      "id": "ch03-single-20",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch03",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "在板料拉深过程中，拉深系数为（ ），板料更不易被拉穿。",
+      "options": [
+        {
+          "label": "A",
+          "html": "0.4"
+        },
+        {
+          "label": "B",
+          "html": "0.5"
+        },
+        {
+          "label": "C",
+          "html": "0.6"
+        },
+        {
+          "label": "D",
+          "html": "0.7"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "answerHtml": "D",
+      "explanationHtml": "首次拉深系数 m=d/D。系数越大，直径缩减越少，变形程度越小，故选 0.7。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "铸造、压力加工与焊接综合单选截图（原题 10）",
+        "number": 20
+      }
+    },
+    {
+      "id": "ch04-single-16",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "二氧化碳气体保护焊的热源是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "电弧热"
+        },
+        {
+          "label": "B",
+          "html": "电阻热"
+        },
+        {
+          "label": "C",
+          "html": "化学热"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "answerHtml": "A",
+      "explanationHtml": "焊丝与工件之间的电弧供热，二氧化碳起保护作用。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "铸造、压力加工与焊接综合单选截图（原题 11）",
+        "number": 16
+      }
+    },
+    {
+      "id": "ch04-single-17",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "焊条电弧焊与埋弧自动焊比较，其（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "焊接质量好"
+        },
+        {
+          "label": "B",
+          "html": "劳动条件好"
+        },
+        {
+          "label": "C",
+          "html": "适合各种位置焊缝"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "answerHtml": "C",
+      "explanationHtml": "焊条电弧焊操作灵活，可用于平、立、横、仰焊。埋弧焊受焊剂铺覆条件限制。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "铸造、压力加工与焊接综合单选截图（原题 12）",
+        "number": 17
+      }
+    },
+    {
+      "id": "ch04-single-18",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "适合焊接有气密性要求的薄板件的压焊焊接方法是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "焊条电弧焊"
+        },
+        {
+          "label": "B",
+          "html": "缝焊"
+        },
+        {
+          "label": "C",
+          "html": "对焊"
+        },
+        {
+          "label": "D",
+          "html": "软钎焊"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "缝焊属于电阻压焊，滚轮电极使相邻熔核重叠，形成密封焊缝。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "铸造、压力加工与焊接综合单选截图（原题 13）",
+        "number": 18
+      }
+    },
+    {
+      "id": "ch04-single-19",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "下列焊接接头中力学性能最差的区域是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "熔合区"
+        },
+        {
+          "label": "B",
+          "html": "正火区"
+        },
+        {
+          "label": "C",
+          "html": "焊缝区"
+        },
+        {
+          "label": "D",
+          "html": "部分相变区"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "answerHtml": "A",
+      "explanationHtml": "熔合区处在焊缝与母材的交界处，成分和组织不均匀，是所列区域中的薄弱部位。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "铸造、压力加工与焊接综合单选截图（原题 14）",
+        "number": 19
+      }
+    },
+    {
+      "id": "ch04-single-20",
+      "pool": "quiz",
+      "family": "objective",
+      "chapterId": "ch04",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "promptHtml": "特别适于焊接易氧化的镁、铝及其合金的焊接方法是（）。",
+      "options": [
+        {
+          "label": "A",
+          "html": "直流正接钨极氩弧焊"
+        },
+        {
+          "label": "B",
+          "html": "直流反接钨极氩弧焊"
+        },
+        {
+          "label": "C",
+          "html": "埋弧自动焊"
+        },
+        {
+          "label": "D",
+          "html": "焊条电弧焊"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "answerHtml": "B",
+      "explanationHtml": "直流反接时工件接负极，阴极清理作用可破除氧化膜。实际生产中常用交流钨极氩弧焊以兼顾钨极散热。",
+      "solutionBlocks": [],
+      "source": {
+        "file": "铸造、压力加工与焊接综合单选截图（原题 15）",
+        "number": 20
+      }
     }
   ]
 };
