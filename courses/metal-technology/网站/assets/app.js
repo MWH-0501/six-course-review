@@ -1133,6 +1133,7 @@
                 <div class="task-actions">
                   ${resourceLink(chapter.r1.noteFile, chapter.r1.noteLabel || "打开笔记")}
                   ${chapter.r1.supplement ? resourceLink(chapter.r1.supplement, "特种铸造补充笔记") : ""}
+                  ${chapter.id==="ch02" ? resourceLink("assets/casting226.pdf","特种铸造手写笔记（课件版）") : ""}
                   <label class="check-label">
                     <input type="checkbox" data-r1-chapter="${chapter.id}" ${state.r1[chapter.id] ? "checked" : ""}>
                     本章完成
