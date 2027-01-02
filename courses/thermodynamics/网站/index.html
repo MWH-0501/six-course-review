@@ -1212,7 +1212,7 @@
             { id: "ch5-r1-notes", label: "一轮核心笔记", note: "多变过程方程与指数、p-v/T-s 图、功/技术功/热量与热力学能符号、状态方向判读", type: "check", href: "../题库/05_基本热力过程/一轮复习/工热第五章笔记.pdf", resourceLabel: "打开核心笔记 PDF" }
           ],
           r2: [
-            { id: "ch5-r2-homework", label: "二轮作业题", total: 4, note: "5-5、5-10、5-17、5-28 · 绝热膨胀、过程作图、联动活塞与定温排水", href: "../题库/05_基本热力过程/05_基本热力过程_二轮作业题.pdf", resourceLabel: "打开作业题 PDF" }
+            { id: "ch5-r2-homework", label: "二轮作业题", total: 4, note: "5-5、5-10、5-17、5-28 · 绝热膨胀、过程作图、联动活塞与定温排水", href: "../题库/05_基本热力过程/05_基本热力过程_二轮作业题.pdf", answerHref: "../题库/05_基本热力过程/第五章二轮作业题手写解析.pdf", resourceLabel: "打开作业题 PDF" }
           ],
           r3: [
             { id: "ch5-watch", label: "本章考前重点留心题", note: "待老师题源细分", type: "pending" }
@@ -1861,7 +1861,7 @@
               ? "一轮 · 核心笔记 PDF"
               : `${roundInfo[round]?.label || round} · ${task.label}`;
             if (task.total) label += `（${task.total} 题）`;
-            resources.push({ href: task.href, label }); if (task.answerHref) resources.push({ href: task.answerHref, label: "五轮 · 思考题手写解析" });
+            resources.push({ href: task.href, label }); if (task.answerHref) resources.push({ href: task.answerHref, label: round === "r2" ? "二轮 · 作业题手写解析" : "五轮 · 思考题手写解析" });
           } else if (task.total) {
             resources.push({
               label: `${roundInfo[round]?.label || round} · ${task.label}（${task.total} 题）`
