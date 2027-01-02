@@ -1,7 +1,7 @@
 window.LINEAR_ALGEBRA_CONTENT = {
   course: "线性代数",
   examLabel: "期末考试",
-  updatedAt: "2026-12-31",
+  updatedAt: "2027-01-02",
   explanation:
     "先计算每章在该轮的完成率，再对六章等权平均；最后按 15%、20%、25%、30%、10% 汇总。题库总题数以实际归档的题目为准。",
   rounds: [
@@ -255,8 +255,8 @@ window.LINEAR_ALGEBRA_CONTENT = {
       focus: ["二次型与对称矩阵", "配方法与正交变换", "标准形与规范形", "惯性定理", "正定二次型"],
       tasks: {
         r1: {
-          noteFile: "",
-          noteLabel: "第六章手写笔记"
+          noteFile: "../题库/第06章_二次型/一轮_手写笔记/线性代数二次型核心笔记.pdf",
+          noteLabel: "二次型核心笔记"
         },
         r2: {
           total: 0,
