@@ -45,20 +45,20 @@ window.METAL_REVIEW_QUIZ = {
     }
   },
   "meta": {
-    "total": 263,
+    "total": 268,
     "byPool": {
       "quiz": 89,
-      "key": 174
+      "key": 179
     },
     "byFamily": {
-      "objective": 174,
-      "subjective": 89
+      "objective": 178,
+      "subjective": 90
     },
     "byType": {
       "single": 54,
       "multiple": 44,
-      "judgment": 76,
-      "short": 89
+      "judgment": 80,
+      "short": 90
     },
     "sourceHashes": {
       "第02章_铸造/选择题/选择题.tex": "009db483c533f1ddeaa59d3f0a87003f935e32fac86fc621acf460dce54f75fd",
@@ -7521,23 +7521,23 @@ window.METAL_REVIEW_QUIZ = {
       "answerHtml": "",
       "explanationHtml": "",
       "solutionBlocks": [
-          {
-            "number": 1,
-            "html": "随含碳量增加，正火态碳钢的抗拉强度先升高后降低，在含碳量约1.0%时达到最大值。硬度持续升高，伸长率、断面收缩率及冲击韧度下降，即塑性、韧性降低。"
-          },
-          {
-            "number": 2,
-            "html": "从室温平衡组织看，当0.0218%＜含碳量＜0.77%时，钢的组织为铁素体和珠光体。随含碳量增加，珠光体的质量分数增大，较软的先共析铁素体减少，珠光体起强化作用，故抗拉强度升高。"
-          },
-          {
-            "number": 3,
-            "html": "含碳量为0.77%时，组织全部为珠光体。超过0.77%后，组织为珠光体和二次渗碳体。起初二次渗碳体量少，沿晶界不连续分布，能阻碍塑性变形，起强化作用，故抗拉强度继续升高。"
-          },
-          {
-            "number": 4,
-            "html": "含碳量超过约1.0%后，二次渗碳体增多，沿晶界呈连续网状分布，分割珠光体基体。渗碳体硬而脆，受力时首先断裂形成微裂纹，裂纹沿脆网扩展，钢提前断裂，故抗拉强度下降。硬质渗碳体增多使压入更困难，故硬度仍升高。"
-          }
-        ],
+        {
+          "number": 1,
+          "html": "随含碳量增加，正火态碳钢的抗拉强度先升高后降低，在含碳量约1.0%时达到最大值。硬度持续升高，伸长率、断面收缩率及冲击韧度下降，即塑性、韧性降低。"
+        },
+        {
+          "number": 2,
+          "html": "从室温平衡组织看，当0.0218%＜含碳量＜0.77%时，钢的组织为铁素体和珠光体。随含碳量增加，珠光体的质量分数增大，较软的先共析铁素体减少，珠光体起强化作用，故抗拉强度升高。"
+        },
+        {
+          "number": 3,
+          "html": "含碳量为0.77%时，组织全部为珠光体。超过0.77%后，组织为珠光体和二次渗碳体。起初二次渗碳体量少，沿晶界不连续分布，能阻碍塑性变形，起强化作用，故抗拉强度继续升高。"
+        },
+        {
+          "number": 4,
+          "html": "含碳量超过约1.0%后，二次渗碳体增多，沿晶界呈连续网状分布，分割珠光体基体。渗碳体硬而脆，受力时首先断裂形成微裂纹，裂纹沿脆网扩展，钢提前断裂，故抗拉强度下降。硬质渗碳体增多使压入更困难，故硬度仍升高。"
+        }
+      ],
       "promptHtml": "【大简答】说明含碳量对正火态碳钢力学性能的影响，并从组织上解释原因。（6 分）"
     },
     {
@@ -8224,6 +8224,111 @@ window.METAL_REVIEW_QUIZ = {
         "file": "第五章补充简答题",
         "number": 13
       }
+    },
+    {
+      "id": "ch05-judgment-17",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "刀尖高于工件的回转轴线时，刀具工作前角变大，后角变小。",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "外圆车削时，刀尖升高，工作前角增大，工作后角减小。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第五章补充判断题",
+        "number": 17,
+        "originalNumber": 1
+      }
+    },
+    {
+      "id": "ch05-judgment-18",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "刀尖低于工件的回转轴线时，刀具工作前角减小，后角增大。",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "外圆车削时，刀尖降低，工作前角减小，工作后角增大。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第五章补充判断题",
+        "number": 18,
+        "originalNumber": 2
+      }
+    },
+    {
+      "id": "ch05-judgment-19",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "车刀刀杆向右偏移时，主偏角增大，副偏角减小。",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "刀杆向右偏转时，主偏角增大，副偏角等量减小，刀尖角不变。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第五章补充判断题",
+        "number": 19,
+        "originalNumber": 3
+      }
+    },
+    {
+      "id": "ch05-judgment-20",
+      "pool": "key",
+      "family": "objective",
+      "chapterId": "ch05",
+      "type": "judgment",
+      "typeLabel": "判断题",
+      "promptHtml": "车刀刀杆向左偏移时，主偏角减小，副偏角增大。",
+      "correct": true,
+      "answerHtml": "正确",
+      "explanationHtml": "刀杆向左偏转时，主偏角减小，副偏角等量增大，刀尖角不变。",
+      "options": [],
+      "solutionBlocks": [],
+      "source": {
+        "file": "第五章补充判断题",
+        "number": 20,
+        "originalNumber": 4
+      }
+    },
+    {
+      "id": "ch05-short-14",
+      "pool": "key",
+      "family": "subjective",
+      "type": "short",
+      "typeLabel": "小简答",
+      "category": "small",
+      "chapterId": "ch05",
+      "promptHtml": "【小简答】为什么金刚石不适合加工铁族金属？（2 分）",
+      "solutionBlocks": [
+        {
+          "number": 1,
+          "label": "原因",
+          "html": "铁和碳原子的亲和力较强，"
+        },
+        {
+          "number": 2,
+          "label": "结果",
+          "html": "易产生粘结作用而加快刀具磨损。"
+        }
+      ],
+      "source": {
+        "file": "第五章补充小简答",
+        "number": 14
+      },
+      "options": [],
+      "answerHtml": "",
+      "explanationHtml": ""
     }
   ]
 };

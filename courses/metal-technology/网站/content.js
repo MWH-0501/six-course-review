@@ -253,11 +253,15 @@ window.METAL_REVIEW_CONTENT = {
           "pdfFile": "../资料/二轮重点题/第05章_切削加工基础/选择题/选择题.pdf"
         },
         "judgment": {
-          "total": 16,
+          "total": 20,
           "texFile": null,
-          "pdfFile": "assets/ch05-judgment189.pdf",
+          "pdfFile": "assets/ch05-judgment20.pdf",
           "pointsEach": 1,
           "pointsByQuestion": [
+            1,
+            1,
+            1,
+            1,
             1,
             1,
             1,
@@ -277,7 +281,7 @@ window.METAL_REVIEW_CONTENT = {
           ]
         },
         "short": {
-          "total": 13,
+          "total": 14,
           "pointsByQuestion": [
             3,
             6,
@@ -291,10 +295,11 @@ window.METAL_REVIEW_CONTENT = {
             6,
             8,
             9,
-            3
+            3,
+            2
           ],
           "texFile": null,
-          "pdfFile": "../资料/二轮重点题/第05章_切削加工基础/简答题/简答题.pdf"
+          "pdfFile": "../资料/二轮重点题/第05章_切削加工基础/简答题/简答题14.pdf"
         }
       }
     },
