@@ -3,6 +3,11 @@ window.THERMO_ANNOUNCEMENTS = Object.freeze({
   startedAt: "2026-12-21",
   entries: [
     {
+      date: "2027-01-02",
+      summary: "第七章新增二轮作业题 3 道、五轮思考题 2 道。",
+      items: [{tag: "新增", title: "第七章 · 气体与蒸汽的流动", detail: "两册可分别打开并按题打卡，思考题附图 7-24 和图 7-25。"}]
+    },
+    {
       date: "2026-12-31",
       summary: "第五章新增二轮作业题 4 道、五轮思考题 6 道。",
       items: [{tag: "新增", title: "第五章 · 气体与蒸汽的基本热力过程", detail: "在章节进度中分别打开二轮作业题和五轮重点思考题。两册均保留题设图，按各自完成题数打卡。"}]

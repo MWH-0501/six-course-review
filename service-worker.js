@@ -1,4 +1,4 @@
-const CACHE_NAME = "six-course-review-shell-v20261226-physics-notes-01-metal-ch02-notes16-paper158-cnc159-ch09notes-cncPDF-ch09quiz-ch06bank-notes174-laser176-ch01-special177-print178-exam179-fluid-thinking180-thermo182-metal186-quote187b-metal189-thermo191-metal195-linear196-angle199-fluid201-flow202-cut204-chip205-types206-gear207-grind208-links209-datum210-cast213-linear218";
+const CACHE_NAME = "six-course-review-shell-v20261226-physics-notes-01-metal-ch02-notes16-paper158-cnc159-ch09notes-cncPDF-ch09quiz-ch06bank-notes174-laser176-ch01-special177-print178-exam179-fluid-thinking180-thermo182-metal186-quote187b-metal189-thermo191-metal195-linear196-angle199-fluid201-flow202-cut204-chip205-types206-gear207-grind208-links209-datum210-cast213-linear218-thermo221";
 const CORE_FILES = [
   "./",
   "./index.html",
