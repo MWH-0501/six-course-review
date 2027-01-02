@@ -857,7 +857,7 @@
     return rows;
   }
 
-  function renderReviews(rows, base, bonus) {
+  function renderReviews(rows, base, bonus, casting) {
     let line = $("#repeatSummary");
     if (!line) {
       line = document.createElement("div");
@@ -865,7 +865,7 @@
       $("#progressDetail").after(line);
       $(".sidebar-rule p").textContent = "总进度 = 一轮 20% + 二轮 20% + 三轮 15% + 四轮 45% + 复刷奖励";
     }
-    line.textContent = "基础 " + base + "%　复刷 +" + bonus + "%（已计入总进度）";
+    line.textContent = "基础 " + base + "%　复刷 +" + bonus + "%　特种铸造 +" + Number(casting.toFixed(2)) + "%（已计入总进度）";
     for (const big of [false, true]) {
       const root = $(big ? "#reciteApp" : "#quizApp");
       let box = $("#" + root.id + "Reviews");
@@ -1282,14 +1282,16 @@
     }).join("");
   }
 
+  window.addEventListener('casting-progress', () => {if(state && activeStudentId) refreshComputedViews()});
   function refreshComputedViews() {
     if (!state) return;
 
     const rows = reviewRows();
     const base = Math.round(overallProgress() * 10) / 10;
     const bonus = rows.reduce((sum, row) => sum + row.bonus, 0);
-    const overall = Math.round((base + bonus) * 10) / 10; board();
-    renderReviews(rows, base, bonus);tabs();
+    const casting = window.castingBonus?.(activeStudentId) || 0;
+    const overall = Math.round((base + bonus + casting) * 100) / 100; board();
+    renderReviews(rows, base, bonus, casting);tabs();
     const roundValues = {
       r1: round1Progress(),
       r2: round2Progress(),

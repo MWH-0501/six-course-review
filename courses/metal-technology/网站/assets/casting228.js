@@ -4,7 +4,7 @@ const panel=document.querySelector('#panel-quiz');
 const box=document.createElement('details');
 box.id='casting-drill';
 panel.querySelector('.quiz-heading').after(box);
-box.innerHTML='<summary><strong>特种铸造专项</strong>　24 道单选 · 不计总进度 <b>展开练习</b></summary><section></section>';
+box.innerHTML='<summary><strong>特种铸造专项</strong>　24 道单选 · 额外进度最高 +2% <b>展开练习</b></summary><section></section>';
 const css=document.createElement('style');
 css.textContent=`
 #casting-drill{margin:16px 0;border:1px solid #bdd7ce;border-radius:16px;background:#fffefa;color:#183841;overflow:hidden}
@@ -32,13 +32,21 @@ const body=box.querySelector('section'),abc='ABCD';
 let key,s;
 const account=()=>localStorage.getItem('metalworking-review-2026-active-account-v1');
 const fresh=()=>({i:0,a:{},retry:false});
-function load(){key=account();s=JSON.parse(localStorage.getItem('cast226:'+key)||'null')||fresh();render()}
+function earned(record){
+ const ids=new Set(record.earned||[]);
+ return qs.map((q,i)=>i).filter(i=>ids.has(i)||record.a[i]===qs[i][2]);
+}
+window.castingBonus=id=>{
+ const record=JSON.parse(localStorage.getItem('cast226:'+id)||'null')||fresh();
+ return earned(record).length*2/qs.length;
+};
+function load(){key=account();s=JSON.parse(localStorage.getItem('cast226:'+key)||'null')||fresh();s.earned=earned(s);render()}
 function render(){
  const {i,a}=s,[title,opts,answer,why]=qs[i],picked=a[i],done=picked!=null;
  const count=Object.keys(a).length,wrong=qs.map((q,k)=>k).filter(k=>a[k]!=null&&a[k]!==qs[k][2]);
  const btn=(id,label,cl='')=>'<button type="button" data-cast="'+id+'" class="'+cl+'">'+label+'</button>';
  const status=k=>a[k]==null?'':a[k]===qs[k][2]?'y':'n';
- body.innerHTML=`<div>已答 ${count} / 24　答对 ${count-wrong.length}　错题 ${wrong.length}　<a href="assets/casting226.pdf" target="_blank" rel="noopener">查看笔记 ↗</a></div>
+ body.innerHTML=`<div>累计答对 ${earned(s).length} / 24　额外进度 +${Number((earned(s).length*2/qs.length).toFixed(2))}%（上限 2%，重练不重复加分）<br>本轮已答 ${count} / 24　答对 ${count-wrong.length}　错题 ${wrong.length}　<a href="assets/casting226.pdf" target="_blank" rel="noopener">查看笔记 ↗</a></div>
  <h3>第 ${i+1} 题　${title}（　）</h3><article>${opts.map((v,k)=>'<button type="button" data-cast="a'+k+'" '+(done?'disabled':'')+' class="'+(done&&k===answer?'y':picked===k?'n':'')+'">'+abc[k]+'　'+v+(done&&k===answer?'　✓ 正确':picked===k?'　× 你的选择':'')+'</button>').join('')}</article>
  <div aria-live="polite">${done?'<aside><strong>'+(picked===answer?'答对了':'正确答案为 '+abc[answer])+'</strong>　'+why+'</aside>':''}</div>
  <footer>${btn('prev','上一题')}${btn('next',count<24?'下一道未答':'下一题','go')}${status(i)==='n'?btn('redo','重做本题'):''}${wrong.length?btn('wrong','错题重练（'+wrong.length+'）'):''}${btn('reset','重新开始')}</footer>
@@ -49,14 +57,15 @@ body.onclick=e=>{
  let id=e.target.closest('button')?.dataset.cast;if(id==null)return;
  if(key!==account())return load();
  const {i,a}=s;
- if(id==='reset'){if(!confirm('仅清空特种铸造专项的作答记录，重新开始？'))return;s=fresh()}
+ if(id==='reset'){if(!confirm('清空本轮作答，保留已得额外进度，重新开始？'))return;s={...fresh(),earned:earned(s)}}
  else if(id==='redo')delete a[i];
  else if(id==='wrong'){s.i=qs.findIndex((q,k)=>a[k]!=null&&a[k]!==q[2]);delete a[s.i]}
  else if(id==='next'){s.i=(i+1)%24;for(let j=1;j<=24;j++){let k=(i+j)%24;if(a[k]==null){s.i=k;break}}}
  else if(id==='prev')s.i=(i+23)%24;
  else if(id.startsWith('a')){if(a[i]!=null)return;a[i]=Number(id[1])}
  else s.i=Number(id);
- localStorage.setItem('cast226:'+key,JSON.stringify(s));render()
+ const previous=s.earned.length;s.earned=earned(s);localStorage.setItem('cast226:'+key,JSON.stringify(s));render();if(previous!==s.earned.length)window.dispatchEvent(new Event('casting-progress'))
 };
 new MutationObserver(()=>{if(box.open&&key!==account()){box.open=false;body.innerHTML=''}}).observe(document.querySelector('#appShell'),{attributes:true,attributeFilter:['hidden']});
+window.dispatchEvent(new Event('casting-progress'));
 })();
