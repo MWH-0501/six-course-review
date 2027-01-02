@@ -261,9 +261,15 @@
     };
   }
   document.addEventListener("click",e=>{
-    const t=e.target.closest("[data-track],[data-practice]");
+    const t=e.target.closest("[data-track],[data-practice],[data-key-chapter]");
     if(!t)return;
-    if(t.dataset.practice){practice=t.dataset.practice;ui.quiz=createQuizUi();renderQuizPanel();return}
+    if(t.dataset.keyChapter){
+      practice="exam";
+      ui.quiz={...createQuizUi(),pool:"key",chapter:t.dataset.keyChapter,type:"single"};
+      renderQuizPanel();
+      return;
+    }
+    if(t.dataset.practice){practice=t.dataset.practice;ui.quiz={...createQuizUi(),pool:ui.quiz.pool,chapter:ui.quiz.chapter};renderQuizPanel();return}
     if(+t.dataset.track===track)return;
     if(ui.recite.session&&!ui.recite.session.finished&&!confirm("切换专项会结束当前抽背，继续吗？"))return;
     track=+t.dataset.track;currentCase="";ui.recite=createReciteUi();renderRecitePanel();
@@ -443,6 +449,10 @@
     renderApplication();
 
     const requestedPanel = location.hash.replace("#", "");
+    const keyChapter = new URLSearchParams(location.search).get("keyChapter");
+    if (requestedPanel === "quiz" && /^ch0[234]$/.test(keyChapter)) {
+      Object.assign(ui.quiz, { pool: "key", chapter: keyChapter, type: "single" });
+    }
     switchPanel(Object.prototype.hasOwnProperty.call(ROUND_INFO, requestedPanel) || requestedPanel === "dashboard" || requestedPanel === "announcements" || requestedPanel === "chapters" || requestedPanel === "quiz" || requestedPanel === "questions" || requestedPanel === "exams" || requestedPanel === "recite"
       ? requestedPanel
       : "dashboard", false);
@@ -2007,6 +2017,7 @@
     }).join("");
     return `
       <div class="metal-tabs duo"><button data-practice="exam" aria-pressed="${practice==='exam'}">考试题型 · 热单选 / 冷判断</button><button data-practice="extra" aria-pressed="${practice==='extra'}">扩展练习 · 不计考试掌握度</button></div><div class="quiz-pool-switch" aria-label="选择题池">${poolTabs}</div>
+      <div class="quiz-type-filter" aria-label="铸锻焊重点单选"><strong>重点单选</strong><button type="button" data-key-chapter="ch02">铸造 · 5题</button><button type="button" data-key-chapter="ch03">压力加工 · 5题</button><button type="button" data-key-chapter="ch04">焊接 · 5题</button></div>
       <div class="quiz-overall-strip">
         <div><span>当前模式已掌握</span><strong>${allStats.mastered} / ${allStats.total}</strong></div>
         <div><span>二轮已积累分值</span><strong>${formatPoints(allStats.earnedPoints)} / ${formatPoints(allStats.maxPoints)} 分</strong></div>
